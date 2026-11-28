@@ -6,7 +6,6 @@ import fr.openmc.core.utils.file.FilesUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lombok.Getter;
-import org.bukkit.Bukkit;
 
 import java.io.IOException;
 import java.net.URI;
@@ -62,10 +61,9 @@ public class OMCDatapack {
     /**
      * Dangeureux à utiliser, veillez bien que serveur restart apres, car les registres nms de minecraft
      * (pas reloadable, ex worldgen/biome et worldgen/..) ne peuvent pas etre reload. et donc vous pourrez pas acceder à vos valeures
-     * @param onBuilded execute une action lorsque le datapack est build (par ex redemarrer le serveur si y'a des registres pas reloadable affecté)
      * @throws IOException
      */
-    public void buildRuntime(Runnable onBuilded) throws IOException {
+    public void buildRuntime() throws IOException {
         Path dir = OMCPlugin.getInstance().getServer()
                 .getLevelDirectory()
                 .resolve("datapacks")
@@ -79,8 +77,6 @@ public class OMCDatapack {
         for (DatapackInjector injector : injectors) {
             runInjector(dir, injector);
         }
-
-        Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), onBuilded, 20L);
     }
 
     public void cleanupBootstrap(BootstrapContext context) throws IOException {
@@ -100,9 +96,7 @@ public class OMCDatapack {
     }
 
     public void cleanupRumtime() throws IOException {
-        Path dir = OMCPlugin.getInstance().getServer().getLevelDirectory()
-                .resolve("datapacks")
-                .resolve(ID_TEMP_DATAPACK_FOLDER);
+        Path dir = getDatapackRoot();
         FilesUtils.deleteDirectory(dir.toFile());
     }
 
@@ -114,6 +108,21 @@ public class OMCDatapack {
         for (DatapackInjector injector : injectors) {
             addInjector(injector);
         }
+    }
+
+    public Path getDatapackRoot() {
+        return OMCPlugin.getInstance().getServer()
+                .getLevelDirectory()
+                .resolve("datapacks")
+                .resolve(ID_TEMP_DATAPACK_FOLDER);
+    }
+
+    public Path getBiomeDirectory() {
+        return getDatapackRoot()
+                .resolve("data")
+                .resolve(namespace)
+                .resolve("worldgen")
+                .resolve("biome");
     }
 
     private static void runInjector(Path datapackRoot, DatapackInjector injector) {

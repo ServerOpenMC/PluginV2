@@ -85,7 +85,7 @@ public abstract class Hooks {
 
         String hookName = this.getClass().getSimpleName();
 
-        if (!ENABLED.get(getClass())) return;
+        if (ENABLED.get(getClass()) == null || !ENABLED.get(getClass())) return;
 
         ENABLED.remove(getClass());
         save();

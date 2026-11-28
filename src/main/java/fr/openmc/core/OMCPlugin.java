@@ -11,6 +11,7 @@ import fr.openmc.core.bootstrap.hooks.Hooks;
 import fr.openmc.core.bootstrap.integration.DatabaseManager;
 import fr.openmc.core.bootstrap.integration.ErrorReporter;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.integration.RestartManager;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.commands.admin.freeze.FreezeManager;
 import fr.openmc.core.commands.utils.SpawnManager;
@@ -253,6 +254,8 @@ public class OMCPlugin extends JavaPlugin {
         if (WorldGuardHook.isEnable()) {
             ContestParticlesUtils.spawnParticlesInRegion("spawn", Bukkit.getWorld("world"), Particle.CHERRY_LEAVES, 50, 70, 130);
         }
+
+        RestartManager.restartIfRequired();
     }
 
     /**

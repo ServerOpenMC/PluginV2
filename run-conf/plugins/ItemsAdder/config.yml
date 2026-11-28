@@ -1,0 +1,94 @@
+config_version: 1
+metrics: true
+ia_gui_scrollable: true
+ia_gui_scrollable_inventory_title: true
+update_checker: true
+nativepackets:
+  auto_download: true
+pack_hosting:
+  method: simple_self_host
+  protection:
+    max_concurrent_downloads_per_ip: 5
+    max_speed_mib_per_second: 30
+    require_minecraft_headers: true
+    rate_limit:
+      enabled: true
+      max_requests: 10
+      period_seconds: 2
+      cooldown:
+        enabled: true
+        after_rejections: 5
+        duration_minutes: 30
+  simple_self_host:
+    server_address: auto
+  self_host:
+    server_ip: 127.0.0.1
+    pack_port: 8163
+    append_port: true
+  external_host:
+    url: ''
+    skip_url_file_type_check: false
+resource_pack:
+  obfuscation:
+    zip_entries: false
+    zip_archive: false
+    png: true
+    short_texture_references: false
+  json:
+    compress: true
+  png:
+    compress: true
+  shaders:
+    compress: true
+    validate: true
+  sounds:
+    compress: true
+    quality_percent: 100
+  custom_blocks:
+    note: true
+    enable_1_20_states_350: false
+    enable_26_1_states_200: false
+    chorus: true
+    mushroom: true
+    wire: true
+    entity: true
+    fire: false
+    use_block_material_in_inventory: true
+  scoreboard:
+    hide_numbers_old_clients: false
+pack_delivery:
+  uuid: d69238f2-b7ce-30b0-8262-17111490f29d
+  show_fallback_armor_on_pack_not_loaded: true
+  delivery_mode: per_client_version
+  sound_packs:
+    enabled: true
+  shader_packs:
+    enabled: true
+  per_client_version:
+    1_20_5_to_1_21_1: false
+    1_21_2_to_1_21_3: false
+    '1_21_4': false
+    '1_21_5': false
+    1_21_6_to_1_21_10: false
+    '1_21_11': false
+    '26_1': false
+    '26_2': false
+    '26_3': true
+  auto_apply:
+    enabled: true
+    before_join: true
+    delay_ticks: 1
+  kick_player_on_decline: true
+  kick_player_on_fail: true
+  show_loading_title: true
+  protect_player:
+    cancel_commands: true
+    cancel_teleport: true
+    movement:
+      cancel_events: true
+      lock_using_entity: true
+  command_cooldown_seconds: 60
+  allow_other_plugins_resourcepacks: true
+  notify_other_plugins_resourcepacks: true
+scoreboard:
+  hide_numbers: true
