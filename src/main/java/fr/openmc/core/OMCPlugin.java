@@ -147,7 +147,6 @@ public class OMCPlugin extends JavaPlugin {
             HomeIconCacheManager::new,
             DimensionOpenerManager::new,
             QuizzManager::new
-
     ));
 
     public static final List<Feature> loadedFeature = new ArrayList<>();

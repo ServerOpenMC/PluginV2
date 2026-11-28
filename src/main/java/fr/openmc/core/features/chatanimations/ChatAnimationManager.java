@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-@Credit(developers = {"iambibi_", "Tribun400"})
+@Credit(developers = {"iambibi_", "Tribun089"})
 public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder, HasListeners {
 
     private static final long MIN_DELAY_TICKS = 20 * 60 * 15L; // 15 min
@@ -212,7 +212,6 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
                 new Quizz(TranslationManager.translation("quizz.server.04"), "jorbani"),
                 new Quizz(TranslationManager.translation("quizz.server.05"), "2024")
         ));
-
         scheduleNext();
     }
 

@@ -32,7 +32,6 @@ public class QuizzManager extends Feature implements HasDatabase {
         try {
             for (DBQuizzCount data: dao.queryForAll()) {
                 cacheQuiz.put(data.getUuid(), data);
-                System.out.println(data);
             }
         } catch (SQLException e) {
             OMCLogger.error("Failed to load Quiz Data");
@@ -65,12 +64,6 @@ public class QuizzManager extends Feature implements HasDatabase {
                 OMCLogger.error("Failed to add quiz count for {}", uuid, e);
             }
         });
-    }
-
-    private static void requireInitialized() {
-        if (dao == null) {
-            throw new IllegalStateException("QuizzManager database has not been initialized");
-        }
     }
 }
 
