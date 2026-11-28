@@ -19,6 +19,7 @@ import fr.openmc.core.features.analytics.AnalyticsManager;
 import fr.openmc.core.features.animations.AnimationsManager;
 import fr.openmc.core.features.bits.BitsManager;
 import fr.openmc.core.features.chatanimations.ChatAnimationManager;
+import fr.openmc.core.features.chatanimations.contents.quizz.QuizzManager;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.corpse.CorpseManager;
@@ -144,7 +145,9 @@ public class OMCPlugin extends JavaPlugin {
             BossbarManager::new,
             ShopManager::new,
             HomeIconCacheManager::new,
-            DimensionOpenerManager::new
+            DimensionOpenerManager::new,
+            QuizzManager::new
+
     ));
 
     public static final List<Feature> loadedFeature = new ArrayList<>();

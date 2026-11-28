@@ -37,5 +37,4 @@ public class CalculGenerator {
     public Component getQuestion() {
         return Component.text(number1 + " " + operator + " " + number2);
     }
-
 }

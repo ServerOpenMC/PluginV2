@@ -1,5 +1,5 @@
 package fr.openmc.core.utils.cache;
-import fr.openmc.core.features.chatanimations.contents.quizz.QuizSQLManager;
+import fr.openmc.core.features.chatanimations.contents.quizz.QuizzManager;
 
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -10,11 +10,11 @@ public class CacheQuizCount {
             new TtlCache<>(5, TimeUnit.MINUTES);
 
     public static int getCorrectAnswers(UUID uuid) {
-        return cache.getOrCompute(uuid, QuizSQLManager::getCorrectAnswers);
+        return cache.getOrCompute(uuid, QuizzManager::getCorrectAnswers);
     }
 
     public static void addCorrectAnswer(UUID uuid) {
-        QuizSQLManager.addCorrectAnswer(uuid);
+        QuizzManager.addCorrectAnswer(uuid);
         cache.invalidate(uuid);
     }
 

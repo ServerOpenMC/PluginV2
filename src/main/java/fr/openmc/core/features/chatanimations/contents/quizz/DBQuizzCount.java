@@ -5,26 +5,28 @@ import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
 
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.UUID;
 
-@Setter
 @Getter
-@DatabaseTable(tableName = "quiz_count")
-public class DBQuizCount {
+@DatabaseTable(tableName = "quizz_count")
+public class DBQuizzCount {
 
     @DatabaseField(id = true, dataType = DataType.UUID)
     private UUID uuid;
     @DatabaseField(canBeNull = false, defaultValue = "0")
     private int correctAnswers;
 
-    public DBQuizCount() {
+    public DBQuizzCount() {
         //
     }
 
-    public DBQuizCount(UUID uuid) {
+    public DBQuizzCount(UUID uuid) {
         this.uuid = uuid;
         this.correctAnswers = 0;
+    }
+
+    public void increaseCount() {
+        correctAnswers++;
     }
 }
