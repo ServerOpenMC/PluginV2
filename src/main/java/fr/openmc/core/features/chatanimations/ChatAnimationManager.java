@@ -10,7 +10,7 @@ import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeListener;
 import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
-import fr.openmc.core.features.chatanimations.contents.mathsQuestions.CalculGenerator;
+import fr.openmc.core.features.chatanimations.contents.maths_questions.CalculGenerator;
 import fr.openmc.core.features.chatanimations.contents.quizz.Quizz;
 import fr.openmc.core.features.chatanimations.contents.quizz.QuizzListener;
 import fr.openmc.core.registry.items.keys.KeyBlock;
@@ -29,10 +29,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_", "Tribun089"})
 public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder, HasListeners {
@@ -251,28 +253,17 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
 
         boolean hasChallenges = !challenges.isEmpty();
         boolean hasQuizz = !quizz.isEmpty();
+        
+        List<Supplier<ChatAnimation>> categories = new ArrayList<>();
+        categories.add(this::generateMathQuizz);
 
-        int availableCategories = 1
-                + (hasChallenges ? 1 : 0)
-                + (hasQuizz ? 1 : 0);
-
-        int category = ThreadLocalRandom.current().nextInt(availableCategories);
-
-        if (hasChallenges) {
-            if (category == 0) {
-                launch(challenges.get(ThreadLocalRandom.current().nextInt(challenges.size())));
-                return;
-            }
-            category--;
+        if (!challenges.isEmpty()) {
+            categories.add(() -> challenges.get(ThreadLocalRandom.current().nextInt(challenges.size())));
         }
-
-        if (hasQuizz) {
-            if (category == 0) {
-                launch(quizz.get(ThreadLocalRandom.current().nextInt(quizz.size())));
-                return;
-            }
+        if (!quizz.isEmpty()) {
+            categories.add(() -> quizz.get(ThreadLocalRandom.current().nextInt(quizz.size())));
         }
-        launch(generateMathQuizz());
+        launch(categories.get(ThreadLocalRandom.current().nextInt(quizz.size())).get());
     }
 
     private void launch(ChatAnimation animation) {

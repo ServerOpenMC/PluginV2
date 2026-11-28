@@ -46,7 +46,6 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
         CITY_MONEY_LEADERBOARD = new CityMoneyLeaderBoard();
         CONTRIBUTORS_LEADERBOARD = new ContributorsLeaderBoard();
         MONEY_LEADERBOARD = new MoneyLeaderBoard();
-        PUMPKIN_COUNT_LEADERBOARD = new PumpkinCountLeaderBoard();
         QUIZ_COUNT_LEADERBOARD = new QuizCountLeaderBoard();
         PLAYTIME_LEADERBOARD = new StatsLeaderBoard("playtime", Statistic.PLAY_ONE_MINUTE,
                 TranslationManager.translation("feature.leaderboards.header.playtime"),

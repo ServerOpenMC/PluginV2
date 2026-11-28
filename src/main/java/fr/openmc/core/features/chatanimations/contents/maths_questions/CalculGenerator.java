@@ -1,8 +1,8 @@
-package fr.openmc.core.features.chatanimations.contents.mathsQuestions;
+package fr.openmc.core.features.chatanimations.contents.maths_questions;
 
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
-import java.awt.*;
+
 import java.util.concurrent.ThreadLocalRandom;
 
 public class CalculGenerator {

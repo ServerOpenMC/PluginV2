@@ -16,25 +16,24 @@ public class QuizzListener implements Listener {
 
     @EventHandler
     public void onChat(AsyncChatEvent event) {
+        ChatAnimation animation = ChatAnimationManager.getActive();
+
+        if (!(animation instanceof Quizz quizz)) return;
+        if (quizz.isFinished()) return;
+
         String message = PlainTextComponentSerializer.plainText()
                 .serialize(event.message())
                 .trim()
                 .toLowerCase(Locale.ROOT);
 
+        if (quizz.getAnswers().contains(message)) return;
+
         event.setCancelled(true);
 
+        Player winner = event.getPlayer();
+
         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
-            ChatAnimation animation = ChatAnimationManager.getActive();
-
-            if (!(animation instanceof Quizz quizz)) return;
-            if (quizz.isFinished()) return;
-
-            if (!quizz.getAnswers().contains(message)) return;
-
-            Player winner = event.getPlayer();
-
             CacheQuizCount.addCorrectAnswer(winner.getUniqueId());
-
             quizz.complete(winner);
         });
     }
