@@ -4,6 +4,7 @@ import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import dev.lone.itemsadder.api.CustomStack;
 import dev.lone.itemsadder.api.Events.CustomBlockBreakEvent;
 import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
+import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.ProtectionsManager;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -38,10 +39,15 @@ public class ElevatorBlockListener implements Listener {
             return;
         }
 
-        ProtectionsManager.verify(player, event, player.getLocation());
-        if (event.isCancelled()) {
-            // We don't want the player to be rollback from their jump
-            event.setCancelled(false);
+        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+            MessagesManager.sendMessage(
+                    player,
+                    TranslationManager.translation("feature.city.cant_do_this"),
+                    Prefix.CITY,
+                    MessageType.ERROR,
+                    0.6F,
+                    true
+            );
             return;
         }
 
@@ -77,10 +83,15 @@ public class ElevatorBlockListener implements Listener {
 
         if (event.isSneaking()) return;
 
-        ProtectionsManager.verify(player, event, player.getLocation());
-        if (event.isCancelled()) {
-            // We don't want the player to be rollback from their sneak
-            event.setCancelled(false);
+        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+            MessagesManager.sendMessage(
+                    player,
+                    TranslationManager.translation("feature.city.cant_do_this"),
+                    Prefix.CITY,
+                    MessageType.ERROR,
+                    0.6F,
+                    true
+            );
             return;
         }
 

@@ -1,9 +1,12 @@
 package fr.openmc.core.features.city;
 
+import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 
 @Getter
 public enum CityPermission {
@@ -30,16 +33,29 @@ public enum CityPermission {
     MASCOT_HEAL(TranslationManager.translation("feature.city.permission.heal_mascot"), Material.POTION, false),
     LAUNCH_WAR(TranslationManager.translation("feature.city.permission.launch_war"), Material.IRON_SWORD, false),
     MANAGE_RANKS(TranslationManager.translation("feature.city.permission.manage_grade"), Material.PAPER, false),
-    ASSIGN_RANKS(TranslationManager.translation("feature.city.permission.assign_grade"), Material.BOOK, false)
+    ASSIGN_RANKS(TranslationManager.translation("feature.city.permission.assign_grade"), Material.BOOK, false),
+    USE_ELEVATOR(TranslationManager.translation("feature.city.permission.utilize_elevator"), OMCRegistry.CUSTOM_ITEMS.ELEVATOR_GRAY, true)
     ;
 
     private final Component displayName;
-    private final Material icon;
+    private final ItemStack icon;
     private final boolean externalPermission;
-    
-    CityPermission(Component displayName, Material icon, boolean externalPermission) {
+
+    CityPermission(Component displayName, CustomItem icon, boolean externalPermission) {
+        this.displayName = displayName;
+        this.icon = icon.getBest();
+        this.externalPermission = externalPermission;
+    }
+
+    CityPermission(Component displayName, ItemStack icon, boolean externalPermission) {
         this.displayName = displayName;
         this.icon = icon;
+        this.externalPermission = externalPermission;
+    }
+
+    CityPermission(Component displayName, Material icon, boolean externalPermission) {
+        this.displayName = displayName;
+        this.icon = ItemStack.of(icon);
         this.externalPermission = externalPermission;
     }
 }
