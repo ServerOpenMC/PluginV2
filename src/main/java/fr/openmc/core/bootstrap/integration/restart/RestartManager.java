@@ -74,7 +74,8 @@ public class RestartManager {
                 }
                 Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::shutdown);
             } else {
-                Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::restart);
+                OMCLogger.warnFormatted("Veuillez rédémarrez le serveur");
+                Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::shutdown);
             }
         }, 20L * 60L * numberOfActions);
     }
