@@ -50,7 +50,7 @@ public class QuizzManager extends Feature implements HasDatabase {
     }
 
     public static int getCorrectAnswers(UUID uuid) {
-        DBQuizzCount data =cacheQuiz.get(uuid);
+        DBQuizzCount data = cacheQuiz.get(uuid);
         return data == null ? 0 : data.getCorrectAnswers();
     }
 
