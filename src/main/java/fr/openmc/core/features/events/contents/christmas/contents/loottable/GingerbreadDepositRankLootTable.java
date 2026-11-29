@@ -39,7 +39,7 @@ public class GingerbreadDepositRankLootTable extends RankLootTable {
                         new ItemLoot((player) ->
                                 OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
                                 OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,
-                                2),
+                                1),
                         new MoneyLoot(30000),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE_BLOCK, 16),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.PLUSH_GINGERBREAD_ROOT,1),
@@ -49,7 +49,7 @@ public class GingerbreadDepositRankLootTable extends RankLootTable {
                         new ItemLoot((player) ->
                                 OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
                                 OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,
-                                4),
+                                1),
                         new MoneyLoot(15000),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE_BLOCK, 8),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.PLUSH_GINGERBREAD_ROOT, 1),

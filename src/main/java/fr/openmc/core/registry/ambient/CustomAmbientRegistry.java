@@ -1,9 +1,9 @@
 package fr.openmc.core.registry.ambient;
 
 import fr.openmc.api.datapacks.OMCDatapack;
-import fr.openmc.api.datapacks.injectors.BiomesInjector;
 import fr.openmc.core.bootstrap.features.types.HasListeners;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.bootstrap.registries.KeyedRegistry;
 import fr.openmc.core.bootstrap.registries.Registry;
@@ -21,12 +21,15 @@ import fr.openmc.core.registry.ambient.listeners.BiomesOnChunkLoad;
 import fr.openmc.core.registry.ambient.listeners.CustomAmbientListener;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.biome.Biome;
-import org.bukkit.Bukkit;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Set;
+import java.util.stream.Stream;
 
 @SuppressWarnings("UnstableApiUsage")
 public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
@@ -61,11 +64,7 @@ public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
 
     @Override
     public void bootstrap(BootstrapContext context) throws IOException {
-        // * On check si la config à été enlevé,
-        // on l'eneleve avant le démarrage des datapacks (utile si y'a une erreur avec celui ci)
-        RegistriesLoadConfig.init(context.getDataDirectory().toFile());
-
-        if (RegistriesLoadConfig.isMustRestart()) {
+        if (RestartManager.isFirstLaunch()) {
             OMCLogger.infoFormatted("Suppression du datapack/" + ambientDatapack.ID_DATAPACK_INJECTED);
             ambientDatapack.cleanupBootstrap(context);
         }
@@ -73,16 +72,16 @@ public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
 
     @Override
     public void init() {
+        boolean changed = RestartManager.isFirstLaunch() || checkIfAmbientChange();
+
         for (CustomAmbient ambient : values()) {
             ambient.getAmbientBuilder().runInjectors(ambient, ambientDatapack);
         }
 
-        if (RegistriesLoadConfig.isMustRestart() || checkIfAmbientChange()) {
+        if (changed) {
             try {
-                ambientDatapack.buildRuntime(() -> {
-                    OMCLogger.warnFormatted("ATTENTION! Restart du serveur afin d'appliquer les changements dans les registres");
-                    Bukkit.restart();
-                });
+                ambientDatapack.buildRuntime();
+                RestartManager.require("Ambients : datapack régénéré");
             } catch (IOException e) {
                 OMCLogger.error("Erreur survenue durant le build du datapack lors du runtime {}", e.getMessage());
             }
@@ -95,19 +94,34 @@ public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
         net.minecraft.core.Registry<Biome> biomeRegistry =
                 MinecraftServer.getServer().registryAccess().lookupOrThrow(Registries.BIOME);
 
-        int numberOfAmbient = values().stream()
+        long numberOfAmbient = values().stream()
                 .filter(ambient -> ambient.getAmbientBuilder().utilizeBiome())
-                .toList().size();
-        int numberOfVanillaBiome = biomeRegistry.keySet().stream()
+                .count();
+        long numberOfVanillaBiome = biomeRegistry.keySet().stream()
                 .filter(key -> !key.getNamespace().equals(NAMESPACE))
-                .toList().size();
+                .map(Identifier::getPath)
+                .distinct()
+                .count();
 
-        int numberOfBiomeVariant = numberOfAmbient * numberOfVanillaBiome;
-        int numberOfBiomeVarientInDatapack = ambientDatapack.getInjectors().stream()
-                .filter(injector -> injector instanceof BiomesInjector).toList().size();
+        long numberOfBiomeVariant = numberOfAmbient * numberOfVanillaBiome;
+        long numberOfBiomeVarientInDatapack = countBiomeJsonOnDisk();
 
-        // * On regarde si notre nombre de variante de biome, est pas égale aux nombres de variente de biome dans le datapack
+       // * On regarde si notre nombre de variante de biome, est pas égale aux nombres de variente de biome dans le datapack
         // si ça a changé ça veut dire qu'il y a des nouveaux biomes ou des nouvelles ambiences
         return numberOfBiomeVariant != numberOfBiomeVarientInDatapack;
+    }
+
+    private long countBiomeJsonOnDisk() {
+        Path biomeDir = ambientDatapack.getBiomeDirectory();
+
+        if (biomeDir == null || !Files.isDirectory(biomeDir)) return -1;
+
+        try (Stream<Path> files = Files.walk(biomeDir)) {
+            return files.filter(Files::isRegularFile)
+                    .filter(p -> p.toString().endsWith(".json"))
+                    .count();
+        } catch (IOException e) {
+            return -1;
+        }
     }
 }
