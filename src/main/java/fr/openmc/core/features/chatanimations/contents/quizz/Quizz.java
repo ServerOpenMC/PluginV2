@@ -37,6 +37,11 @@ public class Quizz extends ChatAnimation {
     }
 
     @Override
+    public double getChance() {
+        return 2;
+    }
+
+    @Override
     public Component getName() {
         return TranslationManager.translation("feature.chatanimations.quizz.name");
     }

@@ -33,7 +33,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
     public static MoneyLeaderBoard MONEY_LEADERBOARD;
     public static StatsLeaderBoard PLAYTIME_LEADERBOARD;
     public static StatsLeaderBoard DEATH_COUNT_LEADERBOARD;
-    public static QuizCountLeaderBoard QUIZ_COUNT_LEADERBOARD;
+    public static QuizzCountLeaderBoard QUIZ_COUNT_LEADERBOARD;
 
     private final static List<LeaderBoard> enabledLeaderBoards = new ArrayList<>();
 
@@ -46,7 +46,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
         CITY_MONEY_LEADERBOARD = new CityMoneyLeaderBoard();
         CONTRIBUTORS_LEADERBOARD = new ContributorsLeaderBoard();
         MONEY_LEADERBOARD = new MoneyLeaderBoard();
-        QUIZ_COUNT_LEADERBOARD = new QuizCountLeaderBoard();
+        QUIZ_COUNT_LEADERBOARD = new QuizzCountLeaderBoard();
         PLAYTIME_LEADERBOARD = new StatsLeaderBoard("playtime", Statistic.PLAY_ONE_MINUTE,
                 TranslationManager.translation("feature.leaderboards.header.playtime"),
                 ((player, valueStats, rank) -> {

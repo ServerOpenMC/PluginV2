@@ -40,6 +40,11 @@ public abstract class ChallengeAnimation extends ChatAnimation {
     }
 
     @Override
+    public double getChance() {
+        return 1;
+    }
+
+    @Override
     public long getTimeBeforeEnd() {
         return time;
     }

@@ -15,10 +15,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class QuizCountLeaderBoard extends LeaderBoard {
+public class QuizzCountLeaderBoard extends LeaderBoard {
 
-    public QuizCountLeaderBoard() {
-        super("quiz-count");
+    public QuizzCountLeaderBoard() {
+        super("quizz-count");
     }
 
     @Override
@@ -28,7 +28,7 @@ public class QuizCountLeaderBoard extends LeaderBoard {
 
     @Override
     public String getId() {
-        return "quiz-count";
+        return "quizz-count";
     }
 
     @Override
@@ -48,7 +48,7 @@ public class QuizCountLeaderBoard extends LeaderBoard {
             return TranslationManager.translation("feature.leaderboards.empty.players")
                     .color(NamedTextColor.RED);
 
-        Component text = TranslationManager.translation("feature.leaderboards.header.quiz-count")
+        Component text = TranslationManager.translation("feature.leaderboards.header.quizz-count")
                 .color(NamedTextColor.DARK_PURPLE)
                 .decorate(TextDecoration.BOLD);
 
@@ -63,7 +63,7 @@ public class QuizCountLeaderBoard extends LeaderBoard {
 
             text = text.append(Component.text("\n")
                     .append(TranslationManager.translation(
-                            "feature.leaderboards.line.quiz-count",
+                            "feature.leaderboards.line.quizz-count",
                             rank,
                             player.getNameWithHead().color(NamedTextColor.LIGHT_PURPLE),
                             Component.text(correctAnswers).color(NamedTextColor.WHITE)

@@ -7,7 +7,6 @@ import fr.openmc.core.bootstrap.features.annotations.Credit;
 import fr.openmc.core.bootstrap.features.types.HasListeners;
 import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
-import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeListener;
 import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
 import fr.openmc.core.features.chatanimations.contents.maths_questions.CalculGenerator;
@@ -29,17 +28,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
-import java.util.ArrayList;
+import java.awt.*;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_", "Tribun089"})
 public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder, HasListeners {
 
-    private static final long MIN_DELAY_TICKS = 20 * 60 * 15L; // 15 min
+    private static final long MIN_DELAY_TICKS = 20 * 60 * 20L; // 15 min
     private static final long MAX_DELAY_TICKS = 20 * 60 * 25L; // 25 min
 
     private Set<ChatAnimation> ANIMATIONS;
@@ -243,27 +241,33 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
     public void startNext() {
         if (isAnimationRunning()) return;
 
-        List<ChatAnimation> challenges = ANIMATIONS.stream()
-                .filter(animation -> animation instanceof ChallengeAnimation)
-                .toList();
-
         List<ChatAnimation> quizz = ANIMATIONS.stream()
-                .filter(animation -> animation instanceof Quizz)
-                .toList();
+                .filter(a -> a instanceof Quizz).toList();
 
-        boolean hasChallenges = !challenges.isEmpty();
-        boolean hasQuizz = !quizz.isEmpty();
-        
-        List<Supplier<ChatAnimation>> categories = new ArrayList<>();
-        categories.add(this::generateMathQuizz);
+        List<ChatAnimation> challenges = ANIMATIONS.stream()
+                .filter(a -> !(a instanceof Quizz)).toList();
 
-        if (!challenges.isEmpty()) {
-            categories.add(() -> challenges.get(ThreadLocalRandom.current().nextInt(challenges.size())));
+        double calculChance = new CalculGenerator().getChance();
+        double quizzChance = quizz.isEmpty() ? 0 : quizz.get(0).getChance();
+        double challengeChance = challenges.isEmpty() ? 0 : challenges.get(0).getChance();
+
+        double total = calculChance + quizzChance + challengeChance;
+        if (total <= 0) return;
+
+        double roll = ThreadLocalRandom.current().nextDouble(total);
+
+        if (roll < calculChance) {
+            launch(generateMathQuizz());
+            return;
         }
-        if (!quizz.isEmpty()) {
-            categories.add(() -> quizz.get(ThreadLocalRandom.current().nextInt(quizz.size())));
+
+        roll -= calculChance;
+
+        if (roll < quizzChance) {
+            launch(quizz.get(ThreadLocalRandom.current().nextInt(quizz.size())));
+            return;
         }
-        launch(categories.get(ThreadLocalRandom.current().nextInt(quizz.size())).get());
+        launch(challenges.get(ThreadLocalRandom.current().nextInt(challenges.size())));
     }
 
     private void launch(ChatAnimation animation) {

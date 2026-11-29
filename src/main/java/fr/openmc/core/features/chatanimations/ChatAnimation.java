@@ -1,6 +1,5 @@
 package fr.openmc.core.features.chatanimations;
 
-
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.LootReward;
 import lombok.Getter;
@@ -36,6 +35,10 @@ public abstract class ChatAnimation {
 
         ChatAnimationManager.onAnimationCompleted(this, winner, loot);
         this.stop();
+    }
+
+    public double getChance() {
+        return 1.0;
     }
 
     public final boolean isFinished() {

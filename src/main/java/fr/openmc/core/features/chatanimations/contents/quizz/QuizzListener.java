@@ -26,7 +26,7 @@ public class QuizzListener implements Listener {
                 .trim()
                 .toLowerCase(Locale.ROOT);
 
-        if (quizz.getAnswers().contains(message)) return;
+        if (!quizz.getAnswers().contains(message)) return;
 
         event.setCancelled(true);
 
