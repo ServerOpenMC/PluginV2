@@ -11,7 +11,7 @@ import fr.openmc.core.bootstrap.hooks.Hooks;
 import fr.openmc.core.bootstrap.integration.DatabaseManager;
 import fr.openmc.core.bootstrap.integration.ErrorReporter;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.bootstrap.integration.RestartManager;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.commands.admin.freeze.FreezeManager;
 import fr.openmc.core.commands.utils.SpawnManager;
@@ -255,7 +255,7 @@ public class OMCPlugin extends JavaPlugin {
             ContestParticlesUtils.spawnParticlesInRegion("spawn", Bukkit.getWorld("world"), Particle.CHERRY_LEAVES, 50, 70, 130);
         }
 
-        RestartManager.restartIfRequired();
+        Bukkit.getScheduler().runTaskLater(this, RestartManager::restartIfRequired, 20L * 3);
     }
 
     /**
@@ -322,5 +322,9 @@ public class OMCPlugin extends JavaPlugin {
      */
     public static boolean isUnitTestVersion() {
         return OMCPlugin.instance.getServer().getVersion().contains("MockBukkit");
+    }
+
+    public static boolean isDevVersion() {
+        return Boolean.getBoolean("openmc.dev");
     }
 }

@@ -3,7 +3,7 @@ package fr.openmc.core.registry.ambient;
 import fr.openmc.api.datapacks.OMCDatapack;
 import fr.openmc.core.bootstrap.features.types.HasListeners;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.bootstrap.integration.RestartManager;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.bootstrap.registries.KeyedRegistry;
 import fr.openmc.core.bootstrap.registries.Registry;
@@ -106,10 +106,7 @@ public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
         long numberOfBiomeVariant = numberOfAmbient * numberOfVanillaBiome;
         long numberOfBiomeVarientInDatapack = countBiomeJsonOnDisk();
 
-        OMCLogger.infoFormatted("Ambient check : attendu={} sur disque={} dossier={}",
-                numberOfBiomeVariant, numberOfBiomeVarientInDatapack, ambientDatapack.getBiomeDirectory());
-
-        // * On regarde si notre nombre de variante de biome, est pas égale aux nombres de variente de biome dans le datapack
+       // * On regarde si notre nombre de variante de biome, est pas égale aux nombres de variente de biome dans le datapack
         // si ça a changé ça veut dire qu'il y a des nouveaux biomes ou des nouvelles ambiences
         return numberOfBiomeVariant != numberOfBiomeVarientInDatapack;
     }

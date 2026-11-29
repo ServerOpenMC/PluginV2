@@ -17,6 +17,7 @@ public class ListenersManager {
     public static void init() {
         // () -> : nécessaire si y'a un package d'api externe (ex com.comphenix.protocol)
         registerEvents(
+                DevOpListener::new,
                 OMCPlayerCacheListener::new,
                 HappyGhastListener::new,
                 SessionsListener::new,

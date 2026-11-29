@@ -7,14 +7,14 @@ plugins {
 
 def getLatestGitTag() {
     try {
-        def stdout = new ByteArrayOutputStream()
-        exec {
+        def result = providers.exec {
             commandLine 'git', 'describe', '--tags', '--abbrev=0'
-            standardOutput = stdout
+            ignoreExitValue = true
         }
-        return stdout.toString().trim()
+        def out = result.standardOutput.asText.get().trim()
+        return out ?: "unknown"
     } catch (Exception ignored) {
-        return "unknown" // Default value if no tags exist
+        return "unknown"
     }
 }
 
@@ -140,8 +140,9 @@ tasks.shadowJar {
     relocate("com.j256.ormlite", "fr.openmc.shaded.com.j256.ormlite")
 }
 
-def hotswapAgentFile = layout.buildDirectory.file("hotswap/hotswap-agent-${hotswapAgentVersion}.jar").get().asFile
+// Outils pour le runServer
 
+def hotswapAgentFile = layout.buildDirectory.file("hotswap/hotswap-agent-${hotswapAgentVersion}.jar").get().asFile
 tasks.register('downloadHotswapAgent') {
     outputs.file(hotswapAgentFile)
     onlyIf {
@@ -212,7 +213,9 @@ tasks.runServer(devServer)
 tasks.register('runServerRestart', RunServer, devServer)
 
 tasks.runServer {
-    doFirst { file('run/restart.flag').delete() }
+    doFirst {
+        file('run/restart.flag').delete()
+    }
     finalizedBy tasks.named('runServerRestart')
 }
 
@@ -221,8 +224,10 @@ tasks.named('runServerRestart') {
     pluginJars.from(tasks.shadowJar.archiveFile)
     runDirectory.set(layout.projectDirectory.dir("run"))
 
-    onlyIf { file('run/restart.flag').exists() }
-    doFirst { file('run/restart.flag').delete() }
+    onlyIf {
+        file('run/restart.flag').exists()
+    }
+    doFirst {file('run/restart.flag').delete()}
 }
 
 tasks.test {

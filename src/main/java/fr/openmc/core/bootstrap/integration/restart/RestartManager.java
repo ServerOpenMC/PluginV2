@@ -1,6 +1,7 @@
-package fr.openmc.core.bootstrap.integration;
+package fr.openmc.core.bootstrap.integration.restart;
 
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RestartManager {
-    private static final List<String> reasons = new ArrayList<>();
+    private static final List<RestartData> reasons = new ArrayList<>();
     private static File file;
     private static boolean restarting = false;
 
@@ -31,8 +32,13 @@ public class RestartManager {
      * Demande un restart. Peut être appelé depuis n'importe où pendant le démarrage.
      */
     public static void require(String reason) {
-        if (!reasons.contains(reason))
-            reasons.add(reason);
+        if (reasons.stream().noneMatch(data -> data.reason().equals(reason)))
+            reasons.add(new RestartData(reason));
+    }
+
+    public static void require(String reason, Runnable action) {
+        if (reasons.stream().noneMatch(data -> data.reason().equals(reason)))
+            reasons.add(new RestartData(reason, action));
     }
 
     public static boolean isRequired() {
@@ -44,23 +50,33 @@ public class RestartManager {
         restarting = true;
 
         OMCLogger.warnFormatted("Attention! Restart du serveur nécessaire :");
-        for (String reason : reasons) {
-            OMCLogger.warnFormatted(" - {}", reason);
+        int numberOfActions = 0;
+        for (RestartData reason : reasons) {
+            OMCLogger.warnFormatted(" - {}", reason.reason());
+
+            if (reason.action() != null) {
+                reason.action().run();
+                numberOfActions++;
+            }
         }
         reasons.clear();
 
         saveFile();
 
-        if (Boolean.getBoolean("openmc.dev")) {
-            try {
-                new File("restart.flag").createNewFile();
-            } catch (IOException e) {
-                OMCLogger.error("Impossible de créer restart.flag", e);
+        OMCLogger.infoFormatted("Restart dans {} minute(s)", numberOfActions);
+
+        Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
+            if (OMCPlugin.isDevVersion()) {
+                try {
+                    new File("restart.flag").createNewFile();
+                } catch (IOException e) {
+                    OMCLogger.error("Impossible de créer restart.flag", e);
+                }
+                Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::shutdown);
+            } else {
+                Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::restart);
             }
-            Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::shutdown);
-        } else {
-            Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), Bukkit::restart);
-        }
+        }, 20L * 60L * numberOfActions);
     }
 
     public static void reset() {
