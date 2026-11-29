@@ -1,4 +1,4 @@
-package fr.openmc.core.features.chatanimations.contents.maths_questions;
+package fr.openmc.core.features.chatanimations.contents.maths;
 
 import fr.openmc.core.features.chatanimations.ChatAnimation;
 import lombok.Getter;
