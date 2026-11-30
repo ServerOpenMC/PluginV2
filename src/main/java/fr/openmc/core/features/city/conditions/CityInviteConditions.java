@@ -6,6 +6,7 @@ import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
+import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -54,7 +55,7 @@ public class CityInviteConditions {
             return false;
         }
 
-        if (!player.settings().canReceiveCityInvite(targetUUID)) {
+        if (!PlayerSettingsManager.canReceiveCityInvite(playerUUID, targetUUID)) {
             player.message().sendError(
                     TranslationManager.translation("feature.city.conditions.invite.target_cant_receive"), Prefix.CITY
             );
