@@ -40,7 +40,9 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
 
     public static void addFriend(UUID senderUUID, UUID receiverUUID) {
         FriendSQLManager.addInDatabase(senderUUID, receiverUUID);
+
         removeRequest(getRequest(senderUUID, receiverUUID));
+        removeRequest(getRequest(receiverUUID, senderUUID));
     }
 
     public static boolean removeFriend(UUID firstUUID, UUID secondUUID) {

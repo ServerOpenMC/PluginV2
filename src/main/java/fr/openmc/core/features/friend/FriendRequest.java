@@ -57,6 +57,7 @@ public class FriendRequest extends BukkitRunnable {
 
     @Override
     public void run() {
+        if (!FriendManager.getFriendsRequests().contains(this)) return;
         removeRequest();
     }
 

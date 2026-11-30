@@ -87,10 +87,16 @@ public class FriendCommand {
             Component ignoreButton = TranslationManager.translation("feature.friend.button.ignore")
                     .color(NamedTextColor.GRAY)
                     .clickEvent(ClickEvent.callback(audience -> {
+                        if (FriendManager.areFriends(player.getUniqueId(), target.getUniqueId())) {
+                            MessagesManager.sendMessage(target, TranslationManager.translation("feature.friend.add.already_friend"), Prefix.FRIEND, MessageType.INFO, true);
+                            return;
+                        }
+
                         if (!FriendManager.isRequestPending(player.getUniqueId())) {
                             MessagesManager.sendMessage(target, TranslationManager.translation("feature.friend.request.expired"), Prefix.FRIEND, MessageType.INFO, true);
                             return;
                         }
+
                         FriendManager.removeRequest(FriendManager.getRequest(player.getUniqueId(), target.getUniqueId()));
                         MessagesManager.sendMessage(
                                 target,
@@ -339,6 +345,11 @@ public class FriendCommand {
                 return;
             }
 
+            if (FriendManager.areFriends(player.getUniqueId(), target.getUniqueId())) {
+                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.add.already_friend"), Prefix.FRIEND, MessageType.INFO, true);
+                return;
+            }
+
             if (!FriendManager.isRequestPending(target.getUniqueId())) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
@@ -350,7 +361,7 @@ public class FriendCommand {
             }
 
 
-            FriendManager.addFriend(player.getUniqueId(), target.getUniqueId());
+            FriendManager.addFriend(target.getUniqueId(), player.getUniqueId());
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.accepted",
