@@ -167,6 +167,7 @@ tasks.register('prepareRunServer', Copy) {
             unix("rwxr-xr-x")
         }
     }
+    onlyIf { !file('run').exists() }
 }
 
 import xyz.jpenilla.runpaper.task.RunServer
