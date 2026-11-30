@@ -1,9 +1,11 @@
 package fr.openmc.core.features.quests.quests;
 
+import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.quests.objects.Quest;
 import fr.openmc.core.features.quests.objects.QuestTier;
 import fr.openmc.core.features.quests.rewards.QuestItemReward;
 import fr.openmc.core.utils.text.messages.TranslationManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.entity.Player;
@@ -34,10 +36,13 @@ public class SaveTheEarthQuest extends Quest implements Listener {
         Player player = event.getPlayer();
         if (player == null) return;
         if (event.getBlocks().isEmpty()) return;
-        Material first = event.getLocation().getBlock().getType();
 
-        if (Tag.LOGS.isTagged(first) || Tag.LEAVES.isTagged(first)) {
-            this.incrementProgress(event.getPlayer().getUniqueId());
-        }
+        Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
+            Material first = event.getLocation().getBlock().getType();
+
+            if (Tag.LOGS.isTagged(first) || Tag.LEAVES.isTagged(first)) {
+                this.incrementProgress(event.getPlayer().getUniqueId());
+            }
+        });
     }
 }
