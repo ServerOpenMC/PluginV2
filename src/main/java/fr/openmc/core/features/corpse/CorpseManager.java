@@ -50,6 +50,8 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static fr.openmc.core.features.corpse.npc.CorpseNPCManager.COOLDOWN_GROUP;
+
 @Credit(developers = {"Nocolm"})
 public class CorpseManager extends Feature implements LoadIfEnable<FancyNpcsHook>, HasDatabase, HasListeners, HasCommands {
 
@@ -124,12 +126,15 @@ public class CorpseManager extends Feature implements LoadIfEnable<FancyNpcsHook
             List<DBCorpse> dbCorpses = corpsesDao.queryForAll();
 
             for (DBCorpse corpse : dbCorpses) {
-                corpses.put(corpse.getPlayerUUID(), corpse);
+                if (!DynamicCooldownManager.isReady(corpse.getPlayerUUID(), COOLDOWN_GROUP)) {
+                    corpses.put(corpse.getPlayerUUID(), corpse);
+                }
             }
+
+            corpsesDao.delete(dbCorpses);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
         return corpses;
     }
 
@@ -206,7 +211,7 @@ public class CorpseManager extends Feature implements LoadIfEnable<FancyNpcsHook
 
         switch (found) {
             case FOUND -> {
-                DynamicCooldownManager.clear(ownerUUID, CorpseNPCManager.COOLDOWN_GROUP, false);
+                DynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
                 MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("feature.corpse.messages.found")
                                 .color(TextColor.color(Color.GREEN.asRGB())),
                         Prefix.CORPSE, MessageType.SUCCESS, true);
@@ -216,13 +221,13 @@ public class CorpseManager extends Feature implements LoadIfEnable<FancyNpcsHook
                             .color(TextColor.color(Color.YELLOW.asRGB())),
                     Prefix.CORPSE, MessageType.WARNING, true);
 
-            case STRIP -> DynamicCooldownManager.clear(ownerUUID, CorpseNPCManager.COOLDOWN_GROUP, false);
+            case STRIP -> DynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
 
             case ABORT -> {
                 for (ItemStack item : items)
                     deathLoc.getWorld().dropItem(deathLoc, item);
 
-                DynamicCooldownManager.clear(ownerUUID, CorpseNPCManager.COOLDOWN_GROUP, false);
+                DynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
                 MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("feature.corpse.messages.abort")
                                 .color(TextColor.color(Color.GREEN.asRGB())),
                         Prefix.CORPSE, MessageType.SUCCESS, true);
@@ -263,11 +268,11 @@ public class CorpseManager extends Feature implements LoadIfEnable<FancyNpcsHook
         Component alreadyEnd = TranslationManager.translation("feature.corpse.cooldown.already_end");
 
         if (DynamicCooldownManager.getCooldowns(playerUUID) == null) return alreadyEnd;
-        if (DynamicCooldownManager.getCooldowns(playerUUID).get(CorpseNPCManager.COOLDOWN_GROUP) == null) return alreadyEnd;
-        if (DynamicCooldownManager.getCooldowns(playerUUID).get(CorpseNPCManager.COOLDOWN_GROUP).isReady()) return alreadyEnd;
+        if (DynamicCooldownManager.getCooldowns(playerUUID).get(COOLDOWN_GROUP) == null) return alreadyEnd;
+        if (DynamicCooldownManager.getCooldowns(playerUUID).get(COOLDOWN_GROUP).isReady()) return alreadyEnd;
         return Component.text(
                 DateUtils.convertMillisToTime(DynamicCooldownManager.getCooldowns(playerUUID)
-                        .get(CorpseNPCManager.COOLDOWN_GROUP)
+                        .get(COOLDOWN_GROUP)
                         .getRemaining()), NamedTextColor.RED).decoration(TextDecoration.BOLD, false);
     }
 
