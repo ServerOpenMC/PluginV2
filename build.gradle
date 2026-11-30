@@ -62,7 +62,7 @@ dependencies {
     compileOnly "me.clip:placeholderapi:${papiApiVersion}"
     compileOnly "com.sk89q.worldedit:worldedit-bukkit:${worldeditApiVersion}"
     compileOnly "de.oliver:FancyNpcs:${fancyNpcsApiVersion}"
-    compileOnly "net.dmulloy2:ProtocolLib:${protocolLibApiVersion}"
+    compileOnly "net.dmulloy2:ProtocolLib:+"
 
     // Bedrock Dependencies
     //compileOnly files("libs/RiftEngine-${riftEngineVersion}.jar")
