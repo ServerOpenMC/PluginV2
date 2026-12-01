@@ -1,8 +1,14 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.dimension;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.events.contents.christmas.listeners.DimensionListener;
+import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.PlayerCommandListener;
+import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.ReplaceBlockListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.task.ChristmasMusicTask;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
+import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.registry.features.Feature;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRules;
 import org.bukkit.World;
@@ -12,19 +18,21 @@ import org.bukkit.entity.SpawnCategory;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Set;
 
-public class ChristmasDimensionManager {
+public class ChristmasDimensionManager extends Feature implements HasListeners {
 
     public static final String DIMENSION_NAME = "world_omc_christmas_christmas";
-    public static World CHRISTMAS_WORLD;
+    public World CHRISTMAS_WORLD;
 
-    private static File seedFile;
-    private static FileConfiguration seedConfig;
-    private static boolean seedChanged = false;
+    private File seedFile;
+    private FileConfiguration seedConfig;
+    private boolean seedChanged = false;
 
-    private static final ChristmasMusicTask CHRISTMAS_MUSIC_TASK = new ChristmasMusicTask();
+    private final ChristmasMusicTask CHRISTMAS_MUSIC_TASK = new ChristmasMusicTask();
 
-    public static void init() {
+    @Override
+    public void onEnable() {
         seedFile = new File(OMCPlugin.getInstance().getDataFolder() + "/data/christmas", "seed.yml");
         loadSeed();
         CHRISTMAS_WORLD = Bukkit.getWorld(DIMENSION_NAME);
@@ -33,18 +41,28 @@ public class ChristmasDimensionManager {
         CHRISTMAS_MUSIC_TASK.start();
     }
 
-    public static void save() {
+    @Override
+    public void onDisable() {
         OMCLogger.info("[ChristmasDimensionManager] Saving seed: {}", CHRISTMAS_WORLD.getSeed());
         saveSeed(CHRISTMAS_WORLD.getSeed());
         CHRISTMAS_MUSIC_TASK.stop();
     }
 
-    private static void setupDimension() {
+    @Override
+    public Set<ListenerFactory> getListeners() {
+        return Set.of(
+                PlayerCommandListener::new,
+                ReplaceBlockListener::new,
+                DimensionListener::new
+        );
+    }
+
+    private void setupDimension() {
         if (!CHRISTMAS_WORLD.getName().equals(DIMENSION_NAME)) return;
 
-        ChristmasDimensionManager.checkSeed();
+        this.checkSeed();
 
-        if (ChristmasDimensionManager.hasSeedChanged()) {
+        if (this.hasSeedChanged()) {
             // ** SPAWNING RULES **
             CHRISTMAS_WORLD.setSpawnLimit(SpawnCategory.MONSTER, 10);
             CHRISTMAS_WORLD.setSpawnLimit(SpawnCategory.AMBIENT, 10);
@@ -68,14 +86,14 @@ public class ChristmasDimensionManager {
         }
     }
 
-    private static void loadSeed() {
+    private void loadSeed() {
         if (!seedFile.exists()) {
             OMCLogger.info("Fichier seed.yml manquant, il sera créé au saveSeed().");
         }
         seedConfig = YamlConfiguration.loadConfiguration(seedFile);
     }
 
-    private static void saveSeed(long seed) {
+    private void saveSeed(long seed) {
         seedConfig.set("world_seed", seed);
         try {
             seedConfig.save(seedFile);
@@ -84,7 +102,7 @@ public class ChristmasDimensionManager {
         }
     }
 
-    public static void checkSeed() {
+    public void checkSeed() {
         long saved = seedConfig.getLong("world_seed", -1);
         if (CHRISTMAS_WORLD == null) return;
 
@@ -104,7 +122,7 @@ public class ChristmasDimensionManager {
         }
     }
 
-    public static boolean hasSeedChanged() {
+    public boolean hasSeedChanged() {
         return seedChanged;
     }
 }

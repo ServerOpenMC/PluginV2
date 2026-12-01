@@ -2,6 +2,7 @@ package fr.openmc.core.features.dream.contents.mobs;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
@@ -93,7 +94,7 @@ public class Soul extends DreamMob<Vex> {
     }
 
     private final List<ItemLoot> loots = List.of(new ItemLoot(
-            DreamItemRegistry.SOUL,
+            OMCRegistry.DREAM_ITEM.SOUL,
             0.70,
             1,
             2

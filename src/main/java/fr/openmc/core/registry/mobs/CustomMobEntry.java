@@ -9,9 +9,9 @@ import java.util.function.Function;
 
 public record CustomMobEntry(
         String id,
-        Function<String, CustomMob<?>> factory
+        Function<String, CustomMob<? extends Entity>> factory
 ) {
-    public CustomMob<?> getMob() {
+    public CustomMob<? extends Entity> getMob() {
         return this.factory().apply(id);
     }
 

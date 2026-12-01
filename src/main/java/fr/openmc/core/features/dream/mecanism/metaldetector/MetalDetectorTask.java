@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.mecanism.metaldetector;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
@@ -39,9 +40,9 @@ public class MetalDetectorTask extends BukkitRunnable {
             return;
         }
 
-        DreamItem item = DreamItemRegistry.getByItemStack(player.getInventory().getItemInMainHand());
+        DreamItem item = OMCRegistry.DREAM_ITEM.getByItemStack(player.getInventory().getItemInMainHand());
         if (item == null) return;
-        if (!item.getId().equals("omc_dream:metal_detector")) return;
+        if (!item.getId().equals(OMCRegistry.DREAM_ITEM.METAL_DETECTOR.getId())) return;
 
         double distance = player.getLocation().distance(chestLocation);
         String direction = DirectionUtils.getDirectionArrow(player, chestLocation);

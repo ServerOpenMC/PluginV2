@@ -9,6 +9,7 @@ import fr.openmc.core.registry.items.contents.Hammer;
 import fr.openmc.core.registry.items.contents.UseHammerEvent;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Material;
+import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;

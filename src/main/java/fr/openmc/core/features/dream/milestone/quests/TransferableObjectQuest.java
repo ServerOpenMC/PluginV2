@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.events.TakeFromSingularityEvent;
@@ -43,9 +44,9 @@ public class TransferableObjectQuest extends MilestoneQuest implements Listener 
 		ItemStack item = e.getItem();
 		if (item == null) return;
 		
-		DreamItem dreamItem = DreamItemRegistry.getByItemStack(item);
+		DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(item);
 		if (dreamItem == null) return;
-		if (MilestonesManager.getPlayerStep(getType(), player) != getStep().ordinal()) return;
+		if (milestonesManager.getPlayerStep(getType(), player) != getStep().ordinal()) return;
 		this.incrementProgressInDream(player.getUniqueId());
 	}
 }

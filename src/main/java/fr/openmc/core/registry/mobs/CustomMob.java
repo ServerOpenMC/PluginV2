@@ -29,7 +29,7 @@ public abstract class CustomMob<T extends Entity> {
     private final Set<CustomMobAttribute> baseAttributes = new HashSet<>();
     private CustomLootTable lootTable = null;
 
-    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, CustomMobAttribute... baseAttributes) {
+    protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, CustomMobAttribute... baseAttributes) {
         this.id = id;
         this.name = name;
         this.entityClass = entityClass;
@@ -38,7 +38,7 @@ public abstract class CustomMob<T extends Entity> {
         this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
     }
 
-    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, CustomMobAttribute... baseAttributes) {
+    protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, CustomMobAttribute... baseAttributes) {
         this.id = id;
         this.name = name;
         this.entityClass = entityClass;
@@ -69,7 +69,7 @@ public abstract class CustomMob<T extends Entity> {
         this.lootTable = lootTable;
     }
 
-    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
+    protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
         this.id = id;
         this.name = name;
         this.entityClass = entityClass;
@@ -80,7 +80,7 @@ public abstract class CustomMob<T extends Entity> {
         this.lootTable = getPreBuildLootTable(loots);
     }
 
-    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
+    protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
         this.id = id;
         this.name = name;
         this.entityClass = entityClass;

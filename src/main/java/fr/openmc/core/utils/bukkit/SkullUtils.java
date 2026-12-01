@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class SkullUtils {
+    private SkullUtils() {}
 
     private static final Map<String, ItemStack> CUSTOM_CACHE = new ConcurrentHashMap<>();
 

@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.placeholders;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
 import fr.openmc.core.features.dream.models.registry.items.DreamItemMeta;
@@ -18,7 +19,7 @@ public class DreamItemNamePlaceholder implements IAPlaceholder {
             return null;
         }
 
-        DreamItem item = DreamItemRegistry.getBootstrapRegistry().get("omc_dream:" + idItem);
+        DreamItem item = OMCRegistry.DREAM_ITEM.getBootstrapRegistry().get("omc_dream:" + idItem);
 
         if (item == null || !(item.getMeta() instanceof DreamItemMeta d)) return null;
 

@@ -15,6 +15,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Set;
 
 public class ChallengeLootTable extends CustomLootTable {
+    private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
     @Override
     public @NonNull Component getName() {
         return TranslationManager.translation("feature.chatanimations.challenge.table.name");
@@ -30,9 +31,9 @@ public class ChallengeLootTable extends CustomLootTable {
         return Set.of(
                 new MoneyLoot(200, 450, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL,
-                        WeeklyEventsManager.isEventActive()
-                                && WeeklyEventsManager.getCurrentEvent() instanceof Contest
-                                && ContestPhase.TRADE_PHASE.getPhase() == WeeklyEventsManager.getCurrentPhase(),
+                        weeklyEventsManager.isEventActive()
+                                && weeklyEventsManager.getCurrentEvent() instanceof Contest
+                                && ContestPhase.TRADE_PHASE.getPhase() == weeklyEventsManager.getCurrentPhase(),
                         1,
                         100
                 )

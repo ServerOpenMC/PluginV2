@@ -2,6 +2,7 @@ package fr.openmc.core.features.adminshop.menus.confirm;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.template.ItemQuantityMenuTemplate;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.adminshop.ShopItem;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -17,9 +18,10 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class ConfirmSellMenu extends ItemQuantityMenuTemplate {
-
     private final ShopItem shopItem;
     private final Runnable onFinish;
+
+    private static final AdminShopManager adminShopManager = OMCRegistry.FEATURES.ADMIN_SHOP.get();
 
     public ConfirmSellMenu(Player owner, ShopItem shopItem, Runnable onFinish) {
         super(
@@ -68,7 +70,7 @@ public class ConfirmSellMenu extends ItemQuantityMenuTemplate {
     @Override
     protected void onAccept() {
         getOwner().closeInventory();
-        AdminShopManager.sellItem(getOwner(), shopItem.getId(), quantity);
+        adminShopManager.sellItem(getOwner(), shopItem.getId(), quantity);
         if (onFinish != null) onFinish.run();
     }
 
@@ -81,7 +83,7 @@ public class ConfirmSellMenu extends ItemQuantityMenuTemplate {
         if (itemCount <= 0) return;
 
         getOwner().closeInventory();
-        AdminShopManager.sellItem(getOwner(), shopItem.getId(), itemCount);
+        adminShopManager.sellItem(getOwner(), shopItem.getId(), itemCount);
     }
 
     private static int countPlayerItems(Player player, ShopItem shopItem) {

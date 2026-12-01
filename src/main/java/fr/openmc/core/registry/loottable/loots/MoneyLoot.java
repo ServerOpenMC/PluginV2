@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.registry.loottable.LootReward;
@@ -16,6 +17,7 @@ import java.util.Collections;
 
 @Getter
 public class MoneyLoot implements CustomLoot, RepresentedItem {
+    private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
     @Setter
     private double chance;
     private final int money;
@@ -38,7 +40,7 @@ public class MoneyLoot implements CustomLoot, RepresentedItem {
     public Component getDisplayText() {
         return Component.text(money, NamedTextColor.GOLD)
                 .appendSpace()
-                .append(Component.text(EconomyManager.getEconomyIcon()))
+                .append(Component.text(economyManager.getEconomyIcon()))
                 .decoration(TextDecoration.ITALIC, false);
     }
 

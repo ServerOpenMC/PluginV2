@@ -7,6 +7,8 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class EnumUtils {
+    private EnumUtils() {}
+
     /**
      * Matches a string key to an enum constant.
      *
@@ -32,7 +34,7 @@ public class EnumUtils {
     public static <T extends Enum<T>> T match(String key, Class<T> enumClass, T defaultValue) {
         try {
             return Enum.valueOf(enumClass, key.toUpperCase(Locale.ROOT));
-        } catch (NullPointerException | IllegalArgumentException e) {
+        } catch (NullPointerException | IllegalArgumentException _) {
             return defaultValue;
         }
     }

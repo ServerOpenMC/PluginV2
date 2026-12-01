@@ -1,18 +1,18 @@
 package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
+import fr.openmc.core.OMCRegistry;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.block.TrialSpawner;
-import org.bukkit.event.Listener;
 import org.bukkit.loot.LootTable;
 import org.bukkit.spawner.TrialSpawnerConfiguration;
 
 import java.util.Map;
 
-public class PhantomCloudSpawner implements Listener {
+public class PhantomCloudSpawner {
     @SuppressWarnings("UnstableApiUsage")
     public static void replaceBlockWithMobCloudSpawner(Block block) {
         block.setType(Material.TRIAL_SPAWNER);
@@ -20,7 +20,7 @@ public class PhantomCloudSpawner implements Listener {
         if (block.getState() instanceof TrialSpawner spawner) {
             TrialSpawnerConfiguration normal = spawner.getNormalConfiguration();
 
-            normal.setSpawnedEntity(DreamMobsRegistry.DREAM_PHANTOM.getMobSnapshot(block.getLocation()));
+            normal.setSpawnedEntity(OMCRegistry.DREAM_MOB.DREAM_PHANTOM.getMobSnapshot(block.getLocation()));
 
             NamespacedKey lootKey = new NamespacedKey("openmc", "cloud_castle/mob_spawner");
             LootTable lootTable = Bukkit.getLootTable(lootKey);

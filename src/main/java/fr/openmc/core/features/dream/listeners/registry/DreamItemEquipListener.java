@@ -1,6 +1,7 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.events.ArmorEquipEvent;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.DreamUtils;
@@ -15,6 +16,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 public class DreamItemEquipListener implements Listener {
+    private final DreamManager dreamManager;
+
+    public DreamItemEquipListener(DreamManager manager) {
+        this.dreamManager = manager;
+    }
 
     @EventHandler
     public void onArmorEquip(ArmorEquipEvent event) {
@@ -22,7 +28,7 @@ public class DreamItemEquipListener implements Listener {
         if (!DreamUtils.isInDream(player)) return;
 
         Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
-            DreamPlayer dreamPlayer = DreamManager.getDreamPlayer(player);
+            DreamPlayer dreamPlayer = dreamManager.getDreamPlayer(player);
             if (dreamPlayer == null) return;
 
             long base = DreamManager.BASE_DREAM_TIME;
@@ -30,14 +36,14 @@ public class DreamItemEquipListener implements Listener {
 
             for (ItemStack armor : player.getInventory().getArmorContents()) {
 
-                DreamItem item = DreamItemRegistry.getByItemStack(armor);
+                DreamItem item = OMCRegistry.DREAM_ITEM.getByItemStack(armor);
                 if (item instanceof DreamEquipableItem equipable) {
                     bonus += equipable.getAdditionalMaxTime();
                 }
             }
 
             long newMax = base + bonus;
-            DreamManager.setMaxTime(player, newMax);
+            dreamManager.setMaxTime(player, newMax);
         }, 1L);
     }
 }

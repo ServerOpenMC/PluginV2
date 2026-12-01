@@ -6,6 +6,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.registry.items.CustomItem;
+import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -28,6 +29,8 @@ import java.util.List;
 import java.util.Objects;
 
 public class ItemUtils {
+    private ItemUtils() {}
+
     /**
      * Return a {@link TranslatableComponent} from a {@link ItemStack}
      *
@@ -288,7 +291,7 @@ public class ItemUtils {
                     MessageType.ERROR,
                     true
             );
-            MailboxManager.sendItems(player, player, new ItemStack[]{ item });
+            player.mailbox().sendItems(new ItemStack[]{ item });
             return false;
         }
 

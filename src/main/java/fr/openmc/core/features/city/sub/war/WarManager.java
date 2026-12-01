@@ -1,13 +1,9 @@
 package fr.openmc.core.features.city.sub.war;
 
-import com.j256.ormlite.dao.Dao;
-import com.j256.ormlite.dao.DaoManager;
-import com.j256.ormlite.support.ConnectionSource;
-import com.j256.ormlite.table.TableUtils;
 import fr.openmc.api.cooldown.DynamicCooldownManager;
-import fr.openmc.core.CommandsManager;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.city.City;
+import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.war.commands.AdminWarCommand;
 import fr.openmc.core.features.city.sub.war.commands.WarCommand;
@@ -15,8 +11,16 @@ import fr.openmc.core.features.city.sub.war.listeners.WarKillListener;
 import fr.openmc.core.features.city.sub.war.listeners.WarVisibilityListener;
 import fr.openmc.core.features.city.sub.war.models.WarHistory;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.economy.utils.EconomyUtils;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.db.DBTable;
+import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
+import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
+import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -27,7 +31,7 @@ import org.bukkit.entity.Player;
 import java.sql.SQLException;
 import java.util.*;
 
-public class WarManager {
+public class WarManager extends Feature implements HasListeners, HasCommands, HasDatabase {
     public static final int TIME_PREPARATION = 5; // in minutes
     public static final int TIME_FIGHT = 30; // in minutes
 
@@ -35,73 +39,72 @@ public class WarManager {
     public static final long CITY_WINNER_IMMUNITY_FIGHT_COOLDOWN = 24 * 60 * 60 * 1000L; // 1 jour en millisecondes
     public static final long CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN = 12 * 60 * 60 * 1000L; // 12 heures en millisecondes
 
-    public static final Map<UUID, War> warsByAttacker = new HashMap<>();
-    public static final Map<UUID, War> warsByDefender = new HashMap<>();
+    private final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
+    private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
 
-    private static final Map<UUID, WarPendingDefense> pendingDefenses = new HashMap<>();
-    private static final Map<War, Map<UUID, Set<UUID>>> hiddenPlayersByWar = new HashMap<>();
+    @Getter
+    private final Map<UUID, War> warsByAttacker = new HashMap<>();
+    @Getter
+    private final Map<UUID, War> warsByDefender = new HashMap<>();
 
-    private static Dao<WarHistory, String> warHistoryDeo;
+    private final Map<UUID, WarPendingDefense> pendingDefenses = new HashMap<>();
+    private final Map<War, Map<UUID, Set<UUID>>> hiddenPlayersByWar = new HashMap<>();
 
-    public static final Map<UUID, WarHistory> warHistory = new HashMap<>();
+    private final DBTable<WarHistory, String> warHistoryTable = DBTable.of(WarHistory.class);
+
+    public final Map<UUID, WarHistory> warHistory = new HashMap<>();
+
+    @Override
+    public Set<Object> getCommands() {
+        return Set.of(
+                new WarCommand(),
+                new AdminWarCommand()
+        );
+    }
+
+    @Override
+    public Set<ListenerFactory> getListeners() {
+        return Set.of(
+                () -> new WarKillListener(),
+                WarVisibilityListener::new
+        );
+    }
+
 
     /**
      * Initializes the WarManager by registering commands and listeners.
      */
-    public static void init() {
-        CommandsManager.getHandler().register(
-                new WarCommand(),
-                new AdminWarCommand()
-        );
-
-        OMCPlugin.registerEvents(
-                WarKillListener::new,
-                WarVisibilityListener::new
-        );
-
+    @Override
+    public void onEnable() {
         loadWarHistories();
     }
 
-    public static void initDB(ConnectionSource connectionSource) throws SQLException {
-        TableUtils.createTableIfNotExists(connectionSource, WarHistory.class);
-        warHistoryDeo = DaoManager.createDao(connectionSource, WarHistory.class);
-
-        for (WarHistory history : warHistoryDeo.queryForAll()) {
-            warHistory.put(history.getCityUUID(), history);
-        }
+    @Override
+    public void onDisable() {
+        saveWarHistories();
     }
 
-    public static void loadWarHistories() {
-        try {
-            List<WarHistory> warHistories = warHistoryDeo.queryForAll();
-
-            warHistories.forEach(war -> {
-                UUID cityUUID = war.getCityUUID();
-
-                warHistory.computeIfAbsent(cityUUID, k -> war);
-            });
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    @Override
+    public List<DBTable<?, ?>> getTables() {
+        return List.of(warHistoryTable);
     }
 
-    public static void saveWarHistories() {
-        warHistory.forEach((cityUUID, warHistory) -> {
-                    try {
-                        warHistoryDeo.createOrUpdate(warHistory);
-                    } catch (SQLException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-        );
+    public void loadWarHistories() {
+        warHistory.clear();
+        warHistory.putAll(warHistoryTable.loadMap(WarHistory::getCityUUID));
     }
 
-    public static WarHistory createOrGetWarHistory(City city) throws SQLException {
+    public void saveWarHistories() {
+        warHistoryTable.saveMap(warHistory);
+        warHistory.clear();
+    }
+
+    public WarHistory createOrGetWarHistory(City city) throws SQLException {
         WarHistory history = warHistory.get(city.getUniqueId());
 
         if (history == null) {
             history = new WarHistory(city.getUniqueId());
-            warHistoryDeo.createOrUpdate(history);
+            warHistoryTable.createOrUpdate(history);
 
             warHistory.put(history.getCityUUID(), history);
         }
@@ -115,7 +118,7 @@ public class WarManager {
      * @param cityUUID The UUID of the city to check.
      * @return true if the city is in war, false otherwise.
      */
-    public static boolean isCityInWar(UUID cityUUID) {
+    public boolean isCityInWar(UUID cityUUID) {
         return warsByAttacker.containsKey(cityUUID) || warsByDefender.containsKey(cityUUID);
     }
 
@@ -125,7 +128,7 @@ public class WarManager {
      * @param cityUUID The UUID of the city.
      * @return The War object if found, null otherwise.
      */
-    public static War getWarByCity(UUID cityUUID) {
+    public War getWarByCity(UUID cityUUID) {
         War war = warsByAttacker.get(cityUUID);
         if (war != null) return war;
 
@@ -141,7 +144,7 @@ public class WarManager {
      * @param attackers The list of UUIDs of the players in the attacking city.
      * @param defenders The list of UUIDs of the players in the defending city.
      */
-    public static void startWar(City attacker, City defender, List<UUID> attackers, List<UUID> defenders) {
+    public void startWar(City attacker, City defender, List<UUID> attackers, List<UUID> defenders) {
         War war = new War(attacker, defender, attackers, defenders);
 
         warsByAttacker.put(attacker.getUniqueId(), war);
@@ -156,7 +159,7 @@ public class WarManager {
      *
      * @param war The War object representing the war to be ended.
      */
-    public static void endWar(War war) {
+    public void endWar(War war) {
         War warRemoved = warsByAttacker.remove(war.getCityAttacker().getUniqueId());
         warsByDefender.remove(war.getCityDefender().getUniqueId());
 
@@ -223,13 +226,13 @@ public class WarManager {
                 WarHistory winnerHistory = createOrGetWarHistory(winner);
                 winnerHistory.addParticipation();
                 winnerHistory.addWin();
-                warHistoryDeo.update(winnerHistory);
+                warHistoryTable.update(winnerHistory);
             }
 
             if (loser != null) {
                 WarHistory loserHistory = createOrGetWarHistory(loser);
                 loserHistory.addParticipation();
-                warHistoryDeo.update(loserHistory);
+                warHistoryTable.update(loserHistory);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -265,23 +268,23 @@ public class WarManager {
 
             winner.updateFreeClaims(claimsWon);
 
-            DynamicCooldownManager.use(loser.getUniqueId(), "city:immunity", CITY_LOSER_IMMUNITY_FIGHT_COOLDOWN);
-            DynamicCooldownManager.use(winner.getUniqueId(), "city:immunity", CITY_WINNER_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(loser.getUniqueId(), "city:immunity", CITY_LOSER_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(winner.getUniqueId(), "city:immunity", CITY_WINNER_IMMUNITY_FIGHT_COOLDOWN);
         } else {
-            DynamicCooldownManager.use(war.getCityDefender().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
-            DynamicCooldownManager.use(war.getCityAttacker().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(war.getCityDefender().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(war.getCityAttacker().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
         }
 
         broadcastWarResult(war, winner, loser, winReason, powerChange, amountStolen, Math.abs(claimsWon));
     }
 
-    public static void updateWarVisibility(War war) {
+    public void updateWarVisibility(War war) {
         Map<UUID, Set<UUID>> hiddenByViewer = hiddenPlayersByWar.computeIfAbsent(war, ignored -> new HashMap<>());
         hideUnselectedCityMembers(war.getAttackers(), war.getCityDefender().getMembers(), war.getDefenders(), hiddenByViewer);
         hideUnselectedCityMembers(war.getDefenders(), war.getCityAttacker().getMembers(), war.getAttackers(), hiddenByViewer);
     }
 
-    private static void hideUnselectedCityMembers(List<UUID> viewers, Set<UUID> cityMembers, List<UUID> selectedOpponents,
+    private void hideUnselectedCityMembers(List<UUID> viewers, Set<UUID> cityMembers, List<UUID> selectedOpponents,
                                                   Map<UUID, Set<UUID>> hiddenByViewer) {
         for (UUID viewerUUID : viewers) {
             Player viewer = Bukkit.getPlayer(viewerUUID);
@@ -305,7 +308,7 @@ public class WarManager {
         }
     }
 
-    private static void restoreWarVisibility(War war) {
+    private void restoreWarVisibility(War war) {
         Map<UUID, Set<UUID>> hiddenByViewer = hiddenPlayersByWar.remove(war);
         if (hiddenByViewer == null) return;
 
@@ -330,7 +333,7 @@ public class WarManager {
      * @param amountStolen The amount of money stolen from the losing city.
      * @param claimNumber The number of claims transferred to the winning city.
      */
-    public static void broadcastWarResult(War war, City winner, City loser, WinReason reason, int powerChange, double amountStolen, int claimNumber) {
+    public void broadcastWarResult(War war, City winner, City loser, WinReason reason, int powerChange, double amountStolen, int claimNumber) {
         int killsWinner = war.getCityAttacker().equals(winner) ? war.getAttackersKill() : war.getDefendersKill();
         int killsLoser = war.getCityAttacker().equals(loser) ? war.getAttackersKill() : war.getDefendersKill();
 
@@ -372,7 +375,7 @@ public class WarManager {
         );
         Component rewardMoney = TranslationManager.translation(
                         "feature.city.war.result.reward.money",
-                        Component.text(EconomyManager.getFormattedSimplifiedNumber(amountStolen) + EconomyManager.getEconomyIcon())
+                        Component.text(EconomyUtils.getFormattedSimplifiedNumber(amountStolen) + economyManager.getEconomyIcon())
                                 .color(NamedTextColor.GOLD)
                 );
         Component rewardClaims = TranslationManager.translation(
@@ -411,7 +414,7 @@ public class WarManager {
         );
         Component lossMoney = TranslationManager.translation(
                 "feature.city.war.result.loss.money",
-                Component.text(EconomyManager.getFormattedSimplifiedNumber(amountStolen) + EconomyManager.getEconomyIcon())
+                Component.text(EconomyUtils.getFormattedSimplifiedNumber(amountStolen) + economyManager.getEconomyIcon())
                         .color(NamedTextColor.RED)
         );
         Component lossClaims = TranslationManager.translation(
@@ -445,7 +448,7 @@ public class WarManager {
      * @param phase The war phase to format.
      * @return A string representing the formatted phase.
      */
-    public static Component getFormattedPhase(War.WarPhase phase) {
+    public Component getFormattedPhase(War.WarPhase phase) {
         return switch (phase) {
             case PREPARATION -> TranslationManager.translation("feature.city.war.phase.preparation");
             case COMBAT -> TranslationManager.translation("feature.city.war.phase.fight");
@@ -458,7 +461,7 @@ public class WarManager {
      *
      * @param defense The WarPendingDefense object containing the defense details.
      */
-    public static void addPendingDefense(WarPendingDefense defense) {
+    public void addPendingDefense(WarPendingDefense defense) {
         pendingDefenses.put(defense.getDefender().getUniqueId(), defense);
     }
 
@@ -467,7 +470,7 @@ public class WarManager {
      *
      * @param city The city for which the pending defense is to be removed.
      */
-    public static WarPendingDefense getPendingDefenseFor(City city) {
+    public WarPendingDefense getPendingDefenseFor(City city) {
         return pendingDefenses.get(city.getUniqueId());
     }
 

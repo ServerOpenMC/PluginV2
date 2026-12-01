@@ -2,11 +2,11 @@ package fr.openmc.core.features.events.sbinfos;
 
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
 import fr.openmc.core.features.economy.EconomyManager;
-import fr.openmc.core.features.events.contents.halloween.HalloweenFestivalManager;
-import fr.openmc.core.features.events.contents.halloween.shop.WitchShopManager;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseManager;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.advancement.PointRewards;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.advancement.floor.Floors;
+import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
+import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.PointRewards;
+import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.floor.Floors;
+import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
@@ -27,7 +27,7 @@ public class HalloweenFestivalInfos implements InfoSwapper {
 
     @Override
     public boolean isActive() {
-        return HalloweenFestivalManager.isActive();
+        return TerrorHouseEventManager.isActive();
     }
 
     @Override
@@ -73,7 +73,7 @@ public class HalloweenFestivalInfos implements InfoSwapper {
 
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                 .appendSpace()
-                .append(text(DateUtils.convertMillisToTime(HalloweenFestivalManager.getRemainingTime()), TextColor.color(0xFF8F06)))
+                .append(text(DateUtils.convertMillisToTime(TerrorHouseEventManager.getRemainingTime()), TextColor.color(0xFF8F06)))
         );
     }
 }

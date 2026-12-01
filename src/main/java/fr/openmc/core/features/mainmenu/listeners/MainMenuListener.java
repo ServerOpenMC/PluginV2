@@ -43,7 +43,8 @@ public class MainMenuListener implements Listener {
 
     private final ClientboundUpdateAdvancementsPacket tabMainMenuPacket;
 
-    public MainMenuListener(OMCPlugin plugin) {
+    public MainMenuListener(OMCPlugin plugin, MainMenu manager) {
+        this.mainMenuManager = manager;
         Bukkit.getPluginManager().registerEvents(this, plugin);
         this.tabMainMenuPacket = createMenuOnlyPacket();
     }
@@ -115,7 +116,7 @@ public class MainMenuListener implements Listener {
                         new BukkitRunnable() {
                             @Override
                             public void run() {
-                                MainMenu.openMainMenu(OMCPlayer.of(playerUUID));
+                                mainMenuManager.openMainMenu(OMCPlayer.of(playerUUID));
                             }
                         }.runTask(OMCPlugin.getInstance());
                     } else if (packet.getAction() == ServerboundSeenAdvancementsPacket.Action.CLOSED_SCREEN

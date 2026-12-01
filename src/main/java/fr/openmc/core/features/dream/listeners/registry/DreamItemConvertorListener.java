@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
@@ -72,7 +73,7 @@ public class DreamItemConvertorListener implements Listener {
         if (!container.has(key, PersistentDataType.STRING)) return null;
 
         String dreamId = container.get(key, PersistentDataType.STRING);
-        DreamItem dreamItem = DreamItemRegistry.getByName(dreamId);
+        DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByName(dreamId);
         if (dreamItem == null) return null;
 
         ItemStack newItem = dreamItem.getBest();

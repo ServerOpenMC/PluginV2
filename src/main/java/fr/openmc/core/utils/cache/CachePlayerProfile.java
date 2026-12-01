@@ -10,6 +10,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public class CachePlayerProfile {
+    private CachePlayerProfile() {}
+
     private static final int SPACING_TICKS = 30; // 1,5s
     private static final int MAX_RETRIES = 2;
 

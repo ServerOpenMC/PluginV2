@@ -42,7 +42,7 @@ public class CrazyFrog extends DreamMob<Frog> implements Listener {
                 RandomUtils.randomBetween(0.2, 0.4),
                 RandomUtils.randomBetween(3, 2.3),
                 List.of(new ItemLoot(
-                        DreamItemRegistry.METAL_DETECTOR,
+                        OMCRegistry.DREAM_ITEM.METAL_DETECTOR,
                         0.5,
                         1,
                         1
@@ -72,9 +72,8 @@ public class CrazyFrog extends DreamMob<Frog> implements Listener {
         jumpTasks.put(frog, Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
                 VelocityUtils.jump(frog, RandomUtils.randomBetween(14, 15));
                 for (int i = 0; i <= 3; i++) {
-                    Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
-                        VelocityUtils.jump(frog, RandomUtils.randomBetween(9, 13));
-                    }, 40L * i);
+                    Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () ->
+                            VelocityUtils.jump(frog, RandomUtils.randomBetween(9, 13)), 40L * i);
                 }},5L));
     }
 

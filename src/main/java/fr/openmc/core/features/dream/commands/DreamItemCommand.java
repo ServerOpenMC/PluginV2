@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.commands;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.commands.autocomplete.DreamItemAutoComplete;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
@@ -25,7 +26,7 @@ public class DreamItemCommand {
             @SuggestWith(DreamItemAutoComplete.class) String name,
             @Optional Integer amount
     ) {
-        DreamItem item = DreamItemRegistry.getByName(name);
+        DreamItem item = OMCRegistry.DREAM_ITEM.getByName(name);
 
         if (item == null) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.dream.commands.item.not_found"), Prefix.STAFF, MessageType.ERROR, false);

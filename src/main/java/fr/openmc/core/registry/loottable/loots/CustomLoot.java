@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.loottable.LootReward;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -12,7 +13,7 @@ public interface CustomLoot {
     double getChance();
     void setChance(double chance);
     LootReward run(OfflinePlayer receiver);
-
+    // tood: passer en OMCOfflinePlayer
     default ItemStack getRepresentativeItem() {
         if (this instanceof RepresentedItem representedItem)
             return representedItem.getRepresentativeItem();

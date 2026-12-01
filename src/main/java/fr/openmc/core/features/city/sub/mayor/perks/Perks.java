@@ -167,7 +167,7 @@ public enum Perks {
             0,
             "feature.city.mayor.perk.great_dream.name",
             "feature.city.mayor.perk.great_dream.lore",
-            DreamItemRegistry.SOMNIFERE
+            OMCRegistry.DREAM_ITEM.SOMNIFERE
     ),
     CHAOS_DREAM(
             18,
@@ -176,7 +176,7 @@ public enum Perks {
             24 * 60 * 60 * 1000L, // 1 jour
             "feature.city.mayor.perk.chaos_dream.name",
             "feature.city.mayor.perk.chaos_dream.lore",
-            DreamItemRegistry.SINGULARITY
+            OMCRegistry.DREAM_ITEM.SINGULARITY
     )
     ;
 

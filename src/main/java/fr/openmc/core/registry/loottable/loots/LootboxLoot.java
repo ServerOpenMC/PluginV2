@@ -1,6 +1,7 @@
 package fr.openmc.core.registry.loottable.loots;
 
 import fr.openmc.core.features.mailboxes.MailboxManager;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.lootboxes.CustomLootbox;
 import fr.openmc.core.registry.loottable.LootReward;
 import lombok.Getter;

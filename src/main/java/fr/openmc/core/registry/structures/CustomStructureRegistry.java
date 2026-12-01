@@ -1,9 +1,9 @@
 package fr.openmc.core.registry.structures;
 
-import fr.openmc.core.bootstrap.features.types.LoadIfEnable;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
 import fr.openmc.core.hooks.WorldEditHook;
+import fr.openmc.core.lifecycle.interfaces.LoadIfEnable;
+import fr.openmc.core.lifecycle.registries.KeyedRegistry;
+import fr.openmc.core.lifecycle.registries.Registry;
 
 import java.io.File;
 

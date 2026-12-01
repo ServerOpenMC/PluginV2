@@ -1,7 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -48,7 +47,7 @@ public class FreeClaimLoot implements CustomLoot {
     @Override
     public LootReward run(OfflinePlayer receiver) {
         UUID receiverUUID = receiver.getUniqueId();
-        City cityReceiver = CityManager.getPlayerCity(receiverUUID);
+        City cityReceiver = City.ofPlayer(receiverUUID);
 
         if (cityReceiver == null) return LootReward.empty();
 

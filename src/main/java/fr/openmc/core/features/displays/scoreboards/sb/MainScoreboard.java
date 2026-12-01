@@ -1,21 +1,21 @@
 package fr.openmc.core.features.displays.scoreboards.sb;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.scoreboard.SternalBoard;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.bits.BitsManager;
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.corpse.CorpseManager;
 import fr.openmc.core.features.corpse.npc.CorpseNPC;
-import fr.openmc.core.features.corpse.npc.CorpseNPCManager;
 import fr.openmc.core.features.displays.scoreboards.BaseScoreboard;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.features.events.contents.deposit.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
+import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.sbinfos.ContestInfos;
 import fr.openmc.core.features.events.sbinfos.HalloweenFestivalInfos;
 import fr.openmc.core.hooks.LuckPermsHook;
-import fr.openmc.core.hooks.WorldGuardHook;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -35,26 +35,35 @@ import static net.kyori.adventure.text.Component.empty;
 import static net.kyori.adventure.text.Component.text;
 
 public class MainScoreboard extends BaseScoreboard {
+
+    private final CorpseManager corpseManager;
+    private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
+    private final ContestManager contestManager = OMCRegistry.WEEKLY_EVENTS.CONTEST.feature();
+
+    public MainScoreboard(CorpseManager corpseManager) {
+        this.corpseManager = corpseManager;
+    }
+
     @Override
-    protected void updateTitle(Player player, SternalBoard board) {
+    protected void updateTitle(OMCPlayer player, SternalBoard board) {
         board.updateTitle(getTitle());
     }
 
     @Override
-    public void update(Player player, SternalBoard board) {
+    public void update(OMCPlayer player, SternalBoard board) {
         List<Component> lines = new ArrayList<>(getDefaultLines(player, false));
 
         // Corpse
-        if (CorpseNPCManager.getNPC(player.getUniqueId()) instanceof CorpseNPC corpse) {
+        if (corpseManager.corpseNPCManager.getNPC(player.getUniqueId()) instanceof CorpseNPC corpse) {
             lines.add(MiniMessage.miniMessage().deserialize(
                             "<gradient:#F82C5D:#F64545><title></gradient>",
                             Placeholder.component("title", TranslationManager.translation("feature.displays.scoreboard.corpse.title")))
                     .font(SmallCapsUtils.SMALL_CAPS_FONT)
                     .decoration(TextDecoration.BOLD, true)
                     .appendSpace()
-                    .append(CorpseManager.getCorpseDirection(player, corpse))
+                    .append(player.corpse().getCorpseDirection(corpse))
                     .appendSpace()
-                    .append(CorpseManager.getRemainingTime(player.getUniqueId()))
+                    .append(player.corpse().getRemainingTime())
             );
         }
 
@@ -79,17 +88,20 @@ public class MainScoreboard extends BaseScoreboard {
                 ? Component.text(LuckPermsHook.getFormattedPAPIPrefix(player))
                 : TranslationManager.translation("feature.displays.scoreboard.rank.none", true).color(TextColor.color(0xFF1FCC));
 
+        Component rank = OMCRegistry.HOOKS.LUCK_PERMS.isEnable()
+                ? Component.text(OMCRegistry.HOOKS.LUCK_PERMS.getFormattedPAPIPrefix(player))
+                : TranslationManager.translation("feature.displays.scoreboard.rank.none.to_small", true).color(TextColor.color(0xFF1FCC));
 
-        City city = CityManager.getPlayerCity(player.getUniqueId());
-        City chunkCity = CityManager.getCityFromChunk(player.getChunk().getX(), player.getChunk().getZ());
-        boolean isInRegion = WorldGuardHook.isRegionConflict(player.getLocation());
+        City city = City.ofPlayer(player);
+        City chunkCity = City.of(player.getChunk());
+        boolean isInRegion = OMCRegistry.HOOKS.WORLD_GUARD.isRegionConflict(player.getLocation());
         Component location = isInRegion
                 ? TranslationManager.translation("feature.displays.scoreboard.location.protected", true)
                 : TranslationManager.translation("feature.displays.scoreboard.location.wilderness", true);
         location = (chunkCity != null) ? toSmall(player, chunkCity.getName()) : location;
 
-        String balance = EconomyManager.getMiniBalance(player.getUniqueId());
-        double bits = BitsManager.getBits(player.getUniqueId());
+        String balance = player.economy().getMiniBalance();
+        double bits = player.bits().getBits();
 
         List<Component> lines = new ArrayList<>();
 
@@ -118,16 +130,16 @@ public class MainScoreboard extends BaseScoreboard {
                     .appendSpace()
                     .append(toSmall(player, balance).color(TextColor.color(0xFF06DC)))
                     .appendSpace()
-                    .append(text(EconomyManager.getEconomyIcon()))
+                    .append(text(economyManager.getEconomyIcon()))
             );
 
             if (bits > 0) {
                 lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                         .append(TranslationManager.translation(player, "feature.displays.scoreboard.bits.label", true).color(NamedTextColor.GRAY))
                         .appendSpace()
-                        .append(toSmall(player, EconomyManager.getFormattedSimplifiedNumber(bits)).color(TextColor.color(0x07A0F5)))
+                        .append(toSmall(player, EconomyUtils.getFormattedSimplifiedNumber(bits)).color(TextColor.color(0x07A0F5)))
                         .appendSpace()
-                        .append(text(BitsManager.getBitsIcon()))
+                        .append(text(bitsManager.getBitsIcon()))
                 );
             }
         }
@@ -156,7 +168,7 @@ public class MainScoreboard extends BaseScoreboard {
     }
 
     @Override
-    protected boolean shouldDisplay(Player player) {
+    protected boolean shouldDisplay(OMCPlayer player) {
         return true; // Toujours afficher ce scoreboard par défaut
     }
 
