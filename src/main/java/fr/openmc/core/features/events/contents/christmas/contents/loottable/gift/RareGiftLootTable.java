@@ -28,9 +28,9 @@ public class RareGiftLootTable extends CustomLootTable {
     @Override
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
-                new MoneyLoot(300, 500, 0.35),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 0.30, 20, 40),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 0.25, 32, 55),
+                new MoneyLoot(100, 250, 0.45),
+                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 0.30, 10, 20),
+                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 0.25, 14, 28),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 0.05, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEGENDARY_GIFT, 0.01, 1)
         ));
