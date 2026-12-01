@@ -203,7 +203,6 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
                 .limit(event.getLeaderboardSize())
                 .toList();
 
-        Map<OfflinePlayer, ItemStack[]> mail = new HashMap<>();
         int rank = 1;
         for (DepositDataModel d : top) {
             OMCOfflinePlayer player = OMCOfflinePlayer.of(d.getPlayerUUID());
@@ -213,7 +212,6 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
             reward.rollLoots(player);
         }
 
-        if (!mail.isEmpty()) MailboxManager.sendItemsToAOfflinePlayerBatch(mail);
         removeNpc(event);
 
         if (info != null) {
