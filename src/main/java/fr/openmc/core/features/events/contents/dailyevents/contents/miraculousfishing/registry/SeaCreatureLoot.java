@@ -15,6 +15,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collections;
@@ -77,7 +79,7 @@ public class SeaCreatureLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OMCPlayer receiver) {
+    public LootReward run(OfflinePlayer receiver) {
         // déjà lancé dans MiraculousFishingManager.simulateLaunchLoot
         return LootReward.loots(Collections.singleton(this));
     }
@@ -86,7 +88,7 @@ public class SeaCreatureLoot implements CustomLoot, RepresentedItem {
         new LootsInfoMenu(
                 player,
                 TranslationManager.translation("feature.dailyevents.miraculousfishing.menu.loot_info.sea_creature"),
-                seaCreatureMob.getMob().getLoots()
+                seaCreatureMob.getMob().getLootTable().getLoots()
         ).open();
     }
 }

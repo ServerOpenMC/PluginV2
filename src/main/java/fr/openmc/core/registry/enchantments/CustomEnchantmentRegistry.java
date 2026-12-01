@@ -2,6 +2,11 @@ package fr.openmc.core.registry.enchantments;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.bootstrap.registries.KeyedRegistry;
+import fr.openmc.core.bootstrap.registries.Registry;
+import fr.openmc.core.features.dream.contents.enchantements.DreamSleeper;
+import fr.openmc.core.features.dream.contents.enchantements.Experientastic;
+import fr.openmc.core.features.dream.contents.enchantements.Soulbound;
 import fr.openmc.core.features.dream.registries.enchantements.DreamSleeper;
 import fr.openmc.core.features.dream.registries.enchantements.Experientastic;
 import fr.openmc.core.features.dream.registries.enchantements.Soulbound;

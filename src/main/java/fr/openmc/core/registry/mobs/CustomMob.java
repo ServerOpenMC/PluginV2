@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.mobs;
 
+import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
@@ -7,21 +8,26 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntitySnapshot;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.persistence.PersistentDataType;
+import org.jspecify.annotations.NonNull;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Getter
-public abstract class CustomMob<T extends LivingEntity> {
+public abstract class CustomMob<T extends Entity> {
     private final String id;
     private final Component name;
     private final Class<T> entityClass;
     private final Set<CustomMobAttribute> baseAttributes = new HashSet<>();
-    private final List<CustomLoot> loots = new ArrayList<>();
+    private CustomLootTable lootTable = null;
 
     protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, CustomMobAttribute... baseAttributes) {
         this.id = id;
@@ -42,6 +48,27 @@ public abstract class CustomMob<T extends LivingEntity> {
         this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
     }
 
+    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, CustomLootTable lootTable, CustomMobAttribute... baseAttributes) {
+        this.id = id;
+        this.name = name;
+        this.entityClass = entityClass;
+        this.baseAttributes.add(new CustomMobAttribute(Attribute.MAX_HEALTH, health));
+        this.baseAttributes.add(new CustomMobAttribute(Attribute.ATTACK_DAMAGE, damage));
+        this.baseAttributes.add(new CustomMobAttribute(Attribute.MOVEMENT_SPEED, speed));
+        this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
+        this.lootTable = lootTable;
+    }
+
+    public CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, CustomLootTable lootTable, CustomMobAttribute... baseAttributes) {
+        this.id = id;
+        this.name = name;
+        this.entityClass = entityClass;
+        this.baseAttributes.add(new CustomMobAttribute(Attribute.MAX_HEALTH, health));
+        this.baseAttributes.add(new CustomMobAttribute(Attribute.ATTACK_DAMAGE, damage));
+        this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
+        this.lootTable = lootTable;
+    }
+
     protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, double speed, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
         this.id = id;
         this.name = name;
@@ -50,7 +77,7 @@ public abstract class CustomMob<T extends LivingEntity> {
         this.baseAttributes.add(new CustomMobAttribute(Attribute.ATTACK_DAMAGE, damage));
         this.baseAttributes.add(new CustomMobAttribute(Attribute.MOVEMENT_SPEED, speed));
         this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
-        this.loots.addAll(loots);
+        this.lootTable = getPreBuildLootTable(loots);
     }
 
     protected CustomMob(String id, Component name, Class<T> entityClass, double health, double damage, List<CustomLoot> loots, CustomMobAttribute... baseAttributes) {
@@ -60,7 +87,7 @@ public abstract class CustomMob<T extends LivingEntity> {
         this.baseAttributes.add(new CustomMobAttribute(Attribute.MAX_HEALTH, health));
         this.baseAttributes.add(new CustomMobAttribute(Attribute.ATTACK_DAMAGE, damage));
         this.baseAttributes.addAll(Arrays.stream(baseAttributes).toList());
-        this.loots.addAll(loots);
+        this.lootTable = getPreBuildLootTable(loots);
     }
 
     // * peut etre Override
@@ -70,16 +97,18 @@ public abstract class CustomMob<T extends LivingEntity> {
 
     // * peut etre Override
     public void apply(T entity) {
-        applyStats(entity);
+        if (entity instanceof LivingEntity livingEntity)
+            applyStats(livingEntity);
     }
 
     // * peut etre Override
     public EntitySnapshot getMobSnapshot() {
         World world = Bukkit.getWorld("world");
         if (world == null) return null;
-        LivingEntity entity = world.createEntity(new Location(world, 0, 0, 0), entityClass);
+        Entity entity = world.createEntity(new Location(world, 0, 0, 0), entityClass);
 
-        applyStats(entity);
+        if (entity instanceof LivingEntity livingEntity)
+            applyStats(livingEntity);
 
         return entity.createSnapshot();
     }
@@ -91,11 +120,14 @@ public abstract class CustomMob<T extends LivingEntity> {
 
     // * peut etre Override
     public T getPreBuildMob(Location spawnLocation) {
-        T livingEntity = spawnLocation.getWorld().spawn(spawnLocation.add(0, 1, 0), entityClass, null, CreatureSpawnEvent.SpawnReason.CUSTOM);
-        applyStats(livingEntity);
+        T entity = spawnLocation.getWorld().spawn(spawnLocation.add(0, 1, 0), entityClass, null, CreatureSpawnEvent.SpawnReason.CUSTOM);
 
-        CustomMobRegistry.HAS_BOSSBAR.add(livingEntity.getUniqueId());
-        return livingEntity;
+        if (entity instanceof LivingEntity livingEntity) {
+            applyStats(livingEntity);
+            CustomMobRegistry.HAS_BOSSBAR.add(entity.getUniqueId());
+        }
+
+        return entity;
     }
 
     public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {}
@@ -126,7 +158,7 @@ public abstract class CustomMob<T extends LivingEntity> {
                 .orElse(20.0);
     }
 
-    public void registerAsCustomMob(LivingEntity entity) {
+    public void registerAsCustomMob(Entity entity) {
         entity.getPersistentDataContainer().set(
                 CustomMobRegistry.CUSTOM_MOB_KEY,
                 PersistentDataType.STRING,
@@ -134,7 +166,39 @@ public abstract class CustomMob<T extends LivingEntity> {
         );
     }
 
-    public void unregisterAsCustomMob(LivingEntity entity) {
+    public void unregisterAsCustomMob(Entity entity) {
         entity.getPersistentDataContainer().remove(CustomMobRegistry.CUSTOM_MOB_KEY);
+    }
+
+    private CustomLootTable getPreBuildLootTable(List<CustomLoot> lootList) {
+        return new CustomLootTable() {
+            @Override
+            public @NonNull Component getName() {
+                return Component.empty();
+            }
+
+            @Override
+            public String getNamespace() {
+                return "omc_mobs:mob";
+            }
+
+            @Override
+            public Set<CustomLoot> getLoots() {
+                return new HashSet<>(lootList);
+            }
+        };
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object instanceof CustomMob<?> customMob) {
+            return customMob.getId().equals(this.getId());
+        } else if (object instanceof Entity entity) {
+            return entity.getPersistentDataContainer().has(CustomMobRegistry.CUSTOM_MOB_KEY, PersistentDataType.STRING)
+                    && entity.getPersistentDataContainer().get(CustomMobRegistry.CUSTOM_MOB_KEY, PersistentDataType.STRING)
+                    .equals(this.getId());
+        }
+
+        return false;
     }
 }

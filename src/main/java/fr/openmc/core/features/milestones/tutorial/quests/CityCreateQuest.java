@@ -1,5 +1,6 @@
 package fr.openmc.core.features.milestones.tutorial.quests;
 
+import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.events.CityCreationEvent;
 import fr.openmc.core.features.city.events.MemberJoinEvent;
 import fr.openmc.core.features.city.models.city.City;
@@ -44,9 +45,12 @@ public class CityCreateQuest extends MilestoneQuest implements Listener {
                         ),
                         new QuestMethodsReward(
                                 player -> {
-                                    City playerCity = City.ofPlayer(player.getUniqueId());
-                                    if (playerCity.getLevel() >= 2) {
-                                        TutorialSteps.CITY_LEVEL_2.getQuest().incrementProgress(player.getUniqueId());
+                                    if (player.city().hasCity()) {
+                                        City playerCity = City.ofPlayer(player.getUniqueId());
+
+                                        if (playerCity.getLevel() >= 2) {
+                                            TutorialSteps.CITY_LEVEL_2.getQuest().incrementProgress(player.getUniqueId());
+                                        }
                                     }
                                 }
                         )

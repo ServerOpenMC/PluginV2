@@ -2,6 +2,10 @@ package fr.openmc.core.features.city.actions;
 
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.conditions.CityKickCondition;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.utils.cache.CachePlayerName;
@@ -31,13 +35,15 @@ public class CityKickAction {
                 false
         );
 
-       playerKick.message().sendInfo(
-               TranslationManager.translation(
-                       "feature.city.kick.info",
-                       Component.text(city.getName())
-               ),
-               Prefix.CITY,
-               true
-       );
+        if (playerKick.isOnline()) {
+            playerKick.message().sendInfo(
+                    TranslationManager.translation(
+                            "feature.city.kick.info",
+                            Component.text(city.getName())
+                    ),
+                    Prefix.CITY,
+                    true
+            );
+        }
     }
 }

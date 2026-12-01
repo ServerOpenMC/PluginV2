@@ -29,12 +29,12 @@ import java.util.List;
 
 import static fr.openmc.core.utils.text.InputUtils.MAX_LENGTH_CITY;
 
-@SuppressWarnings("UnstableApiUsage")
 public class NotationDialog {
     private NotationDialog() {}
 
     private static final String FONT = "minecraft:mono";
     private static final int LENGTH_CASE = 9;
+    private static final int TABLE_WIDTH = 700;
 
     public static void send(Player player, String weekStr) {
         NotationManager notationManager = OMCRegistry.CITY_FEATURES.NOTATION;
@@ -67,8 +67,9 @@ public class NotationDialog {
                 )
                 .type(DialogType.notice(
                         ActionButton.builder(ButtonType.BACK.getLabelComponent())
-                                .action(DialogAction.customClick((response, audience) ->
-                                    player.closeInventory(), ClickCallback.Options.builder().build()))
+                                .action(DialogAction.customClick((_, _) -> {
+                                    player.closeInventory();
+                                }, ClickCallback.Options.builder().build()))
                                 .build()
                 ))
         );
@@ -100,7 +101,7 @@ public class NotationDialog {
 
         return DialogBody.plainMessage(
                 header,
-                1000
+                TABLE_WIDTH
         );
     }
 
@@ -161,7 +162,7 @@ public class NotationDialog {
                     .append(Component.text(" | "))
                     .append(Component.text(PaddingUtils.format(coh, LENGTH_CASE)).hoverEvent(getHoverCoherence()))
                     .append(Component.text(" | "))
-                    .append(Component.text(PaddingUtils.format(total, LENGTH_CASE)).hoverEvent(getHoverTotal(city == null ? null : city.getNotationOfWeek(weekStr))))
+                    .append(Component.text(PaddingUtils.format(total, LENGTH_CASE)).hoverEvent(getHoverTotal(city.getNotationOfWeek(weekStr))))
                     .append(Component.text(" | "))
                     .append(Component.text("+ " + PaddingUtils.format(money, LENGTH_CASE)).color(NamedTextColor.GOLD));
 
@@ -173,7 +174,7 @@ public class NotationDialog {
 
         return DialogBody.plainMessage(
                 base,
-                1000
+                TABLE_WIDTH
         );
     }
 
@@ -243,7 +244,7 @@ public class NotationDialog {
     public static Component getHoverMilitary() {
         return TranslationManager.translation(
                 "feature.city.notation.hover.military",
-                Component.text(NotationNote.NOTE_PIB.getMaxNote()).color(NamedTextColor.DARK_AQUA)
+                Component.text(NotationNote.NOTE_MILITARY.getMaxNote()).color(NamedTextColor.DARK_AQUA)
         ).color(NamedTextColor.GRAY);
     }
 

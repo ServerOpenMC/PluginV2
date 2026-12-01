@@ -54,7 +54,7 @@ public class BitsMenu extends Menu {
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.bits.menu.main.bits.lore",
                     Component.text(bits).color(NamedTextColor.AQUA),
-                    Component.text(BitsManager.LINE_REQ / BitsManager.BITS_PER_LINE_REQ).color(NamedTextColor.AQUA)
+                    Component.text(BitsManager.BITS_PER_LINE_REQ / BitsManager.LINE_REQ).color(NamedTextColor.AQUA)
             ));
         }));
 

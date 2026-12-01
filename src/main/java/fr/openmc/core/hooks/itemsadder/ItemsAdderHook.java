@@ -2,6 +2,10 @@ package fr.openmc.core.hooks.itemsadder;
 
 import dev.lone.itemsadder.api.ItemsAdder;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.bootstrap.hooks.ApiHook;
+import fr.openmc.core.bootstrap.hooks.Hooks;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.hooks.itemsadder.behaviours.BehaviourUpBlock;
 import fr.openmc.core.hooks.itemsadder.events.IAItemLoadEvent;
 import fr.openmc.core.hooks.itemsadder.placeholders.IAPlaceholderRegistry;
@@ -10,6 +14,7 @@ import fr.openmc.core.registry.hooks.ApiHook;
 import fr.openmc.core.registry.hooks.Hooks;
 import fr.openmc.core.utils.FilesUtils;
 import fr.openmc.core.utils.ZipUtils;
+import fr.openmc.core.utils.file.FilesUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import lombok.Getter;
 import org.bukkit.Bukkit;
@@ -34,7 +39,12 @@ public class ItemsAdderHook extends Hooks implements ApiHook<ItemsAdder> {
     private ItemsAdder api;
 
     private static final String CONTENTS_FOLDER_NAME = "contents";
-    private static final String MERGE_RESOURCEPACK_PATH = "resource-pack.zip.merge_other_plugins_resourcepacks_folders";
+    private static final String MERGE_RESOURCEPACK_PATH = "resource_pack.merge_other_plugins_resourcepacks_folders.list";
+    private static final Set<String> PROTECTIONS_TO_DISABLE = Set.of(
+            "resource_pack.obfuscation.zip_entries",
+            "resource_pack.obfuscation.zip_archive",
+            "resource_pack.obfuscation.short_texture_references"
+    );
 
     @Getter
     private static Path extractedGeneratedResourcePack;
@@ -57,14 +67,28 @@ public class ItemsAdderHook extends Hooks implements ApiHook<ItemsAdder> {
         );
 
         mergeResourcePack(Set.of("OpenMC/generated-rp-langs"));
+        disableProtectionsZip();
 
         // * Unzip (néccesite que les protections soient désactivé)
         extractedGeneratedResourcePack = extractResourcePack();
     }
 
+    public static void launchIazip() {
+        Bukkit.dispatchCommand(
+                    Bukkit.getConsoleSender(),
+                    "itemsadder:iazip"
+            );
+    }
+
     private Path extractResourcePack() throws IOException {
         Path packPath = getPackPath();
-        if (packPath == null) return null;
+
+        if (!Files.exists(packPath)) {
+            RestartManager.require("Néccesite que le pack d'ItemsAdder soit généré",
+                    ItemsAdderHook::launchIazip);
+            return null;
+        }
+
         Path rpExtractedPath = OMCPlugin.getInstance().getDataPath().resolve("rp-extracted");
         FilesUtils.deleteDirectory(rpExtractedPath.toFile());
         Path unzipDir = Files.createDirectory(rpExtractedPath);
@@ -152,14 +176,14 @@ public class ItemsAdderHook extends Hooks implements ApiHook<ItemsAdder> {
 
             // * Charge les registres de nos placeholders
             IAPlaceholderRegistry placeholderRegistry = IAPlaceholderRegistry.loadDefault();
-            OMCLogger.successFormatted("{} placeholders ItemsAdder chargés", placeholderRegistry.getPlaceholdersCount());
+            OMCLogger.infoFormatted("{} placeholders ItemsAdder chargés", placeholderRegistry.getPlaceholdersCount());
 
             // * Copie chaque dossier de contenu
             for (String folder : contentFolders) {
                 copyContentFolder(folder, contentDir, placeholderRegistry);
             }
 
-            OMCLogger.successFormatted("Contenus ItemsAdder copiés avec succès");
+            OMCLogger.infoFormatted("Contenus ItemsAdder copiés avec succès");
         } catch (Exception e) {
             OMCLogger.error("Erreur lors de la copie des contenus ItemsAdder", e);
         }
@@ -223,10 +247,35 @@ public class ItemsAdderHook extends Hooks implements ApiHook<ItemsAdder> {
                 config.set(MERGE_RESOURCEPACK_PATH, updated);
 
                 config.save(configFile);
-                OMCLogger.successFormatted("{} ajouté au resourcepack d'ItemsAdder", rpToMerge);
+                OMCLogger.infoFormatted("{} ajouté au resourcepack d'ItemsAdder", rpToMerge);
             } catch (IOException e) {
                 OMCLogger.error("Erreur lors de la mise à jour du config.yml d'ItemsAdder", e);
             }
+        }
+    }
+
+    private void disableProtectionsZip() {
+        try {
+            File pluginsDir = OMCPlugin.getInstance().getDataFolder().getParentFile(); // * root/plugins
+            File itemsAdderDir = new File(pluginsDir, "ItemsAdder"); // * root/plugins/ItemsAdder
+            File configFile = new File(itemsAdderDir, "config.yml"); // * root/plugins/ItemsAdder/config.yml
+
+            if (!configFile.exists()) {
+                OMCLogger.warn("config.yml d'ItemsAdder introuvable ({})", configFile.getAbsolutePath());
+                return;
+            }
+
+            YamlConfiguration config = YamlConfiguration.loadConfiguration(configFile);
+
+            for (String protection : PROTECTIONS_TO_DISABLE) {
+                config.set(protection, false);
+
+                config.save(configFile);
+            }
+
+            OMCLogger.infoFormatted("Protections du zip d'ItemsAdder désactivé");
+        } catch (IOException e) {
+            OMCLogger.error("Erreur lors de la mise à jour du config.yml d'ItemsAdder", e);
         }
     }
 

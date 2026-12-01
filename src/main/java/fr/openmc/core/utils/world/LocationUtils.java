@@ -1,5 +1,6 @@
 package fr.openmc.core.utils.world;
 
+import com.sk89q.worldedit.math.BlockVector3;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -59,6 +60,18 @@ public class LocationUtils {
         double distance = minDistance + Math.random() * (maxDistance - minDistance);
 
         return randomLocation(origin, distance);
+    }
+
+    public static Location randomLocationInWorld(World world) {
+        WorldBorder border = world.getWorldBorder();
+        Location center = border.getCenter();
+        double half = border.getSize() / 2.0;
+
+        double x = center.getX() + (Math.random() * 2 - 1) * half;
+        double z = center.getZ() + (Math.random() * 2 - 1) * half;
+        double y = world.getHighestBlockYAt((int) x, (int) z) + 1;
+
+        return new Location(world, x, y, z);
     }
 
     public static Location getSafeNearbySurface(Location location, int radius) {
@@ -121,5 +134,9 @@ public class LocationUtils {
                 && a.getBlockX() == b.getBlockX()
                 && a.getBlockY() == b.getBlockY()
                 && a.getBlockZ() == b.getBlockZ();
+    }
+
+    public static Location fromVector(World world, BlockVector3 blockVector3) {
+        return new Location(world, blockVector3.x(), blockVector3.y(), blockVector3.z());
     }
 }

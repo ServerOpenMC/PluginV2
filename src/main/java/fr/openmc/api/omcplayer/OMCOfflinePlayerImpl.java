@@ -1,5 +1,7 @@
 package fr.openmc.api.omcplayer;
 
+import fr.openmc.api.omcplayer.sub.OMCPlayerEconomy;
+import fr.openmc.api.omcplayer.sub.OMCPlayerHome;
 import fr.openmc.api.omcplayer.sub.*;
 import fr.openmc.core.utils.cache.CachePlayerName;
 import lombok.experimental.Delegate;
@@ -76,7 +78,7 @@ public class OMCOfflinePlayerImpl implements OMCOfflinePlayer {
 
     @Override
     public OMCPlayerEconomy economy() {
-        return economy;
+        return this.economy;
     }
 
     @Override

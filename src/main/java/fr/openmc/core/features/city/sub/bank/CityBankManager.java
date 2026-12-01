@@ -56,23 +56,26 @@ public class CityBankManager extends Feature implements HasCommands {
     public void depositCityBank(City city, OMCPlayer player, String input) {
         if (!CityBankConditions.canCityDeposit(city, player)) return;
 
-        if (!InputUtils.isInputMoney(input)) {
-            player.message().send(TranslationManager.translation("messages.global.invalid_input"),
-                    Prefix.CITY, MessageType.ERROR, true);
+        boolean all = InputUtils.isInputAll(input);
+
+        if (!all && !InputUtils.isInputMoney(input)) {
+            player.message().sendError(TranslationManager.translation("messages.global.invalid_input"),
+                    Prefix.CITY);
             return;
         }
-
-        double amount = InputUtils.convertToMoneyValue(input);
 
         if (city == null || city.getLevel() < 2) {
-            player.message().send(
+            player.message().sendError(
                     TranslationManager.translation("feature.city.bank.errors.min_level"),
-                    Prefix.CITY, MessageType.ERROR, false);
+                    Prefix.CITY);
             return;
         }
 
-        if (!player.economy().withdrawBalance(amount)) {
-            player.message().send(
+        // "all" est résolu ici (au moment de l'exécution) pour refléter le solde actuel du joueur
+        double amount = all ? EconomyManager.getBalance(player.getUniqueId()) : InputUtils.convertToMoneyValue(input);
+
+        if (amount <= 0 || !player.economy().withdrawBalance(amount)) {
+            MessagesManager.sendMessage(player,
                     TranslationManager.translation("messages.global.player_missing_money"),
                     Prefix.CITY, MessageType.ERROR, false);
             return;
@@ -97,15 +100,18 @@ public class CityBankManager extends Feature implements HasCommands {
     public void withdrawCityBank(City city, OMCPlayer player, String input) {
         if (!CityBankConditions.canCityWithdraw(city, player)) return;
 
-        if (!InputUtils.isInputMoney(input)) {
+        boolean all = InputUtils.isInputAll(input);
+
+        if (!all && !InputUtils.isInputMoney(input)) {
             player.message().send(TranslationManager.translation("messages.global.invalid_input"),
                     Prefix.CITY, MessageType.ERROR, true);
             return;
         }
 
-        double amount = InputUtils.convertToMoneyValue(input);
+        // "all" est résolu ici (au moment de l'exécution) pour refléter le solde actuel de la banque de ville
+        double amount = all ? city.getBalance() : InputUtils.convertToMoneyValue(input);
 
-        if (city.getBalance() < amount) {
+        if (amount <= 0 || city.getBalance() < amount) {
             player.message().send(TranslationManager.translation("feature.city.bank.errors.not_enough_city_money"),
                     Prefix.CITY, MessageType.ERROR, false);
             return;

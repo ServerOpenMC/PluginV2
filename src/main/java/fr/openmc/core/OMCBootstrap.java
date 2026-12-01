@@ -1,5 +1,8 @@
 package fr.openmc.core;
 
+import fr.openmc.core.bootstrap.integration.DatapackLoader;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.lifecycle.integration.DatapackLoader;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
@@ -30,6 +33,12 @@ public class OMCBootstrap implements PluginBootstrap {
 
         // ** LOAD DATAPACKS **
         DatapackLoader.loadAllInResource(context);
+
+        // ** LOAD ITEMS ADDER NAMESPACES **
+        ItemsAdderHook.copyContentsToItemsAdder(context, "contents");
+
+        // ** MANAGER RESTART **
+        RestartManager.init(context.getDataDirectory().toFile());
 
         // ** REGISTRY MANAGER **
         OMCRegistry.bootstrapAll(context);

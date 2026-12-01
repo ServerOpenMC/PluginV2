@@ -21,14 +21,13 @@ public class MoneyLeaderBoard extends LeaderBoard {
     private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
     private final BankManager bankManager = OMCRegistry.FEATURES.BANK.get();
 
-    @Override
-    public double getUpdateDelay() {
-        return 15;
+    public MoneyLeaderBoard() {
+        super("money");
     }
 
     @Override
-    public String getId() {
-        return "money";
+    public double getUpdateDelay() {
+        return 15;
     }
 
     @Override

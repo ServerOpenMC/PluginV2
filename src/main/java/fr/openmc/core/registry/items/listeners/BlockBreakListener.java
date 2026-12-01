@@ -18,12 +18,12 @@ public class BlockBreakListener implements Listener {
         Player player = event.getPlayer();
         if (event.isCancelled()) return;
 
-        OMCRegistry.CITY_FEATURES.PROTECTIONS.verify(player, event, event.getBlock().getLocation());
-
         ItemStack itemInHand = player.getInventory().getItemInMainHand();
         Optional<CustomItem> item = OMCRegistry.CUSTOM_ITEMS.get(itemInHand);
         if (item.isEmpty()) return;
 
-        if (item.get() instanceof BlockBreakableItem breakableItem) breakableItem.onBlockBreak(player, event);
+        if (item.get() instanceof BlockBreakableItem breakableItem) {
+            breakableItem.onBlockBreak(player, event);
+        }
     }
 }

@@ -2,6 +2,8 @@ package fr.openmc.core.features.economy.commands;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.commands.autocomplete.MoneyAmountAutoComplete;
+import fr.openmc.core.features.city.sub.bank.CityBankManager;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -22,7 +24,7 @@ public class BankCommands {
     @CommandPlaceholder()
     @Description("Ouvre le menu de votre banque personelle")
     public static void openBankMenu(OMCPlayer player) {
-        if (player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
+        if (!player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
             player.message().sendError(
                     TranslationManager.translation(
                             "feature.economy.bank.command.not_unlocked",
@@ -40,9 +42,9 @@ public class BankCommands {
     @Description("Ajout de l'argent a votre banque personelle")
     void deposit(
             OMCPlayer player,
-            @Named("montant") String input
+            @Named("montant") @SuggestWith(MoneyAmountAutoComplete.class) String input
     ) {
-        if (player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
+        if (!player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
             player.message().sendError(
                     TranslationManager.translation(
                             "feature.economy.bank.command.not_unlocked",
@@ -60,9 +62,9 @@ public class BankCommands {
     @Description("Retire de l'argent de votre banque personelle")
     void withdraw(
             OMCPlayer player,
-            @Named("montant") String input
+            @Named("montant") @SuggestWith(MoneyAmountAutoComplete.class) String input
     ) {
-        if (player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
+        if (!player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
             player.message().sendError(
                     TranslationManager.translation(
                             "feature.economy.bank.command.not_unlocked",
@@ -78,12 +80,13 @@ public class BankCommands {
 
     @Subcommand({"balance", "bal"})
     void withdraw(OMCPlayer player) {
-        if (player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
+        if (!player.city().hasCity() || !FeaturesRewards.hasUnlockFeature(player.city().getCity(), FeaturesRewards.Feature.PLAYER_BANK)) {
             player.message().sendError(
                     TranslationManager.translation(
                             "feature.economy.bank.command.not_unlocked",
                             Component.text(FeaturesRewards.getFeatureUnlockLevel(FeaturesRewards.Feature.PLAYER_BANK)).color(NamedTextColor.YELLOW)
                     ), Prefix.CITY);
+            return;
         }
 
         double balance = bankManager.getBankBalance(player.getUniqueId());

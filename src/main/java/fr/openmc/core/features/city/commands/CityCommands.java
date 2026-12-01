@@ -1,5 +1,8 @@
 package fr.openmc.core.features.city.commands;
 
+import fr.openmc.api.chronometer.Chronometer;
+import fr.openmc.api.input.dialog.DialogInput;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.CityManager;

@@ -101,6 +101,8 @@ public class CityChestMenu extends PaginatedMenu {
 
     @Override
     public Map<Integer, ItemMenuBuilder> getButtons() {
+        Player player = getOwner();
+
         Map<Integer, ItemMenuBuilder> map = new HashMap<>();
         if (Restart.isRestarting) return map;
 

@@ -1,5 +1,7 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.LootReward;
@@ -8,28 +10,29 @@ import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
+import java.util.function.Function;
 
 @Getter
 public class ItemLoot implements CustomLoot, RepresentedItem {
     @Setter
     private double chance;
     private final ItemStack item;
-    private Predicate<Player> predicateToLoot = null;
-    private Supplier<ItemStack> itemSupplier = null;
+    private boolean predicateToLoot = true;
+    private Function<OfflinePlayer, ItemStack> itemSupplier = null;
     private final int minAmount;
     private final int maxAmount;
 
-    public ItemLoot(Supplier<ItemStack> itemSupplier, ItemStack displayedItem, double chance, int minAmount, int maxAmount) {
+    public ItemLoot(Function<OfflinePlayer, ItemStack> itemSupplier, ItemStack displayedItem, double chance, int minAmount, int maxAmount) {
         this.chance = chance;
         this.item = displayedItem;
         this.itemSupplier = itemSupplier;
@@ -37,8 +40,20 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
         this.maxAmount = maxAmount;
     }
 
-    public ItemLoot(Supplier<ItemStack> itemSupplier, Material displayedItem, double chance, int minAmount, int maxAmount) {
+    public ItemLoot(Function<OfflinePlayer, ItemStack> itemSupplier, Material displayedItem, double chance, int minAmount, int maxAmount) {
         this(itemSupplier, ItemStack.of(displayedItem), chance, minAmount, maxAmount);
+    }
+
+    public ItemLoot(Function<OfflinePlayer, ItemStack> itemSupplier, Material displayedItem, double chance, int amount) {
+        this(itemSupplier, ItemStack.of(displayedItem), chance, amount, amount);
+    }
+
+    public ItemLoot(Function<OfflinePlayer, ItemStack> itemSupplier, Material displayedItem, int amount) {
+        this(itemSupplier, ItemStack.of(displayedItem), 1, amount, amount);
+    }
+
+    public ItemLoot(Function<OfflinePlayer, ItemStack> itemSupplier, CustomItem displayedItem, int amount) {
+        this(itemSupplier, displayedItem.getBest(), 1, amount, amount);
     }
 
     public ItemLoot(ItemStack item, double chance, int minAmount, int maxAmount) {
@@ -55,9 +70,23 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
                 amount);
     }
 
+    public ItemLoot(ItemStack item, int amount) {
+        this(item,
+                1,
+                amount,
+                amount);
+    }
+
     public ItemLoot(Material item, double chance, int minAmount, int maxAmount) {
         this(ItemStack.of(item),
                 chance,
+                minAmount,
+                maxAmount);
+    }
+
+    public ItemLoot(Material item, int minAmount, int maxAmount) {
+        this(ItemStack.of(item),
+                1,
                 minAmount,
                 maxAmount);
     }
@@ -74,7 +103,13 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
                 amount);
     }
 
-    public ItemLoot(CustomItem item, Predicate<Player> predicate, double chance, int amount) {
+    public ItemLoot(CustomItem item, int amount) {
+        this(item.getBest(),
+                1,
+                amount);
+    }
+
+    public ItemLoot(CustomItem item, boolean predicate, double chance, int amount) {
         this(item.getBest(),
                 chance,
                 amount);
@@ -85,6 +120,13 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
     public ItemLoot(CustomItem item, double chance, int minAmount, int maxAmount) {
         this(item.getBest(),
                 chance,
+                minAmount,
+                maxAmount);
+    }
+
+    public ItemLoot(CustomItem item, int minAmount, int maxAmount) {
+        this(item.getBest(),
+                1,
                 minAmount,
                 maxAmount);
     }
@@ -115,35 +157,45 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OMCPlayer receiver) {
-        if (predicateToLoot != null && !predicateToLoot.test(receiver)) return null;
+    public LootReward run(OfflinePlayer receiver) {
+        if (!predicateToLoot) return null;
 
-        return runBase((items) -> {
-            for (ItemStack item : items) {
-                if (ItemUtils.hasEnoughSpace(receiver, item)) {
-                    receiver.getInventory().addItem(item);
-                } else {
-                    receiver.getWorld().dropItemNaturally(receiver.getLocation(), item);
+        return runBase(receiver, (items) -> {
+            if (receiver.getPlayer() == null) {
+                MailboxManager.sendItemsToOfflinePlayer(receiver, items.toArray(new ItemStack[0]));
+            } else {
+                Player player = receiver.getPlayer();
+
+                for (ItemStack item : items) {
+                    if (ItemUtils.hasEnoughSpace(player, item)) {
+                        player.getInventory().addItem(item);
+                    } else {
+                        Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
+                                player.getWorld().dropItemNaturally(player.getLocation(), item)
+                        );
+                    }
                 }
             }
         });
     }
 
     public LootReward run(Player receiver, Location location) {
-        if (predicateToLoot != null && !predicateToLoot.test(receiver)) return null;
+        if (!predicateToLoot) return null;
 
-        return runBase((items) -> {
+        return runBase(receiver, (items) -> {
             for (ItemStack item : items) {
-                receiver.getWorld().dropItemNaturally(location, item);
+                Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
+                        receiver.getWorld().dropItemNaturally(location, item)
+                );
             }
         });
     }
 
-    private LootReward runBase(Consumer<List<ItemStack>> consumer) {
+    private LootReward runBase(OfflinePlayer receiver, Consumer<List<ItemStack>> consumer) {
         ItemStack item;
 
         if (itemSupplier != null) {
-            item = itemSupplier.get();
+            item = itemSupplier.apply(receiver);
         } else {
             item = this.item.clone();
         }

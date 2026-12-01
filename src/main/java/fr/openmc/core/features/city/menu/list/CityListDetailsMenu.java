@@ -105,7 +105,7 @@ public class CityListDetailsMenu extends Menu {
 
 			UUID ownerUUID = this.city.getPlayerWithPermission(CityPermission.OWNER);
 
-			map.put(12, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID),
+			map.put(12, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID, this),
 					itemMeta -> {
 						itemMeta.displayName(TranslationManager.translation(
 								"feature.city.menus.list.details.owner",
@@ -126,7 +126,7 @@ public class CityListDetailsMenu extends Menu {
 						TranslationManager.translation(perk3.getNameKey()));
 				loreMayor.addAll(perk3 == null ? List.of() : TranslationManager.translationLore(perk3.getLoreKey()));
 
-				map.put(14, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(this.city.getPlayerWithPermission(CityPermission.OWNER)),
+				map.put(14, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(this.city.getMayor().getMayorUUID(), this),
 								itemMeta -> {
 									itemMeta.displayName(
 										TranslationManager.translation(
@@ -140,7 +140,7 @@ public class CityListDetailsMenu extends Menu {
 				);
 			}
 		} else {
-			map.put(13, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(this.city.getPlayerWithPermission(CityPermission.OWNER)),
+			map.put(13, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(this.city.getPlayerWithPermission(CityPermission.OWNER), this),
 					itemMeta -> itemMeta.displayName(TranslationManager.translation(
 							"feature.city.menus.list.details.owner",
 							CachePlayerName.name(this.city.getPlayerWithPermission(CityPermission.OWNER)).color(NamedTextColor.GRAY)
@@ -171,10 +171,10 @@ public class CityListDetailsMenu extends Menu {
 							"feature.city.menus.list.details.population",
 							Component.text(city.getMembers().size()).color(NamedTextColor.AQUA),
 							Component.text(MemberLimitRewards.getMemberLimit(city.getLevel())).color(NamedTextColor.AQUA),
-							Component.text(city.getMembers().size() > 1 ? "s" : "")
+							Component.text(city.getMembers().size() > 1 ? "s" : "").color(NamedTextColor.GRAY)
 					));
 					itemMeta.lore(TranslationManager.translationLore("feature.city.menus.list.details.population.lore"));
-				}).setOnClick(inventoryClickEvent -> new CityPlayerListMenu(getOwner(), city).open()));
+				}).setOnClick(_ -> new CityPlayerListMenu(getOwner(), city).open()));
 
 		map.put(26, new ItemMenuBuilder(this, new ItemStack(city.getType().equals(CityType.WAR) ? Material.RED_BANNER : Material.GREEN_BANNER),
 				itemMeta -> itemMeta.displayName(TranslationManager.translation("feature.city.menus.list.details.type", city.getType().getDisplayName()))));

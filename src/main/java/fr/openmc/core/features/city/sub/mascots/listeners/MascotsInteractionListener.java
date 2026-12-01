@@ -51,6 +51,7 @@ public class MascotsInteractionListener implements Listener {
         if (city.isInWar()) return;
 
         UUID cityUUID = city.getUniqueId();
+        e.setCancelled(true);
         if (mascotsUUID.equals(cityUUID)) {
             Mascot mascot = city.getMascot();
             if (mascot == null) {

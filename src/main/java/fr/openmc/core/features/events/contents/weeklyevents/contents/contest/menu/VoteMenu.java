@@ -2,7 +2,7 @@ package fr.openmc.core.features.events.contents.weeklyevents.contents.contest.me
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
@@ -175,7 +175,7 @@ public class VoteMenu extends Menu {
                         teamComponent
                 );
 
-                ConfirmMenu menu = new ConfirmMenu(
+                ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
                         player,
                         () -> {
                             contestManager.addContestPlayer(player, 1, colorFinal);
@@ -228,7 +228,7 @@ public class VoteMenu extends Menu {
                         teamComponent
                 );
 
-                ConfirmMenu menu = new ConfirmMenu(
+                ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
                         player,
                         () -> {
                             contestManager.addContestPlayer(player, 2, colorFinal);

@@ -5,6 +5,8 @@ import dev.lone.itemsadder.api.CustomStack;
 import dev.lone.itemsadder.api.Events.CustomBlockBreakEvent;
 import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.CityPermission;
+import fr.openmc.core.features.city.ProtectionsManager;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -36,6 +38,18 @@ public class ElevatorBlockListener implements Listener {
         if (!elevatorManager.isSafeGround(player.getLocation()))  {
             MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("messages.elevator.obstructed_1"),
                     Prefix.OPENMC, MessageType.WARNING, true);
+            return;
+        }
+
+        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+            MessagesManager.sendMessage(
+                    player,
+                    TranslationManager.translation("feature.city.cant_do_this"),
+                    Prefix.CITY,
+                    MessageType.ERROR,
+                    0.6F,
+                    true
+            );
             return;
         }
 
@@ -71,7 +85,19 @@ public class ElevatorBlockListener implements Listener {
 
         if (event.isSneaking()) return;
 
-        Location locAfterTP = elevatorManager.getNextDown(player);
+        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+            MessagesManager.sendMessage(
+                    player,
+                    TranslationManager.translation("feature.city.cant_do_this"),
+                    Prefix.CITY,
+                    MessageType.ERROR,
+                    0.6F,
+                    true
+            );
+            return;
+        }
+
+        Location locAfterTP = ElevatorManager.getNextDown(player);
 
         if (locAfterTP.equals(player.getLocation())) {
             MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("messages.elevator.limit.down"),

@@ -41,7 +41,7 @@ public class ContestParticlesUtils {
         new BukkitRunnable() {
             @Override
             public void run() {
-                if (weeklyEventsManager.getCurrentEvent() != null) return;
+                if (weeklyEventsManager.isEventActive()) return;
 
                 for (int i = 0; i < amountPer2Tick; i++) {
                     double x = RandomUtils.randomBetween(minLocation.getX(), maxLocation.getX());
@@ -78,6 +78,7 @@ public class ContestParticlesUtils {
         new BukkitRunnable() {
             @Override
             public void run() {
+                if (!weeklyEventsManager.isEventActive()) return;
                 if (!(weeklyEventsManager.getCurrentEvent() instanceof Contest)) return;
                 if (weeklyEventsManager.getCurrentPhase() == ContestPhase.END_PHASE.getPhase()) return;
 

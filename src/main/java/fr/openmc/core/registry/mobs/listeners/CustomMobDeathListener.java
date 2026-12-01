@@ -36,9 +36,8 @@ public class CustomMobDeathListener implements Listener {
 
         customMob.onDeath(customMob, event);
 
-        if (customMob.getLoots() == null) return;
-        for (CustomLoot loot : customMob.getLoots()) {
-            if (Math.random() >= loot.getChance()) continue;
+        if (customMob.getLootTable() == null) return;
+        for (CustomLoot loot : customMob.getLootTable().rollLoots().loots()) {
             if (loot instanceof ItemLoot itemLoot) {
                 event.getDrops().add(itemLoot.getItemLootWithAmount());
             } else {

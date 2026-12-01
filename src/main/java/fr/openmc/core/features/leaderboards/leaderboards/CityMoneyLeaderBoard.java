@@ -15,18 +15,16 @@ import net.kyori.adventure.text.format.TextDecoration;
 import java.util.List;
 
 public class CityMoneyLeaderBoard extends LeaderBoard {
-
     private final CityManager cityManager = OMCRegistry.FEATURES.CITY.get();
     private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
+
+    public CityMoneyLeaderBoard() {
+        super("cities-money");
+    }
 
     @Override
     public double getUpdateDelay() {
         return 15;
-    }
-
-    @Override
-    public String getId() {
-        return "cities-money";
     }
 
     @Override

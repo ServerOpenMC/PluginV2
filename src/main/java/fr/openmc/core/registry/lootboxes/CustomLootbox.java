@@ -39,7 +39,7 @@ public abstract class CustomLootbox {
         this.lootTable = lootTable;
     }
 
-    protected CustomLootbox(CustomItem itemDisplayed, String namespace, Component name, CustomLootTable lootTable, LootboxOptions options) {
+    public CustomLootbox(CustomItem itemDisplayed, String namespace, Component name, CustomLootTable lootTable, LootboxOptions options) {
         this.itemDisplayed = itemDisplayed.getBest();
         this.namespace = namespace;
         this.name = name;

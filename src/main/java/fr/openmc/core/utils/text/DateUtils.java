@@ -177,9 +177,16 @@ public class DateUtils {
      * Renvoie une chaine de caractère (ex dimanche 7 juin)
      */
     public static String formatDate(LocalDateTime dateTime) {
-        return dateTime.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.FRANCE)
+        return formatDate(dateTime, Locale.FRANCE);
+    }
+
+    /**
+     * Renvoie une chaine de caractère
+     */
+    public static String formatDate(LocalDateTime dateTime, Locale locale) {
+        return dateTime.getDayOfWeek().getDisplayName(TextStyle.FULL, locale)
                 + " " + dateTime.getDayOfMonth() + " "
-                + dateTime.getMonth().getDisplayName(TextStyle.FULL, Locale.FRANCE);
+                + dateTime.getMonth().getDisplayName(TextStyle.FULL, locale);
     }
 
     /**

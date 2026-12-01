@@ -25,13 +25,13 @@ public class Money {
     @CommandPlaceholder()
     public void getMoney(
             CommandSender sender,
-            @Named("joueur") @Optional @SuggestWith(OnlinePlayerAutoComplete.class) @Default("me") OMCOfflinePlayer target
+            @Named("joueur") @Optional @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target
     ) {
-        if (sender instanceof OMCPlayer player && target == null) {
-            player.message().sendInfo(TranslationManager.translation(
+        if (target == null && sender instanceof Player player) {
+            MessagesManager.sendMessage(player, TranslationManager.translation(
                     "feature.economy.money.self",
-                    Component.text(player.economy().getFormattedBalance()).color(NamedTextColor.YELLOW)
-            ));
+                    Component.text(EconomyManager.getFormattedBalance(player.getUniqueId())).color(NamedTextColor.YELLOW)
+            ), Prefix.OPENMC, MessageType.INFO, true);
         } else {
             if (target == null) {
                 MessagesManager.sendMessage(sender, TranslationManager.translation("messages.global.missing_arg"), Prefix.OPENMC, MessageType.ERROR, true);
@@ -106,7 +106,7 @@ public class Money {
     public void removeMoney(CommandSender player,
                             @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
                             @Range(min = 1E-10) double amount) {
-        if (target.economy().withdrawBalance(amount, "Admin  - Retirer par " + player == null ? "Console" : player.getName())) {
+        if (target.economy().withdrawBalance(amount, "Admin  - Retirer par " + (player == null ? "Console" : player.getName()))) {
             MessagesManager.sendMessage(player,
                     TranslationManager.translation(
                             "feature.economy.money.remove.success",

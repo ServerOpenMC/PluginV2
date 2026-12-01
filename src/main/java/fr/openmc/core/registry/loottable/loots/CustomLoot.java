@@ -4,6 +4,7 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.loottable.LootReward;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -11,8 +12,8 @@ public interface CustomLoot {
     Component getDisplayText();
     double getChance();
     void setChance(double chance);
-    LootReward run(OMCPlayer receiver);
-
+    LootReward run(OfflinePlayer receiver);
+    // tood: passer en OMCOfflinePlayer
     default ItemStack getRepresentativeItem() {
         if (this instanceof RepresentedItem representedItem)
             return representedItem.getRepresentativeItem();
@@ -21,6 +22,7 @@ public interface CustomLoot {
 
     default Component buildLootComponent(int amount) {
         if (this.getDisplayText() == null || this instanceof TableLoot) return null;
+        if (this instanceof ItemLoot itemLoot && !itemLoot.isPredicateToLoot()) return null;
 
         Component base = Component.text(" - ", NamedTextColor.GRAY);
 

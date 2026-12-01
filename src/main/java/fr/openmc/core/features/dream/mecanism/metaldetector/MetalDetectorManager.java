@@ -9,6 +9,9 @@ import org.bukkit.World;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
+import fr.openmc.core.registry.loottable.CustomLootTable;
 
 public class MetalDetectorManager extends Feature implements HasListeners {
     public final Map<UUID, MetalDetectorTask> hiddenChests = new HashMap<>();

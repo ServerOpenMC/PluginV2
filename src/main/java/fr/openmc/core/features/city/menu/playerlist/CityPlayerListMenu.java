@@ -1,7 +1,8 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
+import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
@@ -12,6 +13,8 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.actions.CityKickAction;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.menu.CityPermsMenu;
+import fr.openmc.core.features.city.menu.permissions.CityExternalPlayerListMenu;
+import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
@@ -53,7 +56,8 @@ public class CityPlayerListMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        return getItems().size();
+        City city = CityManager.getPlayerCity(getOwner().getUniqueId());
+        return city != null ? city.getMembers().size() : 0;
     }
 
     @Override
@@ -67,20 +71,30 @@ public class CityPlayerListMenu extends PaginatedMenu {
         OMCPlayer player = getOwner();
 
         City city = player.city().getCity();
-        assert city != null;
+        if (city == null) return items;
 
         boolean hasPermissionKick = city.hasPermission(player.getUniqueId(), CityPermission.KICK);
         boolean hasPermissionPerms = city.hasPermission(player.getUniqueId(), CityPermission.MANAGE_PERMS);
 
-        for (UUID uuid : city.getMembers()) {
+        Set<UUID> members = city.getMembers();
+
+        members.addAll(city.getPermissions().keySet().stream()
+                .filter(uuid -> !city.getMembers().contains(uuid))
+                .toList());
+
+        for (UUID uuid : members) {
             OMCOfflinePlayer playerOffline = OMCOfflinePlayer.of(uuid);
 
-            String title = city.getRankName(uuid) + " ";
+            Component title = city.getRankName(uuid)
+                    .appendSpace()
+                    .append(Component.text(playerOffline.getName()));
+
+            boolean isMember = city.getMembers().contains(playerOffline.getUniqueId());
 
             List<Component> lorePlayer;
             if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) {
                 lorePlayer = TranslationManager.translationLore("feature.city.menus.members.owner.lore");
-            } else if (hasPermissionPerms && hasPermissionKick) {
+            } else if (hasPermissionPerms && hasPermissionKick && isMember) {
                 if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) {
                     lorePlayer = TranslationManager.translationLore("feature.city.menus.members.cant_edit_owner.lore");
                 } else {
@@ -88,7 +102,7 @@ public class CityPlayerListMenu extends PaginatedMenu {
                 }
             } else if (hasPermissionPerms) {
                 lorePlayer = TranslationManager.translationLore("feature.city.menus.members.perms.lore");
-            } else if (hasPermissionKick) {
+            } else if (hasPermissionKick && isMember) {
                 if (player.getUniqueId().equals(playerOffline.getUniqueId())) {
                     lorePlayer = TranslationManager.translationLore("feature.city.menus.members.cant_self_kick.lore");
                 } else if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) {
@@ -101,27 +115,25 @@ public class CityPlayerListMenu extends PaginatedMenu {
             }
 
             List<Component> finalLorePlayer = lorePlayer;
-            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(uuid), itemMeta -> {
-                itemMeta.displayName(Component.text(title + playerOffline.getName()).decoration(TextDecoration.ITALIC, false));
+            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(uuid, this), itemMeta -> {
+                itemMeta.displayName(title.decoration(TextDecoration.ITALIC, false));
                 itemMeta.lore(finalLorePlayer);
-            }).setOnClick(inventoryClickEvent -> {
-                if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) {
-                    return;
-                }
+            }).setOnClick(_ -> {
+                if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) return;
 
-                if (hasPermissionPerms && hasPermissionKick) {
+                boolean isMember1 = city.getMembers().contains(playerOffline.getUniqueId());
+
+                if (hasPermissionPerms && hasPermissionKick && isMember1) {
                     CityPlayerGestionMenu menu = new CityPlayerGestionMenu(player, playerOffline);
                     menu.open();
                 } else if (hasPermissionPerms) {
-                    new CityPermsMenu(player, playerOffline.getUniqueId(), false).open();
-                } else if (hasPermissionKick) {
-                    if (player.getUniqueId().equals(playerOffline.getUniqueId()))
-                        return;
+                    new CityPermsMenu(player, playerOffline.getUniqueId(), true).open();
+                } else if (hasPermissionKick && isMember1) {
+                    if (player.getUniqueId().equals(playerOffline.getUniqueId())) return;
 
-                    if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER))
-                        return;
+                    if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) return;
 
-                    ConfirmMenu menu = new ConfirmMenu(
+                    ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
                             player,
                             () -> {
                                 player.closeInventory();
@@ -156,6 +168,18 @@ public class CityPlayerListMenu extends PaginatedMenu {
         map.put(48, ItemMenuTemplate.BTN_PREVIOUS_PAGE_ORANGE.apply(this));
         map.put(50, ItemMenuTemplate.BTN_NEXT_PAGE_ORANGE.apply(this));
 
+        if (FeaturesRewards.hasUnlockFeature(playerCity, FeaturesRewards.Feature.EXTERNAL_MEMBER_PERM)
+            && playerCity.hasPermission(player.getUniqueId(), CityPermission.MANAGE_PERMS)) {
+            map.put(52, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.PLUS_BTN, itemMeta -> {
+                itemMeta.displayName(TranslationManager.translation("feature.city.menus.members.add_external_perm"));
+                itemMeta.lore(
+                        TranslationManager.translationLore("feature.city.menus.members.add_external_perm.lore")
+                );
+            }).setOnClick(_ -> {
+                new CityExternalPlayerListMenu(getOwner()).open();
+            }));
+        }
+
         map.put(53, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.ICON_SEARCH, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.city.menus.members.invite.title"));
             itemMeta.lore(
@@ -177,6 +201,7 @@ public class CityPlayerListMenu extends PaginatedMenu {
                 }
             });
         }));
+
         return map;
     }
 

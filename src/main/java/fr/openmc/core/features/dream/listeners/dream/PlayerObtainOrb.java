@@ -2,6 +2,9 @@ package fr.openmc.core.features.dream.listeners.dream;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamManager;
+import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamBiome;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.events.AltarCraftingEvent;
 import fr.openmc.core.features.dream.events.GlaciteTradeEvent;
 import fr.openmc.core.features.dream.events.MetalDetectorLootEvent;
@@ -63,6 +66,7 @@ public class PlayerObtainOrb implements Listener {
 
     @EventHandler
     public void onCloudOrbDispense(EntityPickupItemEvent event) {
+        if (!DreamUtils.isDreamWorld(event.getEntity().getWorld())) return;
         if (!(event.getEntity() instanceof Player player)) return;
         ItemStack dispensed = event.getItem().getItemStack();
 

@@ -76,7 +76,7 @@ public class ScoreboardManager extends Feature implements Listener, HasListeners
             );
 
             long last = playerUpdates.getOrDefault(active, 0L);
-            if (now - last < active.updateInterval() * 1000L) return;
+            if (now - last < active.updateInterval(player) * 1000L) return;
 
 
             SternalBoard board = boardCache.find(player.getUniqueId()) == null ? createNewBoard(omcPlayer) : boardCache.find(player.getUniqueId());

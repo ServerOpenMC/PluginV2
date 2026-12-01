@@ -1,11 +1,16 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.CityManager;
+import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.actions.CityKickAction;
 import fr.openmc.core.features.city.conditions.CityKickCondition;
 import fr.openmc.core.features.city.menu.CityPermsMenu;
@@ -92,7 +97,7 @@ public class CityPlayerGestionMenu extends Menu {
             if (!CityKickCondition.canCityKickPlayer(city, player, playerTarget))
                 return;
 
-            ConfirmMenu menu = new ConfirmMenu(
+            ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
                     player,
                     () -> {
                         player.closeInventory();
@@ -107,7 +112,7 @@ public class CityPlayerGestionMenu extends Menu {
 
         List<Component> lorePlayerTarget = TranslationManager.translationLore("feature.city.menus.members.manage.target.lore");
 
-        inventory.put(13, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(playerTarget.getUniqueId()), itemMeta -> {
+        inventory.put(13, new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(playerTarget.getUniqueId(), this), itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.city.menus.members.manage.target.title", Component.text(playerTarget.getName()).color(NamedTextColor.YELLOW)));
             itemMeta.lore(lorePlayerTarget);
         }));

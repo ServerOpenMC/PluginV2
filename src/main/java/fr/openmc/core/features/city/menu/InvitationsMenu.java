@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.menu;
 
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
@@ -9,6 +9,8 @@ import fr.openmc.api.menulib.utils.StaticSlots;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.models.CityInvite;
@@ -87,8 +89,9 @@ public class InvitationsMenu extends PaginatedMenu {
                 itemMeta.itemName(invitationName);
                 itemMeta.lore(invitationLore);
             }).setOnClick(_ -> {
-                OMCOfflinePlayer omcInviter = OMCPlayer.of(invite.inviterUUID());
-                new ConfirmMenu(player,
+                OMCPlayer omcPlayer = OMCPlayer.of(player);
+                OMCOfflinePlayer omcInviter = OMCPlayer.of(inviter);
+                new ConfirmMenuTemplate(player,
                         () -> {
                             CityInviteCommands.acceptInvitation(player, omcInviter);
                             player.closeInventory();
@@ -118,7 +121,8 @@ public class InvitationsMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        return getItems().size();
+        List<Player> playerInvitations = CityInviteCommands.invitations.get(getOwner());
+        return playerInvitations != null ? playerInvitations.size() : 0;
     }
 
     @Override

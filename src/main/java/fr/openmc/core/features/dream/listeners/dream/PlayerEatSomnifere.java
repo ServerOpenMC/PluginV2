@@ -1,12 +1,17 @@
 package fr.openmc.core.features.dream.listeners.dream;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.features.dimopener.listener.DimensionAccessListener;
 import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.db.DBDreamPlayer;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import net.kyori.adventure.key.Key;
+import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
@@ -54,5 +59,16 @@ public class PlayerEatSomnifere implements Listener {
                 dreamManager.tpPlayerToLastDreamLocation(player);
             }
         }
+        applyPostEffect(player);
+    }
+
+    private void applyPostEffect(Player player) {
+        player.postEffects().add(Key.key("minecraft", "spider"));
+        player.postEffects().add(Key.key("minecraft", "invert"));
+
+        Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
+                player.postEffects().remove(Key.key("minecraft", "spider"));
+                player.postEffects().remove(Key.key("minecraft", "invert"));
+        }, 80L);
     }
 }

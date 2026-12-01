@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.animations.commands.DebugAnimationCommand;
+import fr.openmc.core.features.animations.listeners.BlockSelfInteractionListener;
 import fr.openmc.core.features.animations.listeners.EmoteListener;
 import fr.openmc.core.features.animations.listeners.PlayerFinishJoiningListener;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
@@ -31,6 +32,7 @@ public class AnimationsManager extends Feature implements HasListeners, HasComma
     @Override
     public void onEnable() {
         OMCPlugin plugin = OMCPlugin.getInstance();
+        BlockSelfInteractionListener.register();
 
         saveAllAnimation(plugin);
         loadAllAnimations(plugin);

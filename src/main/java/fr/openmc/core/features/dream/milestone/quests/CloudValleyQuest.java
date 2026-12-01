@@ -1,7 +1,10 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
+import fr.openmc.core.features.dream.contents.DreamBiome;
+import fr.openmc.core.features.dream.contents.DreamStructure;
 import fr.openmc.core.features.dream.events.PlayerEnterBiomeEvent;
 import fr.openmc.core.features.dream.milestone.DreamSteps;
+import fr.openmc.core.features.milestones.MilestonesManager;
 import fr.openmc.core.features.dream.registries.DreamBiome;
 import fr.openmc.core.features.dream.registries.DreamStructure;
 import fr.openmc.core.features.milestones.models.MilestoneType;

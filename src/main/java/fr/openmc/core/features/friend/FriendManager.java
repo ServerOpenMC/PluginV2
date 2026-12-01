@@ -21,9 +21,6 @@ import java.util.function.Supplier;
 @Credit(developers = {"Axeno"})
 public class FriendManager extends Feature implements HasCommands, HasRegistries {
 
-    // TODO: Configuration pour activer/désactiver les demandes d'amis (par défaut activé) & les messages de connexion/déconnexion
-    // Config: accepter que les joueurs voient l'argent, la ville, le status (En ligne, Hors ligne), le temps de jeu, ou autre
-
     @Getter
     public final List<FriendRequest> friendsRequests = new ArrayList<>();
 
@@ -54,9 +51,11 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
         return friendSQLManager.getAllFriendsAsync(playerUUID);
     }
 
-    public void addFriend(UUID firstUUID, UUID secondUUID) {
-        friendSQLManager.addInDatabase(firstUUID, secondUUID);
-        removeRequest(getRequest(firstUUID));
+    public void addFriend(UUID senderUUID, UUID receiverUUID) {
+        FriendSQLManager.addInDatabase(senderUUID, receiverUUID);
+
+        removeRequest(getRequest(senderUUID, receiverUUID));
+        removeRequest(getRequest(receiverUUID, senderUUID));
     }
 
     public boolean removeFriend(UUID firstUUID, UUID secondUUID) {
@@ -98,6 +97,29 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
             }
         }
         return null;
+    }
+
+    // todo mettre ça dans OMCfriends
+    public FriendRequest getRequest(UUID senderUUID, UUID receiverUUID) {
+        for (FriendRequest request : friendsRequests) {
+            if (request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)) {
+                return request;
+            }
+        }
+        return null;
+    }
+
+    public boolean hasRequestBetween(UUID senderUUID, UUID receiverUUID) {
+        return friendsRequests.stream().anyMatch(request ->
+                (request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)) ||
+                        (request.getSenderUUID().equals(receiverUUID) && request.getReceiverUUID().equals(senderUUID))
+        );
+    }
+
+    public boolean hasReceivedRequestFrom(UUID receiverUUID, UUID senderUUID) {
+        return friendsRequests.stream().anyMatch(request ->
+                request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)
+        );
     }
 
     public boolean isRequestPending(UUID uuid) {

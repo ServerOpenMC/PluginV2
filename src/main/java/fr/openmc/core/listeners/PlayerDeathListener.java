@@ -18,7 +18,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 
 public class PlayerDeathListener implements Listener {
     private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
-    public static final double LOSS_MONEY = 0.35;
+    public static final double LOSS_MONEY = 0.15;
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOW)
     public void onPlayerDead(PlayerDeathEvent event) {

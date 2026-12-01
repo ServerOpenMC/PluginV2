@@ -2,6 +2,7 @@ package fr.openmc.core.features.dream.commands;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.commands.autocomplete.DreamItemAutoComplete;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;

@@ -25,6 +25,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import static fr.openmc.core.features.corpse.npc.CorpseNPCManager.COOLDOWN_GROUP;
 
 public class CorpseListener implements Listener {
 
@@ -110,7 +115,7 @@ public class CorpseListener implements Listener {
                 return;
             }
 
-            if (dynamicCooldownManager.isReady(ownerUUID, "corpse")) return;
+            if (dynamicCooldownManager.isReady(ownerUUID, COOLDOWN_GROUP)) return;
 
             if (corpse.isKillByPlayer() && !player.getUniqueId().equals(corpse.getPlayerUUID())) {
                 OMCOfflinePlayer offlinePlayer = OMCOfflinePlayer.of(player.getUniqueId());

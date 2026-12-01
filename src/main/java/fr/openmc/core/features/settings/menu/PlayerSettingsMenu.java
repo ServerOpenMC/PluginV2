@@ -2,7 +2,7 @@ package fr.openmc.core.features.settings.menu;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
@@ -69,8 +69,8 @@ public class PlayerSettingsMenu extends PaginatedMenu {
         buttons.put(45, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED, meta ->
             meta.displayName(TranslationManager.translation("feature.settings.reset.title")
                     .decoration(TextDecoration.ITALIC, false))
-        ).setOnClick(_ ->
-                new ConfirmMenu(getOwner(), () -> {
+        }).setOnClick(_ ->
+                new ConfirmMenuTemplate(getOwner(), () -> {
                     settings.resetAllSettings();
                     this.refresh();
                     MessagesManager.sendMessage(getOwner(),
@@ -129,9 +129,9 @@ public class PlayerSettingsMenu extends PaginatedMenu {
     }
 
     private ItemStack createBooleanItem(SettingType settingType, boolean currentValue) {
-        Material material = currentValue ? settingType.getEnabledMaterial() : settingType.getDisabledMaterial();
+        ItemStack itemStack = currentValue ? settingType.getEnabledItem() : settingType.getDisabledItem();
 
-        return new ItemMenuBuilder(this, material, meta -> {
+        return new ItemMenuBuilder(this, itemStack, meta -> {
             meta.displayName(TranslationManager.translation(settingType.getName()).color(NamedTextColor.AQUA)
                     .decoration(TextDecoration.ITALIC, false));
 
@@ -142,7 +142,7 @@ public class PlayerSettingsMenu extends PaginatedMenu {
             lore.add(TranslationManager.translation("feature.settings.item.change")
                     .decoration(TextDecoration.ITALIC, false));
             meta.lore(lore);
-        }).hide(settingType.getDataComponentType()).setOnClick(e -> {
+        }).hide(settingType.getDataComponentType()).setOnClick(_ -> {
             settings.setSetting(settingType, !currentValue);
             this.refresh();
 
@@ -156,7 +156,7 @@ public class PlayerSettingsMenu extends PaginatedMenu {
     }
 
     private ItemStack createEnumItem(SettingType settingType, Object currentValue) {
-        return new ItemMenuBuilder(this, settingType.getEnabledMaterial(), meta -> {
+        return new ItemMenuBuilder(this, settingType.getEnabledItem(), meta -> {
             meta.displayName(TranslationManager.translation(settingType.getName()).color(NamedTextColor.AQUA)
                     .decoration(TextDecoration.ITALIC, false));
 
@@ -175,7 +175,7 @@ public class PlayerSettingsMenu extends PaginatedMenu {
             lore.add(TranslationManager.translation("feature.settings.item.change")
                     .decoration(TextDecoration.ITALIC, false));
             meta.lore(lore);
-        }).setOnClick(e -> {
+        }).setOnClick(_ -> {
             Object nextValue = getNextEnumValue(settingType, currentValue);
             settings.setSetting(settingType, nextValue);
             this.refresh();

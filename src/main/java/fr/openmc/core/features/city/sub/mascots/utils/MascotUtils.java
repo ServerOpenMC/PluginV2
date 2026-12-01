@@ -30,5 +30,45 @@ public class MascotUtils {
 
 		return entity.getPersistentDataContainer().has(OMCRegistry.CITY_FEATURES.MASCOTS.getMascotsKey(), PersistentDataType.STRING);
 	}
+
+	public static void updateName(LivingEntity entityMascot, Mascot mascot, String newName) {
+		updateDisplayName(entityMascot, mascot, 0, newName);
+	}
+
+	public static void updateDisplayName(LivingEntity entityMascot, Mascot mascot, double damage) {
+		updateDisplayName(entityMascot, mascot, damage, mascot.getCity().getName());
+	}
+
+	public static void updateDisplayName(LivingEntity entityMascot, Mascot mascot, double damage, String newName) {
+		double newHealth = Math.floor(entityMascot.getHealth());
+		entityMascot.setHealth(newHealth);
+		AttributeInstance maxHealthInst = entityMascot.getAttribute(Attribute.MAX_HEALTH);
+		if (maxHealthInst == null) return;
+		double maxHealth = maxHealthInst.getValue();
+
+		double healthAfterDamage = entityMascot.getHealth() - damage;
+		if (healthAfterDamage < 0) healthAfterDamage = 0;
+
+		if (!mascot.isAlive()) {
+            entityMascot.customName(MascotsManager.getDeadMascotName());
+        } else {
+            entityMascot.customName(MascotsManager.getAliveMascotName(
+					newName,
+                    healthAfterDamage,
+                    maxHealth
+            ));
+		}
+	}
+
+	public static City getCityFromEntity(UUID entityUUID) {
+		City city = null;
+
+		if (MascotsManager.mascotsByEntityUUID.containsKey(entityUUID)) {
+			Mascot mascot = MascotsManager.mascotsByEntityUUID.get(entityUUID);
+			city = mascot.getCity();
+		}
+
+		return city;
+	}
 }
 

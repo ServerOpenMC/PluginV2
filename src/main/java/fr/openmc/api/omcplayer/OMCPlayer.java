@@ -1,5 +1,8 @@
 package fr.openmc.api.omcplayer;
 
+import fr.openmc.api.omcplayer.sub.OMCPlayerCity;
+import fr.openmc.api.omcplayer.sub.OMCPlayerMessage;
+import fr.openmc.api.omcplayer.sub.OMCPlayerSettings;
 import fr.openmc.api.omcplayer.sub.OMCPlayerChronometer;
 import fr.openmc.api.omcplayer.sub.OMCPlayerCorpse;
 import fr.openmc.api.omcplayer.sub.OMCPlayerInputs;
@@ -40,7 +43,9 @@ public interface OMCPlayer extends OMCOfflinePlayer, Player {
     }
 
     @Nullable Player getPlayer();
+
     @Nullable CraftPlayer getCraftPlayer();
+
     ServerPlayer getServerPlayer();
 
     // todo: faire un corpse(), ecttttttt

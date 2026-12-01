@@ -11,6 +11,6 @@ public class Baltop {
     @Description("Permet de voir le top des joueurs les plus riches")
     @CommandPermission("omc.commands.baltop")
     public void baltop(Player player) {
-         player.sendMessage(OMCRegistry.FEATURES.LEADERBOARD.get().CITY_MONEY_LEADERBOARD.createComponent());
+         player.sendMessage(OMCRegistry.FEATURES.LEADERBOARD.get().MONEY_LEADERBOARD.createComponent());
     }
 }

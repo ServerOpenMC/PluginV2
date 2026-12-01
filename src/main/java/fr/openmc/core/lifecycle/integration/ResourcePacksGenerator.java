@@ -1,6 +1,6 @@
 package fr.openmc.core.lifecycle.integration;
 
-import fr.openmc.core.utils.FilesUtils;
+import fr.openmc.core.utils.file.FilesUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 
 import java.io.IOException;
@@ -17,7 +17,7 @@ public class ResourcePacksGenerator {
     private ResourcePacksGenerator() {}
 
     // https://minecraft.wiki/w/Pack_format
-    private static final String FORMAT_VERSION = "88";
+    private static final String FORMAT_VERSION = "97.1";
 
     /**
      * Generate the base structure of a resource pack in the plugin's data folder, with the given name.

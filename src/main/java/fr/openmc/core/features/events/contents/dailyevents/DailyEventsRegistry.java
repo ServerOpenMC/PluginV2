@@ -1,5 +1,8 @@
 package fr.openmc.core.features.events.contents.dailyevents;
 
+import fr.openmc.core.bootstrap.registries.KeyedRegistry;
+import fr.openmc.core.bootstrap.registries.Registry;
+import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.BloodyNightEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
@@ -16,6 +19,7 @@ public class DailyEventsRegistry extends Registry<String, DailyEvent>
     public final MiraculousFishingEvent MIRACULOUS_FISHING = register(new MiraculousFishingEvent());
     public final GoldenHarvestEvent GOLDEN_HARVEST = register(new GoldenHarvestEvent());
     public final BloodyNightEvent BLOODY_NIGHT = register(new BloodyNightEvent());
+    public final BlizzardEvent BLIZZARD = register(new BlizzardEvent());
 
     @Override
     public void init() {

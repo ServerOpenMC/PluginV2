@@ -3,6 +3,10 @@ package fr.openmc.core.features.homes.world;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.dream.DreamDimensionManager;
+import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseDimensionManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -14,16 +18,18 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class DisabledWorldHome extends Feature {
 
     private File file;
     private FileConfiguration config;
     private Map<String, WorldDisableInfo> disabledWorlds;
+    private Set<String> disabledWorldsSet = new HashSet<>(Set.of(
+            TerrorHouseDimensionManager.DIMENSION_NAME,
+            DreamDimensionManager.DIMENSION_NAME,
+            ChristmasDimensionManager.DIMENSION_NAME
+    ));
 
     @Override
     public void onEnable() {
@@ -47,6 +53,10 @@ public class DisabledWorldHome extends Feature {
 
     private void loadDisabledWorlds() {
         disabledWorlds.clear();
+
+        disabledWorldsSet.forEach(world ->
+                disabledWorlds.put(world, new WorldDisableInfo("unknown", 0)));
+
         ConfigurationSection sections = config.getConfigurationSection("disabled-worlds");
         if (sections != null) {
             for (String key : sections.getKeys(false)) {

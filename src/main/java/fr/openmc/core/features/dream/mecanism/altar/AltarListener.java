@@ -1,6 +1,8 @@
 package fr.openmc.core.features.dream.mecanism.altar;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.dream.contents.DreamBlocksRegistry;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
 import fr.openmc.core.features.dream.registries.DreamBlocksManager;
 import fr.openmc.core.utils.text.messages.MessageType;

@@ -4,6 +4,10 @@ import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.api.menulib.template.ConfirmMenu;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
+import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.CityManager;
+import fr.openmc.core.features.city.CityType;
 import fr.openmc.core.features.city.conditions.CityTypeConditions;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
@@ -59,7 +63,7 @@ public class CityChangeAction {
         confirmLore.add(Component.empty());
 	    confirmLore.add(TranslationManager.translation("feature.city.type.mascot_losing_level"));
 
-        ConfirmMenu menu = new ConfirmMenu(
+        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
                 player,
                 () -> {
                     finishChange(player);

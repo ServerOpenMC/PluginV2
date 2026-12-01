@@ -3,15 +3,18 @@ package fr.openmc.core.features.events.contents.dailyevents.models.dailyevent;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
-import fr.openmc.core.features.events.contents.dailyevents.tasks.EndEventTask;
 import fr.openmc.core.features.events.models.Event;
+import fr.openmc.core.utils.scheduler.OMCScheduler;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.stream.Collectors;
+
+import static fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager.outgoingEvent;
 
 public abstract class DailyEvent extends Event {
     private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
@@ -56,9 +59,6 @@ public abstract class DailyEvent extends Event {
                 .filter(p -> p.getWorld().getName().equals(this.getWorldEvent()))
                 .collect(Collectors.toSet());
 
-        // * Lancement de l'evenement
-        this.onStart().run();
-
         // * Application de l'ambience
         if (this instanceof HasAmbient ambient) {
             ambient.apply(receivers);
@@ -74,10 +74,13 @@ public abstract class DailyEvent extends Event {
             toast.getStartToastData().send(receivers);
         }
 
+        // * Lancement de l'evenement
+        this.onStart().run();
+
         // * Programmation de la fin de l'evenement
-        dailyEventsManager.setEndEventTask(new EndEventTask()
-                .runTaskLater(OMCPlugin.getInstance(),
-                        dailyEventsManager.getOutgoingEvent().getDailyEvent().getDuration() * 60L * 20L));
+        dailyEventsManager.setEndEventTask(OMCScheduler.runAt(
+                outgoingEvent.getScheduledEndDate(),
+                () -> dailyEventsManager.getOutgoingEvent().getDailyEvent().end()));
     }
 
     /**
@@ -113,5 +116,13 @@ public abstract class DailyEvent extends Event {
 
     public World getWorld() {
         return Bukkit.getWorld(this.getWorldEvent());
+    }
+
+    public boolean isAvailableAt(LocalDateTime date) {
+        if (this instanceof HasExclusiveMonth exclusive) {
+            return exclusive.getMonth() == date.getMonth();
+        }
+
+        return true;
     }
 }

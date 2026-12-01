@@ -1,12 +1,16 @@
 package fr.openmc.api.menulib;
 
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.adminshop.menus.confirm.ConfirmBuyMenu;
+import fr.openmc.core.features.adminshop.menus.confirm.ConfirmSellMenu;
 import fr.openmc.core.features.homes.menu.HomeDeleteConfirmMenu;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import lombok.Getter;
+import net.kyori.adventure.key.Key;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -38,8 +42,9 @@ public final class MenuLib implements Listener {
 
     private static final Set<Class<? extends Menu>> ignoredMenus = new HashSet<>();
     static {
-        ignoredMenus.add(ConfirmMenu.class);
-        ignoredMenus.add(fr.openmc.core.features.adminshop.menus.ConfirmMenu.class);
+        ignoredMenus.add(ConfirmMenuTemplate.class);
+        ignoredMenus.add(ConfirmBuyMenu.class);
+        ignoredMenus.add(ConfirmSellMenu.class);
         ignoredMenus.add(HomeDeleteConfirmMenu.class);
     }
     @Getter
@@ -224,6 +229,7 @@ public final class MenuLib implements Listener {
 
         if (e.getInventory().getHolder(false) instanceof Menu menu) {
             menu.onClose(e);
+            menu.getOwner().postEffects().remove(Key.key("minecraft", "blur"));
             Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
                 if (!(e.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof Menu)) {
                     MenuLib.clearHistory(player);

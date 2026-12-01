@@ -19,7 +19,9 @@ public class ProfileCommand {
             OMCPlayer player,
             @Named("joueur") @Optional @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target
     ) {
-        if (!target.isConnected() && !target.hasPlayedBefore()) {
+        OMCOfflinePlayer targetPlayer = target == null ? player : target;
+
+        if (!targetPlayer.isConnected() && !targetPlayer.hasPlayedBefore()) {
             player.message().send(
                     TranslationManager.translation("feature.profile.message.player_not_found"),
                     Prefix.OPENMC,
@@ -29,6 +31,6 @@ public class ProfileCommand {
             return;
         }
 
-        new ProfileMenu(player, target).open();
+        new ProfileMenu(player, targetPlayer).open();
     }
 }

@@ -3,6 +3,8 @@ package fr.openmc.core.features.chatanimations.contents.challenge;
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
+import dev.lone.itemsadder.api.Events.CustomBlockBreakEvent;
+import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
 import fr.openmc.core.features.chatanimations.ChatAnimation;
 import fr.openmc.core.features.chatanimations.ChatAnimationManager;
 import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
@@ -29,6 +31,23 @@ public class ChallengeListener implements Listener {
         if (!challenge.getKeyBlock().matches(event.getBlock())) return;
 
         OMCPlayer player = OMCPlayer.of(event.getPlayer());
+        int count = challenge.getProgress().merge(player.getUniqueId(), 1, Integer::sum);
+
+        if (count >= challenge.getTarget()) {
+            Player winner = event.getPlayer();
+            animation.complete(winner);
+        }
+    }
+    @EventHandler
+    public void onCustomBlockBreak(CustomBlockBreakEvent event) {
+        ChatAnimation animation = ChatAnimationManager.getActive();
+        if (animation == null) return;
+        if (!(animation instanceof MineBlocksChallenge challenge)) return;
+        if (animation.isFinished()) return;
+        if (!(challenge.getKeyBlock().isCustom()
+                && challenge.getKeyBlock().getCustomBlock().getNamespacedID().equals(event.getNamespacedID()))) return;
+
+        Player player = event.getPlayer();
         int count = challenge.getProgress().merge(player.getUniqueId(), 1, Integer::sum);
 
         if (count >= challenge.getTarget()) {
@@ -120,6 +139,23 @@ public class ChallengeListener implements Listener {
         if (!(animation instanceof PlaceBlocksChallenge challenge)) return;
         if (animation.isFinished()) return;
         if (!challenge.getKeyBlock().matches(event.getBlock())) return;
+
+        OMCPlayer player = OMCPlayer.of(event.getPlayer());
+        int count = challenge.getProgress().merge(player.getUniqueId(), 1, Integer::sum);
+
+        if (count >= challenge.getTarget()) {
+            animation.complete(player);
+        }
+    }
+
+    @EventHandler
+    public void onCustomBlockPlace(CustomBlockPlaceEvent event) {
+        ChatAnimation animation = ChatAnimationManager.getActive();
+        if (animation == null) return;
+        if (!(animation instanceof PlaceBlocksChallenge challenge)) return;
+        if (animation.isFinished()) return;
+        if (!(challenge.getKeyBlock().isCustom()
+                && challenge.getKeyBlock().getCustomBlock().getNamespacedID().equals(event.getNamespacedID()))) return;
 
         OMCPlayer player = OMCPlayer.of(event.getPlayer());
         int count = challenge.getProgress().merge(player.getUniqueId(), 1, Integer::sum);

@@ -7,6 +7,7 @@ import fr.openmc.core.features.dream.registries.DreamItemRegistry;
 import fr.openmc.core.features.dream.registries.DreamLootTableRegistry;
 import fr.openmc.core.features.dream.registries.DreamMobsRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsRegistry;
+import fr.openmc.core.features.events.contents.deposit.DepositEventsRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestFeaturesRegistry;
 import fr.openmc.core.features.friend.FriendsFeaturesRegistry;
@@ -28,6 +29,7 @@ import fr.openmc.core.registry.lootboxes.CustomLootboxRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTableRegistry;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
 import fr.openmc.core.registry.regions.CustomRegionRegistry;
+import fr.openmc.core.registry.structures.CustomStructureRegistry;
 import fr.openmc.core.registry.worldtemplates.WorldTemplateRegistry;
 import fr.openmc.riftengine.api.registry.scanner.ScannerRegistry;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
@@ -47,12 +49,14 @@ public final class OMCRegistry {
     public static CustomLootTableRegistry CUSTOM_LOOT_TABLES;
     public static CustomAmbientRegistry CUSTOM_AMBIENTS;
     public static CustomLootboxRegistry CUSTOM_LOOTBOXES;
+    public static CustomStructureRegistry CUSTOM_STRUCTURES;
     public static CustomRegionRegistry CUSTOM_REGIONS;
     public static WorldTemplateRegistry WORLD_TEMPLATES;
 
     // * Registre des features
     public static WeeklyEventsRegistry WEEKLY_EVENTS;
     public static DailyEventsRegistry DAILY_EVENTS;
+    public static DepositEventsRegistry DEPOSIT_EVENTS;
 
     // * Registres internes
     public static ScannerRegistry SCANNERS;
@@ -110,8 +114,12 @@ public final class OMCRegistry {
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> CUSTOM_MOBS = new CustomMobRegistry(),
                     RegistryLoadingType.AFTER_IA),
+            new RegistryContext(() -> CUSTOM_STRUCTURES = new CustomStructureRegistry(),
+                    RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> WORLD_TEMPLATES = new WorldTemplateRegistry(),
                     RegistryLoadingType.BOOTSTRAP, RegistryLoadingType.RUNTIME),
+            new RegistryContext(() -> DEPOSIT_EVENTS = new DepositEventsRegistry(),
+                    RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> CUSTOM_REGIONS = new CustomRegionRegistry(),
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(
@@ -128,8 +136,9 @@ public final class OMCRegistry {
         for (RegistryContext ctx : OMCRegistry.ALL) {
             if (!ctx.has(RegistryLoadingType.BOOTSTRAP)) continue;
 
-            LifecycleRegistry r = load(ctx);
+            LifecycleRegistry r = null;
             try {
+                r = load(ctx);
                 r.bootstrap(context);
             } catch (Throwable e) {
                 OMCLogger.errorFormatted("Erreur lors du chargement du registre '{}' lors du bootstrap", r.getClass().getSimpleName());
@@ -169,7 +178,10 @@ public final class OMCRegistry {
             if (!ctx.has(RegistryLoadingType.AFTER_IA)) continue;
             if (ctx.has(RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) continue;
 
-            LifecycleRegistry r = load(ctx);
+            LifecycleRegistry r = null;
+
+            try {
+                r = load(ctx);
 
             try {
                 if (r instanceof HasListeners hasListeners)

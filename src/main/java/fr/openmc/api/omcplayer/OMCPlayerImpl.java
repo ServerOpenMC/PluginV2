@@ -4,6 +4,9 @@ import fr.openmc.api.omcplayer.sub.OMCPlayerChronometer;
 import fr.openmc.api.omcplayer.sub.OMCPlayerCorpse;
 import fr.openmc.api.omcplayer.sub.OMCPlayerInputs;
 import fr.openmc.api.omcplayer.sub.OMCPlayerTPA;
+import fr.openmc.api.omcplayer.sub.OMCPlayerCity;
+import fr.openmc.api.omcplayer.sub.OMCPlayerMessage;
+import fr.openmc.api.omcplayer.sub.OMCPlayerSettings;
 import lombok.experimental.Delegate;
 import net.minecraft.server.level.ServerPlayer;
 import org.bukkit.Bukkit;
@@ -21,6 +24,9 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
 
     @Delegate(types = Player.class)
     private final Player player;
+    private final OMCPlayerMessage message;
+    private final OMCPlayerCity city;
+    private final OMCPlayerSettings settings;
 
     private final OMCPlayerChronometer chronometer;
     private final OMCPlayerInputs intpus;
@@ -30,6 +36,9 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
     private OMCPlayerImpl(Player player) {
         super(player);
         this.player = player;
+        this.message = new OMCPlayerMessage(player);
+        this.city = new OMCPlayerCity(player);
+        this.settings = new OMCPlayerSettings(player);
         this.chronometer = new OMCPlayerChronometer(player);
         this.intpus = new OMCPlayerInputs(player);
         this.corpse = new OMCPlayerCorpse(player);
@@ -69,6 +78,10 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
 
     @Override
     public @Nullable CraftPlayer getCraftPlayer() {
+        if (player == null) return null;
+        if (player instanceof OMCPlayer omcPlayer)
+            return omcPlayer.getCraftPlayer();
+
         return (CraftPlayer) player;
     }
 

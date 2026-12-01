@@ -1,5 +1,6 @@
 package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
+import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
 import fr.openmc.core.OMCRegistry;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;

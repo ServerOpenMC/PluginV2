@@ -151,7 +151,7 @@ public class MainWarMenu extends PaginatedMenu {
                     .color(NamedTextColor.YELLOW).decorate(TextDecoration.BOLD));
 
 
-            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID), itemMeta -> {
+            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID, this), itemMeta -> {
                 itemMeta.displayName(Component.text(city.getName()).color(NamedTextColor.RED));
                 itemMeta.lore(loreCity);
             }).setOnClick(inventoryClickEvent -> {

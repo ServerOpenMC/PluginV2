@@ -2,6 +2,10 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.bootstrap.features.Feature;
+import fr.openmc.core.bootstrap.features.types.HasListeners;
+import fr.openmc.core.bootstrap.listeners.ListenerFactory;
+import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.AncientMonster;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.CorruptedMonster;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.CursedMonster;
@@ -73,7 +77,6 @@ public class BloodyNightManager extends Feature implements HasListeners {
         lastTime = world.getTime();
         world.setTime(21000);
         world.setGameRule(GameRules.ADVANCE_TIME, false);
-        world.setGameRule(GameRules.NATURAL_HEALTH_REGENERATION, false);
     }
 
     public static void stop(BloodyNightEvent event) {
@@ -102,7 +105,6 @@ public class BloodyNightManager extends Feature implements HasListeners {
         // * Gamerules personalisée
         world.setTime(lastTime);
         world.setGameRule(GameRules.ADVANCE_TIME, true);
-        world.setGameRule(GameRules.NATURAL_HEALTH_REGENERATION, true);
     }
 
     /**
@@ -196,6 +198,7 @@ public class BloodyNightManager extends Feature implements HasListeners {
      */
     private static void applyCorruptedMonsters(World world) {
         for (Entity entity : world.getEntities()) {
+            if (MascotUtils.canBeAMascot(entity)) continue;
             if (!(entity instanceof Monster monster)) continue;
 
             OMCRegistry.CUSTOM_MOBS.CORRUPTED_MONSTER.apply(monster);

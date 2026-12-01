@@ -22,13 +22,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class TransactionsMenu extends PaginatedMenu {
-    final Player owner;
-    final UUID target;
+    private final UUID target;
     private final TransactionsManager transactionsManager = OMCRegistry.FEATURES.TRANSACTIONS.get();
 
     public TransactionsMenu(Player owner, UUID target) {
         super(owner);
-        this.owner = owner;
         this.target = target;
     }
 

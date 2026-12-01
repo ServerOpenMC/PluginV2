@@ -18,23 +18,26 @@ import java.util.Map;
 public class ContributorsLeaderBoard extends LeaderBoard {
     private final GitHubHook gitHubHook = OMCRegistry.HOOKS.GITHUB;
 
+    public ContributorsLeaderBoard() {
+        super("contributors");
+    }
+
     @Override
     public double getUpdateDelay() {
         return 45 * 60d;
     }
 
     @Override
-    public String getId() {
-        return "contributors";
-    }
-
-    @Override
     public Component createComponent() {
         gitHubHook.fetchContributorStats();
         List<Map.Entry<String, ContributorStats>> stats = new ArrayList<>();
-        gitHubHook.getContributors().values().forEach(
-                login -> stats.add(new AbstractMap.SimpleEntry<>(login, gitHubHook.getStats(login))));
-        stats.sort((stat1, stat2) -> Integer.compare(stat2.getValue().getBrutLines(), stat1.getValue().getBrutLines()));
+        gitHubHook.getContributors().values().forEach(login -> {
+            ContributorStats contributorStats = GitHubHook.getStats(login);
+            if (contributorStats == null) return;
+            stats.add(new AbstractMap.SimpleEntry<>(login, contributorStats));
+        });
+        stats.sort((stat1, stat2) ->
+                Integer.compare(stat2.getValue().getBrutLines(), stat1.getValue().getBrutLines()));
         if (stats.isEmpty())
             return TranslationManager.translation("feature.leaderboards.empty.contributors")
                     .color(NamedTextColor.RED);

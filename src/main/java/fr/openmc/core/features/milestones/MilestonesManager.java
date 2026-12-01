@@ -4,6 +4,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.bossbar.BossbarManager;
 import fr.openmc.core.features.milestones.bossbar.MilestoneBossBar;
+import fr.openmc.core.features.milestones.commands.AdminMilestoneCommand;
 import fr.openmc.core.features.milestones.commands.MilestoneCommand;
 import fr.openmc.core.features.milestones.listeners.PlayerJoinListener;
 import fr.openmc.core.features.milestones.models.Milestone;
@@ -41,7 +42,8 @@ public class MilestonesManager extends Feature implements HasDatabase, HasListen
     @Override
     public Set<Object> getCommands() {
         return Set.of(
-                new MilestoneCommand()
+                new MilestoneCommand(),
+                new AdminMilestoneCommand()
         );
     }
 
@@ -209,5 +211,19 @@ public class MilestonesManager extends Feature implements HasDatabase, HasListen
                 OMCPlugin.getInstance().getServer().getPluginManager().registerEvents(listener, OMCPlugin.getInstance());
             }
         }
+    }
+
+    /**
+     * @return Les noms (en minuscules) des milestones ouvrables via {@code /milestones <milestone>}
+     */
+    public static List<String> getMilestoneNames() {
+        List<String> names = new ArrayList<>();
+
+        for (MilestoneType type : MilestoneType.values())
+            names.add(type.name().toLowerCase(Locale.ROOT));
+
+        names.add("city");
+
+        return names;
     }
 }

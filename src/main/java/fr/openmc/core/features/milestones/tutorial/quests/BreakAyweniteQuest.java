@@ -3,6 +3,7 @@ package fr.openmc.core.features.milestones.tutorial.quests;
 import dev.lone.itemsadder.api.CustomBlock;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.milestones.MilestonesManager;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.milestones.tutorial.TutorialSteps;
@@ -47,7 +48,7 @@ public class BreakAyweniteQuest extends MilestoneQuest implements Listener {
                         ),
                         new QuestMethodsReward(
                                 player -> {
-                                    if (City.ofPlayer(player.getUniqueId()) != null) {
+                                    if (player.city().hasCity()) {
                                         TutorialSteps.CITY_CREATE.getQuest().incrementProgress(player.getUniqueId());
                                     }
                                 }

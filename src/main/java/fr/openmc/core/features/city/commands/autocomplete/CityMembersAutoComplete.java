@@ -3,7 +3,9 @@ package fr.openmc.core.features.city.commands.autocomplete;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.City;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
+import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.autocomplete.SuggestionProvider;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
@@ -21,7 +23,7 @@ public class CityMembersAutoComplete implements SuggestionProvider<BukkitCommand
         Map<UUID, City> playerCity = cityManager.getPlayerCities();
         UUID playerCityUUID = playerCity.get(context.actor().requirePlayer().getUniqueId()).getUniqueId();
 
-        if (playerCityUUID == null)
+        if (city == null)
             return List.of();
 
         return playerCity.keySet().stream()

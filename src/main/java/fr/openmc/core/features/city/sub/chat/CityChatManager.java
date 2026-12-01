@@ -12,7 +12,7 @@ import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.OfflinePlayer;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -39,14 +39,14 @@ public class CityChatManager extends Feature implements HasCommands, HasListener
 	/**
 	 * Liste des joueurs dans le chat de ville
 	 */
-	public final List<Player> cityChatMembers = new ArrayList<>();
+	private final List<UUID> cityChatMembers = new ArrayList<>();
 	
 	/**
 	 * Ajoute un joueur au chat de ville
 	 * @param player Le joueur à ajouter
 	 */
 	public void addCityChatMember(Player player) {
-		cityChatMembers.add(player);
+		cityChatMembers.add(player.getUniqueId());
 		MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.chat.entered"),
 				Prefix.CITY, MessageType.INFO, false);
 	}
@@ -56,7 +56,7 @@ public class CityChatManager extends Feature implements HasCommands, HasListener
 	 * @param player Le joueur à retirer
 	 */
 	public void removeCityChatMember(Player player) {
-		cityChatMembers.remove(player);
+		cityChatMembers.remove(player.getUniqueId());
 		MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.chat.leaved"),
 				Prefix.CITY, MessageType.INFO, false);
 	}
@@ -67,7 +67,7 @@ public class CityChatManager extends Feature implements HasCommands, HasListener
 	 * @return true si le joueur est dans le chat de ville, false sinon
 	 */
 	public boolean isCityChatMember(Player player) {
-		return cityChatMembers.contains(player);
+		return cityChatMembers.contains(player.getUniqueId());
 	}
 	
 	/**
@@ -85,13 +85,13 @@ public class CityChatManager extends Feature implements HasCommands, HasListener
 		
 		Component msgComponent = TranslationManager.translation("feature.city.chat.prefix").color(NamedTextColor.GOLD)
 				.appendSpace()
-				.append(sender.displayName().color(NamedTextColor.WHITE)).append(
-				Component.text(" » ").color(NamedTextColor.GRAY).append(
+				.append(sender.displayName().color(NamedTextColor.WHITE))
+				.append(Component.text(" » ").color(NamedTextColor.GRAY).append(
 						message.color(NamedTextColor.WHITE)
 				)
 		);
-		
-		for (UUID uuid : city.getMembers()) {
+
+		for (UUID uuid : city.getOnlineMembers()) {
 			OfflinePlayer offlinePlayer = CacheOfflinePlayer.getOfflinePlayer(uuid);
 			if (offlinePlayer.isOnline() && offlinePlayer instanceof Player player) {
 				player.sendMessage(msgComponent);

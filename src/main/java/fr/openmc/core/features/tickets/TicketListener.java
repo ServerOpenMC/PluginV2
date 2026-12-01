@@ -55,6 +55,7 @@ public class TicketListener implements Listener {
                             .append(OMCRegistry.CUSTOM_ITEMS.getOrThrow(pelushKey).getBest().displayName().color(NamedTextColor.RED)),
                     Prefix.OPENMC, MessageType.ERROR, true);
             event.setCancelled(true);
+            TicketManager.setTicketGiven(player.getUniqueId(), ps.getTicketRemaining()+1, ps.isTicketGiven());
             return;
         } else if (hasLootPelucheSeinyy && alreadyWon == 0) {
             ps.getMaxItemsGiven().put(pelushKey, alreadyWon + 1);

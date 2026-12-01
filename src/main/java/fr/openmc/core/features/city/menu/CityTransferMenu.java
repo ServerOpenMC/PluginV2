@@ -54,14 +54,17 @@ public class CityTransferMenu extends PaginatedMenu {
         boolean hasPermissionOwner = city.hasPermission(player.getUniqueId(), CityPermission.OWNER);
 
         for (UUID uuid : city.getMembers()) {
-            if (uuid.equals(city.getPlayerWithPermission(CityPermission.OWNER))) continue;
+            if (uuid.equals(city.getPlayerWithPermission(CityPermission.OWNER)))
+                continue;
 
-            OMCOfflinePlayer playerOffline = OMCOfflinePlayer.of(uuid);
+            OfflinePlayer playerOffline = CacheOfflinePlayer.getOfflinePlayer(uuid);
 
-            String title = city.getRankName(uuid) + " ";
+            Component title = city.getRankName(uuid)
+                    .appendSpace()
+                    .append(Component.text(playerOffline.getName()));
 
-            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(uuid), itemMeta -> {
-                itemMeta.displayName(Component.text(title + playerOffline.getName()).decoration(TextDecoration.ITALIC, false));
+            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(uuid, this), itemMeta -> {
+                itemMeta.displayName(title.decoration(TextDecoration.ITALIC, false));
                 itemMeta.lore(TranslationManager.translationLore(
                         "feature.city.menus.transfer.item.lore",
                         Component.text(title + playerOffline.getName()).color(NamedTextColor.LIGHT_PURPLE)
@@ -100,7 +103,8 @@ public class CityTransferMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        return getItems().size();
+        City city = CityManager.getPlayerCity(getOwner().getUniqueId());
+        return city != null ? Math.max(0, city.getMembers().size() - 1) : 0;
     }
 
     @Override

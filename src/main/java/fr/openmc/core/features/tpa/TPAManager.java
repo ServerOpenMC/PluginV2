@@ -113,7 +113,12 @@ public class TPAManager extends Feature implements HasCommands {
 	 */
 	public List<OMCPlayer> getRequesters(OMCPlayer target) {
 		List<OMCPlayer> requesters = new ArrayList<>();
-		for (UUID playerUUID : tpaRequests.get(target.getUniqueId())) {
+
+		if (!tpaRequests.containsKey(target.getUniqueId()))
+			return List.of();
+
+		List<UUID> requestersUUID = tpaRequests.get(target.getUniqueId());
+		for (UUID playerUUID : requestersUUID) {
 			requesters.add(OMCPlayer.of(playerUUID));
 		}
 		return requesters;

@@ -1,5 +1,9 @@
 package fr.openmc.core.registry.items.contents;
 
+import dev.lone.itemsadder.api.CustomBlock;
+import fr.openmc.core.features.city.CityPermission;
+import fr.openmc.core.features.city.ProtectionsManager;
+import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseDimensionManager;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.registry.items.CustomItem;
@@ -14,9 +18,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 public class Hammer extends CustomItem implements BlockBreakableItem {
 
     public static final float MAX_HARDNESS = 41.0f;
+    public static final Set<UUID> BREAKERS = new HashSet<>();
 
     private final Material vanillaMaterial;
     @Getter
@@ -50,7 +59,7 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
         };
     }
 
-    private void breakArea(Player player, Block origin, BlockFace face, ItemStack tool, Material targetType) {
+    private void breakArea(Player player, Block origin, BlockFace face, Material targetType) {
         World world = origin.getWorld();
         int ox = origin.getX();
         int oy = origin.getY();
@@ -64,7 +73,7 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
                     if (dx == 0 && dy == 0 && dz == 0) continue;
 
                     Vector offset = rotateOffset(dx, dy, dz, face);
-                    boolean isBroken = breakBlock(world, player, tool, ox + offset.getBlockX(), oy + offset.getBlockY(), oz + offset.getBlockZ(), targetType);
+                    boolean isBroken = breakBlock(world, player, ox + offset.getBlockX(), oy + offset.getBlockY(), oz + offset.getBlockZ(), targetType);
                     if (isBroken) blockBroken++;
                 }
             }
@@ -72,17 +81,26 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
 
         UseHammerEvent event = new UseHammerEvent(origin, this, player, blockBroken);
         Bukkit.getPluginManager().callEvent(event);
+        BREAKERS.remove(player.getUniqueId());
     }
 
-    private boolean breakBlock(World world, Player player, ItemStack tool, int x, int y, int z, Material targetType) {
+    private boolean breakBlock(World world, Player player, int x, int y, int z, Material targetType) {
         Block block = world.getBlockAt(x, y, z);
 
         if (block.getType() != targetType) return false;
         if (!isBreakable(block.getType())) return false;
         ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
-        if (!protectionsManager.canInteract(player, block.getLocation())) return false;
+        if (!protectionsManager.havePermission(player, block.getLocation(), CityPermission.BREAK)) return false;
 
-        return block.breakNaturally(tool);
+        CustomBlock customBlock = CustomBlock.byAlreadyPlaced(block);
+        if (customBlock != null) {
+            customBlock.getLoot(player.getInventory().getItemInMainHand(), false).forEach(
+                    item -> world.dropItemNaturally(block.getLocation(), item)
+            );
+            return customBlock.remove();
+        }
+
+        return player.breakBlock(block);
     }
 
     private boolean isBreakable(Material material) {
@@ -97,6 +115,7 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
     @Override
     public void onBlockBreak(Player player, BlockBreakEvent event) {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
+        if (player.getWorld().equals(TerrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
 
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (tool.getType().isAir()) return;
@@ -105,8 +124,10 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
         Material targetType = origin.getType();
 
         if (!isBreakable(targetType)) return;
+        if (BREAKERS.contains(player.getUniqueId())) return;
 
+        BREAKERS.add(player.getUniqueId());
         BlockFace face = getTargetFace(player).getOppositeFace();
-        breakArea(player, origin, face, tool, targetType);
+        breakArea(player, origin, face, targetType);
     }
 }

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.sub.war.actions;
 
-import fr.openmc.api.menulib.template.ConfirmMenu;
-import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
@@ -125,7 +124,7 @@ public class WarActions {
      * @param player le joueur à notifier
      */
     public static void notifyWarRules(OMCPlayer player) {
-        ConfirmMenu menu = new ConfirmMenu(player,
+        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
                 player::closeInventory,
                 () -> {
                     player.message().sendError(TranslationManager.translation("feature.city.war.disagree_reported"), Prefix.CITY, false);
@@ -174,7 +173,8 @@ public class WarActions {
             return;
         }
 
-        ConfirmMenu menu = new ConfirmMenu(player,
+        // todo: faire un OMCPLayer.Inputs() pour ça
+        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
                 () -> {
                     finishLaunchWar(player, cityLaunch, cityAttack, attackers);
                     player.closeInventory();

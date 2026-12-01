@@ -217,7 +217,74 @@ public class MascotsManager extends Feature implements HasDatabase, HasCommands,
         ));
     }
 
-    public void setMascotsData(LivingEntity mob, String cityName, double maxHealth, double baseHealth) {
+    // todo: check si utilisé
+    public static void changeMascotsSkin(Mascot mascots, EntityType skin, Player player, int aywenite) {
+        World world = Bukkit.getWorld("world");
+        LivingEntity entityMascot = (LivingEntity) mascots.getEntity();
+        Location mascotsLoc = entityMascot.getLocation();
+        UUID mascotUUID = entityMascot.getUniqueId();
+
+        boolean glowing = entityMascot.isGlowing();
+        long cooldown = 0;
+        boolean hasCooldown = false;
+
+        // to avoid the suffocation of the mascot when it changes skin to a spider for exemple
+        if (mascotsLoc.clone().add(0, 1, 0).getBlock().getType().isSolid() && entityMascot.getHeight() <= 1.0) {
+            MessagesManager.sendMessage(player,
+                    TranslationManager.translation("feature.city.mascots.skin.error.space_above"),
+                    Prefix.CITY, MessageType.INFO, false);
+            return;
+        }
+
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                Location checkLoc = mascotsLoc.clone().add(x, 0, z);
+                Material blockType = checkLoc.getBlock().getType();
+
+                if (blockType != Material.AIR) {
+                    MessagesManager.sendMessage(player,
+                            TranslationManager.translation("feature.city.mascots.skin.error.space_around"),
+                            Prefix.CITY, MessageType.INFO, false);
+                    return;
+                }
+            }
+        }
+
+        double baseHealth = entityMascot.getHealth();
+        double maxHealth = entityMascot.getAttribute(Attribute.MAX_HEALTH).getValue();
+        String cityUUID = entityMascot.getPersistentDataContainer().get(mascotsKey, PersistentDataType.STRING);
+
+        if (!DynamicCooldownManager.isReady(mascots.getMascotUUID(), "mascots:move")) {
+            cooldown = DynamicCooldownManager.getRemaining(mascots.getMascotUUID(), "mascots:move");
+            hasCooldown = true;
+            DynamicCooldownManager.clear(entityMascot.getUniqueId(), "mascots:move", false);
+        }
+
+        entityMascot.remove();
+
+        if (world == null) return;
+
+        LivingEntity newMascots = (LivingEntity) world.spawnEntity(mascotsLoc, skin);
+        newMascots.setGlowing(glowing);
+
+        if (hasCooldown) {
+            DynamicCooldownManager.use(newMascots.getUniqueId(), "mascots:move", cooldown);
+        }
+
+        setMascotsData(newMascots, mascots.getCity().getName(), maxHealth, baseHealth);
+        PersistentDataContainer newData = newMascots.getPersistentDataContainer();
+        MascotsManager.mascotsByEntityUUID.remove(mascotUUID);
+        MascotsManager.mascotsByEntityUUID.put(newMascots.getUniqueId(), mascots);
+
+        if (cityUUID != null) {
+            newData.set(mascotsKey, PersistentDataType.STRING, cityUUID);
+            mascots.setMascotUUID(newMascots.getUniqueId());
+        }
+
+        ItemUtils.takeAywenite(player, aywenite);
+    }
+
+    private static void setMascotsData(LivingEntity mob, String cityName, double maxHealth, double baseHealth) {
         mob.setAI(false);
 
         mob.getAttribute(Attribute.MAX_HEALTH).setBaseValue(maxHealth);

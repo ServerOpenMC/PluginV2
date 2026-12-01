@@ -2,6 +2,8 @@ package fr.openmc.core.features.city.commands;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.commands.autocomplete.OnlinePlayerAutoComplete;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.actions.CityTransferAction;
@@ -19,7 +21,6 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Named;
 import revxrsal.commands.annotation.Subcommand;
@@ -33,35 +34,31 @@ import java.util.UUID;
 @Command("admcity")
 @CommandPermission("omc.admins.commands.admincity")
 public class AdminCityCommands {
-    private final CityManager cityManager;
+    private final CityManager cityManager = OMCRegistry.FEATURES.CITY.get();
     private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
-
-    public AdminCityCommands(CityManager cityManager) {
-        this.cityManager = cityManager;
-    }
 
     @Subcommand("deleteCity")
     @CommandPermission("omc.admins.commands.admincity.deleteCity")
     void deleteCity(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
         City city = City.of(name);
 
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
         cityManager.deleteCity(city);
-        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.delete.success"), Prefix.STAFF, MessageType.SUCCESS, false);
+        player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.delete.success"), Prefix.STAFF);
     }
 
     private static final int PER_PAGE = 10;
 
     @Subcommand("list")
     @CommandPermission("omc.admins.commands.admincity.list")
-    void list(Player player) {
+    void list(OMCPlayer player) {
         List<City> all = new ArrayList<>(cityManager.getCities());
 
         all.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
@@ -75,12 +72,9 @@ public class AdminCityCommands {
         int start = (page - 1) * PER_PAGE;
         int end = Math.min(start + PER_PAGE, total);
         List<City> sub = all.subList(start, end);
-        MessagesManager.sendMessage(
-                player,
+        player.message().send(
                 TranslationManager.translation("feature.city.admin.commands.list.header", Component.text(page), Component.text(maxPage)).color(NamedTextColor.GOLD),
-                Prefix.STAFF,
-                MessageType.SUCCESS,
-                false
+                Prefix.STAFF
         );
 
         sub.forEach(city -> {
@@ -119,13 +113,13 @@ public class AdminCityCommands {
     @Subcommand("info")
     @CommandPermission("omc.admins.commands.admincity.info")
     void info(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
         City city = City.of(name);
 
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.info.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("feature.city.admin.commands.info.not_found"), Prefix.STAFF);
             return;
         }
 
@@ -135,24 +129,24 @@ public class AdminCityCommands {
     @Subcommand("rename")
     @CommandPermission("omc.admins.commands.admincity.rename")
     void rename(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("nouveau nom") String newName
     ) {
         City newNameCity = City.of(newName);
         if (newNameCity != null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.rename.name_already_used"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("feature.city.admin.commands.rename.name_already_used"), Prefix.STAFF);
             return;
         }
 
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
         city.rename(newName);
 
-        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.rename.success"), Prefix.STAFF, MessageType.SUCCESS, false);
+        player.message().send(TranslationManager.translation("feature.city.admin.commands.rename.success"), Prefix.STAFF);
     }
 
     @Subcommand("setOwner")
@@ -160,11 +154,11 @@ public class AdminCityCommands {
     void setOwner(
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
-            @Named("nouveau propriétaire") @SuggestWith(OnlinePlayerAutoComplete.class) OMCPlayer newOwner) {
+            @Named("nouveau propriétaire") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer newOwner) {
         City city = City.of(name);
 
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
@@ -174,44 +168,44 @@ public class AdminCityCommands {
     @Subcommand("setBalance")
     @CommandPermission("omc.admins.commands.admincity.setBalance")
     void setBalance(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("balance") double newBalance
     ) {
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
         city.setBalance(newBalance);
-	    MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.balance.set_success"), Prefix.STAFF, MessageType.SUCCESS, false);
+        player.message().send(TranslationManager.translation("feature.city.admin.commands.balance.set_success"), Prefix.STAFF);
     }
 
     @Subcommand("getBalance")
     @CommandPermission("omc.admins.commands.admincity.getBalance")
     void getBalance(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().send(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
-        MessagesManager.sendMessage(player, TranslationManager.translation(
+        player.message().sendInfo(TranslationManager.translation(
                 "feature.city.admin.commands.balance.get_success",
                 Component.text(city.getBalance() + economyManager.getEconomyIcon())
-        ), Prefix.STAFF, MessageType.INFO, false);
+        ), Prefix.STAFF);
     }
 
     @Subcommand("addPlayer")
     @CommandPermission("omc.admins.commands.admincity.addplayer")
     void add(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
-            @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) Player newMember) {
+            @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer newMember) {
         City city = City.of(name);
 
         if (city == null) {
@@ -220,7 +214,7 @@ public class AdminCityCommands {
         }
 
         if (City.ofPlayer(newMember) != null) {
-	        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.add_player.already_in_city"), Prefix.STAFF, MessageType.ERROR, false);
+	        player.message().sendError(TranslationManager.translation("feature.city.admin.commands.add_player.already_in_city"), Prefix.STAFF);
             return;
         }
 
@@ -231,69 +225,68 @@ public class AdminCityCommands {
     @Subcommand("remove")
     @CommandPermission("omc.admins.commands.admincity.remove")
     void remove(
-            Player player,
-            @Named("nom de ville") @SuggestWith(OnlinePlayerAutoComplete.class) Player member
+            OMCPlayer player,
+            @Named("nom de ville") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer member
     ) {
         City city = City.ofPlayer(member);
         if (city == null) {
-	        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.remove_player.not_in_city"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("feature.city.admin.commands.remove_player.not_in_city"), Prefix.STAFF);
             return;
         }
 
         if (city.hasPermission(member.getUniqueId(), CityPermission.OWNER)) {
-	        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.remove_player.is_owner"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("feature.city.admin.commands.remove_player.is_owner"), Prefix.STAFF);
             return;
         }
 
         city.removePlayer(member.getUniqueId());
-        MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.remove_player.success"), Prefix.STAFF, MessageType.SUCCESS, false);
+        player.message().send(TranslationManager.translation("feature.city.admin.commands.remove_player.success"), Prefix.STAFF);
     }
 
     @Subcommand("getcity")
     @CommandPermission("omc.admins.commands.admincity.getPlayer")
     void getPlayer(
-            Player player,
-            @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) Player member
+            OMCPlayer player,
+            @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer member
     ) {
         City city = City.ofPlayer(member.getUniqueId());
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.getcity.not_in_city"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("feature.city.admin.commands.getcity.not_in_city"), Prefix.STAFF);
             return;
         }
 
-        MessagesManager.sendMessage(player, TranslationManager.translation(
+        player.message().send(TranslationManager.translation(
                 "feature.city.admin.commands.getcity.success",
                 Component.text(city.getName()),
                 Component.text(city.getUniqueId().toString())
-        ), Prefix.STAFF, MessageType.INFO, false);
+        ), Prefix.STAFF);
     }
 
     @Subcommand("claim bypass")
     @CommandPermission("omc.admins.commands.admincity.claim.bypass")
-    public void bypass(Player player) {
+    public void bypass(OMCPlayer player) {
         ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
         UUID uuid = player.getUniqueId();
         boolean canBypass = protectionsManager.canBypassPlayer.contains(uuid);
 
         if (canBypass) {
             protectionsManager.canBypassPlayer.remove(uuid);
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.claim_bypass.disabled"), Prefix.STAFF, MessageType.SUCCESS, false);
+            player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.claim_bypass.disabled"), Prefix.STAFF);
         } else {
             protectionsManager.canBypassPlayer.add(uuid);
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.claim_bypass.enabled"), Prefix.STAFF, MessageType.SUCCESS, false);
-
+            player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.claim_bypass.enabled"), Prefix.STAFF);
         }
     }
 
     @Subcommand("freeclaim add")
     @CommandPermission("omc.admins.commands.admincity.freeclaim.add")
     public void freeClaimAdd(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("claim") int claim) {
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
         city.updateFreeClaims(claim);
@@ -302,13 +295,13 @@ public class AdminCityCommands {
     @Subcommand("freeclaim remove")
     @CommandPermission("omc.admins.commands.admincity.freeclaim.remove")
     public void freeClaimRemove(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("claim") int claim
     ) {
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
@@ -318,12 +311,12 @@ public class AdminCityCommands {
     @Subcommand("freeclaim delete")
     @CommandPermission("omc.admins.commands.admincity.freeclaim.remove")
     public void freeClaimDelete(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
         City city = City.of(name);
         if (city == null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
+            player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 

@@ -7,10 +7,17 @@ import fr.openmc.core.features.bits.contents.items.KitchenBox;
 import fr.openmc.core.features.bits.contents.items.MedievalBox;
 import fr.openmc.core.features.bits.contents.items.ModernBox;
 import fr.openmc.core.features.bits.contents.items.OfficeBox;
+import fr.openmc.core.features.events.contents.christmas.contents.items.ChristmasFurnitureLootbox;
+import fr.openmc.core.features.events.contents.christmas.contents.items.GiftItem;
+import fr.openmc.core.features.events.contents.christmas.contents.items.gingerbread.GingerbreadBoots;
+import fr.openmc.core.features.events.contents.christmas.contents.items.gingerbread.GingerbreadChestplate;
+import fr.openmc.core.features.events.contents.christmas.contents.items.gingerbread.GingerbreadHelmet;
+import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.items.EpicFishingTreasureLootbox;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.items.FishingFurnitureLootbox;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.items.LegendaryFishingTreasureLootbox;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.items.RareFishingTreasureLootbox;
+import fr.openmc.core.features.events.contents.halloween.contents.items.CandyItem;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorBlock;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorColor;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
@@ -26,15 +33,12 @@ import fr.openmc.core.registry.items.listeners.BlockBreakListener;
 import fr.openmc.core.registry.items.listeners.BlockPlaceListener;
 import fr.openmc.core.registry.items.listeners.EquipableItemListener;
 import fr.openmc.core.registry.items.listeners.InteractListener;
-import io.papermc.paper.persistence.PersistentDataContainerView;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -42,9 +46,6 @@ import java.util.Set;
 
 public class CustomItemRegistry extends Registry<String, CustomItem>
         implements KeyedRegistry<String, CustomItem>, HasListeners, HasCommands {
-
-    public static final NamespacedKey CUSTOM_ITEM_KEY =
-            new NamespacedKey("openmc", "custom_item");
 
     /* Buttons */
     public final CustomItem ICON_CANCEL = register("_iainternal:icon_cancel", Material.DARK_OAK_DOOR, "Fermer");
@@ -96,6 +97,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public final CustomItem PELUCHE_ROOT = register("omc_plush:peluche_root", Material.PAPER);
     public final CustomItem URNE = register("omc_blocks:urne", Material.GLASS);
     public final CustomItem CAISSE = register("omc_shops:caisse", Material.PAPER);
+    public final CustomItem PELUCHE_ROOT_HALLOWEEN_2026 = register("omc_halloween:peluche_root_halloween_2026", Material.PAPER);
 
     public final CustomItem ELEVATOR_GRAY = register(new ElevatorBlock(ElevatorColor.GRAY));
     public final CustomItem ELEVATOR_RED = register(new ElevatorBlock(ElevatorColor.RED));
@@ -159,9 +161,13 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
 
     public final CustomItem COIN = register("omc_daily_events:coin", Material.GOLD_INGOT);
     public final CustomItem POISSON_STEVE_HEAD = register("omc_daily_events:poisson_steve_head", Material.PLAYER_HEAD);
+    public final CustomItem POISSON_STEVE_DISC = register("omc_daily_events:steve_the_fish_disc", Material.PAPER);
     public final CustomItem KRAKEN_HEAD = register("omc_daily_events:kraken_head", Material.PLAYER_HEAD);
     public final CustomItem LEVIATHAN_HEAD = register("omc_daily_events:leviathan_head", Material.PLAYER_HEAD);
     public final CustomItem VAMPIRE_HEAD = register("omc_daily_events:vampire_head", Material.PLAYER_HEAD);
+
+    public final CustomItem AYWENITE_LAMP_OFF = register("omc_daily_events:aywenite_lamp_off", Material.REDSTONE_LAMP);
+    public final CustomItem AYWENITE_LAMP_ON = register("omc_daily_events:aywenite_lamp_on", Material.REDSTONE_LAMP);
 
     public final CustomItem OBESE_POTATO = register("omc_daily_events:obese_potato", Material.NOTE_BLOCK);
     public final CustomItem OBESE_POISONOUS_POTATO = register("omc_daily_events:obese_poisonous_potato", Material.NOTE_BLOCK);
@@ -198,6 +204,16 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public final CustomItem ABONDANCE_LEGGINGS = register("omc_daily_events:abondance_leggings", Material.IRON_LEGGINGS);
     public final CustomItem ABONDANCE_BOOTS = register("omc_daily_events:abondance_boots", Material.IRON_BOOTS);
 
+    public final CustomItem CANDY_RED = register(new CandyItem("omc_halloween:candy_red", 4, Material.APPLE));
+    public final CustomItem CANDY_YELLOW = register(new CandyItem("omc_halloween:candy_yellow", 2, Material.APPLE));
+    public final CustomItem CANDY_GREEN = register(new CandyItem("omc_halloween:candy_green", 3, Material.APPLE));
+    public final CustomItem CANDY_BLUE = register(new CandyItem("omc_halloween:candy_blue", 5, Material.APPLE));
+    public final CustomItem CANDY_BROWN = register(new CandyItem("omc_halloween:candy_brown", 20, Material.APPLE));
+
+    /* Christmas */
+    public final CustomItem GINGERBREAD_ITEM = register("omc_christmas:gingerbread", Material.PAPER);
+
+    /* Lootbox */
     public final CustomItem KITCHEN_BARSTOOL = register("kitchen:kitchen_barstool", Material.PAPER);
     public final CustomItem KITCHEN_BIN = register("kitchen:kitchen_bin", Material.PAPER);
     public final CustomItem KITCHEN_CHAIR = register("kitchen:kitchen_chair", Material.PAPER);
@@ -280,10 +296,110 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public final CustomItem MODERN_FURNITURE_PACK_VOL2_WARDROBE_01 = register("elitecreatures:modern_furniture_pack_vol2_wardrobe_01", Material.PAPER);
     public final CustomItem MODERN_FURNITURE_PACK_VOL2_WARDROBE_02 = register("elitecreatures:modern_furniture_pack_vol2_wardrobe_02", Material.PAPER);
 
+    public final CustomItem HALLOWEEN_DECORATION_V1_BROOM = register("elitecreatures:halloween_decoration_v1_broom", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_CANDLE = register("elitecreatures:halloween_decoration_v1_candle", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_CELLING_LAMP = register("elitecreatures:halloween_decoration_v1_celling_lamp", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_MR_THING = register("elitecreatures:halloween_decoration_v1_mr_thing", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_PICTURE = register("elitecreatures:halloween_decoration_v1_picture", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_PUMPKIN_1 = register("elitecreatures:halloween_decoration_v1_pumpkin_1", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_PUMPKIN_2 = register("elitecreatures:halloween_decoration_v1_pumpkin_2", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_PUMPKIN_3 = register("elitecreatures:halloween_decoration_v1_pumpkin_3", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_PUMPKIN_4 = register("elitecreatures:halloween_decoration_v1_pumpkin_4", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_ROSE_IN_GLASS = register("elitecreatures:halloween_decoration_v1_rose_in_glass", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_SCARECROW = register("elitecreatures:halloween_decoration_v1_scarecrow", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_SKULL_JAR = register("elitecreatures:halloween_decoration_v1_skull_jar", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_SKULL_SUN_FLOWER = register("elitecreatures:halloween_decoration_v1_skull_sun_flower", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_SMILE_FLAG = register("elitecreatures:halloween_decoration_v1_smile_flag", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_SPIDER_IN_JAR = register("elitecreatures:halloween_decoration_v1_spider_in_jar", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_TOMB_STONE_1 = register("elitecreatures:halloween_decoration_v1_tomb_stone_1", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_TOMB_STONE_2 = register("elitecreatures:halloween_decoration_v1_tomb_stone_2", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_TRICK_OR_TREAT_BOWL = register("elitecreatures:halloween_decoration_v1_trick_or_treat_bowl", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_WALL_LAMP = register("elitecreatures:halloween_decoration_v1_wall_lamp", Material.PAPER);
+    public final CustomItem HALLOWEEN_DECORATION_V1_WITCH_POT = register("elitecreatures:halloween_decoration_v1_witch_pot", Material.PAPER);
+
+    public final CustomItem HALLOWEEN_PACK_CAULDRON = register("pack_halloween_pack_fur:cauldron", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_TOILE_1 = register("pack_halloween_pack_fur:toile_1", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_TOILE_2 = register("pack_halloween_pack_fur:toile_2", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_TOMBE_1 = register("pack_halloween_pack_fur:tombe_1", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_TOMBE_2 = register("pack_halloween_pack_fur:tombe_2", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_WOOD_CROSS = register("pack_halloween_pack_fur:wood_cross", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_COFFIN_OPEN = register("pack_halloween_pack_fur:coffin_open", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_COFFIN_CLOSE = register("pack_halloween_pack_fur:coffin_close", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_PUMPKIN_HAT = register("pack_halloween_pack_fur:pumpkin_hat", Material.PAPER);
+    public final CustomItem HALLOWEEN_PACK_PUMPKIN = register("pack_halloween_pack_fur:pumpkin", Material.PAPER);
+
     public final CustomItem MODERN_BOX = register(new ModernBox("omc_bits:modern_box"));
     public final CustomItem KITCHEN_BOX = register(new KitchenBox("omc_bits:kitchen_box"));
     public final CustomItem OFFICE_BOX = register(new OfficeBox("omc_bits:office_box"));
     public final CustomItem MEDIEVAL_BOX = register(new MedievalBox("omc_bits:medieval_box"));
+
+    public final GiftItem COMMON_GIFT = register(new GiftItem(GiftType.COMMON));
+    public final GiftItem RARE_GIFT = register(new GiftItem(GiftType.RARE));
+    public final GiftItem LEGENDARY_GIFT = register(new GiftItem(GiftType.LEGENDARY));
+    public final GiftItem ONIRISIME_GIFT = register(new GiftItem(GiftType.ONIRISME));
+
+    public final CustomItem CHRISTMAS_PACK_RED_RIBBON = register("pack_christmas:red_ribbon", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_YELLOW_RIBBON = register("pack_christmas:yellow_ribbon", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_WHITE_RIBBON = register("pack_christmas:white_ribbon", Material.PAPER);
+
+    public final CustomItem CHRISTMAS_PACK_RED_GIFT_BOX_BLOCK = register("pack_christmas:red_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_RED_WHITE_GIFT_BOX_BLOCK = register("pack_christmas:red_white_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_YELLOW_GIFT_BOX_BLOCK = register("pack_christmas:yellow_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_GREEN_GIFT_BOX_BLOCK = register("pack_christmas:green_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_GREEN_RED_GIFT_BOX_BLOCK = register("pack_christmas:green_red_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_BLUE_GIFT_BOX_BLOCK = register("pack_christmas:blue_gift_box_block", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_WHITE_GIFT_BOX_BLOCK = register("pack_christmas:white_gift_box_block", Material.PAPER);
+
+    public final CustomItem CHRISTMAS_PACK_RED_TWIST_CANDY = register("pack_christmas:red_twist_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_RED_SWIRL_CANDY = register("pack_christmas:red_swirl_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_YELLOW_TWIST_CANDY = register("pack_christmas:yellow_twist_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_YELLOW_SWIRL_CANDY = register("pack_christmas:yellow_swirl_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_GREEN_TWIST_CANDY = register("pack_christmas:green_twist_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_GREEN_SWIRL_CANDY = register("pack_christmas:green_swirl_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_BLUE_TWIST_CANDY = register("pack_christmas:blue_twist_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_BLUE_SWIRL_CANDY = register("pack_christmas:blue_swirl_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_PURPLE_TWIST_CANDY = register("pack_christmas:purple_twist_candy", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_PURPLE_SWIRL_CANDY = register("pack_christmas:purple_swirl_candy", Material.PAPER);
+
+    public final CustomItem CHRISTMAS_PACK_CANDLES = register("pack_christmas:candles", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_CANDY_CANE = register("pack_christmas:candy_cane", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_CANDY_CANE2 = register("pack_christmas:candy_cane2", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_CHRISTMAS_TREE = register("pack_christmas:christmas_tree", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_CHRISTMAS_WREATH = register("pack_christmas:christmas_wreath", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_DEER = register("pack_christmas:deer", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_ELVES = register("pack_christmas:elves", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_HOLLY = register("pack_christmas:holly", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_JINGLE_BELLS = register("pack_christmas:jingle_bells", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_LONG_GIFT_BOX = register("pack_christmas:long_gift_box", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_NUTCRACKER = register("pack_christmas:nutcracker", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_OPEN_GIFT_BOX = register("pack_christmas:open_gift_box", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_PENGUIN = register("pack_christmas:penguin", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SANTA_CLAUS = register("pack_christmas:santa_claus", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SANTA_CLAUS_BAG = register("pack_christmas:santa_claus_bag", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SANTA_DECORATION = register("pack_christmas:santa_decoration", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SANTA_DECORATION2 = register("pack_christmas:santa_decoration2", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SANTA_SLEIGH = register("pack_christmas:santa_sleigh", Material.PAPER);
+    public final CustomItem CHRISTMAS_PACK_SNOWMAN = register("pack_christmas:snowman", Material.PAPER);
+
+    public final CustomItem CHRISTMAS_LOOTBOX = register(new ChristmasFurnitureLootbox("omc_christmas:christmas_lootbox"));
+
+    public final CustomItem SANTA_HAT = register("omc_christmas:santa_hat", Material.LEATHER_HELMET);
+    public final CustomItem SANTA_CHESTPLATE = register("omc_christmas:santa_chestplate", Material.LEATHER_CHESTPLATE);
+    public final CustomItem SANTA_LEGGINGS = register("omc_christmas:santa_leggings", Material.LEATHER_LEGGINGS);
+    public final CustomItem SANTA_BOOTS = register("omc_christmas:santa_boots", Material.LEATHER_BOOTS);
+
+    public final CustomItem GINGERBREAD_HELMET = register(new GingerbreadHelmet("omc_christmas:gingerbread_helmet"));
+    public final CustomItem GINGERBREAD_CHESTPLATE = register(new GingerbreadChestplate("omc_christmas:gingerbread_chestplate"));
+    public final CustomItem GINGERBREAD_LEGGINGS = register("omc_christmas:gingerbread_leggings", Material.LEATHER_LEGGINGS);
+    public final CustomItem GINGERBREAD_BOOTS = register(new GingerbreadBoots("omc_christmas:gingerbread_boots"));
+
+    public final CustomItem CHRISTMAS_IT_TIME_DISC = register("omc_christmas:it_time_disc", Material.PAPER);
+
+    public final CustomItem PLUSH_PERE_AYWEN = register("omc_christmas:peluche_pere_aywen", Material.PAPER);
+    public final CustomItem PLUSH_GINGERBREAD_ROOT = register("omc_christmas:peluche_gingerbread_root", Material.PAPER);
+
+    public final CustomItem GINGERBREAD = register("omc_christmas:gingerbread", Material.PAPER);
+
 
     @Override
     public Set<ListenerFactory> getListeners() {
@@ -320,18 +436,14 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public Optional<CustomItem> get(ItemStack stack) {
         if (stack == null) return Optional.empty();
 
-        PersistentDataContainerView view = stack.getPersistentDataContainer();
-        String id = view.get(CUSTOM_ITEM_KEY, PersistentDataType.STRING);
+        if (!ItemsAdderHook.isEnable())
+            throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
 
-        if (id == null && OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
-            CustomStack itemIa = CustomStack.byItemStack(stack);
+        CustomStack itemIa = CustomStack.byItemStack(stack);
 
-            if (itemIa == null) return Optional.empty();
+        if (itemIa == null) return Optional.empty();
 
-            return this.get(itemIa.getNamespacedID());
-        } else {
-            return this.get(id);
-        }
+        return this.get(itemIa.getNamespacedID());
     }
 
     public Optional<CustomItem> get(Block block) {
@@ -350,16 +462,12 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public CustomItem getOrThrow(ItemStack stack) {
         if (stack == null) throw new IllegalArgumentException("ItemStack cannot be null");
 
-        PersistentDataContainerView view = stack.getPersistentDataContainer();
-        String id = view.get(CUSTOM_ITEM_KEY, PersistentDataType.STRING);
+        if (!ItemsAdderHook.isEnable())
+            throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
 
-        if (id == null && OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
-            CustomStack itemIa = CustomStack.byItemStack(stack);
+        CustomStack itemIa = CustomStack.byItemStack(stack);
 
-            return this.getOrThrow(itemIa.getNamespacedID());
-        } else {
-            return this.getOrThrow(id);
-        }
+        return this.getOrThrow(itemIa.getNamespacedID());
     }
 
     public CustomItem register(String name, ItemStack item) {

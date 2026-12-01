@@ -44,6 +44,8 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static fr.openmc.core.features.corpse.npc.CorpseNPCManager.COOLDOWN_GROUP;
+
 @Credit(developers = {"Nocolm"})
 public class CorpseManager extends Feature implements HasDatabase, HasListeners, HasCommands {
 
@@ -126,7 +128,26 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
         }, 0L, 10L);
     }
 
-    public boolean createCorpse(OMCPlayer player, boolean killByPlayer, EntityDamageEvent.DamageCause cause) {
+    public static Map<UUID, DBCorpse> loadAllCorpses() {
+        Map<UUID, DBCorpse> corpses = new HashMap<>();
+
+        try {
+            List<DBCorpse> dbCorpses = corpsesDao.queryForAll();
+
+            for (DBCorpse corpse : dbCorpses) {
+                if (!DynamicCooldownManager.isReady(corpse.getPlayerUUID(), COOLDOWN_GROUP)) {
+                    corpses.put(corpse.getPlayerUUID(), corpse);
+                }
+            }
+
+            corpsesDao.delete(dbCorpses);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return corpses;
+    }
+
+    public static boolean createCorpse(OMCPlayer player, boolean killByPlayer, EntityDamageEvent.DamageCause cause) {
         if (player.corpse().hasCorpseDB()) return false;
 
         ItemStack[] contents = player.getInventory().getContents().clone();
@@ -198,7 +219,7 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
 
         switch (found) {
             case FOUND -> {
-                dynamicCooldownManager.clear(ownerUUID, corpseNPCManager.COOLDOWN_GROUP, false);
+                dynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
                 MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("feature.corpse.messages.found")
                                 .color(TextColor.color(Color.GREEN.asRGB())),
                         Prefix.CORPSE, MessageType.SUCCESS, true);
@@ -208,13 +229,13 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
                             .color(TextColor.color(Color.YELLOW.asRGB())),
                     Prefix.CORPSE, MessageType.WARNING, true);
 
-            case STRIP -> dynamicCooldownManager.clear(ownerUUID, corpseNPCManager.COOLDOWN_GROUP, false);
+            case STRIP -> dynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
 
             case ABORT -> {
                 for (ItemStack item : items)
                     deathLoc.getWorld().dropItem(deathLoc, item);
 
-                dynamicCooldownManager.clear(ownerUUID, corpseNPCManager.COOLDOWN_GROUP, false);
+                dynamicCooldownManager.clear(ownerUUID, COOLDOWN_GROUP, false);
                 MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("feature.corpse.messages.abort")
                                 .color(TextColor.color(Color.GREEN.asRGB())),
                         Prefix.CORPSE, MessageType.SUCCESS, true);
@@ -246,8 +267,8 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
         Component alreadyEnd = TranslationManager.translation("feature.corpse.cooldown.already_end");
 
         if (player.cooldown().getCooldowns() == null) return alreadyEnd;
-        if (player.cooldown().getCooldowns().get(corpseNPCManager.COOLDOWN_GROUP) == null) return alreadyEnd;
-        if (player.cooldown().getCooldowns().get(corpseNPCManager.COOLDOWN_GROUP).isReady()) return alreadyEnd;
+        if (player.cooldown().getCooldowns().get(COOLDOWN_GROUP) == null) return alreadyEnd;
+        if (player.cooldown().getCooldowns().get(COOLDOWN_GROUP).isReady()) return alreadyEnd;
         return Component.text(
                 DateUtils.convertMillisToTime(player.cooldown().getCooldowns()
                         .get(corpseNPCManager.COOLDOWN_GROUP)
@@ -255,10 +276,10 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
     }
 
     public Component getLocation(Location location) {
-        return Component.text("world : " + TranslationManager.translation(WorldUtils.getDisplayedWorldName(location.getWorld().getName()))
-                + " x: " + location.getBlockX()
+        return Component.text("world : ")
+                .append(TranslationManager.translation(WorldUtils.getDisplayedWorldName(location.getWorld().getName())))
+                .append(Component.text(" x: " + location.getBlockX()
                 + " y: " + location.getBlockY()
-                + " z: " + location.getBlockZ()
-        );
+                + " z: " + location.getBlockZ()));
     }
 }

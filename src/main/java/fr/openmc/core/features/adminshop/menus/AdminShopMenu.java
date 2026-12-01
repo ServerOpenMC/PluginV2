@@ -55,10 +55,7 @@ public class AdminShopMenu extends Menu {
             content.put(slot, new ItemMenuBuilder(this, category.material(), meta ->
                     meta.displayName(category.name().decoration(TextDecoration.ITALIC, false)
             )).setItemId(category.id())
-                    .setOnClick(e -> {
-                        manager.currentCategory.put(getOwner().getUniqueId(), category.id());
-                        new AdminShopCategoryMenu(getOwner(), manager, category.id()).open();
-                    }));
+                    .setOnClick(e -> manager.openCategoryMenu(getOwner(), category.id())));
 
             slot += 2;
         }

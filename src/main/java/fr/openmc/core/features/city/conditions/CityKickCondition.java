@@ -1,5 +1,8 @@
 package fr.openmc.core.features.city.conditions;
 
+import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.CityPermission;
+import fr.openmc.core.features.city.models.DBCityRank;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
@@ -34,6 +37,8 @@ public class CityKickCondition {
             return false;
         }
 
+        if (city.hasPermission(player.getUniqueId(), CityPermission.OWNER)) return true;
+
         if (!(city.hasPermission(player.getUniqueId(), CityPermission.KICK))) {
             player.message().send(TranslationManager.translation("feature.city.player_cannot_kick"), Prefix.CITY, MessageType.ERROR, false);
             return false;
@@ -43,8 +48,12 @@ public class CityKickCondition {
             player.message().send(TranslationManager.translation("feature.city.player_cannot_kick"), Prefix.CITY, MessageType.ERROR, false);
             return false;
         }
-        
-        if (city.getRankOfMember(player.getUniqueId()).getPriority() <= city.getRankOfMember(playerToKick.getUniqueId()).getPriority()) {
+
+        DBCityRank playerRank = city.getRankOfMember(player.getUniqueId());
+        DBCityRank playerToKickRank = city.getRankOfMember(playerToKick.getUniqueId());
+        if (playerRank != null
+                && playerToKickRank != null
+                && playerToKickRank.getPriority() <= playerRank.getPriority()) {
             player.message().send(TranslationManager.translation("feature.city.player_cannot_kick"), Prefix.CITY, MessageType.ERROR, false);
             return false;
         }

@@ -1,6 +1,8 @@
 package fr.openmc.core.features.dream.mecanism.cloudfishing;
 
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
+import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;

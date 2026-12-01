@@ -2,6 +2,7 @@ package fr.openmc.core.features.dream.listeners.registry;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
 import org.bukkit.Keyed;
 import org.bukkit.Material;

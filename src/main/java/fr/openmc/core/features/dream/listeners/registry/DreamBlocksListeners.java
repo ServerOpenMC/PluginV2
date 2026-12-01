@@ -3,6 +3,7 @@ package fr.openmc.core.features.dream.listeners.registry;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.registries.DreamBlocksManager;
+import fr.openmc.core.features.dream.contents.DreamBlocksRegistry;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

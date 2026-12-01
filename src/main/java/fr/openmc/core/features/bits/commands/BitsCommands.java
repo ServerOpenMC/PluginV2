@@ -34,7 +34,7 @@ public class BitsCommands {
     }
 
     @CommandPlaceholder()
-    public void getBits(
+    public static void mainCommand(
             Player sender
     ) {
         new BitsMenu(sender).open();

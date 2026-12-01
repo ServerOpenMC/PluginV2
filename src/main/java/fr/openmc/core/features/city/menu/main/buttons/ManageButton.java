@@ -36,7 +36,7 @@ public class ManageButton {
             ));
             itemMeta.lore(getDynamicLore(city, player));
             itemMeta.setItemModel(NamespacedKey.minecraft("air"));
-        }).setOnClick(inventoryClickEvent -> {
+        }).setOnClick(_ -> {
             City cityCheck = City.ofPlayer(player);
             if (cityCheck == null) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.player_no_in_city"), Prefix.CITY, MessageType.ERROR, false);
@@ -53,7 +53,7 @@ public class ManageButton {
         boolean hasPermissionRenameCity = city.hasPermission(player.getUniqueId(), CityPermission.RENAME);
         boolean hasPermissionOwner = city.hasPermission(player.getUniqueId(), CityPermission.OWNER);
 
-        Component mayorName = (city.getMayor() != null && city.getMayor().getName() != null)
+        Component mayorName = (city.getMayor() != null && city.getMayor().getOMCOfflinePlayer() != null)
                 ? city.getMayor().getOMCOfflinePlayer().getNameWithHead()
                 : TranslationManager.translation("messages.menus.none");
         NamedTextColor mayorColor = (city.getMayor() != null && city.getMayor().getName() != null) ? city.getMayor().getMayorColor() : NamedTextColor.DARK_GRAY;

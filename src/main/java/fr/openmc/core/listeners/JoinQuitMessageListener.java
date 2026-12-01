@@ -5,8 +5,14 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.utils.SpawnManager;
 import fr.openmc.core.features.displays.TabList;
+import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.events.contents.christmas.ChristmasManager;
+import fr.openmc.core.features.events.contents.christmas.mecanism.advent.AdventCalendar;
+import fr.openmc.core.features.friend.FriendManager;
 import fr.openmc.core.features.quests.QuestsManager;
 import fr.openmc.core.features.quests.objects.Quest;
+import fr.openmc.core.features.settings.PlayerSettingsManager;
+import fr.openmc.core.features.tpa.TPAManager;
 import fr.openmc.core.hooks.LuckPermsHook;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -42,36 +48,20 @@ public class JoinQuitMessageListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         final OMCPlayer player = OMCPlayer.of(event.getPlayer());
+        UUID uuid = player.getUniqueId();
         TabList tabList = OMCRegistry.FEATURES.TAB.get();
 
         player.message().send(TranslationManager.translation("core.player.join.welcome"), Prefix.OPENMC, MessageType.INFO, false);
 
         tabList.updateTabList(player);
 
-        player.friends().getFriendsAsync().thenAccept(friendsUUIDS -> {
-            for (UUID friendUUID : friendsUUIDS) {
-                final Player friend = Bukkit.getPlayer(friendUUID);
-                if (friend != null && friend.isOnline() && !friend.hasMetadata(OMCPlugin.VANISH_META_KEY)) {
-                    player.message().send(TranslationManager.translation(
-                            "core.player.join.friend_online",
-                            Component.object(ObjectContents.playerHead(player.getUniqueId())).color(NamedTextColor.WHITE)
-                                    .appendSpace()
-                                    .append(Component.text(luckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.GREEN))
-                    ), Prefix.FRIEND, MessageType.NONE, true);
-                }
-            }
-        }).exceptionally(throwable -> {
-            OMCLogger.error("An error occurred while loading friends of {} : {}", player.getName(), throwable.getMessage(), throwable);
-            return null;
-        });
-
         // Quest pending reward notification
         Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> {
             for (Quest quest : questsManager.getAllQuests()) {
-                if (!quest.hasPendingRewards(player.getUniqueId()))
+                if (!quest.hasPendingRewards(uuid))
                     continue;
 
-                int pendingRewardsNumber = quest.getPendingRewardTiers(player.getUniqueId()).size();
+                int pendingRewardsNumber = quest.getPendingRewardTiers(uuid).size();
                 Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
                     player.message().send(
                             TranslationManager.translation("core.player.join.quest_reward", Component.text(pendingRewardsNumber))
@@ -84,16 +74,8 @@ public class JoinQuitMessageListener implements Listener {
                 });
             }
 
-            OMCRegistry.HOOKS.GITHUB.refreshContributorId(player.getUniqueId());
+            OMCRegistry.HOOKS.GITHUB.refreshContributorId(uuid);
         });
-
-        if (!player.hasMetadata(OMCPlugin.VANISH_META_KEY))
-            event.joinMessage(Component.text("§8[§a§l+§8] §r")
-                    .append(Component.object(ObjectContents.playerHead(player.getUniqueId())).color(NamedTextColor.WHITE))
-                    .appendSpace()
-                    .append(Component.text(luckPermsHook.getFormattedPAPIPrefix(player)))
-                    .append(Component.text(player.getName()))
-            );
 
         // Adjust player's spawn location
         if (!player.hasPlayedBefore()) {
@@ -112,15 +94,8 @@ public class JoinQuitMessageListener implements Listener {
                 tabList.updateTabList(player);
             }
         }.runTaskTimer(OMCPlugin.getInstance(), 0L, 100L);
-    }
 
-    @EventHandler
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        final OMCPlayer player = OMCPlayer.of(event.getPlayer());
-
-        Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> questsManager.saveQuests(player.getUniqueId()));
-
-        player.friends().getFriendsAsync().thenAccept(friendsUUIDS -> {
+        FriendManager.getFriendsAsync(uuid).thenAccept(friendsUUIDS -> {
             for (UUID friendUUID : friendsUUIDS) {
                 final Player friend = Bukkit.getPlayer(friendUUID);
                 if (friend != null && friend.isOnline() && !friend.hasMetadata(OMCPlugin.VANISH_META_KEY)) {
@@ -137,17 +112,36 @@ public class JoinQuitMessageListener implements Listener {
             return null;
         });
 
-        if (player.tpa().requesterHasPendingRequest()) {
-            OMCPlayer targetTPA = player.tpa().getTargetByRequester();
-            if (targetTPA == null) return;
-            player.tpa().removeRequest(targetTPA);
-            MessagesManager.sendMessage(targetTPA, TranslationManager.translation(
-                    "core.player.tpa.expired_target",
-                    targetTPA.getNameWithHead().color(NamedTextColor.GOLD)
-            ), Prefix.OPENMC, MessageType.INFO, true);
-        } else if (player.tpa().hasPendingRequest()) {
-            for (OMCPlayer requester : player.tpa().getRequesters()) {
-                requester.tpa().removeRequest(player);
+        if (!player.hasMetadata(OMCPlugin.VANISH_META_KEY))
+            event.joinMessage(getJoinMessageComponent(player));
+
+        if (AdventCalendar.isCalendarActive() && !ChristmasManager.hasClaimAllCaseAvailable(player)) {
+            MessagesManager.sendMessage(player,
+                    TranslationManager.translation("feature.events.christmas.advent_calendar.case")
+                            .clickEvent(ClickEvent.runCommand("/christmas calendar")),
+                    Prefix.CHRISTMAS, MessageType.INFO, false);
+        }
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        final OMCPlayer player = OMCPlayer.of(event.getPlayer());
+        UUID uuid = player.getUniqueId();
+
+        Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> QuestsManager.saveQuests(uuid));
+
+        if (TPAManager.requesterHasPendingRequest(player)) {
+            OMCPlayer targetTPA = TPAManager.getTargetByRequester(player);
+            if (targetTPA != null) {
+                TPAManager.removeRequest(player, targetTPA);
+                MessagesManager.sendMessage(targetTPA, TranslationManager.translation(
+                        "core.player.tpa.expired_target",
+                        targetTPA.getNameWithHead().color(NamedTextColor.GOLD)
+                ), Prefix.OPENMC, MessageType.INFO, true);
+            }
+        } else if (TPAManager.hasPendingRequest(player)) {
+            for (OMCPlayer requester : TPAManager.getRequesters(player)) {
+                TPAManager.removeRequest(requester, player);
                 MessagesManager.sendMessage(requester, TranslationManager.translation(
                         "core.player.tpa.expired_requester",
                         requester.getNameWithHead().color(NamedTextColor.GOLD)
@@ -155,12 +149,44 @@ public class JoinQuitMessageListener implements Listener {
             }
         }
 
+        FriendManager.getFriendsAsync(uuid).thenAccept(friendsUUIDS -> {
+            for (UUID friendUUID : friendsUUIDS) {
+                final Player friend = Bukkit.getPlayer(friendUUID);
+                if (friend == null || !friend.isOnline() || friend.hasMetadata(OMCPlugin.VANISH_META_KEY))
+                    continue;
+
+                if (!PlayerSettingsManager.canReceiveFriendJoinLeaveMessages(friendUUID))
+                    continue;
+
+                MessagesManager.sendMessage(friend, TranslationManager.translation(
+                        "core.player.quit.friend_offline",
+                        Component.object(ObjectContents.playerHead(uuid)).color(NamedTextColor.WHITE)
+                                .appendSpace()
+                                .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.RED))
+                ), Prefix.FRIEND, MessageType.NONE, true);
+            }
+        }).exceptionally(throwable -> {
+            OMCLogger.error("An error occurred while loading friends of {} : {}", player.getName(), throwable.getMessage(), throwable);
+            return null;
+        });
+
         if (!player.hasMetadata(OMCPlugin.VANISH_META_KEY))
-            event.quitMessage(Component.text("§8[§c§l-§8] §r")
-                    .append(Component.object(ObjectContents.playerHead(player.getUniqueId())).color(NamedTextColor.WHITE))
-                    .appendSpace()
-                    .append(Component.text(luckPermsHook.getFormattedPAPIPrefix(player)))
-                    .append(Component.text(player.getName()))
-            );
+            event.quitMessage(getQuitMessageComponent(player));
+    }
+
+    public static Component getJoinMessageComponent(Player player) {
+        return Component.text("§8[§a§l+§8] §r")
+                .append(Component.object(ObjectContents.playerHead(player.getUniqueId())).color(NamedTextColor.WHITE))
+                .appendSpace()
+                .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player)))
+                .append(Component.text(player.getName()));
+    }
+
+    public static Component getQuitMessageComponent(Player player) {
+        return Component.text("§8[§c§l-§8] §r")
+                .append(Component.object(ObjectContents.playerHead(player.getUniqueId())).color(NamedTextColor.WHITE))
+                .appendSpace()
+                .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player)))
+                .append(Component.text(player.getName()));
     }
 }

@@ -1,5 +1,7 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
+import fr.openmc.core.features.city.ProtectionsManager;
+import io.papermc.paper.event.entity.EntityBreakByEntityEvent;
 import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
@@ -49,15 +51,8 @@ public class EntityProtection implements Listener {
         protectionsManager.verify(enderman, event, enderman.getLocation());
     }
 
-    @EventHandler(ignoreCancelled = true)
-    public void onEntityKnockbackByEntity(EntityKnockbackByEntityEvent event) {
-        if (!(event.getHitBy() instanceof Player player)) return;
-        protectionsManager.verify(player, event, event.getEntity().getLocation());
-    }
-
     @EventHandler
-    public void onPlayerCollideEntity(EntityCollideWithEntityEvent event) {
-        if (!(event.getEntities().getFirst() instanceof Player player)) return;
-        protectionsManager.verify(player, event, event.getEntities().get(1).getLocation());
+    public void onEntityBreak(EntityBreakByEntityEvent event) {
+        protectionsManager.verify(event.getRemover(), event, event.getEntity().getLocation());
     }
 }

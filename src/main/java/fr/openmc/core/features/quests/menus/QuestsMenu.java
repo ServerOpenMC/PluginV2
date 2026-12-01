@@ -267,9 +267,16 @@ public class QuestsMenu extends Menu {
             for (QuestReward reward : currentTier.getRewards()) {
                 if (reward instanceof QuestItemReward itemReward) {
                     ItemStack rewardItem = itemReward.getItemStack();
-                    String itemName = PlainTextComponentSerializer.plainText().serialize(rewardItem.displayName());
+
+                    Component name = rewardItem.getItemMeta() != null && rewardItem.getItemMeta().hasDisplayName()
+                            ? rewardItem.getItemMeta().displayName()
+                            : Component.translatable(rewardItem.translationKey());
+
+                    if (name == null)
+                        name = Component.text("Unknown Item", NamedTextColor.GRAY);
+
                     lore.add(Component.text("  - ", NamedTextColor.DARK_GRAY)
-                            .append(Component.text(itemName, NamedTextColor.WHITE))
+                            .append(name.color(NamedTextColor.WHITE).decoration(TextDecoration.ITALIC, false))
                             .append(Component.space())
                             .append(Component.text("x" + itemReward.getAmount(), NamedTextColor.GRAY))
                             .decoration(TextDecoration.ITALIC, false));
