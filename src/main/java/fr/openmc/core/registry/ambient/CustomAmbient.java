@@ -1,8 +1,11 @@
 package fr.openmc.core.registry.ambient;
 
 import com.google.gson.JsonObject;
+import de.oliver.fancynpcs.api.FancyNpcsPlugin;
+import de.oliver.fancynpcs.api.Npc;
 import fr.openmc.api.datapacks.builders.BiomeBuilder;
 import fr.openmc.api.datapacks.injectors.BiomesInjector;
+import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.leaderboards.LeaderBoardManager;
 import fr.openmc.core.registry.ambient.builder.AmbientBuilder;
 import fr.openmc.core.utils.MathUtils;
@@ -79,7 +82,9 @@ public abstract class CustomAmbient {
             PlayerWeatherNMS.setWeather(player, this.getAmbientBuilder().getWeatherFixed());
         }
 
+        refreshNpcs(player);
         refreshLeaderBoards(player);
+
         ACTIVE_AMBIENTS.put(player.getUniqueId(), this.getId());
     }
 
@@ -109,6 +114,7 @@ public abstract class CustomAmbient {
                 false
         );
 
+        refreshNpcs(player);
         refreshLeaderBoards(player);
     }
 
@@ -124,10 +130,19 @@ public abstract class CustomAmbient {
 
     private void refreshLeaderBoards(Player player) {
         Bukkit.getScheduler().runTaskLater(
-                fr.openmc.core.OMCPlugin.getInstance(),
+                OMCPlugin.getInstance(),
                 () -> LeaderBoardManager.refreshViewer(player),
                 1L
         );
+    }
+
+    private void refreshNpcs(Player player) {
+        Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
+            for (Npc npc : FancyNpcsPlugin.get().getNpcManager().getAllNpcs()) {
+                npc.remove(player);
+                npc.checkAndUpdateVisibility(player);
+            }
+        }, 2L);
     }
 
     /**
