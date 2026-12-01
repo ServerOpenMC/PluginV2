@@ -1,6 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.maths;
 
 import fr.openmc.core.features.chatanimations.ChatAnimation;
+import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import java.util.concurrent.ThreadLocalRandom;
@@ -40,17 +41,17 @@ public class CalculGenerator extends ChatAnimation {
 
     @Override
     public Component getName() {
-        return Component.text("Calcul");
+        return TranslationManager.translation("feature.chatanimation.calcul.name");
     }
 
     @Override
     public Component getAnnounceStart() {
-        return Component.text("Soit le premier à résoudre le calcul !");
+        return TranslationManager.translation("feature.chatanimation.calcul.start");
     }
 
     @Override
     public Component getDescriptionResult() {
-        return Component.text("La réponse était " + result);
+        return TranslationManager.translation("feature.chatanimation.calcul.result", Component.text(result));
     }
 
     @Override
