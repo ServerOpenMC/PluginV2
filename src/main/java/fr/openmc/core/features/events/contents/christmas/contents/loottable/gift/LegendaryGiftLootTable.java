@@ -32,7 +32,7 @@ public class LegendaryGiftLootTable extends CustomLootTable {
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.SANTA_BOOTS, 0.25, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_IT_TIME_DISC, 0.15, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 0.15, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ONIRISIME_GIFT, 0.005, 1)
+                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ONIRISIME_GIFT, 0.0005, 1)
         ));
     }
 }
