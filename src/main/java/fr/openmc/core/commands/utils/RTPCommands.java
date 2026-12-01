@@ -3,8 +3,8 @@ package fr.openmc.core.commands.utils;
 import fr.openmc.api.cooldown.DynamicCooldown;
 import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.utils.bukkit.PlayerUtils;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -33,6 +33,7 @@ public class RTPCommands {
     private int maxRadius;
     private int maxTries;
     private int rtpCooldown;
+    private static final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
 
     public RTPCommands() {
         this.rtpFile = new File(OMCPlugin.getInstance().getDataFolder() + "/data", "rtp.yml");
@@ -65,7 +66,7 @@ public class RTPCommands {
             return;
         }
 
-        if (DynamicCooldownManager.isReady(player.getUniqueId(), "player:rtp")) {
+        if (dynamicCooldownManager.isReady(player.getUniqueId(), "player:rtp"))
             rtpPlayer(player, 0);
     }
 
@@ -99,10 +100,11 @@ public class RTPCommands {
 
                     Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(),
                             () -> rtpPlayer(player, nextTry), 20L);
-                })
-            );
+                });
+            });
         });
     }
+
 
     private int[] generateRandomCoords(World world) {
         WorldBorder border = world.getWorldBorder();

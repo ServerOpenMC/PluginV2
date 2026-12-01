@@ -1,6 +1,6 @@
 package fr.openmc.core.features.mailboxes;
 
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
@@ -81,41 +81,9 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
         return sendItems(receiver, receiver, items);
     }
 
-    // todo: check si y'en a besoin sinon remove
-    private static boolean sendLetter(OMCPlayer sender, OMCOfflinePlayer receiver, ItemStack[] items) {
-        int numItems = Arrays.stream(items).mapToInt(ItemStack::getAmount).sum();
-        LocalDateTime sent = DateUtils.getLocalDateTime();
-
-        try {
-            byte[] itemsBytes = BukkitSerializer.serializeItemStacks(items);
-            Letter letter = new Letter(nextLetterId++, sender.getUniqueId(), receiver.getUniqueId(), itemsBytes, numItems, Timestamp.valueOf(sent), false);
-            letters.add(letter);
-
-            int id = letter.getLetterId();
-            if (receiver.isOnline()) {
-                OMCPlayer receiverPlayer = OMCPlayer.of(receiver.getPlayer());
-                if (receiverPlayer == null) return true;
-                Inventory inv = receiverPlayer.getInventory();
-                if (inv instanceof PlayerMailbox receiverMailbox)
-                    receiverMailbox.open();
-                sendLetterReceivedNotification(sender, receiverPlayer, numItems, id);
-            }
-
-            sendSuccessSendingMessage(sender, receiver, numItems);
-            return true;
-        } catch (Exception ex) {
-            OMCLogger.warn("Error while sending items to offline player: {}", ex.getMessage(), ex);
-            MessagesManager.sendMessage(
-                    sender,
-                    TranslationManager.translation(
-                            "feature.mailboxes.message.send_error",
-                            receiver.getNameWithHead().color(NamedTextColor.RED)
-                    ).color(NamedTextColor.DARK_RED),
-                    Prefix.MAILBOX,
-                    MessageType.ERROR,
-                    true
-            );
-            return false;
+    public void sendItemsToAOfflinePlayerBatch(Map<OMCOfflinePlayer, ItemStack[]> playerItemsMap) {
+        for (Map.Entry<OMCOfflinePlayer, ItemStack[]> entry : playerItemsMap.entrySet()) {
+            sendItems(entry.getKey(), entry.getValue());
         }
     }
 
@@ -139,18 +107,6 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
                 this.givePlayerItems(sender, items);
             }
         });
-    }
-
-    private static ItemStack[] changeStackItem(ItemStack[] items) {
-        return Arrays.stream(items)
-                .filter(Objects::nonNull)
-                .map(item -> {
-                    ItemStack clone = item.clone();
-                    int amount = Math.max(1, Math.min(clone.getAmount(), 99));
-                    clone.setAmount(amount);
-                    return clone;
-                })
-                .toArray(ItemStack[]::new);
     }
 
     public boolean deleteLetter(int id) {
@@ -189,7 +145,7 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
     }
 
     public void sendConfirmMenuToCancelLetter(Player player, Letter letter) {
-        new ConfirmMenu(player,
+        new ConfirmMenuTemplate(player,
                 () -> {
                     int letterId = letter.getLetterId();
                     if (letter == null) {
@@ -345,8 +301,8 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
             letters.add(letter);
 
             int id = letter.getLetterId();
-            OMCPlayer receiverPlayer = OMCPlayer.of(receiver.getPlayer())  ;
-            if (receiverPlayer != null) {
+            if (receiver.isOnline()) {
+                OMCPlayer receiverPlayer = OMCPlayer.of(receiver.getPlayer());
                 Inventory inv = receiverPlayer.getInventory();
                 if (inv instanceof PlayerMailbox receiverMailbox) receiverMailbox.open();
                 sendLetterReceivedNotification(sender, receiverPlayer, numItems, id);

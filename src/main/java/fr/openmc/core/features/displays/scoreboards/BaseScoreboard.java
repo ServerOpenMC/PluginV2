@@ -6,10 +6,8 @@ import fr.openmc.api.scoreboard.SternalBoard;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
 import fr.openmc.core.features.settings.PlayerSettings;
-import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.features.settings.SettingType;
 import fr.openmc.core.features.settings.values.SwappingValues;
-import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -19,7 +17,7 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import java.util.List;
 
 public abstract class BaseScoreboard {
-    protected static final boolean canShowLogo = ItemsAdderHook.isEnable();
+    protected static final boolean canShowLogo = OMCRegistry.HOOKS.ITEMS_ADDER.isEnable();
 
     private int currentSwappingTime = 200; // Pour éviter d'attendre XXs au début
     private int currentSwappingInfoIndex = 0;
@@ -58,7 +56,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur
      * @param lines les lines dont il faut ajouter les éléments du swapping
      */
-    protected void updateSwapping(Player player, List<Component> lines) {
+    protected void updateSwapping(OMCPlayer player, List<Component> lines) {
         currentSwappingTime += updateInterval(player);
 
         int playerSwappingTime = getSwappingTime(player);
@@ -93,8 +91,8 @@ public abstract class BaseScoreboard {
     /**
      * Récupère la le temps de "swap" du joueur
      */
-    protected int getSwappingTime(Player player) {
-        PlayerSettings settings = PlayerSettingsManager.getPlayerSettings(player);
+    protected int getSwappingTime(OMCPlayer player) {
+        PlayerSettings settings = player.settings().getSettings();
 
         if (settings == null)
             return SwappingValues.NORMAL.getSwappingTime();
@@ -120,7 +118,7 @@ public abstract class BaseScoreboard {
     /**
      * @return L'intervalle de mise à jour en secondes
      */
-    protected int updateInterval(Player player) {
+    protected int updateInterval(OMCPlayer player) {
         return 5; // Toutes les 5 secondes par défaut
     }
 

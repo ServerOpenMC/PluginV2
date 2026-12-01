@@ -14,6 +14,7 @@ import fr.openmc.core.features.city.models.db.DBCityRank;
 import fr.openmc.core.features.city.sub.bank.CityBankManager;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
+import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
 import fr.openmc.core.features.city.sub.mayor.ElectionType;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.models.CityLaw;
@@ -43,6 +44,7 @@ import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.block.Block;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -196,6 +198,9 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
         Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () ->
                 cityManager.saveCity(this)
         );
+
+        if (this.getMascot().getEntity() != null && this.getMascot().getEntity() instanceof LivingEntity living)
+            MascotUtils.updateName(living, getMascot(), newName); // on actualise le nom en la frappant
     }
 
     @Override
@@ -265,8 +270,9 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
     @Override
     public Set<UUID> getMembers() {
         if (this.members == null)
-            this.members = cityManager.getCityMembers(this);
-        return this.members;
+            this.members = new HashSet<>(cityManager.getCityMembers(this));
+
+        return new HashSet<>(this.members);
     }
 
     @Override
@@ -390,6 +396,14 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
     }
 
     @Override
+    public Map<UUID, Set<CityPermission>> getPermissions() {
+        if (this.permissions == null)
+            this.permissions = cityManager.getCityPermissions(this);
+
+        return permissions;
+    }
+
+    @Override
     public Set<CityPermission> getPermissions(UUID player) {
         if (this.permissions == null)
             this.permissions = cityManager.getCityPermissions(this);
@@ -403,6 +417,10 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
             this.permissions = cityManager.getCityPermissions(this);
 
         Set<CityPermission> playerPerms = permissions.getOrDefault(playerUUID, new HashSet<>());
+
+        if (playerPerms.isEmpty()) return false;
+        if (playerPerms.contains(CityPermission.OWNER)) return true;
+
         return playerPerms.contains(CityPermission.OWNER) || playerPerms.contains(permission);
     }
 
@@ -639,14 +657,22 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
     }
 
     @Override
-    public String getRankName(UUID member) {
-        if (this.hasPermission(member, CityPermission.OWNER))
-            return "Propriétaire";
-        if (this.hasMayor() && this.getMayor().getMayorUUID().equals(member))
-            return "Maire";
+    public Component getRankName(UUID playerUUID) {
+        if (!this.getMembers().contains(playerUUID)) {
+            return TranslationManager.translation("feature.city.grades.extern");
+        } else if (this.hasPermission(playerUUID, CityPermission.OWNER)) {
+            return TranslationManager.translation("feature.city.grades.owner");
+        } else if (this.hasMayor() && this.getMayor().getMayorUUID().equals(playerUUID)) {
+            return TranslationManager.translation("feature.city.grades.mayor");
+        } else {
+            for (DBCityRank rank : cityRanks) {
+                if (rank.getMembersSet().contains(playerUUID)) {
+                    return Component.text(rank.getName());
+                }
+            }
+        }
 
-        DBCityRank rank = getRankOfMember(member);
-        return rank != null ? rank.getName() : "Membre";
+        return TranslationManager.translation("feature.city.grades.member");
     }
 
     @Override

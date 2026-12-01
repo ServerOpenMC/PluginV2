@@ -1,9 +1,9 @@
 package fr.openmc.core.features.events.contents.deposit;
 
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
 import fr.openmc.core.features.events.contents.christmas.contents.depositevent.GingerbreadDepositEvent;
 import fr.openmc.core.features.events.contents.halloween.contents.depositevent.HalloweenPumpkinDepositEvent;
+import fr.openmc.core.lifecycle.registries.KeyedRegistry;
+import fr.openmc.core.lifecycle.registries.Registry;
 
 public class DepositEventsRegistry extends Registry<String, DepositEvent>
         implements KeyedRegistry<String, DepositEvent> {

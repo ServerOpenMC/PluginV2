@@ -2,7 +2,6 @@ package fr.openmc.core.features.city.sub.protections.listeners;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
-import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,25 +17,11 @@ public class BlockProtection implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onPlaceBlock(BlockPlaceEvent event) {
-        City city = City.of(event.getBlock());
-        if (city == null) return;
-      
-        if (city.isMember(event.getPlayer())) {
-            protectionsManager.checkPermissions(event.getPlayer(), event, city, CityPermission.PLACE);
-        } else {
-            protectionsManager.checkCity(event.getPlayer(), event, city, true);
-        }
+        protectionsManager.checkPermissions(event.getPlayer(), event.getBlock().getLocation(), event, CityPermission.PLACE, true);
     }
 
     @EventHandler(ignoreCancelled = true)
-    void onBlockBreak(BlockBreakEvent event) {
-        City city = City.of(event.getBlock());
-        if (city == null) return;
-        
-        if (city.isMember(event.getPlayer())) {
-            protectionsManager.checkPermissions(event.getPlayer(), event, city, CityPermission.BREAK);
-        } else {
-            protectionsManager.checkCity(event.getPlayer(), event, city, false);
-        }
+    public void onBlockBreak(BlockBreakEvent event) {
+        protectionsManager.checkPermissions(event.getPlayer(), event.getBlock().getLocation(), event, CityPermission.BREAK, false);
     }
 }

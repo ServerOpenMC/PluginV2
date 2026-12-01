@@ -1,4 +1,4 @@
-package fr.openmc.core.features.dream.registries;
+package fr.openmc.core.features.dream.contents;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamDimensionManager;

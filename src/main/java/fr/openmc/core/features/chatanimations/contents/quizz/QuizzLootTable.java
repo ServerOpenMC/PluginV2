@@ -34,7 +34,7 @@ public class QuizzLootTable extends CustomLootTable {
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL,
                         weeklyEventsManager.isEventActive()
                                 && weeklyEventsManager.getCurrentEvent() instanceof Contest
-                                && ContestPhase.TRADE_PHASE.getPhase() == WeeklyEventsManager.getCurrentPhase(),
+                                && ContestPhase.TRADE_PHASE.getPhase() == weeklyEventsManager.getCurrentPhase(),
                         1,
                         50
                 )

@@ -2,9 +2,6 @@ package fr.openmc.core.hooks.itemsadder;
 
 import dev.lone.itemsadder.api.ItemsAdder;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.hooks.ApiHook;
-import fr.openmc.core.bootstrap.hooks.Hooks;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.hooks.itemsadder.behaviours.BehaviourUpBlock;
 import fr.openmc.core.hooks.itemsadder.events.IAItemLoadEvent;
@@ -12,7 +9,6 @@ import fr.openmc.core.hooks.itemsadder.placeholders.IAPlaceholderRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.hooks.ApiHook;
 import fr.openmc.core.registry.hooks.Hooks;
-import fr.openmc.core.utils.FilesUtils;
 import fr.openmc.core.utils.ZipUtils;
 import fr.openmc.core.utils.file.FilesUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;

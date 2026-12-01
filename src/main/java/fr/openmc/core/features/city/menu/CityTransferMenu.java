@@ -57,7 +57,7 @@ public class CityTransferMenu extends PaginatedMenu {
             if (uuid.equals(city.getPlayerWithPermission(CityPermission.OWNER)))
                 continue;
 
-            OfflinePlayer playerOffline = CacheOfflinePlayer.getOfflinePlayer(uuid);
+            OMCOfflinePlayer playerOffline = OMCOfflinePlayer.of(uuid);
 
             Component title = city.getRankName(uuid)
                     .appendSpace()

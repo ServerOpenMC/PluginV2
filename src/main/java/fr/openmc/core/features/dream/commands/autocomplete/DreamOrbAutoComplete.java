@@ -1,6 +1,6 @@
 package fr.openmc.core.features.dream.commands.autocomplete;
 
-import fr.openmc.core.features.dream.registries.DreamOrb;
+import fr.openmc.core.features.dream.contents.DreamOrb;
 import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.autocomplete.SuggestionProvider;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;

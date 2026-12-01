@@ -396,7 +396,7 @@ public class ContestManager extends Feature implements HasDatabase, HasRegistrie
         List<UUID> losers = new ArrayList<>();
 
         // STATS PERSO + REWARDS
-        Map<UUID, ItemStack[]> playerItemsMap = new HashMap<>();
+        Map<OMCOfflinePlayer, ItemStack[]> playerItemsMap = new HashMap<>();
         AtomicInteger rank = new AtomicInteger(1);
 
         orderedMap.forEach((uuid, dataPlayer1) -> {
@@ -506,7 +506,7 @@ public class ContestManager extends Feature implements HasDatabase, HasRegistrie
             itemListRewards.add(ayweniteItemStack);
 
             ItemStack[] rewards = itemListRewards.toArray(new ItemStack[0]);
-            playerItemsMap.put(offlinePlayer.getUniqueId(), rewards);
+            playerItemsMap.put(offlinePlayer, rewards);
             rank.getAndIncrement();
         });
         

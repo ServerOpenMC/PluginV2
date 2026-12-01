@@ -58,7 +58,7 @@ public class DynamicCooldownManager extends Feature implements HasDatabase, HasC
 
                 cooldowns.computeIfAbsent(cooldown.getUniqueId(), k -> new HashMap<>())
                         .put(cooldown.getGroup(), new Cooldown(cooldown.getUniqueId(), cooldown.getGroup(), cooldown.getDuration(), cooldown.getLastUse()));
-                cooldownDao.delete(cooldown);
+                cooldownTable.delete(cooldown);
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors du chargement des cooldowns depuis la base de données", e);
@@ -198,12 +198,12 @@ public class DynamicCooldownManager extends Feature implements HasDatabase, HasC
         }
     }
 
-    private static void clear(Cooldown cooldown) {
+    private void clear(Cooldown cooldown) {
         if (cooldown == null) return;
 
         cooldown.cancelTask();
         try {
-            cooldownDao.delete(cooldown);
+            cooldownTable.delete(cooldown);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

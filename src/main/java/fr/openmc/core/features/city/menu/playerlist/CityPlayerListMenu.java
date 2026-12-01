@@ -1,6 +1,5 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
-import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.menulib.PaginatedMenu;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
@@ -14,9 +13,9 @@ import fr.openmc.core.features.city.actions.CityKickAction;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.menu.CityPermsMenu;
 import fr.openmc.core.features.city.menu.permissions.CityExternalPlayerListMenu;
-import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
 import fr.openmc.core.utils.bukkit.SkullUtils;
 import fr.openmc.core.utils.text.InputUtils;
@@ -56,7 +55,7 @@ public class CityPlayerListMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        City city = CityManager.getPlayerCity(getOwner().getUniqueId());
+        City city = City.ofPlayer(getOwner().getUniqueId());
         return city != null ? city.getMembers().size() : 0;
     }
 

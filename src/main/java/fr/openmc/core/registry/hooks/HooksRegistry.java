@@ -19,6 +19,7 @@ public class HooksRegistry extends Registry<String, Hooks>
     public final PapiHook PAPI = registerHooks(new PapiHook(), HookLoadingType.RUNTIME);
     public final LuckPermsHook LUCK_PERMS = registerHooks(new LuckPermsHook(), HookLoadingType.RUNTIME);
     public final WorldGuardHook WORLD_GUARD = registerHooks(new WorldGuardHook(), HookLoadingType.RUNTIME);
+    public final WorldEditHook WORLD_EDIT = registerHooks(new WorldEditHook(), HookLoadingType.RUNTIME);
     public final ItemsAdderHook ITEMS_ADDER = registerHooks(new ItemsAdderHook(), HookLoadingType.RUNTIME);
     public final FancyNpcsHook FANCY_NPCS = registerHooks(new FancyNpcsHook(), HookLoadingType.RUNTIME);
     public final GitHubHook GITHUB = registerHooks(new GitHubHook(), HookLoadingType.RUNTIME);

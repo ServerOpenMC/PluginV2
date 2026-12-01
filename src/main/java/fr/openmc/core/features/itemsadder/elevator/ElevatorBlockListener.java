@@ -5,8 +5,8 @@ import dev.lone.itemsadder.api.CustomStack;
 import dev.lone.itemsadder.api.Events.CustomBlockBreakEvent;
 import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.city.CityPermission;
-import fr.openmc.core.features.city.ProtectionsManager;
+import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -27,6 +27,7 @@ import java.util.Objects;
 
 public class ElevatorBlockListener implements Listener {
     private final ElevatorManager elevatorManager = OMCRegistry.FEATURES.ELEVATOR.get();
+    private final ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
 
     @EventHandler
     public void onPlayerJump(PlayerJumpEvent event) {
@@ -41,7 +42,7 @@ public class ElevatorBlockListener implements Listener {
             return;
         }
 
-        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+        if (!protectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
             MessagesManager.sendMessage(
                     player,
                     TranslationManager.translation("feature.city.cant_do_this"),
@@ -85,7 +86,7 @@ public class ElevatorBlockListener implements Listener {
 
         if (event.isSneaking()) return;
 
-        if (!ProtectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
+        if (!protectionsManager.havePermission(player, player.getLocation(), CityPermission.USE_ELEVATOR)) {
             MessagesManager.sendMessage(
                     player,
                     TranslationManager.translation("feature.city.cant_do_this"),
@@ -97,7 +98,7 @@ public class ElevatorBlockListener implements Listener {
             return;
         }
 
-        Location locAfterTP = ElevatorManager.getNextDown(player);
+        Location locAfterTP = elevatorManager.getNextDown(player);
 
         if (locAfterTP.equals(player.getLocation())) {
             MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("messages.elevator.limit.down"),

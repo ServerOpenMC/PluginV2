@@ -2,12 +2,14 @@ package fr.openmc.core;
 
 import fr.openmc.core.features.chatanimations.ChatAnimationLootTableRegistry;
 import fr.openmc.core.features.city.CityFeaturesRegistry;
-import fr.openmc.core.features.dream.registries.DreamFeaturesRegistry;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
-import fr.openmc.core.features.dream.registries.DreamLootTableRegistry;
-import fr.openmc.core.features.dream.registries.DreamMobsRegistry;
+import fr.openmc.core.features.dream.contents.DreamFeaturesRegistry;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
+import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasFeaturesRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsRegistry;
 import fr.openmc.core.features.events.contents.deposit.DepositEventsRegistry;
+import fr.openmc.core.features.events.contents.halloween.HalloweenFeaturesRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestFeaturesRegistry;
 import fr.openmc.core.features.friend.FriendsFeaturesRegistry;
@@ -75,6 +77,12 @@ public final class OMCRegistry {
 
     // * Registre concernant la feature des contests
     public static ContestFeaturesRegistry CONTEST_FEATURES;
+
+    // * Registre concernant la feature de noel
+    public static ChristmasFeaturesRegistry CHRISTMAS_FEATURES;
+
+    // * Registre concernant la feature d'halloween
+    public static HalloweenFeaturesRegistry HALLOWEEN_FEATURES;
 
     // * Registre concernant la feature des homes
     public static HomeFeaturesRegistry HOME_FEATURES;
@@ -183,7 +191,6 @@ public final class OMCRegistry {
             try {
                 r = load(ctx);
 
-            try {
                 if (r instanceof HasListeners hasListeners)
                     OMCPlugin.registerEvents(hasListeners.getListeners());
 

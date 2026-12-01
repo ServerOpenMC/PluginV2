@@ -1,11 +1,8 @@
 package fr.openmc.core.features.city.actions;
 
-import fr.openmc.api.menulib.template.ConfirmMenu;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.api.cooldown.DynamicCooldownManager;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
-import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.conditions.CityManageConditions;
 import fr.openmc.core.features.city.models.city.City;

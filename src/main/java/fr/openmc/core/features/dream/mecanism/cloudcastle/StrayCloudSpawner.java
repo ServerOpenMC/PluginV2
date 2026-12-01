@@ -2,8 +2,6 @@ package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;

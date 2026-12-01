@@ -1,16 +1,20 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.gift;
 
-import com.j256.ormlite.dao.Dao;
-import com.j256.ormlite.dao.DaoManager;
 import com.j256.ormlite.stmt.QueryBuilder;
-import com.j256.ormlite.support.ConnectionSource;
-import com.j256.ormlite.table.TableUtils;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.events.contents.christmas.mecanism.gift.commands.AdminGiftCommands;
+import fr.openmc.core.features.events.contents.christmas.mecanism.gift.listeners.GiftBreakListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.DBGift;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.db.DBTable;
+import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
+import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.IdLoot;
 import fr.openmc.core.utils.bukkit.ItemUtils;
@@ -23,51 +27,69 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 
 import java.sql.SQLException;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.*;
 
-public class GiftManager {
-    private static Dao<DBGift, String> giftDao;
-    private static final ExecutorService threadDb =
+public class GiftManager extends Feature implements HasDatabase, HasListeners, HasCommands {
+    private final DBTable<DBGift, String> giftTable = DBTable.of(DBGift.class);
+
+    private final ExecutorService threadDb =
             Executors.newSingleThreadExecutor(r -> new Thread(r, "Gift-DB"));
 
-    public static void save() {
+    @Override
+    public void onEnable() {
         threadDb.shutdown();
         try {
             threadDb.awaitTermination(10, TimeUnit.SECONDS);
         } catch (InterruptedException ignored) {}
     }
 
-    public static void initDB(ConnectionSource connectionSource) throws SQLException {
-        TableUtils.createTableIfNotExists(connectionSource, DBGift.class);
-        giftDao = DaoManager.createDao(connectionSource, DBGift.class);
+    @Override
+    public Set<Object> getCommands() {
+        return Set.of(
+                new AdminGiftCommands()
+        );
     }
 
-    public static void addGift(GiftType type, BlockPos pos, Entity entity) {
+    @Override
+    public Set<ListenerFactory> getListeners() {
+        return Set.of(
+                GiftBreakListener::new
+        );
+    }
+
+    @Override
+    public List<DBTable<?, ?>> getTables() {
+        return List.of(giftTable);
+    }
+
+    public void addGift(GiftType type, BlockPos pos, Entity entity) {
         threadDb.execute(() -> {
             try {
-                giftDao.create(new DBGift(type, pos, entity));
+                giftTable.create(new DBGift(type, pos, entity));
             } catch (SQLException e) {
                 OMCLogger.error("Failed to add gift at {}", pos, e);
             }
         });
     }
 
-    public static void removeGift(DBGift dbGift) {
+    public void removeGift(DBGift dbGift) {
         if (dbGift == null) return;
 
         threadDb.execute(() -> {
             try {
-                giftDao.delete(dbGift);
+                giftTable.delete(dbGift);
             } catch (SQLException e) {
                 OMCLogger.error("Failed to remove gift", e);
             }
         });
     }
 
-    public static CompletableFuture<DBGift> getGift(BlockPos pos) {
+    public CompletableFuture<DBGift> getGift(BlockPos pos) {
         return CompletableFuture.supplyAsync(() -> {
             try {
-                QueryBuilder<DBGift, String> query = giftDao.queryBuilder();
+                QueryBuilder<DBGift, String> query = giftTable.queryBuilder();
                 query.where()
                         .eq("x", pos.x()).and()
                         .eq("y", pos.y()).and()
@@ -80,11 +102,11 @@ public class GiftManager {
         }, threadDb);
     }
 
-    public static void placeGiftInBlock(Block block) {
+    public void placeGiftInBlock(Block block) {
         placeGiftInBlock(block, false);
     }
 
-    public static void placeGiftInBlock(Block block, boolean bypassRandom) {
+    public void placeGiftInBlock(Block block, boolean bypassRandom) {
         if (!bypassRandom && ThreadLocalRandom.current().nextDouble() >= 0.1) return;
 
         CustomLoot loot = OMCRegistry.CUSTOM_LOOT_TABLES.CHRISTMAS_ICE.selectRandomLoot();
@@ -115,7 +137,7 @@ public class GiftManager {
         }
     }
 
-    public static void breakGift(BlockPos pos, OMCPlayer player) {
+    public void breakGift(BlockPos pos, OMCPlayer player) {
         getGift(pos).thenApply(gift -> {
             if (gift == null) return null;
 

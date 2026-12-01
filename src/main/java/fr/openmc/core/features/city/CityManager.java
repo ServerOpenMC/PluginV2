@@ -68,7 +68,7 @@ public class CityManager extends Feature
     @Override
     public Set<Object> getCommands() {
         return Set.of(
-                new AdminCityCommands(this),
+                new AdminCityCommands(),
                 new CityCommands(this),
                 new CityPermsCommands(),
                 new CityChestCommand(),

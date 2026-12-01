@@ -1,6 +1,5 @@
 package fr.openmc.core.features.events.contents.dailyevents.models.dailyevent;
 
-import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.models.Event;
@@ -13,8 +12,6 @@ import org.bukkit.entity.Player;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.stream.Collectors;
-
-import static fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager.outgoingEvent;
 
 public abstract class DailyEvent extends Event {
     private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
@@ -79,7 +76,7 @@ public abstract class DailyEvent extends Event {
 
         // * Programmation de la fin de l'evenement
         dailyEventsManager.setEndEventTask(OMCScheduler.runAt(
-                outgoingEvent.getScheduledEndDate(),
+                dailyEventsManager.getOutgoingEvent().getScheduledEndDate(),
                 () -> dailyEventsManager.getOutgoingEvent().getDailyEvent().end()));
     }
 

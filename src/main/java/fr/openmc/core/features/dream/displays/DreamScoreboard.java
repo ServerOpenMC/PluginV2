@@ -113,7 +113,7 @@ public class DreamScoreboard extends BaseScoreboard {
     }
 
     @Override
-    public int updateInterval(Player player) {
+    public int updateInterval(OMCPlayer player) {
         return 1;
     }
 }

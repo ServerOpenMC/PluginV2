@@ -1,6 +1,6 @@
 package fr.openmc.core.features.dream.mecanism.metaldetector;
 
-import fr.openmc.core.features.dream.registries.DreamBiome;
+import fr.openmc.core.features.dream.contents.DreamBiome;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
@@ -9,9 +9,6 @@ import org.bukkit.World;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
-import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
-import fr.openmc.core.registry.loottable.CustomLootTable;
 
 public class MetalDetectorManager extends Feature implements HasListeners {
     public final Map<UUID, MetalDetectorTask> hiddenChests = new HashMap<>();

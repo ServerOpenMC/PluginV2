@@ -71,6 +71,18 @@ public class OMCPlayerFriends extends OMCOfflinePlayerFeat {
         return friendManager.getRequest(getUniqueId());
     }
 
+    public FriendRequest getRequest(UUID receiverUUID) {
+        return friendManager.getRequest(getUniqueId(), receiverUUID);
+    }
+
+    public boolean hasRequestBetween(UUID receiverUUID) {
+        return friendManager.hasRequestBetween(getUniqueId(), receiverUUID);
+    }
+
+    public boolean hasReceivedRequestFrom(UUID senderUUID) {
+        return friendManager.hasReceivedRequestFrom(getUniqueId(), senderUUID);
+    }
+
     public boolean isRequestPending() {
         return friendManager.isRequestPending(getUniqueId());
     }

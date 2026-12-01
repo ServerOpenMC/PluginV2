@@ -9,8 +9,6 @@ import fr.openmc.core.features.events.contents.dailyevents.models.IncomingEvents
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.SlotDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
-import fr.openmc.core.features.events.contents.dailyevents.tasks.NextEventTask;
-import fr.openmc.core.features.events.contents.dailyevents.tasks.ShowBeginningEventTask;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -28,15 +26,14 @@ import fr.openmc.core.utils.scheduler.OMCTask;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import fr.openmc.core.utils.world.WorldUtils;
+import lombok.Getter;
+import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minecraft.advancements.AdvancementType;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import lombok.Getter;
-import lombok.Setter;
-import org.bukkit.scheduler.BukkitTask;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
@@ -139,8 +136,8 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
      */
     public void saveIncomingEventsDB(List<ScheduleDailyEvent> scheduledEvents) {
         try {
-            dao.deleteById(1);
-            dao.create(new IncomingEventsDB(scheduledEvents));
+            incomingEventsTable.deleteById(1);
+            incomingEventsTable.create(new IncomingEventsDB(scheduledEvents));
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la sauvegarde de IncomingEventsDB", e);
         }
@@ -213,7 +210,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
 
         // * Programation de la tâche qui s'executera peu avant le commencement
         OMCScheduler.runAt(scheduleTime.minusSeconds(SHOW_BEGINNING_DELAY), () -> {
-            ScheduleDailyEvent nextEvent = DailyEventsManager.incomingEvents.getFirst();
+            ScheduleDailyEvent nextEvent = this.incomingEvents.getFirst();
             DailyEvent dailyEvent = nextEvent.getDailyEvent();
 
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
@@ -247,17 +244,17 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
         // * Renvoie la tache qui executera le début de l'evenement
         return OMCScheduler.runAt(scheduleTime, () -> {
             // * Choix de l'evenement à lancer
-            if (DailyEventsManager.incomingEvents.isEmpty()) {
-                DailyEventsManager.incomingEvents = DailyEventsManager.loadIncomingEvents();
+            if (this.incomingEvents.isEmpty()) {
+                this.incomingEvents = this.loadIncomingEvents();
             }
-            DailyEventsManager.outgoingEvent = DailyEventsManager.incomingEvents.removeFirst();
+            this.outgoingEvent = this.incomingEvents.removeFirst();
 
             // * Lancement de l'evenement
-            DailyEventsManager.outgoingEvent.getDailyEvent().start();
+            this.outgoingEvent.getDailyEvent().start();
 
             // * 10 secondes d'attente avant de schedule un autre event (evite que plusieurs events se lancent en meme temps)
             Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () ->
-                    DailyEventsManager.nextEventTask = DailyEventsManager.scheduleNextEventTask(), 20L * 10);
+                    this.nextEventTask = this.scheduleNextEventTask(), 20L * 10);
         });
     }
 

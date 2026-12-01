@@ -3,12 +3,15 @@ package fr.openmc.api.omcplayer.sub;
 import fr.openmc.api.input.ChatInput;
 import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.input.location.ItemInteraction;
+import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
+import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.omcplayer.feature.OMCPlayerFeat;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -58,6 +61,21 @@ public class OMCPlayerInputs extends OMCPlayerFeat {
                                   Predicate<Location> result,
                                   Runnable onFail) {
         ItemInteraction.runLocationInteraction(getPlayer(), item, chronometerGroup, chronometerTime, startMessage, endMessage, result, onFail);
+    }
+
+    // TODO: pousser au max l'utilisation de ça
+    public void sendConfirmMenu(Runnable methodAccept, Runnable methodDeny,
+                List<Component> loreAccept, List<Component> loreDeny) {
+        {
+            new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny, loreAccept, loreDeny).open();
+        }
+    }
+
+    public void sendConfirmMenu(Runnable methodAccept, Runnable methodDeny,
+                List<Component> loreAccept, List<Component> loreDeny,
+                String texture,
+                InventorySize size, int posAcceptBtn, int posDenyBtn) {
+        new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny, loreAccept, loreDeny).open();
     }
 }
 

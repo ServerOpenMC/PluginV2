@@ -52,7 +52,7 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
     }
 
     public void addFriend(UUID senderUUID, UUID receiverUUID) {
-        FriendSQLManager.addInDatabase(senderUUID, receiverUUID);
+        friendSQLManager.addInDatabase(senderUUID, receiverUUID);
 
         removeRequest(getRequest(senderUUID, receiverUUID));
         removeRequest(getRequest(receiverUUID, senderUUID));

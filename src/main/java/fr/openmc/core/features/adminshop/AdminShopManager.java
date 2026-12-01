@@ -4,10 +4,6 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.adminshop.events.BuyEvent;
 import fr.openmc.core.features.adminshop.events.SellEvent;
-import fr.openmc.core.features.adminshop.menus.*;
-import fr.openmc.core.lifecycle.interfaces.HasCommands;
-import fr.openmc.core.registry.features.Feature;
-import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.features.adminshop.menus.AdminShopCategoryMenu;
 import fr.openmc.core.features.adminshop.menus.AdminShopMenu;
 import fr.openmc.core.features.adminshop.menus.AdminShopVariantsMenu;
@@ -16,7 +12,9 @@ import fr.openmc.core.features.adminshop.menus.category.LeavesVariantMenu;
 import fr.openmc.core.features.adminshop.menus.category.LogVariantMenu;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmBuyMenu;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmSellMenu;
-import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -120,7 +118,7 @@ public class AdminShopManager extends Feature implements HasCommands {
 
         Bukkit.getScheduler().runTaskTimer(
                 OMCPlugin.getInstance(),
-                AdminShopManager::recoverPrices,
+                this::recoverPrices,
                 RECOVERY_INTERVAL_TICKS,
                 RECOVERY_INTERVAL_TICKS
         );
@@ -129,7 +127,7 @@ public class AdminShopManager extends Feature implements HasCommands {
     @Override
     public Set<Object> getCommands() {
         return Set.of(
-                new AdminShopCommand(this)
+                new AdminShopCommand()
         );
     }
 
@@ -256,7 +254,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param player The player selling the items.
      * @param itemId The ID of the item.
      */
-    public static void sellAll(Player player, String itemId) {
+    public void sellAll(OMCPlayer player, String itemId) {
         ShopItem item = getCurrentItem(player, itemId);
         if (item == null) return;
 
@@ -325,7 +323,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param amount     The quantity traded.
      * @param isBuying   True if the player bought, false if sold.
      */
-    private static void applySpillover(String categoryId, ShopItem traded, int amount, boolean isBuying) {
+    private void applySpillover(String categoryId, ShopItem traded, int amount, boolean isBuying) {
         double tradedBase = baseFor(traded, isBuying);
         if (tradedBase <= 0) return;
 
@@ -365,7 +363,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param spill     The multiplier to apply.
      * @param isBuying  True to adjust the buy price, false to adjust the sell price.
      */
-    private static void applySpill(ShopItem other, double otherBase, double spill, boolean isBuying) {
+    private void applySpill(ShopItem other, double otherBase, double spill, boolean isBuying) {
         if (isBuying) {
             double newBuy = clamp(other.getActualBuyPrice() * spill, otherBase, MIN_BUY_MULTIPLIER);
             double sell = other.getActualSellPrice();
@@ -384,17 +382,17 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param isBuying True for the base buy price, false for the base sell price.
      * @return The base price, or 0 or less if the item can't be traded on that side.
      */
-    private static double baseFor(ShopItem item, boolean isBuying) {
+    private double baseFor(ShopItem item, boolean isBuying) {
         return isBuying ? item.getInitialBuyPrice() : item.getInitialSellPrice();
     }
 
     /**
      * Moves every price a little closer to its base value.
      *
-     * <p>Run periodically (see {@link #init()}). Without it, a price that reached its ceiling or floor
+     * <p>Run periodically (see {@link #onEnable()}). Without it, a price that reached its ceiling or floor
      * would stay there until other players trade the other way around.</p>
      */
-    private static void recoverPrices() {
+    private void recoverPrices() {
         boolean changed = false;
 
         for (Map<String, ShopItem> category : items.values()) {
@@ -423,7 +421,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param initial The base price.
      * @return The price after recovering {@link #RECOVERY_RATE} of the gap, or the base price if almost there.
      */
-    private static double recover(double actual, double initial) {
+    private double recover(double actual, double initial) {
         double gap = initial - actual;
         if (Math.abs(gap) < initial * RECOVERY_SNAP) return initial;
         return actual + gap * RECOVERY_RATE;
@@ -437,7 +435,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param minMultiplier The lowest allowed multiplier (differs for buy and sell prices).
      * @return The price constrained within the allowed range.
      */
-    private static double clamp(double actual, double initial, double minMultiplier) {
+    private double clamp(double actual, double initial, double minMultiplier) {
         return Math.clamp(
                 actual,
                 initial * minMultiplier,
@@ -523,7 +521,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param player     The player.
      * @param categoryId The ID of the category (must exist, see {@link #findCategory(String)}).
      */
-    public static void openCategoryMenu(Player player, String categoryId) {
+    public void openCategoryMenu(Player player, String categoryId) {
         currentCategory.put(player.getUniqueId(), categoryId);
         new AdminShopCategoryMenu(player, categoryId).open();
     }
@@ -536,10 +534,10 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param originalItem The original ShopItem.
      */
     public void openColorVariantsMenu(OMCPlayer player, String categoryId, ShopItem originalItem) {
-        new ColorVariantsMenu(player, this, categoryId, originalItem).open();
+        new ColorVariantsMenu(player, categoryId, originalItem).open();
     }
 
-    public static void openVariantMenu(Player p, String categoryId, ShopItem item) {
+    public void openVariantMenu(OMCPlayer p, String categoryId, ShopItem item) {
         String name = item.getMaterial().name();
 
         AdminShopVariantsMenu menu;
@@ -550,7 +548,7 @@ public class AdminShopManager extends Feature implements HasCommands {
         menu.open();
     }
 
-    public static void handleShopClick(Player player, String categoryId, ShopItem item,
+    public void handleShopClick(OMCPlayer player, String categoryId, ShopItem item,
                                        InventoryClickEvent event, Runnable back) {
         if (event.getClick() == ClickType.SHIFT_RIGHT && item.getInitialSellPrice() > 0) {
             sellAll(player, item.getId());
@@ -569,7 +567,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param itemId     The item ID.
      * @param item       The ShopItem instance.
      */
-    public static void registerNewItem(String categoryId, String itemId, ShopItem item) {
+    public void registerNewItem(String categoryId, String itemId, ShopItem item) {
         items.computeIfAbsent(categoryId, _ -> new HashMap<>()).put(itemId, item);
     }
 
@@ -588,7 +586,7 @@ public class AdminShopManager extends Feature implements HasCommands {
      * @param input The category ID typed by the player.
      * @return The matching ShopCategory, or null if there is none.
      */
-    public static ShopCategory findCategory(String input) {
+    public ShopCategory findCategory(String input) {
         if (input == null) return null;
 
         String id = input.trim();

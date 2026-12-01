@@ -1,6 +1,7 @@
 package fr.openmc.core.features.city.sub.war;
 
 import fr.openmc.api.cooldown.DynamicCooldownManager;
+import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
@@ -19,6 +20,7 @@ import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
+import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -40,10 +42,13 @@ public class WarManager extends Feature implements HasListeners, HasCommands, Ha
     private final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
     private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
 
-    private final Map<UUID, WarPendingDefense> pendingDefenses = new HashMap<>();
-    private final Map<War, Map<UUID, Set<UUID>>> hiddenPlayersByWar = new HashMap<>();
+    @Getter
+    private final Map<UUID, War> warsByAttacker = new HashMap<>();
+    @Getter
+    private final Map<UUID, War> warsByDefender = new HashMap<>();
 
     private final Map<UUID, WarPendingDefense> pendingDefenses = new HashMap<>();
+    private final Map<War, Map<UUID, Set<UUID>>> hiddenPlayersByWar = new HashMap<>();
 
     private final DBTable<WarHistory, String> warHistoryTable = DBTable.of(WarHistory.class);
 
@@ -263,8 +268,8 @@ public class WarManager extends Feature implements HasListeners, HasCommands, Ha
 
             winner.updateFreeClaims(claimsWon);
 
-            DynamicCooldownManager.use(loser.getUniqueId(), "city:immunity", CITY_LOSER_IMMUNITY_FIGHT_COOLDOWN);
-            DynamicCooldownManager.use(winner.getUniqueId(), "city:immunity", CITY_WINNER_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(loser.getUniqueId(), "city:immunity", CITY_LOSER_IMMUNITY_FIGHT_COOLDOWN);
+            dynamicCooldownManager.use(winner.getUniqueId(), "city:immunity", CITY_WINNER_IMMUNITY_FIGHT_COOLDOWN);
         } else {
             dynamicCooldownManager.use(war.getCityDefender().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
             dynamicCooldownManager.use(war.getCityAttacker().getUniqueId(), "city:immunity", CITY_DRAW_IMMUNITY_FIGHT_COOLDOWN);
@@ -273,13 +278,13 @@ public class WarManager extends Feature implements HasListeners, HasCommands, Ha
         broadcastWarResult(war, winner, loser, winReason, powerChange, amountStolen, Math.abs(claimsWon));
     }
 
-    public static void updateWarVisibility(War war) {
+    public void updateWarVisibility(War war) {
         Map<UUID, Set<UUID>> hiddenByViewer = hiddenPlayersByWar.computeIfAbsent(war, ignored -> new HashMap<>());
         hideUnselectedCityMembers(war.getAttackers(), war.getCityDefender().getMembers(), war.getDefenders(), hiddenByViewer);
         hideUnselectedCityMembers(war.getDefenders(), war.getCityAttacker().getMembers(), war.getAttackers(), hiddenByViewer);
     }
 
-    private static void hideUnselectedCityMembers(List<UUID> viewers, Set<UUID> cityMembers, List<UUID> selectedOpponents,
+    private void hideUnselectedCityMembers(List<UUID> viewers, Set<UUID> cityMembers, List<UUID> selectedOpponents,
                                                   Map<UUID, Set<UUID>> hiddenByViewer) {
         for (UUID viewerUUID : viewers) {
             Player viewer = Bukkit.getPlayer(viewerUUID);
@@ -303,7 +308,7 @@ public class WarManager extends Feature implements HasListeners, HasCommands, Ha
         }
     }
 
-    private static void restoreWarVisibility(War war) {
+    private void restoreWarVisibility(War war) {
         Map<UUID, Set<UUID>> hiddenByViewer = hiddenPlayersByWar.remove(war);
         if (hiddenByViewer == null) return;
 

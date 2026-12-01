@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.menu;
 
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
@@ -9,8 +8,6 @@ import fr.openmc.api.menulib.utils.StaticSlots;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.models.CityInvite;
@@ -90,9 +87,9 @@ public class InvitationsMenu extends PaginatedMenu {
                 itemMeta.lore(invitationLore);
             }).setOnClick(_ -> {
                 OMCPlayer omcPlayer = OMCPlayer.of(player);
-                OMCOfflinePlayer omcInviter = OMCPlayer.of(inviter);
-                new ConfirmMenuTemplate(player,
-                        () -> {
+                OMCOfflinePlayer omcInviter = OMCPlayer.of(invite.inviterUUID());
+
+                omcPlayer.inputs().sendConfirmMenu(() -> {
                             CityInviteCommands.acceptInvitation(player, omcInviter);
                             player.closeInventory();
                         },
@@ -102,7 +99,7 @@ public class InvitationsMenu extends PaginatedMenu {
                         },
                         List.of(TranslationManager.translation("messages.global.accept")),
                         List.of(TranslationManager.translation("feature.city.menus.invitations.confirm.deny",
-                                omcInviter.getNameWithHead()))).open();
+                                omcInviter.getNameWithHead())));
             }));
         }
 
@@ -121,7 +118,7 @@ public class InvitationsMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        List<Player> playerInvitations = CityInviteCommands.invitations.get(getOwner());
+        List<CityInvite> playerInvitations = cityManager.getInvitationsMap().get(getOwner().getUniqueId());
         return playerInvitations != null ? playerInvitations.size() : 0;
     }
 

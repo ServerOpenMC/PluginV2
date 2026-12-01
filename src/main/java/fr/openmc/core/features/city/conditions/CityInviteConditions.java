@@ -8,9 +8,6 @@ import fr.openmc.core.features.city.models.CityInvite;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
-import fr.openmc.core.features.settings.PlayerSettingsManager;
-import fr.openmc.core.utils.text.messages.MessageType;
-import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -66,9 +63,8 @@ public class CityInviteConditions {
             return false;
         }
 
-        // todo: refaire bien
-        if (!PlayerSettingsManager.canReceiveCityInvite(playerUUID, targetUUID)) {
-            player.message().sendError(
+        if (!invited.settings().canReceiveCityInvite(inviterUUID)) {
+            inviter.message().sendError(
                     TranslationManager.translation("feature.city.conditions.invite.target_cant_receive"), Prefix.CITY
             );
             return false;

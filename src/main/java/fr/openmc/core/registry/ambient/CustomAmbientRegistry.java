@@ -1,23 +1,17 @@
 package fr.openmc.core.registry.ambient;
 
 import fr.openmc.api.datapacks.OMCDatapack;
-import fr.openmc.api.datapacks.injectors.BiomesInjector;
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.bootstrap.integration.restart.RestartManager;
-import fr.openmc.core.bootstrap.listeners.ListenerFactory;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
 import fr.openmc.core.features.events.contents.christmas.contents.ambient.BlizzardAmbient;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.ambient.BloodyAmbient;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.contents.ambient.GoldenAmbient;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.ambient.BlessedAmbient;
+import fr.openmc.core.features.events.contents.halloween.contents.ambient.TerrorHouseAmbient;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.lifecycle.registries.KeyedRegistry;
 import fr.openmc.core.lifecycle.registries.Registry;
-import fr.openmc.core.features.events.contents.halloween.contents.ambient.TerrorHouseAmbient;
 import fr.openmc.core.registry.ambient.contents.DarkAmbient;
 import fr.openmc.core.registry.ambient.contents.HellAmbient;
 import fr.openmc.core.registry.ambient.contents.OpenAmbient;
@@ -25,7 +19,6 @@ import fr.openmc.core.registry.ambient.listeners.AmbientFixedTimeListener;
 import fr.openmc.core.registry.ambient.listeners.AmbientWeatherListener;
 import fr.openmc.core.registry.ambient.listeners.BiomesOnChunkLoad;
 import fr.openmc.core.registry.ambient.listeners.CustomAmbientListener;
-import fr.openmc.core.utils.ReloadConfig;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -85,7 +78,6 @@ public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
             ambient.getAmbientBuilder().runInjectors(ambient, ambientDatapack);
         }
 
-        // todo: remove ReloadConfig et convertir en REstartManagaer
         if (changed) {
             try {
                 ambientDatapack.buildRuntime();

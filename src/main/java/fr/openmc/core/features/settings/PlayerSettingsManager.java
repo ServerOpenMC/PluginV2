@@ -2,16 +2,6 @@ package fr.openmc.core.features.settings;
 
 import com.j256.ormlite.stmt.PreparedQuery;
 import com.j256.ormlite.stmt.QueryBuilder;
-import com.j256.ormlite.support.ConnectionSource;
-import com.j256.ormlite.table.TableUtils;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.annotations.Credit;
-import fr.openmc.core.bootstrap.features.types.HasCommands;
-import fr.openmc.core.bootstrap.features.types.HasDatabase;
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.settings.command.SettingsCommand;
 import fr.openmc.core.features.settings.listeners.PlayerSettingsListener;
 import fr.openmc.core.features.settings.models.DBPlayerSetting;
@@ -243,7 +233,7 @@ public class PlayerSettingsManager extends Feature implements HasDatabase, HasLi
      * @param receiverUUID the UUID of the player receiving the message
      * @return true if the receiver can receive a friend's join and leave message
      */
-    public static boolean canReceiveFriendJoinLeaveMessages(UUID receiverUUID) {
+    public boolean canReceiveFriendJoinLeaveMessages(UUID receiverUUID) {
         PlayerSettings settings = getPlayerSettings(receiverUUID);
         return settings.getSetting(SettingType.FRIEND_JOIN_LEAVE_MESSAGES);
     }

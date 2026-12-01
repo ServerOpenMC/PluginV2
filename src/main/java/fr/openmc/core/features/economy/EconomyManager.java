@@ -172,7 +172,7 @@ public class EconomyManager extends Feature implements HasDatabase, HasCommands 
         balances.clear();
     }
 
-    public String getEconomyIcon() {
+    public static String getEconomyIcon() {
         if (OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
             return FontImageWrapper.replaceFontImages("§f:aywenito:");
         } else {

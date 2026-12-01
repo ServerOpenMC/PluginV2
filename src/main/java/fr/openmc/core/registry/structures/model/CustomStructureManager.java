@@ -5,10 +5,9 @@ import com.j256.ormlite.dao.DaoManager;
 import com.j256.ormlite.support.ConnectionSource;
 import com.j256.ormlite.table.TableUtils;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasDatabase;
-import fr.openmc.core.bootstrap.features.types.LoadIfEnable;
 import fr.openmc.core.hooks.WorldEditHook;
+import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.file.FilesUtils;
 
 import java.io.File;
@@ -20,8 +19,7 @@ import java.util.UUID;
 /**
  * Provides simple synchronous database access for placed structures.
  */
-public class CustomStructureManager extends Feature implements
-        LoadIfEnable<WorldEditHook>, HasDatabase {
+public class CustomStructureManager extends Feature implements HasDatabase {
 
     private static Dao<DBPlacedStructure, UUID> dao;
 

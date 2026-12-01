@@ -3,7 +3,6 @@ package fr.openmc.api.menulib;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmBuyMenu;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmSellMenu;
 import fr.openmc.core.features.homes.menu.HomeDeleteConfirmMenu;

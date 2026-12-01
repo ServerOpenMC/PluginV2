@@ -1,11 +1,8 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.features.city.ProtectionsManager;
-import io.papermc.paper.event.entity.EntityBreakByEntityEvent;
-import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
-import io.papermc.paper.event.entity.EntityCollideWithEntityEvent;
+import io.papermc.paper.event.entity.EntityBreakByEntityEvent;
 import org.bukkit.entity.Enderman;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

@@ -1,6 +1,7 @@
 package fr.openmc.core.features.city.models.city.namespaces;
 
 import fr.openmc.core.features.city.models.db.DBCityRank;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,7 +28,7 @@ public interface CityRanks {
 
     @Nullable DBCityRank getRankOfMember(UUID member);
 
-    String getRankName(UUID member);
+    Component getRankName(UUID member);
 
     void changeRank(Player sender, UUID playerUUID, DBCityRank newRank);
 }

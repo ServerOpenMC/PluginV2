@@ -1,10 +1,5 @@
 package fr.openmc.core.features.events.contents.weeklyevents;
 
-import fr.openmc.core.OMCPlugin;
-import com.j256.ormlite.dao.Dao;
-import com.j256.ormlite.dao.DaoManager;
-import com.j256.ormlite.support.ConnectionSource;
-import com.j256.ormlite.table.TableUtils;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
@@ -31,7 +26,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
 
     private final DBTable<WeeklyEventsData, Integer> weeklyEventsDataTable = DBTable.of(WeeklyEventsData.class);
     private WeeklyEventsData data;
-    private BukkitTask currentTask = null;
+    private OMCTask currentTask = null;
 
     /**
      * Initialise la gestion des WeeklyEvents.

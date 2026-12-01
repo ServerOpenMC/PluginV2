@@ -13,6 +13,8 @@ import org.bukkit.event.Listener;
 
 public class DepositListener implements Listener {
 
+    private static final DepositEventManager DEPOSIT_EVENT_MANAGER = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
+
     @EventHandler
     public void onNpcClick(NpcInteractEvent event) {
         String npcName = event.getNpc().getData().getName();
@@ -20,8 +22,8 @@ public class DepositListener implements Listener {
 
         for (DepositEvent e : OMCRegistry.DEPOSIT_EVENTS.values()) {
             if (e.getNpcId().equals(npcName)) {
-                if (!DepositEventManager.isActive(e)) {
-                    boolean ended = DepositEventManager.getInfo(e).map(DepositEventModel::isEnded).orElse(false);
+                if (!DEPOSIT_EVENT_MANAGER.isActive(e)) {
+                    boolean ended = DEPOSIT_EVENT_MANAGER.getInfo(e).map(DepositEventModel::isEnded).orElse(false);
 
                     player.message().sendError(
                             TranslationManager.translation((ended ? "feature.events.deposit.ended" : "feature.events.deposit.not_started"), e.getName())

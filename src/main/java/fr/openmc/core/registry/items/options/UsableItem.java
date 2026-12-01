@@ -1,6 +1,6 @@
 package fr.openmc.core.registry.items.options;
 
-import org.bukkit.entity.Player;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 

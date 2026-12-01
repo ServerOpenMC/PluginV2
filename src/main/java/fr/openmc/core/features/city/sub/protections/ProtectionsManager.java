@@ -87,14 +87,14 @@ public class ProtectionsManager extends Feature implements HasListeners {
         return false;
     }
 
-	public static boolean havePermission(Player player, Location loc, CityPermission permission) {
+	public boolean havePermission(Player player, Location loc, CityPermission permission) {
 		return havePermission(player, loc, permission, false);
 	}
 
-	public static boolean havePermission(Player player, Location loc, CityPermission permission, boolean allowBypassInWar) {
+	public boolean havePermission(Player player, Location loc, CityPermission permission, boolean allowBypassInWar) {
 		if (!player.getWorld().getName().equals("world")) return true;
 
-		City cityAtLoc = CityManager.getCityFromChunk(loc.getChunk().getX(), loc.getChunk().getZ());
+		City cityAtLoc = cityManager.getCityFromChunk(loc.getChunk().getX(), loc.getChunk().getZ());
 
 		if (cityAtLoc == null) return true;
 
@@ -104,16 +104,15 @@ public class ProtectionsManager extends Feature implements HasListeners {
 		return cityAtLoc.hasPermission(player.getUniqueId(), permission);
 	}
 
-    public static boolean canExplodeNaturally(Location loc) {
-        City city = CityManager.getCityFromChunk(loc.getChunk().getX(), loc.getChunk().getZ());
+    public boolean canExplodeNaturally(Location loc) {
+        City city = cityManager.getCityFromChunk(loc.getChunk().getX(), loc.getChunk().getZ());
         return city == null;
     }
 
-	public static void verify(Entity entity, Cancellable event, Location loc) {
+	public void verify(Entity entity, Cancellable event, Location loc) {
 		if (!entity.getWorld().getName().equals("world")) return;
 		
-		if (ShopManager.getShopAt(loc) != null) return;
-
+		if (shopManager.getShopAt(loc) != null) return;
 		
 		City city = City.of(loc.getChunk().getX(), loc.getChunk().getZ()); // on regarde le claim ou l'action a été fait
 		if (city == null || city.isInWar()) return;
@@ -151,7 +150,7 @@ public class ProtectionsManager extends Feature implements HasListeners {
 		}
 	}
 	
-	public static void checkPermissions(@NotNull Player player, Location actionLocation, Cancellable event, CityPermission permission, boolean allowBypassInWar) {
+	public void checkPermissions(@NotNull Player player, Location actionLocation, Cancellable event, CityPermission permission, boolean allowBypassInWar) {
 		if (!havePermission(player, actionLocation, permission, allowBypassInWar)) {
 			event.setCancelled(true);
 			cancelMessage(player);

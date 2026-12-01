@@ -47,7 +47,7 @@ public class RestartScoreboard extends BaseScoreboard {
     }
 
     @Override
-    protected int updateInterval(Player player) {
+    protected int updateInterval(OMCPlayer player) {
         return 1;
     }
 }

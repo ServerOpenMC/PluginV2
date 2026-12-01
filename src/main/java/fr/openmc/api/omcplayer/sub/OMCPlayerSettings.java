@@ -48,6 +48,9 @@ public class OMCPlayerSettings extends OMCOfflinePlayerFeat {
         return this.getSettings().canPerformAction(SettingType.CITY_JOIN_REQUESTS_POLICY, receiverUUID);
     }
 
+    public boolean canReceiveFriendJoinLeaveMessages() {
+        return PLAYER_SETTINGS.canReceiveFriendJoinLeaveMessages(getUniqueId());
+    }
     public boolean canReceivePrivateMessage(UUID senderUUID) {
         return this.getSettings().canPerformAction(SettingType.PRIVATE_MESSAGE_POLICY, senderUUID);
     }

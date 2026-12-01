@@ -76,7 +76,7 @@ public class AdminMayorCommands {
             Player player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
-        City playerCity = CityManager.getCityByName(name);
+        City playerCity = City.of(name);
 
         if (playerCity == null) return;
 

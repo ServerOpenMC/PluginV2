@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 /**
  * Wrapper d'un DAO pour mieux abstraire la création de la base de db dans les features
@@ -56,24 +57,37 @@ public class DBTable<T, P> {
         }
     }
 
-    public <K> Map<K, T> loadMap(Function<T, K> key) {
+    public <K> Map<K, T> loadMap(Function<T, K> key, Predicate<T> filter) {
         Map<K, T> map = new HashMap<>();
 
-        loadList().forEach(e ->
-                map.put(key.apply(e), e)
-        );
+        for (T entity : loadList()) {
+            if (filter.test(entity)) {
+                map.put(key.apply(entity), entity);
+            }
+        }
+
+        return map;
+    }
+
+    public <K> Map<K, T> loadMap(Function<T, K> key) {
+        return loadMap(key, (Predicate<T>) _ -> true);
+    }
+
+    public <K, V> Map<K, V> loadMap(Function<T, K> key, Function<T, V> value, Predicate<T> filter) {
+        Map<K, V> map = new HashMap<>();
+
+        for (T entity : loadList()) {
+            if (filter.test(entity)) {
+                map.put(key.apply(entity), value.apply(entity));
+            }
+        }
+
 
         return map;
     }
 
     public <K, V> Map<K, V> loadMap(Function<T, K> key, Function<T, V> value) {
-        Map<K, V> map = new HashMap<>();
-
-        loadList().forEach(e ->
-                map.put(key.apply(e), value.apply(e))
-        );
-
-        return map;
+        return loadMap(key, value, _ -> true);
     }
 
     public <K> Map<K, List<T>> loadMapList(Function<T, K> keyOf) {

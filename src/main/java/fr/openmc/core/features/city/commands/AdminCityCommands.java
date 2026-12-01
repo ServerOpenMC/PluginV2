@@ -1,9 +1,8 @@
 package fr.openmc.core.features.city.commands;
 
-import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.autocomplete.OnlinePlayerAutoComplete;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.actions.CityTransferAction;
@@ -213,7 +212,7 @@ public class AdminCityCommands {
             return;
         }
 
-        if (City.ofPlayer(newMember) != null) {
+        if (City.ofPlayer(newMember.getUniqueId()) != null) {
 	        player.message().sendError(TranslationManager.translation("feature.city.admin.commands.add_player.already_in_city"), Prefix.STAFF);
             return;
         }
@@ -228,7 +227,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer member
     ) {
-        City city = City.ofPlayer(member);
+        City city = City.ofPlayer(member.getUniqueId());
         if (city == null) {
             player.message().sendError(TranslationManager.translation("feature.city.admin.commands.remove_player.not_in_city"), Prefix.STAFF);
             return;

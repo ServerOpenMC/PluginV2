@@ -7,10 +7,6 @@ import fr.openmc.core.features.dream.contents.mobs.listeners.MudBeachMobSpawning
 import fr.openmc.core.features.dream.contents.mobs.listeners.PlainsMobSpawningListener;
 import fr.openmc.core.features.dream.contents.mobs.listeners.SoulForestMobSpawningListener;
 import fr.openmc.core.features.dream.listeners.registry.DreamMobDamageListener;
-import fr.openmc.core.features.dream.registries.mobs.*;
-import fr.openmc.core.features.dream.registries.mobs.listeners.MudBeachMobSpawningListener;
-import fr.openmc.core.features.dream.registries.mobs.listeners.PlainsMobSpawningListener;
-import fr.openmc.core.features.dream.registries.mobs.listeners.SoulForestMobSpawningListener;
 import fr.openmc.core.lifecycle.registries.KeyedRegistry;
 import fr.openmc.core.lifecycle.registries.SubRegistry;
 import fr.openmc.core.registry.mobs.CustomMobEntry;

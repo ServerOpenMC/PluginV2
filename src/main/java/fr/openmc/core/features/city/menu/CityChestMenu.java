@@ -106,8 +106,6 @@ public class CityChestMenu extends PaginatedMenu {
         Map<Integer, ItemMenuBuilder> map = new HashMap<>();
         if (Restart.isRestarting) return map;
 
-        Player player = getOwner();
-
         map.put(45, new ItemMenuBuilder(this, Material.ARROW, true)
                 .setOnClick(_ -> exit(city, getInventory())));
 

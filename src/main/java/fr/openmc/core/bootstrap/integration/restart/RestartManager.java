@@ -1,7 +1,7 @@
 package fr.openmc.core.bootstrap.integration.restart;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 

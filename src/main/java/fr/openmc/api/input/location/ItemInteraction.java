@@ -7,6 +7,8 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.bukkit.MaterialUtils;
+import fr.openmc.core.utils.text.messages.MessageType;
+import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -105,11 +107,10 @@ public class ItemInteraction implements Listener {
      * Méthode qui permet d'arreter une interaction
      */
     public static void stopInteraction(Player player, String chronometerGroup) {
-        HashMap<String, Function<Location, Boolean>> playerCallbacksMap = playerCallbacks.get(player.getUniqueId());
+        HashMap<String, Predicate<Location>> playerCallbacksMap = playerCallbacks.get(player.getUniqueId());
         HashMap<String, InteractionInfo> playerChronometerMap = playerChronometerData.get(player.getUniqueId());
 
         if (playerCallbacksMap != null && playerChronometerMap != null) {
-            Function<Location, Boolean> callback = playerCallbacksMap.get(chronometerGroup);
             ItemStack item = playerChronometerMap.get(chronometerGroup).item();
             ChronometerInfo chronoInfo = playerChronometerMap.get(chronometerGroup).chronometerInfo();
             ItemStack oldItem = playerOldItemHand.getOrDefault(player.getUniqueId(), new HashMap<>()).remove(chronometerGroup);
@@ -133,8 +134,6 @@ public class ItemInteraction implements Listener {
 
             playerCallbacksMap.remove(chronometerGroup);
             playerChronometerMap.remove(chronometerGroup);
-
-            callback.apply(null);
         }
     }
 
@@ -144,7 +143,7 @@ public class ItemInteraction implements Listener {
     public static void stopAllInteractions(Player player) {
         if (player == null) return;
 
-        HashMap<String, Function<Location, Boolean>> playerCallbacksMap = playerCallbacks.get(player.getUniqueId());
+        HashMap<String, Predicate<Location>> playerCallbacksMap = playerCallbacks.get(player.getUniqueId());
         HashMap<String, InteractionInfo> playerChronometerMap = playerChronometerData.get(player.getUniqueId());
 
         if (playerCallbacksMap != null) {
@@ -347,7 +346,8 @@ public class ItemInteraction implements Listener {
         if (hasInteraction(player)) {
             event.setCancelled(true);
             MessagesManager.sendMessage(player,
-                    TranslationManager.translation("api.iteminteraction.cant_pickup_item"), Prefix.OPENMC, MessageType.ERROR, false);
+                    TranslationManager.translation("api.iteminteraction.cant_pickup_item"),
+                    Prefix.OPENMC, MessageType.ERROR, false);
         }
     }
 

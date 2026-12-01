@@ -1,10 +1,6 @@
 package fr.openmc.core.registry.mobs;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.listeners.ListenerFactory;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
 import fr.openmc.core.features.events.contents.christmas.contents.mobs.GiftMob;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bat.ExplosiveVampireBat;

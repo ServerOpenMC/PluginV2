@@ -8,7 +8,6 @@ import fr.openmc.core.features.corpse.commnads.CorpseCommand;
 import fr.openmc.core.features.corpse.model.DBCorpse;
 import fr.openmc.core.features.corpse.npc.CorpseNPC;
 import fr.openmc.core.features.corpse.npc.CorpseNPCManager;
-import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
@@ -43,6 +42,7 @@ import org.bukkit.inventory.ItemStack;
 import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 import static fr.openmc.core.features.corpse.npc.CorpseNPCManager.COOLDOWN_GROUP;
 
@@ -54,7 +54,6 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
     private final DBTable<DBCorpse, String> corpsesTable = DBTable.of(DBCorpse.class);
 
     public CorpseNPCManager corpseNPCManager;
-    private final MailboxManager mailboxManager = OMCRegistry.FEATURES.MAILBOX.get();
     private final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
 
     public final Map<UUID, Location> lastSafeLocation = new ConcurrentHashMap<>();
@@ -98,7 +97,8 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
 
     public void loadAllCorpses() {
         corpsesDB.clear();
-        corpsesDB.putAll(corpsesTable.loadMap(DBCorpse::getPlayerUUID));
+        corpsesDB.putAll(corpsesTable.loadMap(DBCorpse::getPlayerUUID,
+                (Predicate<DBCorpse>) e -> !dynamicCooldownManager.isReady(e.getPlayerUUID(), COOLDOWN_GROUP)));
     }
 
     private void saveAllCorpses() {
@@ -128,26 +128,7 @@ public class CorpseManager extends Feature implements HasDatabase, HasListeners,
         }, 0L, 10L);
     }
 
-    public static Map<UUID, DBCorpse> loadAllCorpses() {
-        Map<UUID, DBCorpse> corpses = new HashMap<>();
-
-        try {
-            List<DBCorpse> dbCorpses = corpsesDao.queryForAll();
-
-            for (DBCorpse corpse : dbCorpses) {
-                if (!DynamicCooldownManager.isReady(corpse.getPlayerUUID(), COOLDOWN_GROUP)) {
-                    corpses.put(corpse.getPlayerUUID(), corpse);
-                }
-            }
-
-            corpsesDao.delete(dbCorpses);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return corpses;
-    }
-
-    public static boolean createCorpse(OMCPlayer player, boolean killByPlayer, EntityDamageEvent.DamageCause cause) {
+    public boolean createCorpse(OMCPlayer player, boolean killByPlayer, EntityDamageEvent.DamageCause cause) {
         if (player.corpse().hasCorpseDB()) return false;
 
         ItemStack[] contents = player.getInventory().getContents().clone();

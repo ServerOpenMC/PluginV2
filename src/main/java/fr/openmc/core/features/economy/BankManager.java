@@ -142,7 +142,7 @@ public class BankManager extends Feature implements HasDatabase, HasCommands {
         }
 
         // "all" est résolu ici (au moment de l'exécution) pour refléter le solde actuel du joueur
-        double amount = all ? EconomyManager.getBalance(playerUUID) : InputUtils.convertToMoneyValue(input);
+        double amount = all ? economyManager.getBalance(playerUUID) : InputUtils.convertToMoneyValue(input);
 
         if (amount <= 0) {
             MessagesManager.sendMessage(offlinePlayer, TranslationManager.translation("feature.economy.bank.deposit.not_enough_money"),

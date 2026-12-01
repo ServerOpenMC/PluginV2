@@ -17,6 +17,7 @@ import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.InputUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
+import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -72,7 +73,7 @@ public class CityBankManager extends Feature implements HasCommands {
         }
 
         // "all" est résolu ici (au moment de l'exécution) pour refléter le solde actuel du joueur
-        double amount = all ? EconomyManager.getBalance(player.getUniqueId()) : InputUtils.convertToMoneyValue(input);
+        double amount = all ? economyManager.getBalance(player.getUniqueId()) : InputUtils.convertToMoneyValue(input);
 
         if (amount <= 0 || !player.economy().withdrawBalance(amount)) {
             MessagesManager.sendMessage(player,

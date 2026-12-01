@@ -1,7 +1,7 @@
 package fr.openmc.core.hooks;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.hooks.Hooks;
+import fr.openmc.core.registry.hooks.Hooks;
 import org.bukkit.plugin.PluginManager;
 
 import java.util.Set;
@@ -11,7 +11,7 @@ public class WorldEditHook extends Hooks {
     private static final String WE = "WorldEdit";
     private static final String FAWE = "FastAsyncWorldEdit";
 
-    public static boolean isEnable() {
+    public boolean isEnable() {
         return Hooks.isEnabled(WorldEditHook.class);
     }
 

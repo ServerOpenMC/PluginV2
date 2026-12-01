@@ -2,6 +2,7 @@ package fr.openmc.core.features.adminshop.menus.confirm;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.template.ItemQuantityMenuTemplate;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.adminshop.ShopItem;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -16,9 +17,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
-
     private final ShopItem shopItem;
     private final Runnable onFinish;
+
+    private static final AdminShopManager adminShopManager = OMCRegistry.FEATURES.ADMIN_SHOP.get();
+    private static final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
 
     public ConfirmBuyMenu(Player owner, ShopItem shopItem, Runnable onFinish) {
         super(
@@ -67,7 +70,7 @@ public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
     @Override
     protected void onAccept() {
         getOwner().closeInventory();
-        AdminShopManager.buyItem(getOwner(), shopItem.getId(), quantity);
+        adminShopManager.buyItem(getOwner(), shopItem.getId(), quantity);
         if (onFinish != null) onFinish.run();
     }
 
@@ -81,7 +84,7 @@ public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
 
         if (buyPrice <= 0) return freePlaces;
 
-        double balance = EconomyManager.getBalance(player.getUniqueId());
+        double balance = economyManager.getBalance(player.getUniqueId());
         int affordable = (int) Math.floor(balance / buyPrice);
 
         return Math.min(freePlaces, affordable);

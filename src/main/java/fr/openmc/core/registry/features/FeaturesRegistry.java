@@ -23,8 +23,11 @@ import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.economy.TransactionsManager;
 import fr.openmc.core.features.events.EventsManager;
+import fr.openmc.core.features.events.contents.christmas.ChristmasManager;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
-import fr.openmc.core.features.events.contents.halloween.managers.HalloweenManager;
+import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
+import fr.openmc.core.features.events.contents.halloween.HalloweenManager;
+import fr.openmc.core.features.events.contents.opening.OpenManager;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.freeze.FreezeManager;
 import fr.openmc.core.features.friend.FriendManager;
@@ -51,6 +54,7 @@ import fr.openmc.core.lifecycle.registries.Registry;
 import fr.openmc.core.registry.features.loading.FeatureEntry;
 import fr.openmc.core.registry.features.loading.FeatureFlag;
 import fr.openmc.core.registry.features.loading.FeatureLoadingType;
+import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.utils.text.MotdUtils;
 
 import java.io.File;
@@ -70,6 +74,7 @@ public class FeaturesRegistry extends Registry<String, Feature>
     public final FeatureFlag NEED_PAPI = new FeatureFlag.NeedApi(OMCRegistry.HOOKS.PAPI::isEnable, "PlaceHolderAPI");
     public final FeatureFlag NEED_PROTOCOL_LIB = new FeatureFlag.NeedApi(OMCRegistry.HOOKS.PROTOCOL_LIB::isEnable, "ProtocolLib");
     public final FeatureFlag NEED_WORLD_GUARD = new FeatureFlag.NeedApi(OMCRegistry.HOOKS.WORLD_GUARD::isEnable, "WorldGuard");
+    public final FeatureFlag NEED_WORLD_EDIT = new FeatureFlag.NeedApi(OMCRegistry.HOOKS.WORLD_EDIT::isEnable, "WorldEdit");
     // public final FeatureFlag NEED_BEDROCK = new FeatureFlag.NeedApi(OMCRegistry.HOOKS.BEDROCK::isEnable, "Bedrock");
 
     private final List<FeatureEntry<?>> declarations = new ArrayList<>();
@@ -114,14 +119,14 @@ public class FeaturesRegistry extends Registry<String, Feature>
             HelpConfigManager::new);
     public final FeatureEntry<MotdUtils> MOTD = declare(FeatureLoadingType.RUNTIME,
             MotdUtils::new);
+    public final FeatureEntry<OpenManager> OPEN = declare(FeatureLoadingType.RUNTIME,
+            OpenManager::new);
     public final FeatureEntry<PlayerSettingsManager> PLAYER_SETTINGS = declare(FeatureLoadingType.RUNTIME,
             PlayerSettingsManager::new);
     public final FeatureEntry<AnimationsManager> ANIMATIONS = declare(FeatureLoadingType.RUNTIME,
             () -> new AnimationsManager(), NOT_IN_UNIT_TEST, NEED_ITEMS_ADDER);
     public final FeatureEntry<MailboxManager> MAILBOX = declare(FeatureLoadingType.RUNTIME,
             MailboxManager::new);
-    public final FeatureEntry<HalloweenManager> HALLOWEEN = declare(FeatureLoadingType.RUNTIME,
-            HalloweenManager::new);
     public final FeatureEntry<DiscordLinkManager> DISCORD_LINK = declare(FeatureLoadingType.RUNTIME,
             DiscordLinkManager::new);
     public final FeatureEntry<CorpseManager> CORPSE = declare(FeatureLoadingType.RUNTIME,
@@ -130,6 +135,11 @@ public class FeaturesRegistry extends Registry<String, Feature>
             () -> new ElevatorManager(), NEED_ITEMS_ADDER);
     public final FeatureEntry<ProfileManager> PROFILE = declare(FeatureLoadingType.AFTER_IA,
             ProfileManager::new);
+    // refaire ça dans un registre ou une feature associé au regitre?
+    public final FeatureEntry<CustomStructureManager> CUSTOM_STRUCTURES = declare(FeatureLoadingType.RUNTIME,
+            CustomStructureManager::new, NEED_WORLD_EDIT);
+    public final FeatureEntry<HalloweenManager> HALLOWEEN = declare(FeatureLoadingType.RUNTIME,
+            HalloweenManager::new);
     public final FeatureEntry<QuestsManager> QUESTS = declare(FeatureLoadingType.AFTER_IA,
             QuestsManager::new);
     public final FeatureEntry<ShopManager> SHOP = declare(FeatureLoadingType.AFTER_IA,
@@ -138,6 +148,8 @@ public class FeaturesRegistry extends Registry<String, Feature>
             CityManager::new);
     public final FeatureEntry<WeeklyEventsManager> WEEKLY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
             WeeklyEventsManager::new);
+    public final FeatureEntry<ChristmasManager> CHRISTMAS = declare(FeatureLoadingType.AFTER_IA,
+            ChristmasManager::new);
     public final FeatureEntry<DailyEventsManager> DAILY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
             DailyEventsManager::new);
     public final FeatureEntry<ChatAnimationManager> CHAT_ANIMATIONS = declare(FeatureLoadingType.AFTER_IA,
@@ -160,6 +172,8 @@ public class FeaturesRegistry extends Registry<String, Feature>
             () -> new LeaderBoardManager(), NOT_IN_UNIT_TEST);
     public final FeatureEntry<MainMenu> MAIN_MENU = declare(FeatureLoadingType.AFTER_IA,
             () -> new MainMenu(), NOT_IN_UNIT_TEST, NEED_PROTOCOL_LIB);
+    public final FeatureEntry<DepositEventManager> DEPOSIT_EVENT = declare(FeatureLoadingType.AFTER_IA,
+            DepositEventManager::new, NEED_FANCY_NPC);
     public final FeatureEntry<HomeIconCacheManager> HOME_ICON_CACHE = declare(FeatureLoadingType.AFTER_IA,
             HomeIconCacheManager::new);
 
