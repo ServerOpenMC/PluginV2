@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class HouseMossySkeletonLV2 extends CustomMob<Bogged> {
+    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     public HouseMossySkeletonLV2(String id) {
         super(id,
@@ -44,7 +45,7 @@ public class HouseMossySkeletonLV2 extends CustomMob<Bogged> {
 
     @Override
     public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
+        if (terrorHouseManager.entityCount > 0)
+            terrorHouseManager.entityCount -= 1;
     }
 }

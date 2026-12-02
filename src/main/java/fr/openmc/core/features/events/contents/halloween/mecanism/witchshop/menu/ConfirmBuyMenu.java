@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.men
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.template.ItemQuantityMenuTemplate;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopItem;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
@@ -15,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
+    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
 
     private final WitchShopItem shopItem;
 
@@ -66,7 +68,7 @@ public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
     @Override
     protected void onAccept() {
         getOwner().closeInventory();
-        WitchShopManager.buyItem(getOwner(), shopItem, quantity);
+        witchShopManager.buyItem(getOwner(), shopItem, quantity);
     }
 
     private static int getMaxBuyQuantity(Player player, WitchShopItem shopItem) {

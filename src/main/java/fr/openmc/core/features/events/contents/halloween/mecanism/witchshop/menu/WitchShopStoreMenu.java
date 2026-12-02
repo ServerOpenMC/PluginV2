@@ -28,6 +28,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class WitchShopStoreMenu extends PaginatedMenu {
+    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     @Getter
     private final int page;
@@ -40,8 +42,8 @@ public class WitchShopStoreMenu extends PaginatedMenu {
             throw new IllegalArgumentException("Page must be greater than 0");
         }
 
-        if (this.page > WitchShopManager.maxPage) {
-            throw new IllegalArgumentException("Page must be less than or equal to " + WitchShopManager.maxPage);
+        if (this.page > witchShopManager.maxPage) {
+            throw new IllegalArgumentException("Page must be less than or equal to " + witchShopManager.maxPage);
         }
     }
 
@@ -65,14 +67,14 @@ public class WitchShopStoreMenu extends PaginatedMenu {
 
         List<ItemStack> items = new ArrayList<>();
 
-        Set<WitchShopItem> contents = WitchShopManager.getStoreContent(this.page);
+        Set<WitchShopItem> contents = witchShopManager.getStoreContent(this.page);
 
         for (WitchShopItem item : contents)
             items.add(new ItemMenuBuilder(this, item.getItem(), itemMeta -> {
                 itemMeta.displayName(item.getName());
-                itemMeta.lore(WitchShopManager.extractLoreForItem(item));
+                itemMeta.lore(witchShopManager.extractLoreForItem(item));
             }).setOnClick(event -> {
-                if (TerrorHouseManager.enabledFloors.contains(item.getAdvancements()))
+                if (terrorHouseManager.enabledFloors.contains(item.getAdvancements()))
                     new ConfirmBuyMenu(getOwner(), item).open();
             }));
 
@@ -154,7 +156,7 @@ public class WitchShopStoreMenu extends PaginatedMenu {
     }
 
     public boolean hasNextPage() {
-        return this.page < WitchShopManager.maxPage;
+        return this.page < witchShopManager.maxPage;
     }
 
     public boolean hasPreviousPage() {

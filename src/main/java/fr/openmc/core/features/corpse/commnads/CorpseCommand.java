@@ -68,7 +68,7 @@ public class CorpseCommand {
     @Subcommand("delete")
     @CommandPermission("omc.admins.commands.corpse.delete")
     void onDeleteAdmin(CommandSender sender, @Named("player") @SuggestWith(CorpseOwnersAutoComplete.class) OfflinePlayer target) {
-        CorpseManager.deleteCorpse(target.getUniqueId(), FoundTypes.ABORT);
+        corpseManager.deleteCorpse(target.getUniqueId(), FoundTypes.ABORT);
     }
 
     @Subcommand("teleport")

@@ -1,4 +1,4 @@
-package fr.openmc.core.bootstrap.integration.restart;
+package fr.openmc.core.lifecycle.integration.restart;
 
 public record RestartData(String reason, Runnable action) {
     public RestartData(String reason) {

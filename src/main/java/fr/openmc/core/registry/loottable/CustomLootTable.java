@@ -1,16 +1,15 @@
 package fr.openmc.core.registry.loottable;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.menu.LootsInfoMenu;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import net.kyori.adventure.text.Component;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Container;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
@@ -34,7 +33,7 @@ public abstract class CustomLootTable {
                 .sum();
     }
 
-    public LootReward rollLoots(OfflinePlayer receiver) {
+    public LootReward rollLoots(OMCOfflinePlayer receiver) {
         List<CustomLoot> guaranted = this.getLoots().stream()
                 .filter(loot -> loot.getChance() >= 1.0)
                 .toList();
@@ -163,7 +162,7 @@ public abstract class CustomLootTable {
         return LootReward.loots(pool);
     }
 
-    public LootReward generateChestLoot(Block block, Player receiver) {
+    public LootReward generateChestLoot(Block block, OMCPlayer receiver) {
         BlockState state = block.getState();
         if (!(state instanceof Container container)) return null;
 

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 public class BlizzardEventMenu extends Menu {
+    private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
 
     public BlizzardEventMenu(Player owner) {
         super(owner);
@@ -48,8 +49,8 @@ public class BlizzardEventMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        boolean isActived = DailyEventsManager.isActiveDailyEvent()
-                && DailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent;
+        boolean isActived = dailyEventsManager.isActiveDailyEvent()
+                && dailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent;
 
         inventory.put(11, new ItemMenuBuilder(this, Material.ICE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.blizzard.menu.info.gifts_type.name"));

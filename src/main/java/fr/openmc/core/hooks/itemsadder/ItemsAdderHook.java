@@ -2,11 +2,11 @@ package fr.openmc.core.hooks.itemsadder;
 
 import dev.lone.itemsadder.api.ItemsAdder;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.hooks.itemsadder.behaviours.BehaviourUpBlock;
 import fr.openmc.core.hooks.itemsadder.events.IAItemLoadEvent;
 import fr.openmc.core.hooks.itemsadder.placeholders.IAPlaceholderRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
+import fr.openmc.core.lifecycle.integration.restart.RestartManager;
 import fr.openmc.core.registry.hooks.ApiHook;
 import fr.openmc.core.registry.hooks.Hooks;
 import fr.openmc.core.utils.ZipUtils;

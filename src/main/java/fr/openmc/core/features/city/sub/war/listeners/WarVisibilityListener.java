@@ -13,7 +13,7 @@ public class WarVisibilityListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         for (War war : warManager.getWarsByAttacker().values()) {
-            WarManager.updateWarVisibility(war);
+            warManager.updateWarVisibility(war);
         }
     }
 }

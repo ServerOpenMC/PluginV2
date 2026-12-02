@@ -1,5 +1,6 @@
 package fr.openmc.core.features.events.contents.halloween.mecanism.witchshop;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.floor.Floors;
 import fr.openmc.core.registry.items.CustomItem;
@@ -7,6 +8,7 @@ import lombok.Getter;
 import net.kyori.adventure.text.Component;
 
 public class WitchShopItem {
+    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     @Getter public final Floors advancements;
     @Getter public final CustomItem item;
@@ -35,7 +37,7 @@ public class WitchShopItem {
     }
 
     public Component getName() {
-        if (TerrorHouseManager.enabledFloors.contains(advancements))
+        if (terrorHouseManager.enabledFloors.contains(advancements))
             return name;
         return Component.text("§knotunlockyet");
     }

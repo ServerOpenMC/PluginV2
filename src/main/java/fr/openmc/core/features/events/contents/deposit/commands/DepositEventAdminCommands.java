@@ -23,6 +23,7 @@ import java.time.Duration;
 @Command({"deposit admin"})
 @CommandPermission("omc.admins.commands.depositevent")
 public class DepositEventAdminCommands {
+    private static final DepositEventManager DEPOSIT_EVENT_MANAGER = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
 
     @Subcommand("placenpc")
     public void placeNpc(OMCPlayer player,
@@ -63,7 +64,7 @@ public class DepositEventAdminCommands {
                       int hours) {
         DepositEvent event = find(player, eventId);
         if (event == null) return;
-        DepositEventManager.start(event, Duration.ofHours(hours));
+        DEPOSIT_EVENT_MANAGER.start(event, Duration.ofHours(hours));
         player.message().send(Component.text("Event démarré pour " + hours + "h !"), Prefix.STAFF);
     }
 
@@ -71,14 +72,14 @@ public class DepositEventAdminCommands {
     public void end(OMCPlayer player,
                     @SuggestWith(DepositEventIdAutocomplete.class) String eventId) {
         DepositEvent event = find(player, eventId);
-        if (event != null) DepositEventManager.end(event);
+        if (event != null) DEPOSIT_EVENT_MANAGER.end(event);
     }
 
     @Subcommand("reset")
     public void reset(OMCPlayer player,
                       @SuggestWith(DepositEventIdAutocomplete.class) String eventId) {
         DepositEvent event = find(player, eventId);
-        if (event != null) DepositEventManager.reset(event);
+        if (event != null) DEPOSIT_EVENT_MANAGER.reset(event);
     }
 
     private DepositEvent find(OMCPlayer player, String id) {

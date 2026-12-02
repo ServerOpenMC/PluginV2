@@ -7,10 +7,7 @@ import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
 import fr.openmc.core.features.city.sub.mayor.perks.Perks;
 import fr.openmc.core.features.dream.commands.AdminDreamCommands;
 import fr.openmc.core.features.dream.commands.DreamCommands;
-import fr.openmc.core.features.dream.contents.DreamBiome;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
-import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
-import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
+import fr.openmc.core.features.dream.contents.*;
 import fr.openmc.core.features.dream.listeners.dream.*;
 import fr.openmc.core.features.dream.listeners.registry.CraftingConvertorListener;
 import fr.openmc.core.features.dream.listeners.registry.DreamItemEquipListener;
@@ -84,7 +81,7 @@ public class DreamManager extends Feature
                         r -> OMCRegistry.DREAM_LOOT_TABLE = r),
                 () -> SubRegistry.boot(new DreamMobsRegistry(),
                         r -> OMCRegistry.DREAM_MOB = r),
-                () -> SubRegistry.boot(new fr.openmc.core.features.dream.registries.DreamFeaturesRegistry(),
+                () -> SubRegistry.boot(new DreamFeaturesRegistry(),
                         r -> OMCRegistry.DREAM_FEATURES = r)
         ));
     }

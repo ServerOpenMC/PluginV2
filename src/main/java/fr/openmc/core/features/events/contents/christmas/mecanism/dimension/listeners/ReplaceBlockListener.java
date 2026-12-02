@@ -17,6 +17,8 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ReplaceBlockListener implements Listener {
+    private static final GiftManager giftManager = OMCRegistry.CHRISTMAS_FEATURES.GIFT;
+
     private static final NamespacedKey PROCESSED_KEY =
             new NamespacedKey(OMCPlugin.getInstance(), "cp");
     @EventHandler
@@ -88,7 +90,7 @@ public class ReplaceBlockListener implements Listener {
                             }
                         }
                         case ICE -> {
-                            GiftManager.placeGiftInBlock(block);
+                            giftManager.placeGiftInBlock(block);
                         }
                     }
                 }

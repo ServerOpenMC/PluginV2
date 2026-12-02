@@ -1,7 +1,6 @@
 package fr.openmc.core.commands.utils;
 
 import fr.openmc.api.cooldown.DynamicCooldown;
-import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
@@ -33,7 +32,6 @@ public class RTPCommands {
     private int maxRadius;
     private int maxTries;
     private int rtpCooldown;
-    private static final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
 
     public RTPCommands() {
         this.rtpFile = new File(OMCPlugin.getInstance().getDataFolder() + "/data", "rtp.yml");
@@ -66,7 +64,7 @@ public class RTPCommands {
             return;
         }
 
-        if (dynamicCooldownManager.isReady(player.getUniqueId(), "player:rtp"))
+        if (OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get().isReady(player.getUniqueId(), "player:rtp"))
             rtpPlayer(player, 0);
     }
 

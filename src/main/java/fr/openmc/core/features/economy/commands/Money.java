@@ -1,7 +1,6 @@
 package fr.openmc.core.features.economy.commands;
 
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
-import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.autocomplete.OnlinePlayerAutoComplete;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -30,7 +29,7 @@ public class Money {
         if (target == null && sender instanceof Player player) {
             MessagesManager.sendMessage(player, TranslationManager.translation(
                     "feature.economy.money.self",
-                    Component.text(EconomyManager.getFormattedBalance(player.getUniqueId())).color(NamedTextColor.YELLOW)
+                    Component.text(economyManager.getFormattedBalance(player.getUniqueId())).color(NamedTextColor.YELLOW)
             ), Prefix.OPENMC, MessageType.INFO, true);
         } else {
             if (target == null) {

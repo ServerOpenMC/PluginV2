@@ -7,6 +7,7 @@ import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.mayor.ElectionType;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.models.CityLaw;
+import fr.openmc.core.features.city.sub.mayor.models.MayorPhase;
 import fr.openmc.core.utils.bukkit.PlayerUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -14,7 +15,6 @@ import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.*;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
@@ -73,7 +73,7 @@ public class AdminMayorCommands {
     @Subcommand("warp")
     @CommandPermission("omc.admins.commands.adminmayor.warp")
     public void warpTeleport(
-            Player player,
+            OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
         City playerCity = City.of(name);
@@ -84,7 +84,7 @@ public class AdminMayorCommands {
         Location warp = law.getWarp();
 
         if (warp == null) {
-            if (MayorManager.phaseMayor == 2) {
+            if (mayorManager.getMayorPhase().equals(MayorPhase.MAYOR_ELECTED)) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.mayor.command.warp.not_set.phase2"), Prefix.CITY, MessageType.INFO, true);
                 return;
             }

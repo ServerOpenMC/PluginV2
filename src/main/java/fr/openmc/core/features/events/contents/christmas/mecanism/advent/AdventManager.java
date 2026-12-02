@@ -19,6 +19,7 @@ import org.bukkit.entity.Player;
 
 import java.sql.SQLException;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class AdventManager extends Feature implements HasDatabase, HasCommands {
@@ -52,7 +53,7 @@ public class AdventManager extends Feature implements HasDatabase, HasCommands {
         playerProgressionCalendar.clear();
         playerProgressionCalendar.putAll(adventCalendarProgressionTable.loadMap(
                 AdventProgression::getPlayerUUID,
-                a -> Arrays.stream(a.getClaimed())
+                (Function<AdventProgression, Set<Integer>>) a -> Arrays.stream(a.getClaimed())
                 .boxed()
                 .collect(Collectors.toCollection(HashSet::new))
         ));

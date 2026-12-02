@@ -39,7 +39,6 @@ public abstract class SubRegistry<K, V> implements LifecycleRegistry {
      */
     public static <R extends SubRegistry<?, ?>> R boot(R registry, Consumer<R> assign) {
         assign.accept(registry);
-
         registry.start();
 
         return registry;

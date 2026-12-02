@@ -28,7 +28,7 @@ public class AdminShopCommand {
             return;
         }
 
-        ShopCategory category = AdminShopManager.findCategory(categoryName);
+        ShopCategory category = manager.findCategory(categoryName);
 
         if (category == null) {
             MessagesManager.sendMessage(player,
@@ -40,6 +40,6 @@ public class AdminShopCommand {
             return;
         }
 
-        AdminShopManager.openCategoryMenu(player, category.id());
+        manager.openCategoryMenu(player, category.id());
     }
 }

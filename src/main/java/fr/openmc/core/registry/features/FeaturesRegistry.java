@@ -131,8 +131,6 @@ public class FeaturesRegistry extends Registry<String, Feature>
             DiscordLinkManager::new);
     public final FeatureEntry<CorpseManager> CORPSE = declare(FeatureLoadingType.RUNTIME,
             () -> new CorpseManager(), NEED_FANCY_NPC);
-    public final FeatureEntry<ElevatorManager> ELEVATOR = declare(FeatureLoadingType.RUNTIME,
-            () -> new ElevatorManager(), NEED_ITEMS_ADDER);
     public final FeatureEntry<ProfileManager> PROFILE = declare(FeatureLoadingType.AFTER_IA,
             ProfileManager::new);
     // refaire ça dans un registre ou une feature associé au regitre?
@@ -146,6 +144,8 @@ public class FeaturesRegistry extends Registry<String, Feature>
             ShopManager::new);
     public final FeatureEntry<CityManager> CITY = declare(FeatureLoadingType.AFTER_IA,
             CityManager::new);
+    public final FeatureEntry<ElevatorManager> ELEVATOR = declare(FeatureLoadingType.AFTER_IA,
+            () -> new ElevatorManager(), NEED_ITEMS_ADDER);
     public final FeatureEntry<WeeklyEventsManager> WEEKLY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
             WeeklyEventsManager::new);
     public final FeatureEntry<ChristmasManager> CHRISTMAS = declare(FeatureLoadingType.AFTER_IA,

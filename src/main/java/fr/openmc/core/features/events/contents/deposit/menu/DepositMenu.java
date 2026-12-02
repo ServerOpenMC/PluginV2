@@ -4,6 +4,7 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.deposit.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
 import fr.openmc.core.utils.bukkit.ItemUtils;
@@ -25,6 +26,8 @@ import java.util.List;
 import java.util.Map;
 
 public class DepositMenu extends Menu {
+    private static final DepositEventManager DEPOSIT_EVENT_MANAGER = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
+
     private final DepositEvent event;
 
     public DepositMenu(OMCPlayer owner, DepositEvent event) {
@@ -70,7 +73,7 @@ public class DepositMenu extends Menu {
                 return;
             }
 
-            DepositEventManager.deposit(event, player.getUniqueId(), count);
+            DEPOSIT_EVENT_MANAGER.deposit(event, player.getUniqueId(), count);
             MessagesManager.sendMessage(player,
                     TranslationManager.translation(event.key("menu.deposit.success"),
                             Component.text(count).color(TextColor.color(event.getMainColor())).decorate(TextDecoration.BOLD)

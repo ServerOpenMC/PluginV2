@@ -1,7 +1,8 @@
 package fr.openmc.core.features.events.sbinfos;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
-import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.PointRewards;
@@ -24,10 +25,12 @@ import java.util.List;
 import static net.kyori.adventure.text.Component.text;
 
 public class HalloweenFestivalInfos implements InfoSwapper {
+    private static final TerrorHouseEventManager TERROR_HOUSE_EVENT_MANAGER = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseManager TERROR_HOUSE_MANAGER = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     @Override
     public boolean isActive() {
-        return TerrorHouseEventManager.isActive();
+        return TERROR_HOUSE_EVENT_MANAGER.isActive();
     }
 
     @Override
@@ -37,34 +40,34 @@ public class HalloweenFestivalInfos implements InfoSwapper {
                 .font(SmallCapsUtils.SMALL_CAPS_FONT)
                 .decoration(TextDecoration.BOLD, true));
 
-        PointRewards reward = TerrorHouseManager.currentRewardToReach;
-        Floors floorToReach = TerrorHouseManager.currentFloorToReach;
+        PointRewards reward = TERROR_HOUSE_MANAGER.currentRewardToReach;
+        Floors floorToReach = TERROR_HOUSE_MANAGER.currentFloorToReach;
 
-        double globalAdvancement = TerrorHouseManager.globalAdvancement;
-        double floorAdvancement = TerrorHouseManager.floorAdvancement;
+        double globalAdvancement = TERROR_HOUSE_MANAGER.globalAdvancement;
+        double floorAdvancement = TERROR_HOUSE_MANAGER.floorAdvancement;
 
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                 .append(reward.equals(PointRewards.NULL)
                                 ? TranslationManager.translation("feature.events.halloween.festival.sb.info.0", true,
-                                text(EconomyManager.getFormattedSimplifiedNumber(globalAdvancement))
+                                text(EconomyUtils.getFormattedSimplifiedNumber(globalAdvancement))
                         )
 
                                 : TranslationManager.translation("feature.events.halloween.festival.sb.info.1", true,
-                                text(EconomyManager.getFormattedSimplifiedNumber(globalAdvancement)),
-                                text(EconomyManager.getFormattedSimplifiedNumber(reward.getGlobalPointsRequire()))
+                                text(EconomyUtils.getFormattedSimplifiedNumber(globalAdvancement)),
+                                text(EconomyUtils.getFormattedSimplifiedNumber(reward.getGlobalPointsRequire()))
                         )
                 )
                 .append(text(WitchShopManager.getHalloweenPointIcon()))
         );
 
         Component lore;
-        if (TerrorHouseManager.finalFloorReach) {
+        if (TERROR_HOUSE_MANAGER.finalFloorReach) {
             lore = TranslationManager.translation("feature.events.halloween.festival.sb.info.2", true);
         } else {
             lore = TranslationManager.translation("feature.events.halloween.festival.sb.info.3", true,
                     text(floorToReach.getSimplifyFloor()),
-                    text(EconomyManager.getFormattedSimplifiedNumber(floorAdvancement)),
-                    text(EconomyManager.getFormattedSimplifiedNumber(floorToReach.getRequire()))
+                    text(EconomyUtils.getFormattedSimplifiedNumber(floorAdvancement)),
+                    text(EconomyUtils.getFormattedSimplifiedNumber(floorToReach.getRequire()))
             ).append(text(WitchShopManager.getHalloweenPointIcon()).font(Key.key("minecraft:default")));
         }
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
@@ -73,7 +76,7 @@ public class HalloweenFestivalInfos implements InfoSwapper {
 
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                 .appendSpace()
-                .append(text(DateUtils.convertMillisToTime(TerrorHouseEventManager.getRemainingTime()), TextColor.color(0xFF8F06)))
+                .append(text(DateUtils.convertMillisToTime(TERROR_HOUSE_EVENT_MANAGER.getRemainingTime()), TextColor.color(0xFF8F06)))
         );
     }
 }

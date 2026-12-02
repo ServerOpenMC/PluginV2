@@ -31,7 +31,6 @@ import fr.openmc.core.registry.mobs.listeners.CustomMobLoadListener;
 import fr.openmc.core.registry.mobs.task.MobBossbarUpdater;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.Listener;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
@@ -249,7 +248,7 @@ public class CustomMobRegistry extends Registry<String, CustomMobEntry>
         return register(mob.id(), mob);
     }
 
-    public CustomMob<? extends LivingEntity> getMob(Entity entity) {
+    public CustomMob<? extends Entity> getMob(Entity entity) {
         PersistentDataContainer pdc = entity.getPersistentDataContainer();
         if (!pdc.has(CUSTOM_MOB_KEY, PersistentDataType.STRING)) return null;
 

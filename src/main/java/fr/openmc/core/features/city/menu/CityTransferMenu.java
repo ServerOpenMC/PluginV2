@@ -7,6 +7,8 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.StaticSlots;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.actions.CityTransferAction;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
@@ -28,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class CityTransferMenu extends PaginatedMenu {
+
+    private static final CityManager cityManager = OMCRegistry.FEATURES.CITY.get();
 
     public CityTransferMenu(OMCPlayer owner) {
         super(owner);
@@ -103,7 +107,7 @@ public class CityTransferMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        City city = CityManager.getPlayerCity(getOwner().getUniqueId());
+        City city = cityManager.getPlayerCity(getOwner().getUniqueId());
         return city != null ? Math.max(0, city.getMembers().size() - 1) : 0;
     }
 

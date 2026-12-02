@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.RandomUtils;
@@ -10,7 +11,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collections;
@@ -45,7 +45,7 @@ public class FreeClaimLoot implements CustomLoot {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
+    public LootReward run(OMCOfflinePlayer receiver) {
         UUID receiverUUID = receiver.getUniqueId();
         City cityReceiver = City.ofPlayer(receiverUUID);
 

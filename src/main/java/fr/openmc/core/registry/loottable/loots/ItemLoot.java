@@ -1,8 +1,9 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.mailboxes.MailboxManager;
-import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.bukkit.ItemUtils;
@@ -24,6 +25,8 @@ import java.util.function.Function;
 
 @Getter
 public class ItemLoot implements CustomLoot, RepresentedItem {
+    private static final MailboxManager mailboxManager = OMCRegistry.FEATURES.MAILBOX.get();
+
     @Setter
     private double chance;
     private final ItemStack item;
@@ -157,12 +160,12 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
+    public LootReward run(OMCOfflinePlayer receiver) {
         if (!predicateToLoot) return null;
 
         return runBase(receiver, (items) -> {
             if (receiver.getPlayer() == null) {
-                MailboxManager.sendItemsToOfflinePlayer(receiver, items.toArray(new ItemStack[0]));
+                receiver.mailbox().sendItems(items.toArray(new ItemStack[0]));
             } else {
                 Player player = receiver.getPlayer();
 

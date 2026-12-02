@@ -8,7 +8,6 @@ import fr.openmc.core.features.bits.models.BitsPlayer;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.hooks.github.GitHubHook;
 import fr.openmc.core.hooks.github.models.ContributorStats;
-import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
@@ -24,7 +23,6 @@ import java.util.*;
 @Credit(developers = {"iambibi_"})
 public class BitsManager extends Feature implements HasDatabase, HasCommands {
     private final GitHubHook gitHubHook = OMCRegistry.HOOKS.GITHUB;
-    private final ItemsAdderHook itemsAdderHook = OMCRegistry.HOOKS.ITEMS_ADDER;
 
     @Getter
     private final Map<UUID, BitsPlayer> bitsData = new HashMap<>();
@@ -96,8 +94,8 @@ public class BitsManager extends Feature implements HasDatabase, HasCommands {
         return EconomyUtils.getFormattedNumber(balance, getBitsIcon());
     }
 
-    public String getBitsIcon() {
-        if (itemsAdderHook.isEnable()) {
+    public static String getBitsIcon() {
+        if (OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
             return FontImageWrapper.replaceFontImages("§f:bits:");
         } else {
             return "✯";

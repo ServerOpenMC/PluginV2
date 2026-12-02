@@ -45,7 +45,7 @@ public class InteractListener implements Listener {
     public void onClickOnEntity(PlayerInteractAtEntityEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
 
-        Player player = event.getPlayer();
+        OMCPlayer player = OMCPlayer.of(event.getPlayer());
         if (player.isSneaking()) return;
 
         ItemStack itemInHand = player.getInventory().getItemInMainHand();

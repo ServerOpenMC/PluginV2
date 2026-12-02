@@ -16,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class HouseZombieLV3 extends CustomMob<Zombie> {
+    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     public HouseZombieLV3(String id) {
         super(id,
@@ -54,7 +55,7 @@ public class HouseZombieLV3 extends CustomMob<Zombie> {
 
     @Override
     public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
+        if (terrorHouseManager.entityCount > 0)
+            terrorHouseManager.entityCount -= 1;
     }
 }

@@ -20,6 +20,7 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfi
 import fr.openmc.core.features.events.contents.halloween.contents.items.CandyItem;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorBlock;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorColor;
+import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
@@ -46,6 +47,7 @@ import java.util.Set;
 
 public class CustomItemRegistry extends Registry<String, CustomItem>
         implements KeyedRegistry<String, CustomItem>, HasListeners, HasCommands {
+    private static final ItemsAdderHook itemsAdderHook = OMCRegistry.HOOKS.ITEMS_ADDER;
 
     /* Buttons */
     public final CustomItem ICON_CANCEL = register("_iainternal:icon_cancel", Material.DARK_OAK_DOOR, "Fermer");
@@ -436,7 +438,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public Optional<CustomItem> get(ItemStack stack) {
         if (stack == null) return Optional.empty();
 
-        if (!ItemsAdderHook.isEnable())
+        if (!itemsAdderHook.isEnable())
             throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
 
         CustomStack itemIa = CustomStack.byItemStack(stack);
@@ -462,7 +464,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public CustomItem getOrThrow(ItemStack stack) {
         if (stack == null) throw new IllegalArgumentException("ItemStack cannot be null");
 
-        if (!ItemsAdderHook.isEnable())
+        if (!itemsAdderHook.isEnable())
             throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
 
         CustomStack itemIa = CustomStack.byItemStack(stack);

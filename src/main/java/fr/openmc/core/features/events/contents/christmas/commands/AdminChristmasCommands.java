@@ -15,6 +15,8 @@ import java.time.Month;
 
 @Command("christmas admin")
 public class AdminChristmasCommands {
+    private static final DepositEventManager depositEventManager = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
+
     @Subcommand("start")
     @CommandPermission("omc.admins.commands.christmas.admin.start")
     void start(Player player) {
@@ -23,12 +25,12 @@ public class AdminChristmasCommands {
 
         Duration duration = Duration.between(now, newYear);
 
-        DepositEventManager.start(OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS, duration);
+        depositEventManager.start(OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS, duration);
     }
 
     @Subcommand("force-end")
     @CommandPermission("omc.admins.commands.christmas.admin.force-end")
     void end(Player player) {
-        DepositEventManager.end(OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS);
+        depositEventManager.end(OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS);
     }
 }

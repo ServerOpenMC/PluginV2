@@ -32,7 +32,7 @@ public class ContributorsLeaderBoard extends LeaderBoard {
         gitHubHook.fetchContributorStats();
         List<Map.Entry<String, ContributorStats>> stats = new ArrayList<>();
         gitHubHook.getContributors().values().forEach(login -> {
-            ContributorStats contributorStats = GitHubHook.getStats(login);
+            ContributorStats contributorStats = gitHubHook.getStats(login);
             if (contributorStats == null) return;
             stats.add(new AbstractMap.SimpleEntry<>(login, contributorStats));
         });

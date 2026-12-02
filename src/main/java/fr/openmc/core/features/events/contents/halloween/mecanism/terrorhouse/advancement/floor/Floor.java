@@ -21,7 +21,6 @@ import java.util.List;
 
 @Getter
 public class Floor {
-    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
     private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
 
     private final SquareRegion region;
@@ -43,6 +42,7 @@ public class Floor {
     }
 
     public void enableSpawn() {
+        TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
         spawnTask = Bukkit.getScheduler().runTaskTimer(OMCPlugin.getInstance(), () -> {
 

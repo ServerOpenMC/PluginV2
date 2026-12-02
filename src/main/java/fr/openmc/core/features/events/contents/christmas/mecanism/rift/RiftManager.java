@@ -12,7 +12,6 @@ import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.regions.preset.SquareRegion;
-import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import org.bukkit.Location;
 import org.bukkit.World;
 
@@ -26,7 +25,7 @@ public class RiftManager extends Feature implements HasListeners, HasCommands {
 
     @Override
     public void onEnable() throws SQLException {
-        CustomStructureManager.getPlacements(OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
+        OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get().getPlacements(OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
             try {
                 OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.remove(placement.getId());
             } catch (Exception e) {

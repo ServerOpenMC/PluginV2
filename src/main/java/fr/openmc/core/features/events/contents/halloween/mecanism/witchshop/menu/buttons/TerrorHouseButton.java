@@ -3,7 +3,7 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.men
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.MenuUtils;
-import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -25,7 +25,7 @@ public class TerrorHouseButton {
                 }).setOnClick(inventoryClickEvent -> {
                     menu.getOwner().teleport(
                             new Location(
-                                    TerrorHouseDimensionManager.HALLOWEEN_WORLD,
+                                    OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD,
                                     -58, -59, -67
                             )
                     );

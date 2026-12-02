@@ -1,4 +1,4 @@
-package fr.openmc.core.bootstrap.integration.restart;
+package fr.openmc.core.lifecycle.integration.restart;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.lifecycle.integration.OMCLogger;

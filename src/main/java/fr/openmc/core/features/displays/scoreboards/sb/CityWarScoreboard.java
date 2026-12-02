@@ -24,7 +24,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -162,7 +161,7 @@ public class CityWarScoreboard extends BaseScoreboard {
     }
 
     @Override
-    protected int updateInterval(Player player) {
+    protected int updateInterval(OMCPlayer player) {
         return 1;
     }
 

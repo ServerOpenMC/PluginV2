@@ -55,12 +55,14 @@ public class TerrorHouseEventManager extends Feature implements HasDatabase, Has
     private DynamicCooldownManager dynamicCooldownManager;
     private TerrorHouseManager terrorHouseManager;
     private TerrorHouseDimensionManager terrorHouseDimensionManager;
+    private CustomStructureManager customStructureManager;
 
     @Override
     public void onEnable() {
         dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
         terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
         terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+        customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
 
         terrorHouseDB = loadEvent();
         participant = terrorHouseDB.getParticipants();
@@ -185,8 +187,7 @@ public class TerrorHouseEventManager extends Feature implements HasDatabase, Has
 
     public void placeTerrorHouse() {
         try {
-            if (CustomStructureManager.existsPlacement(TERROR_HOUSE_UUID))
-                return;
+            if (customStructureManager.existsPlacement(TERROR_HOUSE_UUID)) return;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

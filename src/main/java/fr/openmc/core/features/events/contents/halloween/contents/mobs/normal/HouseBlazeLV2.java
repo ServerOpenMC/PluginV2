@@ -13,6 +13,7 @@ import org.bukkit.event.entity.EntityDeathEvent;
 import java.util.List;
 
 public class HouseBlazeLV2 extends CustomMob<Blaze> {
+    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     public HouseBlazeLV2(String id) {
         super(
@@ -53,7 +54,7 @@ public class HouseBlazeLV2 extends CustomMob<Blaze> {
 
     @Override
     public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
+        if (terrorHouseManager.entityCount > 0)
+            terrorHouseManager.entityCount -= 1;
     }
 }

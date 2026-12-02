@@ -1,6 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
-import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.LootReward;
@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 @Getter
@@ -68,7 +67,7 @@ public class TableLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
+    public LootReward run(OMCOfflinePlayer receiver) {
         if (this.giveRewards)
             return lootTable.rollLoots(receiver).copy();
         else

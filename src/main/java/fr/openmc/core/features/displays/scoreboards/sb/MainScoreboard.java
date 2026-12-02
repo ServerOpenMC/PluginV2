@@ -3,16 +3,16 @@ package fr.openmc.core.features.displays.scoreboards.sb;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.scoreboard.SternalBoard;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.bits.BitsManager;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.corpse.CorpseManager;
 import fr.openmc.core.features.corpse.npc.CorpseNPC;
+import fr.openmc.core.features.corpse.npc.CorpseNPCManager;
 import fr.openmc.core.features.displays.scoreboards.BaseScoreboard;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.features.events.contents.deposit.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
-import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
-import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.sbinfos.ContestInfos;
 import fr.openmc.core.features.events.sbinfos.HalloweenFestivalInfos;
 import fr.openmc.core.hooks.LuckPermsHook;
@@ -25,7 +25,6 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +36,7 @@ import static net.kyori.adventure.text.Component.text;
 public class MainScoreboard extends BaseScoreboard {
 
     private final CorpseManager corpseManager;
-    private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
-    private final ContestManager contestManager = OMCRegistry.WEEKLY_EVENTS.CONTEST.feature();
+    private final CorpseNPCManager corpseNPCManager = OMCRegistry.FEATURES.CORPSE.get().corpseNPCManager;
 
     public MainScoreboard(CorpseManager corpseManager) {
         this.corpseManager = corpseManager;
@@ -83,13 +81,13 @@ public class MainScoreboard extends BaseScoreboard {
         );
     }
 
-    public static List<Component> getDefaultLines(Player player, boolean inWar) {
-        Component rank = LuckPermsHook.isEnable()
-                ? Component.text(LuckPermsHook.getFormattedPAPIPrefix(player))
-                : TranslationManager.translation("feature.displays.scoreboard.rank.none", true).color(TextColor.color(0xFF1FCC));
+    public static List<Component> getDefaultLines(OMCPlayer player, boolean inWar) {
+        LuckPermsHook luckPermsHook = OMCRegistry.HOOKS.LUCK_PERMS;
+        EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
+        DepositEventManager depositEventsManager = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
 
-        Component rank = OMCRegistry.HOOKS.LUCK_PERMS.isEnable()
-                ? Component.text(OMCRegistry.HOOKS.LUCK_PERMS.getFormattedPAPIPrefix(player))
+        Component rank = luckPermsHook.isEnable()
+                ? Component.text(luckPermsHook.getFormattedPAPIPrefix(player))
                 : TranslationManager.translation("feature.displays.scoreboard.rank.none.to_small", true).color(TextColor.color(0xFF1FCC));
 
         City city = City.ofPlayer(player);
@@ -130,7 +128,7 @@ public class MainScoreboard extends BaseScoreboard {
                     .appendSpace()
                     .append(toSmall(player, balance).color(TextColor.color(0xFF06DC)))
                     .appendSpace()
-                    .append(text(economyManager.getEconomyIcon()))
+                    .append(text(EconomyManager.getEconomyIcon()))
             );
 
             if (bits > 0) {
@@ -139,7 +137,7 @@ public class MainScoreboard extends BaseScoreboard {
                         .appendSpace()
                         .append(toSmall(player, EconomyUtils.getFormattedSimplifiedNumber(bits)).color(TextColor.color(0x07A0F5)))
                         .appendSpace()
-                        .append(text(bitsManager.getBitsIcon()))
+                        .append(text(BitsManager.getBitsIcon()))
                 );
             }
         }
@@ -151,10 +149,10 @@ public class MainScoreboard extends BaseScoreboard {
         );
 
         for (DepositEvent event : OMCRegistry.DEPOSIT_EVENTS.values()) {
-            if (!DepositEventManager.isActive(event)) continue;
+            if (!depositEventsManager.isActive(event)) continue;
 
-            String count = EconomyManager.getFormattedSimplifiedNumber(
-                    DepositEventManager.getCount(event, player.getUniqueId()));
+            String count = EconomyUtils.getFormattedSimplifiedNumber(
+                    depositEventsManager.getCount(event, player.getUniqueId()));
 
             lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                     .append(TranslationManager.translation(player, event.getTranslationKey() + ".scoreboard.label", true).color(NamedTextColor.GRAY))
@@ -178,8 +176,8 @@ public class MainScoreboard extends BaseScoreboard {
     }
 
     @Override
-    protected int updateInterval(Player player) {
+    protected int updateInterval(OMCPlayer player) {
         // If the player has a corpse make the scoreboard update faster
-        return CorpseNPCManager.getNPC(player.getUniqueId()) != null ? 2 : 5;
+        return corpseNPCManager.getNPC(player.getUniqueId()) != null ? 2 : 5;
     }
 }

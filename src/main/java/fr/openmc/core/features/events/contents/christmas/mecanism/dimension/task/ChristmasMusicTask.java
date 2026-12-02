@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.dimension.task;
 
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasDimensionManager;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -19,6 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ChristmasMusicTask implements Listener {
+    private static final ChristmasDimensionManager CHRISTMAS_DIMENSION_MANAGER = OMCRegistry.CHRISTMAS_FEATURES.CHRISTMAS_DIMENSION;
     private static final Key MUSIC = Key.key("omc_sounds", "christmas");
 
     private final Map<UUID, Long> nextPlay = new HashMap<>();
@@ -41,7 +43,7 @@ public class ChristmasMusicTask implements Listener {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
 
-            if (!player.getWorld().equals(ChristmasDimensionManager.CHRISTMAS_WORLD)) continue;
+            if (!player.getWorld().equals(CHRISTMAS_DIMENSION_MANAGER.CHRISTMAS_WORLD)) continue;
 
             long next = nextPlay.computeIfAbsent(id,
                     _ -> tick + ThreadLocalRandom.current().nextLong(600, 3600));

@@ -16,20 +16,21 @@ import java.time.Duration;
 public class HalloweenCommands {
 
     // two weeks 14L * 24 * 60 * 60 * 1000 = 1_209_600_000
+    private static final DepositEventManager depositEventManager = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
     private static final TerrorHouseEventManager terrorHouseEventManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
     private static final WitchNPCS witchNPCS = OMCRegistry.HALLOWEEN_FEATURES.WITCH_NPC;
 
     @Subcommand("start")
     @CommandPermission("omc.admins.commands.halloween.start")
     public void startHalloweenEvent(long duration) {
-        DepositEventManager.start(OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN, Duration.ofMillis(duration));
+        depositEventManager.start(OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN, Duration.ofMillis(duration));
         terrorHouseEventManager.startEvent(duration);
     }
 
     @Subcommand("force-end")
     @CommandPermission("omc.admins.commands.halloween.force-end")
     public void endHalloweenFestival() {
-        DepositEventManager.end(OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN);
+        depositEventManager.end(OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN);
         terrorHouseEventManager.forceStopEvent();
     }
 

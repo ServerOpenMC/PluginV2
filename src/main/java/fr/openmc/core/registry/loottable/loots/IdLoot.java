@@ -1,10 +1,10 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.registry.loottable.LootReward;
 import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
-import org.bukkit.OfflinePlayer;
 
 @Getter
 public class IdLoot implements CustomLoot {
@@ -28,7 +28,7 @@ public class IdLoot implements CustomLoot {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
+    public LootReward run(OMCOfflinePlayer receiver) {
         return null;
     }
 }
