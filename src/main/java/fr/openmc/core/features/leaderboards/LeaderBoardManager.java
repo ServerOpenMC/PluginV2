@@ -22,10 +22,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Stream;
 
 @Credit(developers = {"ElitGaimix"})
@@ -36,6 +33,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
     public static MoneyLeaderBoard MONEY_LEADERBOARD;
     public static StatsLeaderBoard PLAYTIME_LEADERBOARD;
     public static StatsLeaderBoard DEATH_COUNT_LEADERBOARD;
+    public static QuizzCountLeaderBoard QUIZ_COUNT_LEADERBOARD;
 
     private final static List<LeaderBoard> enabledLeaderBoards = new ArrayList<>();
 
@@ -48,6 +46,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
         CITY_MONEY_LEADERBOARD = new CityMoneyLeaderBoard();
         CONTRIBUTORS_LEADERBOARD = new ContributorsLeaderBoard();
         MONEY_LEADERBOARD = new MoneyLeaderBoard();
+        QUIZ_COUNT_LEADERBOARD = new QuizzCountLeaderBoard();
         PLAYTIME_LEADERBOARD = new StatsLeaderBoard("playtime", Statistic.PLAY_ONE_MINUTE,
                 TranslationManager.translation("feature.leaderboards.header.playtime"),
                 ((player, valueStats, rank) -> {
@@ -94,6 +93,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Lo
         registerLeaderBoard(MONEY_LEADERBOARD);
         registerLeaderBoard(PLAYTIME_LEADERBOARD);
         registerLeaderBoard(DEATH_COUNT_LEADERBOARD);
+        registerLeaderBoard(QUIZ_COUNT_LEADERBOARD);
 
         for (DepositEvent e : OMCRegistry.DEPOSIT_EVENTS.values()) {
             registerLeaderBoard(new DepositLeaderBoard(e));
