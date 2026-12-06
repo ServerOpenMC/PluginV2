@@ -32,7 +32,7 @@ public class ReportMenu extends Menu {
 
     @Override
     public @NotNull InventorySize getInventorySize() {
-        return null;
+        return InventorySize.LARGEST;
     }
 
     @Override
