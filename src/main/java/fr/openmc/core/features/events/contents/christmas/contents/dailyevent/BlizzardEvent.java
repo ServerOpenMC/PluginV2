@@ -2,11 +2,10 @@ package fr.openmc.core.features.events.contents.christmas.contents.dailyevent;
 
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasFeature;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.menus.BlizzardEventMenu;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.*;
 import fr.openmc.core.features.events.models.HasMenu;
+import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.registry.ambient.CustomAmbient;
 import fr.openmc.core.utils.nms.toast.CustomToastData;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -41,12 +40,12 @@ public class BlizzardEvent extends DailyEvent
 
     @Override
     public Runnable onStart() {
-        return BlizzardEventManager::start;
+        return () -> feature().start();
     }
 
     @Override
     public Runnable onEnd() {
-        return BlizzardEventManager::stop;
+        return () -> feature().end();
     }
 
     @Override
@@ -108,7 +107,7 @@ public class BlizzardEvent extends DailyEvent
     }
 
     @Override
-    public Feature getFeature() {
+    public BlizzardEventManager feature() {
         return new BlizzardEventManager();
     }
 

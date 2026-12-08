@@ -1,9 +1,8 @@
 package fr.openmc.core.registry.regions;
 
 import com.sk89q.worldedit.math.BlockVector3;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.regions.content.ExampleRegion;
 import fr.openmc.core.registry.regions.preset.SquareRegion;
 import org.bukkit.Location;
@@ -12,8 +11,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-public class CustomRegionRegistry extends Registry<String, CustomRegion>
-        implements KeyedRegistry<String, CustomRegion> {
+public class CustomRegionRegistry extends Registry<String, CustomRegion> {
 
     public final ExampleRegion EXAMPLE_REGION = register(new ExampleRegion());
 

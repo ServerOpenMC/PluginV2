@@ -1,8 +1,8 @@
 package fr.openmc.core.features.mainmenu.menus.buttons;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.commands.CityCommands;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.mainmenu.menus.ButtonItems;
 import fr.openmc.core.features.mainmenu.menus.ButtonMenu;
 import fr.openmc.core.utils.text.messages.TranslationManager;

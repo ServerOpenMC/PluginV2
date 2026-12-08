@@ -1,6 +1,5 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
-import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.menulib.PaginatedMenu;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
@@ -10,13 +9,12 @@ import fr.openmc.api.menulib.utils.StaticSlots;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
-import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.actions.CityKickAction;
 import fr.openmc.core.features.city.commands.CityInviteCommands;
 import fr.openmc.core.features.city.menu.CityPermsMenu;
 import fr.openmc.core.features.city.menu.permissions.CityExternalPlayerListMenu;
+import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
 import fr.openmc.core.utils.bukkit.SkullUtils;
@@ -57,7 +55,7 @@ public class CityPlayerListMenu extends PaginatedMenu {
 
     @Override
     public int getSizeOfItems() {
-        City city = CityManager.getPlayerCity(getOwner().getUniqueId());
+        City city = City.ofPlayer(getOwner().getUniqueId());
         return city != null ? city.getMembers().size() : 0;
     }
 
@@ -71,12 +69,11 @@ public class CityPlayerListMenu extends PaginatedMenu {
         List<ItemStack> items = new ArrayList<>();
         OMCPlayer player = getOwner();
 
-        City city = CityManager.getPlayerCity(player.getUniqueId());
+        City city = player.city().getCity();
         if (city == null) return items;
 
         boolean hasPermissionKick = city.hasPermission(player.getUniqueId(), CityPermission.KICK);
         boolean hasPermissionPerms = city.hasPermission(player.getUniqueId(), CityPermission.MANAGE_PERMS);
-        boolean hasPermissionOwner = city.hasPermission(player.getUniqueId(), CityPermission.OWNER);
 
         Set<UUID> members = city.getMembers();
 
@@ -159,10 +156,9 @@ public class CityPlayerListMenu extends PaginatedMenu {
 
     @Override
     public Map<Integer, ItemMenuBuilder> getButtons() {
-        Player player = getOwner();
-        OMCPlayer omcPlayer = OMCPlayer.of(player);
+        OMCPlayer player = getOwner();
 
-        City playerCity = CityManager.getPlayerCity(player.getUniqueId());
+        City playerCity = City.ofPlayer(player);
 
         Map<Integer, ItemMenuBuilder> map = new HashMap<>();
         map.put(45, new ItemMenuBuilder(this, Material.ARROW, true));
@@ -193,14 +189,14 @@ public class CityPlayerListMenu extends PaginatedMenu {
                     )
             );
         }).setOnClick(_ -> {
-            DialogInput.send(player, TranslationManager.translation("feature.city.menus.members.invite.prompt"), MAX_LENGTH_PLAYERNAME, input -> {
+            player.inputs().sendStringDialogInput(TranslationManager.translation("feature.city.menus.members.invite.prompt"), MAX_LENGTH_PLAYERNAME, input -> {
                 if (input == null) return;
 
                 if (InputUtils.isInputPlayer(input)) {
                     OMCPlayer playerToInvite = OMCPlayer.of(Bukkit.getPlayer(input));
-                    CityInviteCommands.invite(omcPlayer, playerToInvite);
+                    CityInviteCommands.invite(player, playerToInvite);
                 } else {
-                    omcPlayer.message().sendError(TranslationManager.translation("feature.city.menus.members.invite.invalid"), Prefix.CITY, true);
+                    player.message().sendError(TranslationManager.translation("feature.city.menus.members.invite.invalid"), Prefix.CITY, true);
                 }
             });
         }));

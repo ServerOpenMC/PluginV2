@@ -1,14 +1,10 @@
 package fr.openmc.core.registry.structures.model;
 
-import com.j256.ormlite.dao.Dao;
-import com.j256.ormlite.dao.DaoManager;
-import com.j256.ormlite.support.ConnectionSource;
-import com.j256.ormlite.table.TableUtils;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasDatabase;
-import fr.openmc.core.bootstrap.features.types.LoadIfEnable;
-import fr.openmc.core.hooks.WorldEditHook;
+import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.lifecycle.interfaces.db.DBTable;
+import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.file.FilesUtils;
 
 import java.io.File;
@@ -20,16 +16,15 @@ import java.util.UUID;
 /**
  * Provides simple synchronous database access for placed structures.
  */
-public class CustomStructureManager extends Feature implements
-        LoadIfEnable<WorldEditHook>, HasDatabase {
+public class CustomStructureManager extends Feature implements HasDatabase {
 
-    private static Dao<DBPlacedStructure, UUID> dao;
+    private final DBTable<DBPlacedStructure, UUID> placedStructureTable = new DBTable<>(DBPlacedStructure.class);
 
     public static final File STRUCTURE_FOLDER =
             new File(OMCPlugin.getInstance().getDataFolder(), "data/omc_structure");
 
     @Override
-    public void init() {
+    public void onEnable() {
         try {
             FilesUtils.copyResourceFolder("data/omc_structure", STRUCTURE_FOLDER);
         } catch (IOException e) {
@@ -38,46 +33,45 @@ public class CustomStructureManager extends Feature implements
     }
 
     @Override
-    public void initDB(ConnectionSource connectionSource) throws SQLException {
-        TableUtils.createTableIfNotExists(connectionSource, DBPlacedStructure.class);
-        dao = DaoManager.createDao(connectionSource, DBPlacedStructure.class);
+    public List<DBTable<?, ?>> getTables() {
+        return List.of(placedStructureTable);
     }
 
-    public static void savePlacement(DBPlacedStructure placement) throws SQLException {
+    public void savePlacement(DBPlacedStructure placement) throws SQLException {
         requireInitialized();
-        dao.create(placement);
+        placedStructureTable.create(placement);
     }
 
-    public static DBPlacedStructure getPlacement(UUID id) throws SQLException {
+    public DBPlacedStructure getPlacement(UUID id) throws SQLException {
         requireInitialized();
-        return dao.queryForId(id);
+        return placedStructureTable.queryForId(id);
     }
 
-    public static boolean existsPlacement(UUID id) throws SQLException {
+    public boolean existsPlacement(UUID id) throws SQLException {
         requireInitialized();
-        return dao.idExists(id);
+        return placedStructureTable.idExists(id);
     }
 
-    public static List<DBPlacedStructure> getPlacements(String structureId) throws SQLException {
+    public List<DBPlacedStructure> getPlacements(String structureId) throws SQLException {
         requireInitialized();
-        return dao.queryBuilder()
+        return placedStructureTable.queryBuilder()
                 .orderBy("createdAt", false)
                 .where()
                 .eq("structureId", structureId)
                 .query();
     }
 
-    public static void deletePlacement(UUID id) throws SQLException {
+    public void deletePlacement(UUID id) throws SQLException {
         requireInitialized();
-        dao.deleteById(id);
+        placedStructureTable.deleteById(id);
     }
 
     public static boolean actionAllow() {
-        return WorldEditHook.isEnable();
+        return OMCRegistry.HOOKS.WORLD_EDIT.isEnable();
     }
 
-    private static void requireInitialized() {
-        if (dao == null) {
+    private void requireInitialized() {
+        if (placedStructureTable == null) {
             throw new IllegalStateException("CustomStructureManager database has not been initialized.");
         }
     }

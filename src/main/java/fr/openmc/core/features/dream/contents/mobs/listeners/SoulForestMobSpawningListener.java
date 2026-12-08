@@ -2,7 +2,8 @@ package fr.openmc.core.features.dream.contents.mobs.listeners;
 
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBiome;
-import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
+import fr.openmc.core.features.dream.registry.DreamMobsRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
@@ -15,7 +16,7 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
  */
 public class SoulForestMobSpawningListener implements Listener {
 
-    private final double SOUL_PROBABILITY = 0.5;
+    private static final double SOUL_PROBABILITY = 0.5;
 
     /**
      * Gère l'événement de spawn de créature.
@@ -40,7 +41,7 @@ public class SoulForestMobSpawningListener implements Listener {
         double choice = Math.random();
 
         if (choice < SOUL_PROBABILITY) {
-            DreamMobsRegistry.SOUL.spawn(spawningLoc);
+            DreamRegistry.DREAM_MOB.SOUL.spawn(spawningLoc);
             e.setCancelled(true);
         }
     }

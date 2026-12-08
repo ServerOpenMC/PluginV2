@@ -1,18 +1,19 @@
 package fr.openmc.core.features.events;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasCommands;
-import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
 import fr.openmc.core.features.events.commands.CalendarCommand;
 import fr.openmc.core.features.events.commands.EventCommand;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.features.events.models.Event;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -26,7 +27,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public class EventsManager extends Feature implements LoadAfterItemsAdder, HasCommands {
+public class EventsManager extends Feature implements HasCommands {
+    private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
+    private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
+
     @Override
     public Set<Object> getCommands() {
         return Set.of(
@@ -35,11 +39,9 @@ public class EventsManager extends Feature implements LoadAfterItemsAdder, HasCo
         );
     }
 
-    public static List<Event> getUpcomingEvents(int slots) {
-        List<Event> events = new ArrayList<>();
-
-        events.addAll(DailyEventsManager.incomingEvents);
-        events.add(WeeklyEventsManager.getCurrentEvent());
+    public List<Event> getUpcomingEvents(int slots) {
+        List<Event> events = new ArrayList<>(dailyEventsManager.getIncomingEvents());
+        events.add(weeklyEventsManager.getCurrentEvent());
 
         events.sort((e1, e2) -> {
             LocalDateTime d1 = getEventStartDate(e1);
@@ -127,7 +129,7 @@ public class EventsManager extends Feature implements LoadAfterItemsAdder, HasCo
         return events;
     }
 
-    private static LocalDateTime getEventStartDate(Event event) {
+    private LocalDateTime getEventStartDate(Event event) {
         if (event instanceof ScheduleDailyEvent sde) {
             return sde.getScheduledStartDate();
         } else if (event instanceof WeeklyEvent we) {
@@ -141,13 +143,13 @@ public class EventsManager extends Feature implements LoadAfterItemsAdder, HasCo
         return null;
     }
 
-    public static List<Event> getAllEventsRegistred() {
-        List<Event> events = new ArrayList<>(OMCRegistry.DAILY_EVENTS.values());
-        events.addAll(OMCRegistry.WEEKLY_EVENTS.values());
+    public List<Event> getAllEventsRegistred() {
+        List<Event> events = new ArrayList<>(DailyEventsRegistryLoader.DAILY_EVENTS.values());
+        events.addAll(WeeklyEventsRegistryLoader.WEEKLY_EVENTS.values());
         return events;
     }
 
-    public static Component getEventTypeName(Event event) {
+    public Component getEventTypeName(Event event) {
         if (event instanceof ScheduleDailyEvent || event instanceof DailyEvent) {
             return TranslationManager.translation("feature.events.calendar.daily_event_name");
         } else if (event instanceof WeeklyEvent) {

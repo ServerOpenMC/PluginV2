@@ -1,9 +1,9 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.registry.loottable.LootReward;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -11,8 +11,8 @@ public interface CustomLoot {
     Component getDisplayText();
     double getChance();
     void setChance(double chance);
-    LootReward run(OfflinePlayer receiver);
-
+    LootReward run(OMCOfflinePlayer receiver);
+    // tood: passer en OMCOfflinePlayer
     default ItemStack getRepresentativeItem() {
         if (this instanceof RepresentedItem representedItem)
             return representedItem.getRepresentativeItem();

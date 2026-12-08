@@ -4,6 +4,7 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 public class BlizzardEventMenu extends Menu {
+    private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
 
     public BlizzardEventMenu(Player owner) {
         super(owner);
@@ -26,7 +28,7 @@ public class BlizzardEventMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return OMCRegistry.DAILY_EVENTS.BLIZZARD.getName();
+        return ChristmasRegistry.CHRISTMAS_DAILY_EVENT.BLIZZARD.getName();
     }
 
     @Override
@@ -48,8 +50,8 @@ public class BlizzardEventMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        boolean isActived = DailyEventsManager.isActiveDailyEvent()
-                && DailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent;
+        boolean isActived = dailyEventsManager.isActiveDailyEvent()
+                && dailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent;
 
         inventory.put(11, new ItemMenuBuilder(this, Material.ICE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.blizzard.menu.info.gifts_type.name"));

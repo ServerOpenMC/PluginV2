@@ -2,9 +2,10 @@ package fr.openmc.core.features.events.contents.christmas.mecanism.advent;
 
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
-import fr.openmc.core.features.events.contents.christmas.ChristmasManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.registry.loottable.loots.*;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -14,7 +15,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.entity.Player;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -34,7 +34,7 @@ public enum AdventCalendar {
     J10(10, List.of(19, 20, 28, 29), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 1)),
     J11(11, List.of(41, 42), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 32)),
     J12(12, List.of(12, 13), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 96)),
-    J13(13, List.of(27, 36), new ItemLoot(DreamItemRegistry.SOMNIFERE, 3)),
+    J13(13, List.of(27, 36), new ItemLoot(DreamRegistry.DREAM_ITEM.SOMNIFERE, 3)),
     J14(14, List.of(37, 46), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.MODERN_BOX, 1)),
     J15(15, List.of(0), new MoneyLoot(7000)),
     J16(16, List.of(1, 2, 10, 11), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 128)),
@@ -47,6 +47,8 @@ public enum AdventCalendar {
     J23(23, List.of(3), new MoneyLoot(10000)),
     J24(24, List.of(22, 23, 31, 32), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.PLUSH_PERE_AYWEN, 1));
 
+    private static final AdventManager adventManager = ChristmasRegistry.CHRISTMAS_FEATURES.ADVENT;
+
     private final Integer day;
     private final List<Integer> slots;
     private final CustomLoot reward;
@@ -57,7 +59,7 @@ public enum AdventCalendar {
         this.day = day;
     }
 
-    public void giveReward(Player player) {
+    public void giveReward(OMCPlayer player) {
         reward.run(player);
     }
 
@@ -73,7 +75,7 @@ public enum AdventCalendar {
 
     public ItemMenuBuilder getGeneratedItem(Menu menu) {
         boolean unlocked = isCaseOpened();
-        boolean claimed = ChristmasManager.hasClaimReward(menu.getOwner(), day);
+        boolean claimed = adventManager.hasClaimReward(menu.getOwner(), day);
 
         return new ItemMenuBuilder(menu, Material.BARRIER, meta -> {
             meta.setItemModel(NamespacedKey.fromString("air"));
@@ -102,14 +104,14 @@ public enum AdventCalendar {
                 return;
             }
 
-            if (ChristmasManager.hasClaimReward(menu.getOwner(), day)) {
+            if (adventManager.hasClaimReward(menu.getOwner(), day)) {
                 menu.getOwner().message().sendSuccess(TranslationManager.translation("feature.events.christmas.menu.already_open",
                         Component.text(this.getDay())), Prefix.CHRISTMAS);
                 return;
             }
 
             LootReward reward = this.getReward().run(menu.getOwner());
-            ChristmasManager.claimReward(menu.getOwner(), day);
+            adventManager.claimReward(menu.getOwner(), day);
 
             menu.getOwner().message().sendSuccess(TranslationManager.translation("feature.events.christmas.menu.open_case",
                     Component.text(day),

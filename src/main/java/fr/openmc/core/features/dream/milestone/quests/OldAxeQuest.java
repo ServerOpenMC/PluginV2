@@ -1,11 +1,9 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.contents.items.tools.OldCreakingAxe;
 import fr.openmc.core.features.dream.milestone.DreamSteps;
-import fr.openmc.core.features.dream.models.registry.items.DreamEquipableItem;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
-import fr.openmc.core.features.milestones.MilestonesManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.quests.objects.QuestTier;
@@ -24,12 +22,12 @@ public class OldAxeQuest extends MilestoneQuest implements Listener {
 		super(
 				TranslationManager.translation("feature.dream.milestone.quest.old_axe.name"),
 				TranslationManager.translationLore("feature.dream.milestone.quest.old_axe.description"),
-				DreamItemRegistry.OLD_CREAKING_AXE,
+				DreamRegistry.DREAM_ITEM.OLD_CREAKING_AXE,
 				MilestoneType.DREAM,
 				DreamSteps.OLD_AXE,
 				new QuestTier(1),
 				TranslationManager.translationLore("feature.dream.milestone.quest.old_axe.dialog",
-						Component.text(((DreamEquipableItem) DreamItemRegistry.OLD_CREAKING_CHESTPLATE).getAdditionalMaxTime()).color(NamedTextColor.LIGHT_PURPLE)
+						Component.text(DreamRegistry.DREAM_ITEM.OLD_CREAKING_CHESTPLATE.getAdditionalMaxTime()).color(NamedTextColor.LIGHT_PURPLE)
 				)
 		);
 	}
@@ -39,13 +37,11 @@ public class OldAxeQuest extends MilestoneQuest implements Listener {
 		ItemStack item = e.getCurrentItem();
 		if (item == null) return;
 		
-		DreamItem dreamItem = DreamItemRegistry.getByItemStack(item);
+		DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(item);
 		if (dreamItem == null) return;
-		if (dreamItem instanceof OldCreakingAxe) {
-			if (e.getWhoClicked() instanceof Player player) {
-				if (MilestonesManager.getPlayerStep(getType(), player) != getStep().ordinal()) return;
-				this.incrementProgressInDream(player.getUniqueId());
-			}
+		if (dreamItem instanceof OldCreakingAxe && e.getWhoClicked() instanceof Player player) {
+			if (milestonesManager.getPlayerStep(getType(), player) != getStep().ordinal()) return;
+			this.incrementProgressInDream(player.getUniqueId());
 		}
 	}
 }

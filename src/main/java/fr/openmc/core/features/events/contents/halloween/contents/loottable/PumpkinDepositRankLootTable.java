@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.contents.loottable;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.MoneyLoot;
 import fr.openmc.core.registry.loottable.types.rank.RankLoot;
@@ -29,21 +30,21 @@ public class PumpkinDepositRankLootTable extends RankLootTable {
         return List.of(
                 new RankLoot(1,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 1, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 1, player),
                                 Material.PUMPKIN_PIE,
                                 1),
                         new MoneyLoot(30000),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 192)),
                 new RankLoot(2,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 2, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 2, player),
                                 Material.PUMPKIN_PIE,
                                 1),
                         new MoneyLoot(20000),
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 128)),
                 new RankLoot(3,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 3, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.HALLOWEEN.createTrophy(Material.PUMPKIN_PIE, 3, player),
                                 Material.PUMPKIN_PIE,
                                 1),
                         new MoneyLoot(10000),

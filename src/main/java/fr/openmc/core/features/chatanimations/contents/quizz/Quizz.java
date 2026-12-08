@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.quizz;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.ChatAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -10,7 +10,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Quizz extends ChatAnimation {
 
@@ -22,7 +21,7 @@ public class Quizz extends ChatAnimation {
     public Quizz(Component question, String... answers) {
         this(question,
                 Arrays.asList(answers),
-                OMCRegistry.CUSTOM_LOOT_TABLES.QUIZZ,
+                ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.QUIZZ,
                 30L);
     }
 
@@ -30,7 +29,7 @@ public class Quizz extends ChatAnimation {
         this.question = question;
         this.answers = answers.stream()
                 .map(String::toLowerCase)
-                .collect(Collectors.toList());
+                .toList();
         this.reward = reward;
         this.time = time;
     }

@@ -1,9 +1,11 @@
 package fr.openmc.core.registry.items.contents;
 
 import dev.lone.itemsadder.api.CustomBlock;
-import fr.openmc.core.features.city.CityPermission;
-import fr.openmc.core.features.city.ProtectionsManager;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseDimensionManager;
+import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.registry.CityRegistry;
+import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
+import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.options.BlockBreakableItem;
 import lombok.Getter;
@@ -83,11 +85,13 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
     }
 
     private boolean breakBlock(World world, Player player, int x, int y, int z, Material targetType) {
+        ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
         Block block = world.getBlockAt(x, y, z);
 
         if (block.getType() != targetType) return false;
         if (!isBreakable(block.getType())) return false;
-        if (!ProtectionsManager.havePermission(player, block.getLocation(), CityPermission.BREAK)) return false;
+
+        if (!protectionsManager.havePermission(player, block.getLocation(), CityPermission.BREAK)) return false;
 
         CustomBlock customBlock = CustomBlock.byAlreadyPlaced(block);
         if (customBlock != null) {
@@ -111,8 +115,10 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
 
     @Override
     public void onBlockBreak(Player player, BlockBreakEvent event) {
+        TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+
         if (player.getGameMode() != GameMode.SURVIVAL) return;
-        if (player.getWorld().equals(TerrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
+        if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
 
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (tool.getType().isAir()) return;

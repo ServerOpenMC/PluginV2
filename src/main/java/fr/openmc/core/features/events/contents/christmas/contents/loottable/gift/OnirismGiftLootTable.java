@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.contents.loottable.gift;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
@@ -31,7 +31,7 @@ public class OnirismGiftLootTable extends CustomLootTable {
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.SANTA_CHESTPLATE, 0.25, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.SANTA_LEGGINGS, 0.25, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 0.15, 1),
-                new ItemLoot(DreamItemRegistry.EWENITE_BLOCK, 0.01, 1),
+                new ItemLoot(DreamRegistry.DREAM_ITEM.EWENITE_BLOCK, 0.01, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.PELUCHE_ROOT_HALLOWEEN_2026, 0.001, 1)
         ));
     }

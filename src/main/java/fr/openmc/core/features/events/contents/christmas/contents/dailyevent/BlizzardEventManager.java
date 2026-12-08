@@ -1,8 +1,8 @@
 package fr.openmc.core.features.events.contents.christmas.contents.dailyevent;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.RiftManager;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import fr.openmc.core.utils.world.LocationUtils;
@@ -14,21 +14,23 @@ import org.bukkit.Location;
 import java.util.UUID;
 
 public class BlizzardEventManager extends Feature {
-    public static void start() {
+    private static final RiftManager riftManager = ChristmasRegistry.CHRISTMAS_FEATURES.RIFT;
+
+    public void start() {
         spawnRifts();
     }
 
-    public static void stop() {
+    public void end() {
         removeRifts();
     }
 
-    private static void spawnRifts() {
+    private void spawnRifts() {
         for (int i = 0; i < RandomUtils.randomBetween(2, 4); i++) {
-            Location rift = LocationUtils.randomLocationInWorld(OMCRegistry.DAILY_EVENTS.BLIZZARD.getWorld());
+            Location rift = LocationUtils.randomLocationInWorld(ChristmasRegistry.CHRISTMAS_DAILY_EVENT.BLIZZARD.getWorld());
 
             rift.setY(RandomUtils.randomBetween(140, 200));
 
-            RiftManager.placeRift(rift);
+            riftManager.placeRift(rift);
 
             Bukkit.broadcast(TranslationManager.translation("feature.dailyevents.blizzard.rift.summoned",
                     Component.text(rift.getBlockX()).color(NamedTextColor.AQUA),
@@ -38,9 +40,9 @@ public class BlizzardEventManager extends Feature {
         }
     }
 
-    private static void removeRifts() {
-        for (UUID riftUUID : RiftManager.getRifts()) {
-            RiftManager.removeRift(riftUUID);
+    private void removeRifts() {
+        for (UUID riftUUID : riftManager.getRifts()) {
+            riftManager.removeRift(riftUUID);
         }
     }
 }

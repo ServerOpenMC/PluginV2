@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.loottable.loots;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.registry.loottable.LootReward;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,7 +36,7 @@ public class MethodLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
+    public LootReward run(OMCOfflinePlayer receiver) {
         receiverAction.accept(receiver);
         return LootReward.loots(Collections.singleton(this));
     }

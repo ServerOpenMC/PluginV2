@@ -1,6 +1,8 @@
 package fr.openmc.core.features.friend;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -16,6 +18,7 @@ import java.util.UUID;
 
 public class FriendRequest extends BukkitRunnable {
 
+    private static final FriendManager FRIEND_MANAGER = OMCRegistry.FEATURES.FRIENDS.get();
     private final List<UUID> uuids = new ArrayList<>();
 
     public FriendRequest(UUID firstUUID, UUID secondUUID) {
@@ -42,7 +45,7 @@ public class FriendRequest extends BukkitRunnable {
     public void removeRequest() {
         sendExpiryMessage(uuids.get(0));
         sendExpiryMessage(uuids.get(1));
-        FriendManager.removeRequest(this);
+        OMCOfflinePlayer.of(uuids.getFirst()).friends().removeRequest(this);
         uuids.clear();
     }
 
@@ -57,7 +60,7 @@ public class FriendRequest extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (!FriendManager.getFriendsRequests().contains(this)) return;
+        if (!FRIEND_MANAGER.getFriendsRequests().contains(this)) return;
         removeRequest();
     }
 

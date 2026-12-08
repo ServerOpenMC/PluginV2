@@ -1,12 +1,10 @@
 package fr.openmc.core.commands.utils;
 
 import fr.openmc.api.cooldown.DynamicCooldown;
-import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.utils.bukkit.PlayerUtils;
-import fr.openmc.core.utils.text.messages.MessageType;
-import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -17,7 +15,6 @@ import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Cooldown;
 import revxrsal.commands.annotation.Description;
@@ -67,12 +64,11 @@ public class RTPCommands {
             return;
         }
 
-        if (DynamicCooldownManager.isReady(player.getUniqueId(), "player:rtp")) {
+        if (OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get().isReady(player.getUniqueId(), "player:rtp"))
             rtpPlayer(player, 0);
-        }
     }
 
-    private void rtpPlayer(Player player, int tries) {
+    private void rtpPlayer(OMCPlayer player, int tries) {
         World world = player.getWorld();
         Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> {
             int[] coords = generateRandomCoords(world);
@@ -107,6 +103,7 @@ public class RTPCommands {
         });
     }
 
+
     private int[] generateRandomCoords(World world) {
         WorldBorder border = world.getWorldBorder();
         Location center = border.getCenter();
@@ -128,15 +125,15 @@ public class RTPCommands {
         return loc.getBlock().isSolid() && loc.getBlockY() > 50;
     }
 
-    private void tpPlayer(Player player, Location loc) {
+    private void tpPlayer(OMCPlayer player, Location loc) {
         PlayerUtils.sendFadeTitleTeleport(player, loc);
-        MessagesManager.sendMessage(player, TranslationManager.translation("command.utils.rtp.success",
+        player.message().sendSuccess(TranslationManager.translation("command.utils.rtp.success",
                         Component.text(loc.getBlockX()).color(YELLOW),
                         Component.text(loc.getBlockY()).color(YELLOW),
                         Component.text(loc.getBlockZ()).color(NamedTextColor.YELLOW)
-                ).color(NamedTextColor.GREEN), Prefix.OPENMC, MessageType.SUCCESS, true);
+                ).color(NamedTextColor.GREEN), Prefix.OPENMC, true);
         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
-                DynamicCooldownManager.use(player.getUniqueId(), "player:rtp", rtpCooldown * 1000L)
+                player.cooldown().use("player:rtp", rtpCooldown * 1000L)
         );
     }
 }

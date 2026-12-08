@@ -7,6 +7,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.FishingAttributeManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 public class MiraculousFishingMenu extends Menu {
+    private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
 
     public MiraculousFishingMenu(Player owner) {
         super(owner);
@@ -28,7 +30,7 @@ public class MiraculousFishingMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return OMCRegistry.DAILY_EVENTS.MIRACULOUS_FISHING.getName();
+        return DailyEventsRegistryLoader.DAILY_EVENTS.MIRACULOUS_FISHING.getName();
     }
 
     @Override
@@ -50,8 +52,8 @@ public class MiraculousFishingMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        boolean isActived = DailyEventsManager.isActiveDailyEvent()
-                && DailyEventsManager.getActiveDailyEvent() instanceof MiraculousFishingEvent;
+        boolean isActived = dailyEventsManager.isActiveDailyEvent()
+                && dailyEventsManager.getActiveDailyEvent() instanceof MiraculousFishingEvent;
 
         inventory.put(11, new ItemMenuBuilder(this, Material.FISHING_ROD, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.miraculousfishing.menu.info.fishing_speed.name"));

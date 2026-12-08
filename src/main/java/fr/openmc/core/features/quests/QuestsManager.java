@@ -1,14 +1,17 @@
 package fr.openmc.core.features.quests;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.annotations.Credit;
-import fr.openmc.core.bootstrap.features.types.HasCommands;
-import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.features.quests.command.QuestCommand;
 import fr.openmc.core.features.quests.objects.Quest;
 import fr.openmc.core.features.quests.quests.*;
+import fr.openmc.core.features.quests.registry.QuestsRegistry;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
+import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.registry.features.annotations.Credit;
+import lombok.Getter;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
@@ -22,8 +25,10 @@ import java.util.*;
  * and saving quest progress for players.
  */
 @Credit(developers = {"Axeno"}, graphist = {"Gexary"})
-public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCommands {
-    static final Map<String, Quest> quests = new HashMap<>();
+public class QuestsManager extends Feature implements HasCommands, HasRegistries {
+    @Getter
+    private final Map<String, Quest> quests = new HashMap<>();
+    private QuestProgressSaveManager questProgressSaveManager;
 
     /**
      * Initialisation for QuestsManager.
@@ -31,9 +36,11 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      * loads default quests, and loads all quest progress.
      */
     @Override
-    public void init() {
+    public void onEnable() {
+        questProgressSaveManager = QuestsRegistry.QUESTS_FEATURES.QUEST_PROGRESS;
+
         loadDefaultQuests();
-        QuestProgressSaveManager.loadAllQuestProgress();
+        questProgressSaveManager.loadAllQuestProgress();
     }
 
     @Override
@@ -44,8 +51,13 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
     }
 
     @Override
-    public void save() {
-        QuestsManager.saveQuests();
+    public void onDisable() {
+        this.saveQuests();
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new QuestsRegistry();
     }
 
     /**
@@ -54,7 +66,7 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      *
      * @param quest the quest to register
      */
-    public static void registerQuest(Quest quest) {
+    public void registerQuest(Quest quest) {
         String questName = PlainTextComponentSerializer.plainText().serialize(quest.getName());
         if (!quests.containsKey(questName)) {
             quests.put(questName, quest);
@@ -71,7 +83,7 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      *
      * @param quests the quests to register
      */
-    public static void registerQuests(Quest... quests) {
+    public void registerQuests(Quest... quests) {
         for (Quest quest : quests) {
             registerQuest(quest);
         }
@@ -81,7 +93,7 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      * Load default quests.
      * This method is called in the constructor of QuestsManager.
      */
-    public static void loadDefaultQuests() {
+    public void loadDefaultQuests() {
         registerQuests(
                 new BreakStoneQuest(),
                 new WalkQuests(),
@@ -111,7 +123,7 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      *
      * @return the quest if found, null otherwise
      */
-    public static List<Quest> getAllQuests() {
+    public List<Quest> getAllQuests() {
         return quests.values().stream().toList();
     }
 
@@ -120,8 +132,8 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      * <p>
      * This method is called when the server is shutting down.
      */
-    public static void saveQuests() {
-        QuestProgressSaveManager.saveAllQuestProgress();
+    public void saveQuests() {
+        questProgressSaveManager.saveAllQuestProgress();
     }
 
     /**
@@ -131,7 +143,7 @@ public class QuestsManager extends Feature implements LoadAfterItemsAdder, HasCo
      *
      * @param playerUUID the UUID of the player
      */
-    public static void saveQuests(UUID playerUUID) {
-        QuestProgressSaveManager.savePlayerQuestProgress(playerUUID);
+    public void saveQuests(UUID playerUUID) {
+        questProgressSaveManager.savePlayerQuestProgress(playerUUID);
     }
 }

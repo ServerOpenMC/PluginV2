@@ -1,8 +1,8 @@
 package fr.openmc.core.features.events.contents.halloween.contents.depositevent;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.deposit.DepositEvent;
-import fr.openmc.core.features.events.contents.deposit.NpcSettings;
+import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
+import fr.openmc.core.features.events.contents.deposit.models.NpcSettings;
 import fr.openmc.core.registry.loottable.types.rank.RankLootTable;
 import fr.openmc.core.utils.text.messages.Prefix;
 import net.kyori.adventure.text.format.NamedTextColor;

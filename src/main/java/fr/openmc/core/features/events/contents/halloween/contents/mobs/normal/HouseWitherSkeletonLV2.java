@@ -1,21 +1,18 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.normal;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
-import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.WitherSkeleton;
-import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-public class HouseWitherSkeletonLV2 extends CustomMob<WitherSkeleton> {
-
+public class HouseWitherSkeletonLV2 extends TerrorHouseMob<WitherSkeleton> {
     public HouseWitherSkeletonLV2(String id) {
         super(
                 id,
@@ -65,11 +62,5 @@ public class HouseWitherSkeletonLV2 extends CustomMob<WitherSkeleton> {
         );
 
         return skeleton;
-    }
-
-    @Override
-    public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
     }
 }

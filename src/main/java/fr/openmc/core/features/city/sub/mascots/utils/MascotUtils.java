@@ -1,10 +1,10 @@
 package fr.openmc.core.features.city.sub.mascots.utils;
 
-import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.models.MascotType;
-import org.bukkit.Chunk;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Entity;
@@ -18,34 +18,13 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class MascotUtils {
+	private MascotUtils() {}
+
 	private static final Set<EntityType> POSSIBLE_MASCOT_TYPES = Arrays.stream(MascotType.values())
 			.map(MascotType::getEntityType)
 			.collect(Collectors.toUnmodifiableSet());
 
-	/**
-	 * Adds a mascot for a given city.
-	 *
-	 * @param city       The city for which the mascot is being added.
-	 * @param mascotUUID The UUID of the mascot entity.
-	 * @param chunk      The chunk where the mascot is located.
-	 *                   This method creates a new Mascot object and adds it to the mascotsByCityUUID and mascotsByEntityUUID maps.
-	 */
-	public static void addMascotForCity(City city, UUID mascotUUID, Chunk chunk) {
-        Mascot newMascot = new Mascot(city.getUniqueId(), mascotUUID, 1, true, true, chunk.getX(), chunk.getZ());
-		MascotsManager.mascotsByCityUUID.put(city.getUniqueId(), newMascot);
-		MascotsManager.mascotsByEntityUUID.put(mascotUUID, newMascot);
-	}
-
-	/**
-	 * Removes the mascot associated with a given city.
-	 * @param mascot The mascot is to be removed.
-	 * This method will also remove the mascot from the mascotsByCityUUID and mascotsByEntityUUID maps.
-	 */
-	public static void removeMascotOfCity(Mascot mascot) {
-		MascotsManager.mascotsByCityUUID.remove(mascot.getCityUUID());
-		MascotsManager.mascotsByEntityUUID.remove(mascot.getMascotUUID());
-	}
-
+	private static final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 	/**
 	 * Checks if an entity can be a mascot based on their type.
 	 * @param entity The entity to check.
@@ -57,7 +36,7 @@ public class MascotUtils {
 		if (!POSSIBLE_MASCOT_TYPES.contains(entity.getType()))
 			return false;
 
-		return entity.getPersistentDataContainer().has(MascotsManager.mascotsKey, PersistentDataType.STRING);
+		return entity.getPersistentDataContainer().has(CityRegistry.CITY_FEATURES.MASCOTS.getMascotsKey(), PersistentDataType.STRING);
 	}
 
 	public static void updateName(LivingEntity entityMascot, Mascot mascot, String newName) {
@@ -79,9 +58,9 @@ public class MascotUtils {
 		if (healthAfterDamage < 0) healthAfterDamage = 0;
 
 		if (!mascot.isAlive()) {
-            entityMascot.customName(MascotsManager.getDeadMascotName());
+            entityMascot.customName(mascotsManager.getDeadMascotName());
         } else {
-            entityMascot.customName(MascotsManager.getAliveMascotName(
+            entityMascot.customName(mascotsManager.getAliveMascotName(
 					newName,
                     healthAfterDamage,
                     maxHealth
@@ -92,8 +71,8 @@ public class MascotUtils {
 	public static City getCityFromEntity(UUID entityUUID) {
 		City city = null;
 
-		if (MascotsManager.mascotsByEntityUUID.containsKey(entityUUID)) {
-			Mascot mascot = MascotsManager.mascotsByEntityUUID.get(entityUUID);
+		if (mascotsManager.getMascotsByEntityUUID().containsKey(entityUUID)) {
+			Mascot mascot = mascotsManager.getMascotsByEntityUUID().get(entityUUID);
 			city = mascot.getCity();
 		}
 

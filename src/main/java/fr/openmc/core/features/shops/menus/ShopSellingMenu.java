@@ -1,6 +1,5 @@
 package fr.openmc.core.features.shops.menus;
 
-import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.menulib.PaginatedMenu;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
@@ -10,6 +9,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.shops.managers.PlayerShopManager;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.utils.text.InputUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -29,6 +29,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class ShopSellingMenu extends PaginatedMenu {
+	private static final PlayerShopManager PLAYER_SHOP = ShopRegistry.SHOP_FEATURES.PLAYER_SHOP;
 	
 	private final Shop shop;
 	private final Inventory barrelInventory;
@@ -89,7 +90,7 @@ public class ShopSellingMenu extends PaginatedMenu {
 			list.add(new ItemMenuBuilder(this, item, itemMeta -> {
 				if (itemMeta.hasLore()) itemMeta.lore().addAll(TranslationManager.translationLore("feature.shop.menu.selling.item_lore"));
 				else itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.selling.item_lore"));
-			}).setOnClick(_ -> DialogInput.send(getOwner(),
+			}).setOnClick(_ -> getOwner().inputs().sendStringDialogInput(
 					TranslationManager.translation("feature.shop.menu.selling.price_input"),
 					Integer.MAX_VALUE,
 					s -> {
@@ -126,7 +127,7 @@ public class ShopSellingMenu extends PaginatedMenu {
 				() -> {
 					getOwner().closeInventory();
 					this.shop.setMenuOpened(false);
-					PlayerShopManager.deleteShop(getOwner(), shop);
+					PLAYER_SHOP.deleteShop(getOwner(), shop);
 				},
 				() -> {
 					shop.setMenuOpened(false);

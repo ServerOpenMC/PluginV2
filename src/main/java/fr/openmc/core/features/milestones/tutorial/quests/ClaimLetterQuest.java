@@ -1,7 +1,7 @@
 package fr.openmc.core.features.milestones.tutorial.quests;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.mailboxes.events.ClaimLetterEvent;
-import fr.openmc.core.features.milestones.MilestonesManager;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.milestones.tutorial.TutorialSteps;
@@ -21,6 +21,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 public class ClaimLetterQuest extends MilestoneQuest implements Listener {
+    private static final DiscordLinkManager DISCORD_LINK_MANAGER = OMCRegistry.FEATURES.DISCORD_LINK.get();
 
     public ClaimLetterQuest() {
         super(
@@ -42,7 +43,7 @@ public class ClaimLetterQuest extends MilestoneQuest implements Listener {
                         ),
                         new QuestMethodsReward(
                                 player -> {
-                                    if (DiscordLinkManager.isLinked(player.getUniqueId())) {
+                                    if (DISCORD_LINK_MANAGER.isLinked(player.getUniqueId())) {
                                         TutorialSteps.CONNECT_TO_DISCORD.getQuest().incrementProgress(player.getUniqueId());
                                     }
                                 }
@@ -55,7 +56,7 @@ public class ClaimLetterQuest extends MilestoneQuest implements Listener {
     public void onClaimLetter(ClaimLetterEvent event) {
         Player player = event.getPlayer();
 
-        if (MilestonesManager.getPlayerStep(type, player) != step.ordinal()) return;
+        if (milestonesManager.getPlayerStep(type, player) != step.ordinal()) return;
 
         this.incrementProgress(player.getUniqueId());
     }

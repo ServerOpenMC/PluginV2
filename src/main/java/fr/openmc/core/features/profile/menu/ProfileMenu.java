@@ -7,10 +7,8 @@ import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.menu.list.CityListDetailsMenu;
-import fr.openmc.core.features.friend.FriendManager;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.mailboxes.menu.PlayerMailbox;
 import fr.openmc.core.features.mailboxes.menu.letter.SendingLetter;
 import fr.openmc.core.features.toor.DiscordLinkManager;
@@ -37,6 +35,7 @@ import java.util.Map;
 
 public class ProfileMenu extends Menu {
     private final OMCOfflinePlayer target;
+    private static final DiscordLinkManager DISCORD_LINK_MANAGER = OMCRegistry.FEATURES.DISCORD_LINK.get();
 
     public ProfileMenu(OMCPlayer owner) {
         this(owner, owner);
@@ -94,13 +93,14 @@ public class ProfileMenu extends Menu {
 
     @SuppressWarnings("UnstableApiUsage")
     private void addIdentityItem(Map<Integer, ItemMenuBuilder> inventory) {
+        GitHubHook gitHubHook = OMCRegistry.HOOKS.GITHUB;
         String statusKey = target.isOnline()
                 ? "feature.profile.status.online"
                 : "feature.profile.status.offline";
 
-        String discordUsername = DiscordLinkManager.getLinkedDiscordUsername(target.getUniqueId());
-        Long githubId = GitHubHook.getContributorId(target.getUniqueId());
-        String githubUsername = githubId == null ? null : GitHubHook.getUsernameById(githubId);
+        String discordUsername = DISCORD_LINK_MANAGER.getLinkedDiscordUsername(target.getUniqueId());
+        Long githubId = gitHubHook.getContributorId(target.getUniqueId());
+        String githubUsername = githubId == null ? null : gitHubHook.getUsernameById(githubId);
 
         List<Component> lore = new ArrayList<>(TranslationManager.translationLore(
                 "feature.profile.item.identity.lore",
@@ -128,7 +128,7 @@ public class ProfileMenu extends Menu {
             if (click.getWhoClicked().getUniqueId() == target.getUniqueId()) {
                 OMCPlayer owner = getOwner();
                 Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> {
-                    GitHubHook.refreshContributorId(target.getUniqueId());
+                    gitHubHook.refreshContributorId(target.getUniqueId());
                     Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
                         if (owner.isOnline()) {
                             new ProfileMenu(owner, target).open();
@@ -142,7 +142,7 @@ public class ProfileMenu extends Menu {
     private void addFriendsItem(Map<Integer, ItemMenuBuilder> inventory) {
         boolean selfProfile = isSelfProfile();
         boolean friends = !selfProfile
-                && FriendManager.areFriends(getOwner().getUniqueId(), target.getUniqueId());
+                && getOwner().friends().areFriends(target);
         String nameKey = friends
                 ? "feature.profile.item.friends.name.friend"
                 : "feature.profile.item.friends.name";
@@ -210,7 +210,7 @@ public class ProfileMenu extends Menu {
     }
 
     private void addCityItem(Map<Integer, ItemMenuBuilder> inventory) {
-        City city = CityManager.getPlayerCity(target.getUniqueId());
+        City city = City.ofPlayer(target.getUniqueId());
         if (city == null) {
             inventory.put(15, new ItemMenuBuilder(
                     this,

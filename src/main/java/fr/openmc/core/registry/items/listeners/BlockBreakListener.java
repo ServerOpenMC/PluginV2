@@ -17,7 +17,6 @@ public class BlockBreakListener implements Listener {
     public void onBlockBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
         if (event.isCancelled()) return;
-        if (event.getBlock() == null) return;
 
         ItemStack itemInHand = player.getInventory().getItemInMainHand();
         Optional<CustomItem> item = OMCRegistry.CUSTOM_ITEMS.get(itemInHand);
@@ -27,5 +26,4 @@ public class BlockBreakListener implements Listener {
             breakableItem.onBlockBreak(player, event);
         }
     }
-
 }

@@ -6,6 +6,7 @@ import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.obesecrops.ObeseCropsRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.utils.bukkit.BlocksUtils;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
@@ -23,19 +24,22 @@ import org.bukkit.event.block.BlockGrowEvent;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ObeseCropsListener implements Listener {
+    private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
+    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistryLoader.DAILY_EVENTS.GOLDEN_HARVEST.feature();
+
     @EventHandler(ignoreCancelled = true)
     public void onCropFullyGrowed(BlockGrowEvent event) {
-        if (!DailyEventsManager.isActiveDailyEvent()
-                || !(DailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
+        if (!dailyEventsManager.isActiveDailyEvent()
+                || !(dailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
         BlockType blockType = event.getBlock().getType().asBlockType();
         KeyBlock keyBlock = KeyBlock.vanilla(blockType);
-        if (GoldenHarvestManager.getObeseCropsMapping().get(keyBlock) == null) return;
+        if (goldenHarvestManager.getObeseCropsMapping().get(keyBlock) == null) return;
 
         BlockData data = event.getNewState().getBlockData();
         if (!(data instanceof Ageable ageable)) return;
 
         if (ageable.getAge() == ageable.getMaximumAge()) {
-            if (ThreadLocalRandom.current().nextDouble() > GoldenHarvestManager.OBESE_CROP_CHANCE) return;
+            if (ThreadLocalRandom.current().nextDouble() > goldenHarvestManager.OBESE_CROP_CHANCE) return;
 
             if (BlocksUtils.isNearbyBlocks(
                     KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.AYWENITE_LAMP_ON),
@@ -44,7 +48,7 @@ public class ObeseCropsListener implements Listener {
             ) return;
 
             Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () ->
-                    GoldenHarvestManager.setObeseCrop(event.getBlock()), 1L);
+                    goldenHarvestManager.setObeseCrop(event.getBlock()), 1L);
 
             ParticleUtils.spawnDispersingParticles(
                     event.getBlock().getLocation().add(0.5, 0.5, 0.5),

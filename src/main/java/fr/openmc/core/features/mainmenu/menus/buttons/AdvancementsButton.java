@@ -3,7 +3,8 @@ package fr.openmc.core.features.mainmenu.menus.buttons;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.packetmenulib.PacketMenuLib;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.mainmenu.listeners.MainMenuListener;
+import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.mainmenu.MainMenu;
 import fr.openmc.core.features.mainmenu.menus.ButtonItems;
 import fr.openmc.core.features.mainmenu.menus.ButtonMenu;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -15,6 +16,8 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Set;
 
 public class AdvancementsButton implements ButtonMenu {
+    private static final MainMenu MAIN_MENU = OMCRegistry.FEATURES.MAIN_MENU.get();
+
     @Override
     public Set<Integer> slots() {
         return Set.of(85);
@@ -34,7 +37,7 @@ public class AdvancementsButton implements ButtonMenu {
     public void open(OMCPlayer player) {
         PacketMenuLib.closeMenu(player);
         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
-            MainMenuListener.setModeAdvancement(player);
+            MAIN_MENU.setModeAdvancement(player);
             Component message = TranslationManager.translation(
                     "feature.mainmenu.message.advancements_hint",
                     Component.keybind("key.advancements").color(NamedTextColor.YELLOW)

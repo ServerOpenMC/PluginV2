@@ -2,11 +2,7 @@ package fr.openmc.core.registry.items;
 
 import dev.lone.itemsadder.api.CustomBlock;
 import dev.lone.itemsadder.api.CustomStack;
-import fr.openmc.core.CommandsManager;
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.listeners.ListenerFactory;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.bits.contents.items.KitchenBox;
 import fr.openmc.core.features.bits.contents.items.MedievalBox;
 import fr.openmc.core.features.bits.contents.items.ModernBox;
@@ -25,6 +21,12 @@ import fr.openmc.core.features.events.contents.halloween.contents.items.CandyIte
 import fr.openmc.core.features.itemsadder.elevator.ElevatorBlock;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorColor;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
+import fr.openmc.core.registry.items.commands.CustomItemCommand;
+import fr.openmc.core.registry.items.commands.CustomItemsDebugCommand;
 import fr.openmc.core.registry.items.contents.AywenCap;
 import fr.openmc.core.registry.items.contents.Hammer;
 import fr.openmc.core.registry.items.listeners.BlockBreakListener;
@@ -43,7 +45,8 @@ import java.util.Optional;
 import java.util.Set;
 
 public class CustomItemRegistry extends Registry<String, CustomItem>
-        implements KeyedRegistry<String, CustomItem>, HasListeners {
+        implements HasListeners, HasCommands {
+    private static final ItemsAdderHook itemsAdderHook = OMCRegistry.HOOKS.ITEMS_ADDER;
 
     /* Buttons */
     public final CustomItem ICON_CANCEL = register("_iainternal:icon_cancel", Material.DARK_OAK_DOOR, "Fermer");
@@ -410,10 +413,11 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     }
 
     @Override
-    public void postInit() {
-        CommandsManager.getHandler().register(new CustomItemsDebugCommand());
-
-        values().forEach(CustomItem::updateSprite);
+    public Set<Object> getCommands() {
+        return Set.of(
+                new CustomItemCommand(),
+                new CustomItemsDebugCommand()
+        );
     }
 
     @Override
@@ -433,9 +437,8 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public Optional<CustomItem> get(ItemStack stack) {
         if (stack == null) return Optional.empty();
 
-        if (!ItemsAdderHook.isEnable())
+        if (!itemsAdderHook.isEnable())
             throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
-
 
         CustomStack itemIa = CustomStack.byItemStack(stack);
 
@@ -447,7 +450,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public Optional<CustomItem> get(Block block) {
         if (block == null) return Optional.empty();
 
-        if (!ItemsAdderHook.isEnable())
+        if (!OMCRegistry.HOOKS.ITEMS_ADDER.isEnable())
             throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
 
         CustomBlock customBlock = CustomBlock.byAlreadyPlaced(block);
@@ -460,9 +463,8 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public CustomItem getOrThrow(ItemStack stack) {
         if (stack == null) throw new IllegalArgumentException("ItemStack cannot be null");
 
-        if (!ItemsAdderHook.isEnable())
+        if (!itemsAdderHook.isEnable())
             throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
-
 
         CustomStack itemIa = CustomStack.byItemStack(stack);
 

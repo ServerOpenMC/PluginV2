@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.contents.mobs;
 
 import fr.openmc.core.features.dream.DreamDimensionManager;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -36,7 +36,7 @@ public class DreamStray extends DreamMob<Stray> {
         stray.setGlowing(true);
         EntityEquipment equipment = stray.getEquipment();
         if (stray.canUseEquipmentSlot(EquipmentSlot.FEET)) {
-            equipment.setBoots(DreamItemRegistry.CLOUD_BOOTS.getBest());
+            equipment.setBoots(DreamRegistry.DREAM_ITEM.CLOUD_BOOTS.getBest());
             equipment.setBootsDropChance(0.0f);
         }
 

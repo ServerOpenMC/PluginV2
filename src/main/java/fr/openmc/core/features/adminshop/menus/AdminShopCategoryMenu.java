@@ -24,6 +24,7 @@ import java.util.Map;
 
 public class AdminShopCategoryMenu extends Menu {
     private final String categoryId;
+    private static final AdminShopManager ADMIN_SHOP_MANAGER = OMCRegistry.FEATURES.ADMIN_SHOP.get();
 
     public AdminShopCategoryMenu(Player owner, String categoryId) {
         super(owner);
@@ -49,15 +50,13 @@ public class AdminShopCategoryMenu extends Menu {
     public void onInventoryClick(InventoryClickEvent event) {}
 
     @Override
-    public void onClose(InventoryCloseEvent event) {
-
-    }
+    public void onClose(InventoryCloseEvent event) {}
 
     @Override
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> content = new HashMap<>();
 
-        Map<String, ShopItem> categoryItems = AdminShopManager.getCategoryItems(categoryId);
+        Map<String, ShopItem> categoryItems = ADMIN_SHOP_MANAGER.getCategoryItems(categoryId);
 
         if (categoryItems != null) {
             Runnable back = () -> new AdminShopCategoryMenu(getOwner(), categoryId).open();
@@ -73,8 +72,8 @@ public class AdminShopCategoryMenu extends Menu {
                     meta.lore(category ? List.of(TranslationManager.translation("feature.adminshop.right_click_choice"))
                             : AdminShopUtils.extractLoreForItem(item));
                 }).setOnClick(event -> {
-                    if (category) AdminShopManager.openVariantMenu(getOwner(), categoryId, item);
-                    else AdminShopManager.handleShopClick(getOwner(), categoryId, item, event, back);
+                    if (category) ADMIN_SHOP_MANAGER.openVariantMenu(getOwner(), categoryId, item);
+                    else ADMIN_SHOP_MANAGER.handleShopClick(getOwner(), categoryId, item, event, back);
                 }).setItemId(item.getId()));
             }
         }

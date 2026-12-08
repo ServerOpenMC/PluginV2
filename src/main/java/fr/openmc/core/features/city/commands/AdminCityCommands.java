@@ -2,14 +2,16 @@ package fr.openmc.core.features.city.commands;
 
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.autocomplete.OnlinePlayerAutoComplete;
-import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
-import fr.openmc.core.features.city.CityPermission;
-import fr.openmc.core.features.city.ProtectionsManager;
 import fr.openmc.core.features.city.actions.CityTransferAction;
 import fr.openmc.core.features.city.commands.autocomplete.CityNameAutoComplete;
 import fr.openmc.core.features.city.menu.list.CityListDetailsMenu;
+import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
+import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -32,21 +34,24 @@ import java.util.UUID;
 @Command("admcity")
 @CommandPermission("omc.admins.commands.admincity")
 public class AdminCityCommands {
+    private final CityManager cityManager = OMCRegistry.FEATURES.CITY.get();
+    private final EconomyManager economyManager = OMCRegistry.FEATURES.ECONOMY.get();
+
     @Subcommand("deleteCity")
     @CommandPermission("omc.admins.commands.admincity.deleteCity")
     void deleteCity(
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
 
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
-        CityManager.deleteCity(city);
-        player.message().send(TranslationManager.translation("feature.city.admin.commands.delete.success"), Prefix.STAFF);
+        cityManager.deleteCity(city);
+        player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.delete.success"), Prefix.STAFF);
     }
 
     private static final int PER_PAGE = 10;
@@ -54,7 +59,7 @@ public class AdminCityCommands {
     @Subcommand("list")
     @CommandPermission("omc.admins.commands.admincity.list")
     void list(OMCPlayer player) {
-        List<City> all = new ArrayList<>(CityManager.getCities());
+        List<City> all = new ArrayList<>(cityManager.getCities());
 
         all.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
 
@@ -111,7 +116,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
 
         if (city == null) {
             player.message().sendError(TranslationManager.translation("feature.city.admin.commands.info.not_found"), Prefix.STAFF);
@@ -128,13 +133,13 @@ public class AdminCityCommands {
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("nouveau nom") String newName
     ) {
-        City newNameCity = CityManager.getCityByName(newName);
+        City newNameCity = City.of(newName);
         if (newNameCity != null) {
             player.message().sendError(TranslationManager.translation("feature.city.admin.commands.rename.name_already_used"), Prefix.STAFF);
             return;
         }
 
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
@@ -150,7 +155,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("nouveau propriétaire") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer newOwner) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
 
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
@@ -167,7 +172,7 @@ public class AdminCityCommands {
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("balance") double newBalance
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
@@ -183,15 +188,15 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().send(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
         }
 
-        player.message().send(TranslationManager.translation(
+        player.message().sendInfo(TranslationManager.translation(
                 "feature.city.admin.commands.balance.get_success",
-                Component.text(city.getBalance() + EconomyManager.getEconomyIcon())
+                Component.text(city.getBalance() + economyManager.getEconomyIcon())
         ), Prefix.STAFF);
     }
 
@@ -201,15 +206,15 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer newMember) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
 
         if (city == null) {
             MessagesManager.sendMessage(player, TranslationManager.translation("messages.city.not_found"), Prefix.STAFF, MessageType.ERROR, false);
             return;
         }
 
-        if (CityManager.getPlayerCity(newMember.getUniqueId()) != null) {
-            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.admin.commands.add_player.already_in_city"), Prefix.STAFF, MessageType.ERROR, false);
+        if (City.ofPlayer(newMember.getUniqueId()) != null) {
+	        player.message().sendError(TranslationManager.translation("feature.city.admin.commands.add_player.already_in_city"), Prefix.STAFF);
             return;
         }
 
@@ -223,7 +228,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer member
     ) {
-        City city = CityManager.getPlayerCity(member.getUniqueId());
+        City city = City.ofPlayer(member.getUniqueId());
         if (city == null) {
             player.message().sendError(TranslationManager.translation("feature.city.admin.commands.remove_player.not_in_city"), Prefix.STAFF);
             return;
@@ -244,7 +249,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("player") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer member
     ) {
-        City city = CityManager.getPlayerCity(member.getUniqueId());
+        City city = City.ofPlayer(member.getUniqueId());
         if (city == null) {
             player.message().sendError(TranslationManager.translation("feature.city.admin.commands.getcity.not_in_city"), Prefix.STAFF);
             return;
@@ -260,15 +265,16 @@ public class AdminCityCommands {
     @Subcommand("claim bypass")
     @CommandPermission("omc.admins.commands.admincity.claim.bypass")
     public void bypass(OMCPlayer player) {
+        ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
         UUID uuid = player.getUniqueId();
-        boolean canBypass = ProtectionsManager.canBypassPlayer.contains(uuid);
+        boolean canBypass = protectionsManager.canBypassPlayer.contains(uuid);
 
         if (canBypass) {
-            ProtectionsManager.canBypassPlayer.remove(uuid);
-            player.message().send(TranslationManager.translation("feature.city.admin.commands.claim_bypass.disabled"), Prefix.STAFF);
+            protectionsManager.canBypassPlayer.remove(uuid);
+            player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.claim_bypass.disabled"), Prefix.STAFF);
         } else {
-            ProtectionsManager.canBypassPlayer.add(uuid);
-            player.message().send(TranslationManager.translation("feature.city.admin.commands.claim_bypass.enabled"), Prefix.STAFF);
+            protectionsManager.canBypassPlayer.add(uuid);
+            player.message().sendSuccess(TranslationManager.translation("feature.city.admin.commands.claim_bypass.enabled"), Prefix.STAFF);
         }
     }
 
@@ -278,7 +284,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("claim") int claim) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
@@ -293,7 +299,7 @@ public class AdminCityCommands {
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name,
             @Named("claim") int claim
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;
@@ -308,7 +314,7 @@ public class AdminCityCommands {
             OMCPlayer player,
             @Named("nom de ville") @SuggestWith(CityNameAutoComplete.class) String name
     ) {
-        City city = CityManager.getCityByName(name);
+        City city = City.of(name);
         if (city == null) {
             player.message().sendError(TranslationManager.translation("messages.city.not_found"), Prefix.STAFF);
             return;

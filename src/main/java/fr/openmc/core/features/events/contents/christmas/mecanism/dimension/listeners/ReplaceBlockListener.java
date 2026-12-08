@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.christmas.mecanism.dimension.lis
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasWorldUtils;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.GiftManager;
 import org.bukkit.*;
@@ -17,6 +18,8 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ReplaceBlockListener implements Listener {
+    private static final GiftManager giftManager = ChristmasRegistry.CHRISTMAS_FEATURES.GIFT;
+
     private static final NamespacedKey PROCESSED_KEY =
             new NamespacedKey(OMCPlugin.getInstance(), "cp");
     @EventHandler
@@ -88,7 +91,7 @@ public class ReplaceBlockListener implements Listener {
                             }
                         }
                         case ICE -> {
-                            GiftManager.placeGiftInBlock(block);
+                            giftManager.placeGiftInBlock(block);
                         }
                     }
                 }
