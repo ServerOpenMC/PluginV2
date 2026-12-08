@@ -3,6 +3,7 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
@@ -52,7 +53,7 @@ public class VampireBossLootManager {
                 ));
 
 
-        World world = OMCRegistry.DAILY_EVENTS.BLOODY_NIGHT.getWorld();
+        World world = DailyEventsRegistryLoader.DAILY_EVENTS.BLOODY_NIGHT.getWorld();
         if (world == null) return;
 
         if (orderedMap.isEmpty()) {

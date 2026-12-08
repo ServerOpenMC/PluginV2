@@ -3,24 +3,25 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.c
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldedit.math.BlockVector3;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
+import fr.openmc.core.registry.features.Feature;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import java.util.List;
 
-public class LootChestManager {
+public class LootChestManager extends Feature {
 
-    private static List<LootChest> chests;
+    private List<LootChest> chests;
 
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-
-    public LootChestManager() {
+    @Override
+    public void onEnable() {
         chests = getChests();
-        placeChest();
+        World world = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD;
+        placeChest(world);
         startCooldown();
     }
 
@@ -32,18 +33,17 @@ public class LootChestManager {
         }, 0L,  5L * 20L); // 5 seconds
     }
 
-    private void placeChest() {
+    private void placeChest(World w) {
         for (LootChest chest : chests) {
-            terrorHouseDimensionManager.HALLOWEEN_WORLD
-                    .getBlockAt(
-                            chest.getPos().x(),
-                            chest.getPos().y(),
-                            chest.getPos().z()
-                    ).setType(Material.CHEST);
+            w.getBlockAt(
+                    chest.getPos().x(),
+                    chest.getPos().y(),
+                    chest.getPos().z()
+            ).setType(Material.CHEST);
         }
     }
 
-    public static void openChestAt(Location location, Player player) {
+    public void openChestAt(Location location, Player player) {
         LootChest chest = getChest(location);
 
         if (chest == null)
@@ -51,7 +51,7 @@ public class LootChestManager {
         chest.use(player);
     }
 
-    private static LootChest getChest(Location location) {
+    private LootChest getChest(Location location) {
 
         return chests.stream()
                 .filter(lootChest -> lootChest.getPos().equals(BukkitAdapter.asBlockVector(location)))

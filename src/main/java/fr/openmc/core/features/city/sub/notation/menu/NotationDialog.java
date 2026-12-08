@@ -1,9 +1,9 @@
 package fr.openmc.core.features.city.sub.notation.menu;
 
 import fr.openmc.api.input.dialog.ButtonType;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.menu.list.CityListDetailsMenu;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.notation.NotationManager;
 import fr.openmc.core.features.city.sub.notation.NotationNote;
 import fr.openmc.core.features.city.sub.notation.models.CityNotation;
@@ -37,7 +37,7 @@ public class NotationDialog {
     private static final int TABLE_WIDTH = 700;
 
     public static void send(Player player, String weekStr) {
-        NotationManager notationManager = OMCRegistry.CITY_FEATURES.NOTATION;
+        NotationManager notationManager = CityRegistry.CITY_FEATURES.NOTATION;
         List<DialogBody> body = new ArrayList<>();
 
         String[] parts = weekStr.split("-");

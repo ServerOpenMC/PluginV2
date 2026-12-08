@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.rift.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.RiftManager;
 import fr.openmc.core.registry.structures.events.CustomStructurePlaceEvent;
 import fr.openmc.core.registry.structures.events.CustomStructureRemoveEvent;
@@ -8,7 +8,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 public class StructureListener implements Listener {
-    private static final RiftManager RIFT_MANAGER = OMCRegistry.CHRISTMAS_FEATURES.RIFT;
+    private static final RiftManager RIFT_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.RIFT;
 
     @EventHandler
     public void onStructurePlace(CustomStructurePlaceEvent event) {

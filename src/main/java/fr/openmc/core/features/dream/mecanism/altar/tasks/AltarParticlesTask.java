@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.mecanism.altar.tasks;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.models.registry.DreamBlock;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -36,7 +36,7 @@ public class AltarParticlesTask extends BukkitRunnable {
             if (playerLoc == null) continue;
             World world = playerLoc.getWorld();
 
-            List<DreamBlock> altars = OMCRegistry.DREAM_FEATURES.DREAM_BLOCKS.getDreamBlocksByType("altar");
+            List<DreamBlock> altars = DreamRegistry.DREAM_FEATURES.DREAM_BLOCKS.getDreamBlocksByType("altar");
 
             for (DreamBlock altar : altars) {
                 if (altar.location().getWorld() != world) continue;

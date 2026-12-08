@@ -7,6 +7,7 @@ import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.Te
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.floor.Floors;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.chests.LootChestManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.regions.CustomRegion;
 import fr.openmc.core.registry.regions.events.EntityCustomRegionEnterEvent;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -29,9 +30,10 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
 public class TerrorHouseDimensionListener implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-    private static final TerrorHouseEventManager terrorHouseEventManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final LootChestManager lootChestManager = HalloweenRegistry.HALLOWEEN_FEATURES.LOOT_CHEST;
     private static final SpawnManager spawnManager = OMCRegistry.FEATURES.SPAWN.get();
 
 
@@ -103,7 +105,7 @@ public class TerrorHouseDimensionListener implements Listener {
             return;
 
         if (block != null && block.getType().equals(Material.CHEST)) {
-            LootChestManager.openChestAt(block.getLocation(), event.getPlayer());
+            lootChestManager.openChestAt(block.getLocation(), event.getPlayer());
             event.setCancelled(true);
             return;
         }

@@ -4,6 +4,7 @@ import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.reward.PointReward;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -13,7 +14,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class HalloweenRoot2026 implements PointReward {
-    private static final TerrorHouseEventManager terrorHouseEventManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
 
     private final CustomItem reward = OMCRegistry.CUSTOM_ITEMS.PELUCHE_ROOT_HALLOWEEN_2026;
 

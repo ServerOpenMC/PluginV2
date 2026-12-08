@@ -8,6 +8,7 @@ import fr.openmc.core.features.dream.mecanism.altar.AltarManager;
 import fr.openmc.core.features.dream.mecanism.cloudcastle.BossCloudSpawner;
 import fr.openmc.core.features.dream.mecanism.cloudcastle.CloudVault;
 import fr.openmc.core.features.dream.models.registry.DreamBlock;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
@@ -21,7 +22,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-// todo: check ou c'ets utilisé ???, j'ai delete ça dans cette branhce
 public class DreamBlocksManager extends Feature implements HasListeners {
 
     private File file;
@@ -64,7 +64,8 @@ public class DreamBlocksManager extends Feature implements HasListeners {
         }
 
         dreamBlocks.clear();
-        if (DreamDimensionManager.DREAM_WORLD.getName().equalsIgnoreCase(DreamDimensionManager.DIMENSION_NAME) && OMCRegistry.DREAM_FEATURES.DREAM_DIMENSION.hasSeedChanged()) {
+        if (DreamDimensionManager.DREAM_WORLD.getName().equalsIgnoreCase(DreamDimensionManager.DIMENSION_NAME)
+                && DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION.hasSeedChanged()) {
             config.set("blocks", new ArrayList<>());
             onDisable();
             return;

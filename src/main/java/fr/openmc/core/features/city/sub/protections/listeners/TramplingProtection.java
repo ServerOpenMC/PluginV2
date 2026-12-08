@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -15,7 +15,7 @@ public class TramplingProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public TramplingProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     @EventHandler(ignoreCancelled = true)

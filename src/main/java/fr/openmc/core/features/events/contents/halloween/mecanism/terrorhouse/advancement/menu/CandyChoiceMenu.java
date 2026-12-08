@@ -20,8 +20,6 @@ import java.util.List;
 import java.util.Map;
 
 public class CandyChoiceMenu extends Menu {
-    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
-
     public CandyChoiceMenu(Player owner) {
         super(owner);
     }

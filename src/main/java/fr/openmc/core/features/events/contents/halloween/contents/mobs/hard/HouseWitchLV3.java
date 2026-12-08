@@ -1,20 +1,16 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.hard;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
-import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Witch;
-import org.bukkit.event.entity.EntityDeathEvent;
 
 import java.util.List;
 
-public class HouseWitchLV3 extends CustomMob<Witch> {
-    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
-
+public class HouseWitchLV3 extends TerrorHouseMob<Witch> {
     public HouseWitchLV3(String id) {
         super(id,
                 TranslationManager.translation("feature.events.halloween.festival.mob.witch.name.2"),
@@ -35,11 +31,5 @@ public class HouseWitchLV3 extends CustomMob<Witch> {
     @Override
     public Witch spawn(Location spawnLocation) {
         return getPreBuildMob(spawnLocation);
-    }
-
-    @Override
-    public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (terrorHouseManager.entityCount > 0)
-            terrorHouseManager.entityCount -= 1;
     }
 }

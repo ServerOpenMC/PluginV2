@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.challenge.types;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -19,7 +19,7 @@ public class MineBlocksChallenge extends ChallengeAnimation {
     private final Map<UUID, Integer> progress = new HashMap<>();
 
     public MineBlocksChallenge(KeyBlock keyBlock, int target, long time) {
-        this(keyBlock, target, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+        this(keyBlock, target, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     public MineBlocksChallenge(KeyBlock keyBlock, int target, CustomLootTable reward, long time) {

@@ -24,8 +24,7 @@ import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.items.commands.CustomItemCommand;
 import fr.openmc.core.registry.items.commands.CustomItemsDebugCommand;
 import fr.openmc.core.registry.items.contents.AywenCap;
@@ -46,7 +45,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public class CustomItemRegistry extends Registry<String, CustomItem>
-        implements KeyedRegistry<String, CustomItem>, HasListeners, HasCommands {
+        implements HasListeners, HasCommands {
     private static final ItemsAdderHook itemsAdderHook = OMCRegistry.HOOKS.ITEMS_ADDER;
 
     /* Buttons */

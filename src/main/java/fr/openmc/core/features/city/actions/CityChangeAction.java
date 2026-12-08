@@ -7,6 +7,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.conditions.CityTypeConditions;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.models.MascotsLevels;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
@@ -128,7 +129,7 @@ public class CityChangeAction {
                 mob.setHealth(maxHealth);
             }
 
-            mob.customName(OMCRegistry.CITY_FEATURES.MASCOTS.getAliveMascotName(
+            mob.customName(CityRegistry.CITY_FEATURES.MASCOTS.getAliveMascotName(
                     city.getName(),
                     mob.getHealth(),
                     maxHealth

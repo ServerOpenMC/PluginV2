@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -13,7 +13,7 @@ public class FireProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public FireProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
     @EventHandler(ignoreCancelled = true)
     public void onFireIgnite(BlockIgniteEvent event) {

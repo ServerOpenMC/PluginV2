@@ -3,10 +3,11 @@ package fr.openmc.core.features.events.contents.deposit.listener;
 import de.oliver.fancynpcs.api.events.NpcInteractEvent;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.deposit.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
 import fr.openmc.core.features.events.contents.deposit.menu.DepositMenu;
+import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEventModel;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -20,7 +21,7 @@ public class DepositListener implements Listener {
         String npcName = event.getNpc().getData().getName();
         OMCPlayer player = OMCPlayer.of(event.getPlayer());
 
-        for (DepositEvent e : OMCRegistry.DEPOSIT_EVENTS.values()) {
+        for (DepositEvent e : DepositEventsRegistryLoader.DEPOSIT_EVENT.values()) {
             if (e.getNpcId().equals(npcName)) {
                 if (!DEPOSIT_EVENT_MANAGER.isActive(e)) {
                     boolean ended = DEPOSIT_EVENT_MANAGER.getInfo(e).map(DepositEventModel::isEnded).orElse(false);

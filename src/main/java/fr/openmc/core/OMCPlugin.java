@@ -29,11 +29,12 @@ public class OMCPlugin extends JavaPlugin {
     @Getter
     public static OMCPlugin instance;
     @Getter
+    private OMCRegistry registry;
+    @Getter
     public static FileConfiguration configs;
 
     public static final String VANISH_META_KEY = "omcstaff.vanished";
 
-    // todo check dans OMCPlugin master pour ajouter les features manquantes
     @Override
     public void onLoad() {
         LoggerFactory.setLogBackendFactory(DatabaseManager.ShutUpOrmLite::new);
@@ -54,6 +55,7 @@ public class OMCPlugin extends JavaPlugin {
 
         /* EXTERNALS */
         MenuLib.init(this);
+        this.registry = new OMCRegistry();
 
         OMCLogger.logLoadMessage(this);
         if (!OMCPlugin.isUnitTestVersion()) {
@@ -70,8 +72,9 @@ public class OMCPlugin extends JavaPlugin {
 
         // * Commandes
         CommandsManager.init();
-        /* REGISTRIES */
-        OMCRegistry.initAll();
+
+        // * REGISTRIES
+        this.getRegistry().init();
 
         // * Listeners
         ListenersManager.init();
@@ -91,13 +94,13 @@ public class OMCPlugin extends JavaPlugin {
     public void loadAfterItemsAdder() {
         ItemsAddersListener.setLoaded(true);
 
-        /* LOAD ITEMS ADDER CONTENTS */
+        //* LOAD ITEMS ADDER CONTENTS
         OMCRegistry.HOOKS.ITEMS_ADDER.loadContents();
 
-        /* REGISTRIES */
-        OMCRegistry.postInitAll();
+        //* REGISTRIES
+        this.getRegistry().postInit();
 
-        /* LISTENERS */
+        //* LISTENERS
         ListenersManager.postInit();
 
         if (OMCRegistry.HOOKS.WORLD_GUARD.isEnable()) {
@@ -113,17 +116,17 @@ public class OMCPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         // ** SAVE **
-        /* REGISTRIES */
-        OMCRegistry.stopAll();
+        // * REGISTRIES
+        this.getRegistry().stop();
 
         DBTable.clearCache();
 
-        // - Close all inventories
+        // * Close all inventories
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.closeInventory();
         }
 
-        // If the plugin crashes, shutdown the server
+        // * If the plugin crashes, shutdown the server
         if (!isUnitTestVersion() && !Bukkit.isStopping())
             Bukkit.shutdown();
     }

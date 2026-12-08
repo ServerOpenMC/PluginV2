@@ -1,7 +1,6 @@
 package fr.openmc.core.features.dream.listeners.structures;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBlocksManager;
 import fr.openmc.core.features.dream.mecanism.cloudcastle.BossCloudSpawner;
@@ -9,6 +8,7 @@ import fr.openmc.core.features.dream.mecanism.cloudcastle.CloudVault;
 import fr.openmc.core.features.dream.mecanism.cloudcastle.PhantomCloudSpawner;
 import fr.openmc.core.features.dream.mecanism.cloudcastle.StrayCloudSpawner;
 import fr.openmc.core.features.dream.mecanism.tradernpc.GlaciteNpcManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.Bukkit;
 import org.bukkit.ChunkSnapshot;
 import org.bukkit.Location;
@@ -27,8 +27,8 @@ public class ReplaceBlockListener implements Listener {
     private final GlaciteNpcManager glaciteNpcManager;
 
     public ReplaceBlockListener() {
-        this.dreamBlocksManager = OMCRegistry.DREAM_FEATURES.DREAM_BLOCKS;
-        this.glaciteNpcManager = OMCRegistry.DREAM_FEATURES.GLACITE_NPC;
+        this.dreamBlocksManager = DreamRegistry.DREAM_FEATURES.DREAM_BLOCKS;
+        this.glaciteNpcManager = DreamRegistry.DREAM_FEATURES.GLACITE_NPC;
     }
 
     @EventHandler

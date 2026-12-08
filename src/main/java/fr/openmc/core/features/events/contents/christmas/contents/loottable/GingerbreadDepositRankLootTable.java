@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.contents.loottable;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.MoneyLoot;
 import fr.openmc.core.registry.loottable.types.rank.RankLoot;
@@ -27,7 +28,7 @@ public class GingerbreadDepositRankLootTable extends RankLootTable {
         return List.of(
                 new RankLoot(1,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
                                 OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,
                                 1),
                         new MoneyLoot(40000),
@@ -37,7 +38,7 @@ public class GingerbreadDepositRankLootTable extends RankLootTable {
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 3)),
                 new RankLoot(2,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
                                 OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,
                                 1),
                         new MoneyLoot(30000),
@@ -47,7 +48,7 @@ public class GingerbreadDepositRankLootTable extends RankLootTable {
                         new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 2)),
                 new RankLoot(3,
                         new ItemLoot((player) ->
-                                OMCRegistry.DEPOSIT_EVENTS.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
+                                DepositEventsRegistryLoader.DEPOSIT_EVENT.CHRISTMAS.createTrophy(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 1, player),
                                 OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,
                                 1),
                         new MoneyLoot(15000),

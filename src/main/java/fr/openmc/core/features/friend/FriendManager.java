@@ -1,11 +1,10 @@
 package fr.openmc.core.features.friend;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.friend.commands.FriendCommand;
+import fr.openmc.core.features.friend.registry.FriendsRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import lombok.Getter;
@@ -16,7 +15,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Supplier;
 
 @Credit(developers = {"Axeno"})
 public class FriendManager extends Feature implements HasCommands, HasRegistries {
@@ -28,7 +26,7 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
 
     @Override
     public void onEnable() {
-        friendSQLManager = OMCRegistry.FRIEND_FEATURES.FRIEND_DB;
+        friendSQLManager = FriendsRegistry.FRIENDS_FEATURES.FRIEND_DB;
     }
 
 
@@ -40,11 +38,8 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return new ArrayList<>(List.of(
-                () -> SubRegistry.boot(new FriendsFeaturesRegistry(),
-                        r -> OMCRegistry.FRIEND_FEATURES = r)
-        ));
+    public SubRegistryLoader getRegistryLoader() {
+        return new FriendsRegistry();
     }
 
     public CompletableFuture<List<UUID>> getFriendsAsync(UUID playerUUID) {
@@ -99,7 +94,6 @@ public class FriendManager extends Feature implements HasCommands, HasRegistries
         return null;
     }
 
-    // todo mettre ça dans OMCfriends
     public FriendRequest getRequest(UUID senderUUID, UUID receiverUUID) {
         for (FriendRequest request : friendsRequests) {
             if (request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)) {

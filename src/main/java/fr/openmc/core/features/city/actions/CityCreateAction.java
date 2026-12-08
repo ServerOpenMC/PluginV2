@@ -7,6 +7,7 @@ import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.conditions.CityCreateConditions;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.view.CityClaimViewManager;
@@ -31,9 +32,9 @@ public class CityCreateAction {
     private CityCreateAction() {}
 
     private static final CityManager CITY_MANAGER = OMCRegistry.FEATURES.CITY.get();
-    private static final MayorManager MAYOR_MANAGER = OMCRegistry.CITY_FEATURES.MAYOR;
-    private static final MascotsManager MASCOTS_MANAGER = OMCRegistry.CITY_FEATURES.MASCOTS;
-    private static final CityClaimViewManager CLAIM_VIEW_MANAGER = OMCRegistry.CITY_FEATURES.CLAIM_VIEW;
+    private static final MayorManager MAYOR_MANAGER = CityRegistry.CITY_FEATURES.MAYOR;
+    private static final MascotsManager MASCOTS_MANAGER = CityRegistry.CITY_FEATURES.MASCOTS;
+    private static final CityClaimViewManager CLAIM_VIEW_MANAGER = CityRegistry.CITY_FEATURES.CLAIM_VIEW;
     private static final DynamicCooldownManager DYNAMIC_COOLDOWN_MANAGER = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
 
     public static final int FREE_CLAIMS = 9;

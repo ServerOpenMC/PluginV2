@@ -6,6 +6,7 @@ import de.oliver.fancynpcs.api.NpcData;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamDimensionManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.hooks.FancyNpcsHook;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -22,7 +23,7 @@ public class GlaciteNpcManager extends Feature implements HasListeners {
 
     @Override
     public void onEnable() {
-        DreamDimensionManager dreamDimensionManager = OMCRegistry.DREAM_FEATURES.DREAM_DIMENSION;
+        DreamDimensionManager dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
 
         if (dreamDimensionManager.hasSeedChanged()) {
             OMCLogger.info("[GlaciteNpcManager] Seed changée, reset des trader glacite NPC !");

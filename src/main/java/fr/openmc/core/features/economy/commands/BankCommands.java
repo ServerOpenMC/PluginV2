@@ -3,7 +3,7 @@ package fr.openmc.core.features.economy.commands;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.autocomplete.MoneyAmountAutoComplete;
-import fr.openmc.core.features.city.sub.bank.CityBankManager;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -106,7 +106,7 @@ public class BankCommands {
     void applyInterest(OMCPlayer player) {
         player.message().sendInfo(TranslationManager.translation("feature.economy.bank.interest.apply.start"), Prefix.BANK);
         bankManager.applyAllPlayerInterests();
-        OMCRegistry.CITY_FEATURES.CITY_BANK.applyAllCityInterests();
+        CityRegistry.CITY_FEATURES.CITY_BANK.applyAllCityInterests();
         player.message().sendInfo(TranslationManager.translation("feature.economy.bank.interest.apply.success"), Prefix.BANK);
     }
 }

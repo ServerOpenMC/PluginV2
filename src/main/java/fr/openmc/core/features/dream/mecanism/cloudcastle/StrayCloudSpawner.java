@@ -1,6 +1,6 @@
 package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.mobs.CustomMob;
 import org.bukkit.Bukkit;
@@ -24,7 +24,7 @@ public class StrayCloudSpawner {
         if (block.getState() instanceof TrialSpawner spawner) {
             TrialSpawnerConfiguration normal = spawner.getNormalConfiguration();
 
-            CustomMob<?> mob = OMCRegistry.DREAM_MOB.DREAM_STRAY.getMob();
+            CustomMob<?> mob = DreamRegistry.DREAM_MOB.DREAM_STRAY.getMob();
             EntitySnapshot snapshot = mob.getMobSnapshot();
 
             if (snapshot == null) {

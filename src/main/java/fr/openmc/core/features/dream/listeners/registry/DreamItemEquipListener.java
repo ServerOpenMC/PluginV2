@@ -1,14 +1,13 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.events.ArmorEquipEvent;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
 import fr.openmc.core.features.dream.models.registry.items.DreamEquipableItem;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -36,7 +35,7 @@ public class DreamItemEquipListener implements Listener {
 
             for (ItemStack armor : player.getInventory().getArmorContents()) {
 
-                DreamItem item = OMCRegistry.DREAM_ITEM.getByItemStack(armor);
+                DreamItem item = DreamRegistry.DREAM_ITEM.getByItemStack(armor);
                 if (item instanceof DreamEquipableItem equipable) {
                     bonus += equipable.getAdditionalMaxTime();
                 }

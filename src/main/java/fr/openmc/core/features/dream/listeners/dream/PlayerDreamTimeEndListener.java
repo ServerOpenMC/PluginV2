@@ -1,10 +1,10 @@
 package fr.openmc.core.features.dream.listeners.dream;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.events.DreamEndEvent;
 import fr.openmc.core.features.dream.mecanism.sfx.clone.PlayerCloneNpc;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -15,7 +15,7 @@ public class PlayerDreamTimeEndListener implements Listener {
 
     public PlayerDreamTimeEndListener(DreamManager manager) {
         this.dreamManager = manager;
-        this.playerCloneNpc = OMCRegistry.DREAM_FEATURES.PLAYER_CLONE_NPC;
+        this.playerCloneNpc = DreamRegistry.DREAM_FEATURES.PLAYER_CLONE_NPC;
     }
 
     @EventHandler

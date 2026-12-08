@@ -4,15 +4,13 @@ import fr.openmc.core.hooks.*;
 import fr.openmc.core.hooks.github.GitHubHook;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.lifecycle.integration.DatabaseManager;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class HooksRegistry extends Registry<String, Hooks>
-        implements KeyedRegistry<String, Hooks> {
+public class HooksRegistry extends Registry<String, Hooks> {
     private final HashMap<HookLoadingType, List<Hooks>> hookLoad = new HashMap<>();
 
     public final ProtocolLibHook PROTOCOL_LIB = registerHooks(new ProtocolLibHook(), HookLoadingType.RUNTIME);

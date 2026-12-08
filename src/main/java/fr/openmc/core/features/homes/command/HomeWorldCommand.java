@@ -1,9 +1,9 @@
 package fr.openmc.core.features.homes.command;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.homes.command.autocomplete.HomeWorldAddAutoComplete;
 import fr.openmc.core.features.homes.command.autocomplete.HomeWorldRemoveAutoComplete;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.homes.world.DisabledWorldHome;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -18,7 +18,7 @@ import revxrsal.commands.bukkit.annotation.CommandPermission;
 @Description("Permet de définir les mondes où les homes sont interdits")
 @CommandPermission("omc.admins.commands.home.world")
 public class HomeWorldCommand {
-    private final DisabledWorldHome disabledWorldHome = OMCRegistry.HOME_FEATURES.DISABLED_WORLD_HOME;
+    private final DisabledWorldHome disabledWorldHome = HomeRegistry.HOME_FEATURES.DISABLED_WORLD_HOME;
 
     @Subcommand("add")
     @Description("Set the world where homes are disabled")

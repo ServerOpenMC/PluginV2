@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.mascots.utils;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import org.bukkit.attribute.Attribute;
@@ -49,7 +49,7 @@ public class MascotRegenerationUtils {
         }
 
         PersistentDataContainer data = mob.getPersistentDataContainer();
-        MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+        MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
         if (!data.has(mascotsManager.getMascotsKey(), PersistentDataType.STRING)) return;
 
         if (!mascot.isAlive()) return;

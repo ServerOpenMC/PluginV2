@@ -2,9 +2,9 @@ package fr.openmc.core.features.dream.mecanism.cloudfishing;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.mecanism.rng.DreamRngLootEvent;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.utils.bukkit.ItemUtils;
@@ -25,7 +25,7 @@ public class PlayerFishListener implements Listener {
     private final CloudFishingManager cloudFishingManager;
     
     public PlayerFishListener() {
-        this.cloudFishingManager = OMCRegistry.DREAM_FEATURES.CLOUD_FISHING;
+        this.cloudFishingManager = DreamRegistry.DREAM_FEATURES.CLOUD_FISHING;
     }
 
     @EventHandler
@@ -69,7 +69,7 @@ public class PlayerFishListener implements Listener {
                 if (cloudFishingManager.getHookedPlayers().containsKey(player.getUniqueId())) {
                     cloudFishingManager.getHookedPlayers().get(player.getUniqueId()).endBite();
 
-                    CustomLootTable lootTable = OMCRegistry.DREAM_LOOT_TABLE.CLOUD_FISHING;
+                    CustomLootTable lootTable = DreamRegistry.DREAM_LOOT_TABLE.CLOUD_FISHING;
                     if (lootTable == null) return;
 
                     List<CustomLoot> rewards = lootTable.rollLoots(player).loots();

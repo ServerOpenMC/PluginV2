@@ -1,7 +1,7 @@
 package fr.openmc.core.features.dream.mecanism.blocksdrops;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -14,7 +14,7 @@ public class ChangeBlockDropsListener implements Listener {
     private final DreamBlocksDropsManager dreamBlocksDropsManager;
 
     public ChangeBlockDropsListener() {
-        this.dreamBlocksDropsManager = OMCRegistry.DREAM_FEATURES.BLOCK_DROPS;
+        this.dreamBlocksDropsManager = DreamRegistry.DREAM_FEATURES.BLOCK_DROPS;
     }
 
     @EventHandler

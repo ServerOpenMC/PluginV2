@@ -1,15 +1,13 @@
 package fr.openmc.riftengine.api.registry.scanner;
 
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.riftengine.api.scanner.general.YamlNamespaceIAScanner;
 import fr.openmc.riftengine.api.scanner.general.YamlScanner;
 import fr.openmc.riftengine.api.scanner.icons.IconScanner;
 import fr.openmc.riftengine.api.scanner.items.CustomModelDataScanner;
 import fr.openmc.riftengine.api.scanner.items.ItemScanner;
 
-public class ScannerRegistry extends Registry<String, AbstractScanner<?, ?>>
-    implements KeyedRegistry<String, AbstractScanner<?, ?>> {
+public class ScannerRegistry extends Registry<String, AbstractScanner<?, ?>> {
 
     public final IconScanner ICONS = register(new IconScanner());
     public final ItemScanner ITEMS = register(new ItemScanner());

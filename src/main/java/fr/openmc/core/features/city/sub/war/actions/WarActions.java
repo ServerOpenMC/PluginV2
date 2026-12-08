@@ -3,10 +3,10 @@ package fr.openmc.core.features.city.sub.war.actions;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.sub.war.WarManager;
 import fr.openmc.core.features.city.sub.war.WarPendingDefense;
@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 public class WarActions {
     private WarActions() {}
 
-    private static final WarManager warManager = OMCRegistry.CITY_FEATURES.WAR;
+    private static final WarManager warManager = CityRegistry.CITY_FEATURES.WAR;
 
     /**
      * Begins the process of launching a war against another city.

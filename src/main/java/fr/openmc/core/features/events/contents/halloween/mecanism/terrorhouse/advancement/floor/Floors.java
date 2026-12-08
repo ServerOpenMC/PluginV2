@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.a
 
 import com.sk89q.worldedit.math.BlockVector3;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import lombok.Getter;
 
 import java.util.List;
@@ -10,9 +11,9 @@ import java.util.List;
 public enum Floors {
 
     FLOOR_1(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_1, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV1
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV1
     ), 3, List.of(
             BlockVector3.at(-32, -51, -74),
             BlockVector3.at(-48, -51, -67),
@@ -22,34 +23,34 @@ public enum Floors {
     )), 0),
 
     FLOOR_2(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_2, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV1
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV1
     ), 3, List.of(
             BlockVector3.at(-59, -43, -76),
             BlockVector3.at(-56, -43, -57)
     )), 1000),
 
     FLOOR_3(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_3, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV1,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV1
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV1,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV1
     ), 3, List.of(
             BlockVector3.at(-58, -35, -61),
             BlockVector3.at(-64, -35, -47)
     )), 5000),
 
     FLOOR_4(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_4, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2
     ), 5, List.of(
             BlockVector3.at(-76, -34, -65),
             BlockVector3.at(-48, -34, -51)
     )), 10000),
 
     FLOOR_5(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_5, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2
     ), 5, List.of(
             BlockVector3.at(-49, -27, -58),
             BlockVector3.at(-37, -27, -71),
@@ -57,8 +58,8 @@ public enum Floors {
     )), 15000),
 
     FLOOR_6(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_6, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV2
     ), 5, List.of(
             BlockVector3.at(-59, -19, -72),
             BlockVector3.at(-64, -19, -59),
@@ -66,9 +67,9 @@ public enum Floors {
     )), 20000),
 
     FLOOR_7(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_7, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV2
     ), 5, List.of(
             BlockVector3.at(-54, -11, -51),
             BlockVector3.at(-63, -11, -69),
@@ -76,15 +77,15 @@ public enum Floors {
     )), 25000),
 
     FLOOR_8(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_8, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV1
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV1
     ), 5, List.of(
             BlockVector3.at(-48, -3, -56),
             BlockVector3.at(-60, -3, -62)
     )), 30000),
 
     FLOOR_9(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_9, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_BLAZE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_BLAZE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2
     ), 5, List.of(
             BlockVector3.at(-70, 5, -73),
             BlockVector3.at(-57, 5, -63),
@@ -94,9 +95,9 @@ public enum Floors {
     )), 35000),
 
     FLOOR_10(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_10, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_BLAZE_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_WITHER_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_BLAZE_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_WITHER_SKELETON_LV2
     ), 7, List.of(
             BlockVector3.at(-68, 14, -73),
             BlockVector3.at(-46, 14, -67),
@@ -106,8 +107,8 @@ public enum Floors {
     )), 40000),
 
     FLOOR_11(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_11, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SKELETON_LV2
     ), 7, List.of(
             BlockVector3.at(-46, 21, -49),
             BlockVector3.at(-60, 21, -73),
@@ -115,8 +116,8 @@ public enum Floors {
     )), 45000),
 
     FLOOR_12(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_12, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_MOSSY_SKELETON_LV2
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_MOSSY_SKELETON_LV2
     ), 7, List.of(
             BlockVector3.at(-57, 29, -62),
             BlockVector3.at(-70, 29, -56),
@@ -124,8 +125,8 @@ public enum Floors {
     )), 50000),
 
     FLOOR_13(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_13, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_SPIDER_LV2,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_ZOMBIE_LV3
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_SPIDER_LV2,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_ZOMBIE_LV3
     ), 7, List.of(
             BlockVector3.at(-44, 37, -81),
             BlockVector3.at(-64, 37, -53),
@@ -134,8 +135,8 @@ public enum Floors {
     )), 59000),
 
     FLOOR_14(new Floor(OMCRegistry.CUSTOM_REGIONS.FLOOR_14, List.of(
-            OMCRegistry.CUSTOM_MOBS.HOUSE_WITCH_LV3,
-            OMCRegistry.CUSTOM_MOBS.HOUSE_BRUTE_LV3
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_WITCH_LV3,
+            HalloweenRegistry.HALLOWEEN_MOB.HOUSE_BRUTE_LV3
     ), 7, List.of(
             BlockVector3.at(-63, 45, -76),
             BlockVector3.at(-68, 45, -63),

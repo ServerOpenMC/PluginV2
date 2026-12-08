@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.challenge.types;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -17,7 +17,7 @@ public class JumpChallenge extends ChallengeAnimation {
     private final Map<UUID, Integer> progress = new HashMap<>();
 
     public JumpChallenge(int target, long time) {
-        this(target, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+        this(target, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     public JumpChallenge(int target, CustomLootTable reward, long time) {

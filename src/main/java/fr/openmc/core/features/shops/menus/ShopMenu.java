@@ -9,6 +9,7 @@ import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.shops.managers.PlayerShopManager;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.InputUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -30,7 +31,7 @@ import java.util.Map;
 
 public class ShopMenu extends Menu {
     private static final EconomyManager ECONOMY_MANAGER = OMCRegistry.FEATURES.ECONOMY.get();
-    private static final PlayerShopManager PLAYER_SHOP = OMCRegistry.SHOP_FEATURES.PLAYER_SHOP;
+    private static final PlayerShopManager PLAYER_SHOP = ShopRegistry.SHOP_FEATURES.PLAYER_SHOP;
 
     private int amountToBuy;
     private final Shop shop;

@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.mayor.perks.basic;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.models.Mayor;
 import fr.openmc.core.features.city.sub.mayor.models.MayorPhase;
 import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
@@ -29,7 +29,7 @@ public class GPSTrackerPerk implements Listener {
 
     @EventHandler
     public void onMove(PlayerMoveEvent event) {
-        if (!OMCRegistry.CITY_FEATURES.MAYOR.getMayorPhase().equals(MayorPhase.MAYOR_ELECTED)) return;
+        if (!CityRegistry.CITY_FEATURES.MAYOR.getMayorPhase().equals(MayorPhase.MAYOR_ELECTED)) return;
 
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();

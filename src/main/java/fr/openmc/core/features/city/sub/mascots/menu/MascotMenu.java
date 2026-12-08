@@ -10,6 +10,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.models.MascotsLevels;
@@ -49,7 +50,7 @@ public class MascotMenu extends Menu {
     private City city;
 
     private static final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
-    private static final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private static final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     public MascotMenu(Player owner, Mascot mascot) {
         super(owner);

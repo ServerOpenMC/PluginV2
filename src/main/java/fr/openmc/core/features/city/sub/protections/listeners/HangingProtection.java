@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Hanging;
@@ -15,7 +15,7 @@ public class HangingProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public HangingProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     @EventHandler(ignoreCancelled = true)

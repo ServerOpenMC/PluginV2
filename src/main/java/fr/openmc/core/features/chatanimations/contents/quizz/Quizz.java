@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.quizz;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.ChatAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -21,7 +21,7 @@ public class Quizz extends ChatAnimation {
     public Quizz(Component question, String... answers) {
         this(question,
                 Arrays.asList(answers),
-                OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.QUIZZ,
+                ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.QUIZZ,
                 30L);
     }
 

@@ -2,7 +2,6 @@ package fr.openmc.core.features.dream.contents.items.tools;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.events.MetalDetectorLootEvent;
 import fr.openmc.core.features.dream.mecanism.metaldetector.MetalDetectorManager;
@@ -11,6 +10,7 @@ import fr.openmc.core.features.dream.mecanism.rng.DreamRngLootEvent;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
 import fr.openmc.core.features.dream.models.registry.items.DreamItemMeta;
 import fr.openmc.core.features.dream.models.registry.items.DreamRarity;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.items.options.UsableItem;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
@@ -65,7 +65,7 @@ public class MetalDetector extends DreamItem implements UsableItem {
             if (LocationUtils.isSameLocation(clicked.getLocation(), chestLoc)) {
                 event.setCancelled(true);
                 clicked.setType(Material.MUD);
-                CustomLootTable lootTable = OMCRegistry.DREAM_LOOT_TABLE.METAL_DETECTOR;
+                CustomLootTable lootTable = DreamRegistry.DREAM_LOOT_TABLE.METAL_DETECTOR;
                 if (lootTable == null) return;
 
                 List<CustomLoot> rewards = lootTable.rollLoots(player).loots();
@@ -120,7 +120,7 @@ public class MetalDetector extends DreamItem implements UsableItem {
 
     private MetalDetectorManager getCachedManager() {
         if (manager == null)
-            manager = OMCRegistry.DREAM_FEATURES.METAL_DETECTOR;
+            manager = DreamRegistry.DREAM_FEATURES.METAL_DETECTOR;
         return manager;
     }
 }

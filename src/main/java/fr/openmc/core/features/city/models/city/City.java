@@ -11,6 +11,7 @@ import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.namespaces.*;
 import fr.openmc.core.features.city.models.db.DBCity;
 import fr.openmc.core.features.city.models.db.DBCityRank;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.bank.CityBankManager;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
@@ -75,13 +76,13 @@ public class City implements CityInterface, CityChunks, CityMembers, CityChest,
 
     private static final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
     private static final CityManager cityManager = OMCRegistry.FEATURES.CITY.get();
-    private static final MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
-    private static final CityRankManager cityRankManager = OMCRegistry.CITY_FEATURES.RANKS;
-    private static final NotationManager notationManager = OMCRegistry.CITY_FEATURES.NOTATION;
-    private static final CityBankManager cityBankManager = OMCRegistry.CITY_FEATURES.CITY_BANK;
-    private static final WarManager warManager = OMCRegistry.CITY_FEATURES.WAR;
-    private static final CityStatisticsManager statisticsManager = OMCRegistry.CITY_FEATURES.STATS;
-    private static final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private static final MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
+    private static final CityRankManager cityRankManager = CityRegistry.CITY_FEATURES.RANKS;
+    private static final NotationManager notationManager = CityRegistry.CITY_FEATURES.NOTATION;
+    private static final CityBankManager cityBankManager = CityRegistry.CITY_FEATURES.CITY_BANK;
+    private static final WarManager warManager = CityRegistry.CITY_FEATURES.WAR;
+    private static final CityStatisticsManager statisticsManager = CityRegistry.CITY_FEATURES.STATS;
+    private static final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     /**
      * Constructor used for City creation

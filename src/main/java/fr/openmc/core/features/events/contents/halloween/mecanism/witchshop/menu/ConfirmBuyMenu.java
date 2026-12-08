@@ -2,10 +2,10 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.men
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.template.ItemQuantityMenuTemplate;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopItem;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -16,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
-    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
 
     private final WitchShopItem shopItem;
 

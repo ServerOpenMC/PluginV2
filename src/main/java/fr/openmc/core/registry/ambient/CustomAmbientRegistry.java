@@ -10,8 +10,7 @@ import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.integration.restart.RestartManager;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.ambient.contents.DarkAmbient;
 import fr.openmc.core.registry.ambient.contents.HellAmbient;
 import fr.openmc.core.registry.ambient.contents.OpenAmbient;
@@ -33,7 +32,7 @@ import java.util.stream.Stream;
 
 @SuppressWarnings("UnstableApiUsage")
 public class CustomAmbientRegistry extends Registry<String, CustomAmbient>
-        implements KeyedRegistry<String, CustomAmbient>, HasListeners {
+        implements HasListeners {
     public static final String NAMESPACE = "omc_ambient";
     private final OMCDatapack ambientDatapack = new OMCDatapack(NAMESPACE);
 

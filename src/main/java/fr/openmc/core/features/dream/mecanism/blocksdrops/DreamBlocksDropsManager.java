@@ -1,8 +1,6 @@
 package fr.openmc.core.features.dream.mecanism.blocksdrops;
 
-import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
@@ -19,16 +17,16 @@ public class DreamBlocksDropsManager extends Feature implements HasListeners {
 
     @Override
     public void onEnable() {
-        registerCustomDrop(Material.SCULK, OMCRegistry.DREAM_ITEM.CORRUPTED_SCULK);
-        registerCustomDrop(Material.PALE_OAK_WOOD, OMCRegistry.DREAM_ITEM.OLD_PALE_OAK_WOOD);
-        registerCustomDrop(Material.ACACIA_WOOD, OMCRegistry.DREAM_ITEM.OLD_PALE_OAK_WOOD);
-        registerCustomDrop(Material.CREAKING_HEART, OMCRegistry.DREAM_ITEM.CREAKING_HEART);
-        registerCustomDrop(Material.BLUE_ICE, OMCRegistry.DREAM_ITEM.GLACITE);
-        registerCustomDrop(Material.DEEPSLATE_COAL_ORE, OMCRegistry.DREAM_ITEM.BURN_COAL);
-        registerCustomDrop(Material.DEEPSLATE, OMCRegistry.DREAM_ITEM.HARD_STONE);
-        registerCustomDrop(Material.SMOOTH_BASALT, OMCRegistry.DREAM_ITEM.HARD_STONE);
-        registerCustomDrop(Material.CRAFTING_TABLE, OMCRegistry.DREAM_ITEM.CRAFTING_TABLE);
-        registerCustomDrop(Material.CAMPFIRE, OMCRegistry.DREAM_ITEM.ETERNAL_CAMPFIRE);
+        registerCustomDrop(Material.SCULK, DreamRegistry.DREAM_ITEM.CORRUPTED_SCULK);
+        registerCustomDrop(Material.PALE_OAK_WOOD, DreamRegistry.DREAM_ITEM.OLD_PALE_OAK_WOOD);
+        registerCustomDrop(Material.ACACIA_WOOD, DreamRegistry.DREAM_ITEM.OLD_PALE_OAK_WOOD);
+        registerCustomDrop(Material.CREAKING_HEART, DreamRegistry.DREAM_ITEM.CREAKING_HEART);
+        registerCustomDrop(Material.BLUE_ICE, DreamRegistry.DREAM_ITEM.GLACITE);
+        registerCustomDrop(Material.DEEPSLATE_COAL_ORE, DreamRegistry.DREAM_ITEM.BURN_COAL);
+        registerCustomDrop(Material.DEEPSLATE, DreamRegistry.DREAM_ITEM.HARD_STONE);
+        registerCustomDrop(Material.SMOOTH_BASALT, DreamRegistry.DREAM_ITEM.HARD_STONE);
+        registerCustomDrop(Material.CRAFTING_TABLE, DreamRegistry.DREAM_ITEM.CRAFTING_TABLE);
+        registerCustomDrop(Material.CAMPFIRE, DreamRegistry.DREAM_ITEM.ETERNAL_CAMPFIRE);
     }
     @Override
     public Set<ListenerFactory> getListeners() {

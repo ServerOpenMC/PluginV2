@@ -64,5 +64,7 @@ public class FeatureEntry<F extends Feature> {
         return instance;
     }
 
-    public boolean has(FeatureFlag flag) { return flags.contains(flag); }
+    public boolean has(FeatureFlag flag) {
+        return flags.contains(flag);
+    }
 }

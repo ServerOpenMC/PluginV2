@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.challenge;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.ChatAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -12,7 +12,7 @@ public abstract class ChallengeAnimation extends ChatAnimation {
     private final long time;
 
     protected ChallengeAnimation(Component description, long time) {
-       this(description, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+       this(description, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     protected ChallengeAnimation(Component description, CustomLootTable reward, long time) {

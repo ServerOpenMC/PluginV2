@@ -23,10 +23,6 @@ public class LuckPermsHook extends Hooks implements ApiHook<LuckPerms> {
     @Getter
     private LuckPerms api;
 
-    public boolean isEnable() {
-        return Hooks.isEnabled(LuckPermsHook.class);
-    }
-
     @Override
     protected Set<String> getPluginsName() {
         return Collections.singleton("LuckPerms");

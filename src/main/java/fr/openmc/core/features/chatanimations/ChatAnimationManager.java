@@ -6,11 +6,11 @@ import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeListen
 import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
 import fr.openmc.core.features.chatanimations.contents.quizz.Quizz;
 import fr.openmc.core.features.chatanimations.contents.quizz.QuizzListener;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.registry.items.keys.KeyBlock;
@@ -31,7 +31,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_"})
 public class ChatAnimationManager extends Feature implements HasListeners, HasRegistries {
@@ -219,10 +218,7 @@ public class ChatAnimationManager extends Feature implements HasListeners, HasRe
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return List.of(
-                () -> SubRegistry.boot(new ChatAnimationLootTableRegistry(),
-                        r -> OMCRegistry.CHAT_ANIMATION_LOOT_TABLE = r)
-        );
+    public SubRegistryLoader getRegistryLoader() {
+        return new ChatAnimationRegistry();
     }
 }

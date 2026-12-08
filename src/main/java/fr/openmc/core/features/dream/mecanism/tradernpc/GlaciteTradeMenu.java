@@ -6,9 +6,9 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamManager;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.events.GlaciteTradeEvent;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -86,7 +86,7 @@ public class GlaciteTradeMenu extends Menu {
                     meta.itemName(TranslationManager.translation("feature.dream.trader.menu.time.name"));
                     meta.lore(loreTime);
                 }).setOnClick(_ -> {
-                    ItemStack eweniteItem = OMCRegistry.DREAM_ITEM.EWENITE.getBest();
+                    ItemStack eweniteItem = DreamRegistry.DREAM_ITEM.EWENITE.getBest();
                     int ewenite = ItemUtils.countItems(player, eweniteItem);
 
                     if (ewenite < 1) {
@@ -121,8 +121,8 @@ public class GlaciteTradeMenu extends Menu {
     }
 
     private void handleTrade(Player player, GlaciteTrade trade) {
-        ItemStack glaciteItem = OMCRegistry.DREAM_ITEM.GLACITE.getBest();
-        ItemStack eweniteItem = OMCRegistry.DREAM_ITEM.EWENITE.getBest();
+        ItemStack glaciteItem = DreamRegistry.DREAM_ITEM.GLACITE.getBest();
+        ItemStack eweniteItem = DreamRegistry.DREAM_ITEM.EWENITE.getBest();
         int glacite = ItemUtils.countItems(player, glaciteItem);
         int ewenite = ItemUtils.countItems(player, eweniteItem);
 
@@ -183,7 +183,7 @@ public class GlaciteTradeMenu extends Menu {
             lore.addAll(TranslationManager.translationLore(
                     "feature.dream.trader.menu.trade.lore.ewenite",
                     Component.text(trade.getEweniteCost()).color(NamedTextColor.DARK_PURPLE),
-                    OMCRegistry.DREAM_ITEM.EWENITE.getSprite()
+                    DreamRegistry.DREAM_ITEM.EWENITE.getSprite()
             ));
 
         lore.add(Component.text(""));

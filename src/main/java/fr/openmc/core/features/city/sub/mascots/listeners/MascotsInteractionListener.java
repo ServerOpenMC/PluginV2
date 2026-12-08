@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.mascots.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.menu.MascotMenu;
 import fr.openmc.core.features.city.sub.mascots.menu.MascotsDeadMenu;
@@ -24,7 +24,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.UUID;
 
 public class MascotsInteractionListener implements Listener {
-    private final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     @SneakyThrows
     @EventHandler

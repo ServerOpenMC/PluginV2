@@ -1,6 +1,5 @@
 package fr.openmc.core.features.dream.listeners.dream;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBiome;
@@ -10,6 +9,7 @@ import fr.openmc.core.features.dream.events.GlaciteTradeEvent;
 import fr.openmc.core.features.dream.events.MetalDetectorLootEvent;
 import fr.openmc.core.features.dream.mecanism.tradernpc.GlaciteTrade;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
@@ -33,11 +33,11 @@ public class PlayerObtainOrb implements Listener {
         ItemStack item = event.getCurrentItem();
         if (item == null) return;
 
-        DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(item);
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(item);
         if (dreamItem == null) return;
         if (!(event.getWhoClicked() instanceof Player player)) return;
 
-        if (!dreamItem.getId().equals(OMCRegistry.DREAM_ITEM.DOMINATION_ORB.getId())) return;
+        if (!dreamItem.getId().equals(DreamRegistry.DREAM_ITEM.DOMINATION_ORB.getId())) return;
 
         dreamManager.setProgressionOrb(player, DreamOrb.SCULK_PLAINS_ORB.getStepInt(), DreamBiome.SOUL_FOREST);
 
@@ -51,7 +51,7 @@ public class PlayerObtainOrb implements Listener {
         DreamItem item = event.getCraftedItem();
 
         if (item == null) return;
-        if (!item.getId().equals(OMCRegistry.DREAM_ITEM.SOUL_ORB.getId())) return;
+        if (!item.getId().equals(DreamRegistry.DREAM_ITEM.SOUL_ORB.getId())) return;
 
         Player player = event.getPlayer();
 
@@ -68,10 +68,10 @@ public class PlayerObtainOrb implements Listener {
         if (!(event.getEntity() instanceof Player player)) return;
         ItemStack dispensed = event.getItem().getItemStack();
 
-        DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(dispensed);
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(dispensed);
 
         if (dreamItem == null) return;
-        if (!dreamItem.getId().equals(OMCRegistry.DREAM_ITEM.CLOUD_ORB.getId())) return;
+        if (!dreamItem.getId().equals(DreamRegistry.DREAM_ITEM.CLOUD_ORB.getId())) return;
 
         dreamManager.setProgressionOrb(player, DreamOrb.CLOUD_CASTLE_ORB.getStepInt(), DreamBiome.MUD_BEACH);
 
@@ -87,10 +87,10 @@ public class PlayerObtainOrb implements Listener {
         for (CustomLoot loot : event.getLoot()) {
             if (!(loot instanceof ItemLoot itemLoot)) continue;
 
-            DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(itemLoot.getItemLootWithAmount());
+            DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(itemLoot.getItemLootWithAmount());
 
             if (dreamItem == null) continue;
-            if (!dreamItem.getId().equals(OMCRegistry.DREAM_ITEM.MUD_ORB.getId())) continue;
+            if (!dreamItem.getId().equals(DreamRegistry.DREAM_ITEM.MUD_ORB.getId())) continue;
 
             dreamManager.setProgressionOrb(player, DreamOrb.MUD_BEACH_ORB.getStepInt(), DreamBiome.GLACITE_GROTTO);
 

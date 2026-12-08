@@ -1,14 +1,14 @@
 package fr.openmc.core.features.events.contents.weeklyevents;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventsData;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.scheduler.OMCScheduler;
@@ -19,7 +19,6 @@ import java.sql.SQLException;
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_"})
 public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegistries {
@@ -44,20 +43,19 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return List.of(
-                () -> OMCRegistry.WEEKLY_EVENTS = new WeeklyEventsRegistry()
-        );
+    public SubRegistryLoader getRegistryLoader() {
+        return new WeeklyEventsRegistryLoader();
     }
 
     /**
      * Charge les données depuis la BDD, ou crée une ligne par défaut si inexistante.
      */
     public WeeklyEventsData load() throws SQLException {
-        WeeklyEventsData data = weeklyEventsDataTable.loadList().getFirst();
+        List<WeeklyEventsData> datas = weeklyEventsDataTable.loadList();
+        WeeklyEventsData data = datas.isEmpty() ? null : datas.getFirst();
 
         if (data == null) {
-            WeeklyEvent contest = OMCRegistry.WEEKLY_EVENTS.CONTEST;
+            WeeklyEvent contest = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST;
             data = new WeeklyEventsData(contest, null);
             weeklyEventsDataTable.create(data);
         }
@@ -79,7 +77,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
      * Retourne l'event en cours.
      */
     public WeeklyEvent getCurrentEvent() {
-        return OMCRegistry.WEEKLY_EVENTS.get(data.getCurrentEvent()).orElse(null);
+        return WeeklyEventsRegistryLoader.WEEKLY_EVENTS.get(data.getCurrentEvent()).orElse(null);
     }
 
     /**
@@ -202,7 +200,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
      */
     private void advanceToNextEvent() {
         WeeklyEvent current = getCurrentEvent();
-        WeeklyEvent next = OMCRegistry.WEEKLY_EVENTS.getNextEvent(current)
+        WeeklyEvent next = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getNextEvent(current)
                 .orElseThrow(() -> new IllegalStateException("Aucun event enregistré"));
 
         data.setActive(false);
@@ -225,7 +223,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
         if (current == null) return event.getFirstPhase();
 
         return event.getNextPhase(current)
-                .or(() -> OMCRegistry.WEEKLY_EVENTS.getNextEvent(event).map(WeeklyEvent::getFirstPhase))
+                .or(() -> WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getNextEvent(event).map(WeeklyEvent::getFirstPhase))
                 .orElse(null);
     }
 }

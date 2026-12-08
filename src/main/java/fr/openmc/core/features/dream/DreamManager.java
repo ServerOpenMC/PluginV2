@@ -7,7 +7,7 @@ import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
 import fr.openmc.core.features.city.sub.mayor.perks.Perks;
 import fr.openmc.core.features.dream.commands.AdminDreamCommands;
 import fr.openmc.core.features.dream.commands.DreamCommands;
-import fr.openmc.core.features.dream.contents.*;
+import fr.openmc.core.features.dream.contents.DreamBiome;
 import fr.openmc.core.features.dream.listeners.dream.*;
 import fr.openmc.core.features.dream.listeners.registry.CraftingConvertorListener;
 import fr.openmc.core.features.dream.listeners.registry.DreamItemEquipListener;
@@ -20,6 +20,7 @@ import fr.openmc.core.features.dream.models.db.DBDreamPlayer;
 import fr.openmc.core.features.dream.models.db.DBPlayerSave;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -27,8 +28,7 @@ import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.bukkit.serializer.BukkitSerializer;
@@ -49,7 +49,6 @@ import org.bukkit.inventory.PlayerInventory;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.*;
-import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_", "gab400"}, graphist = {"Tfloa"}, builders = {"Mcross_bow"})
 public class DreamManager extends Feature
@@ -73,17 +72,8 @@ public class DreamManager extends Feature
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return new ArrayList<>(List.of(
-                () -> SubRegistry.boot(new DreamItemRegistry(),
-                        r -> OMCRegistry.DREAM_ITEM = r),
-                () -> SubRegistry.boot(new DreamLootTableRegistry(),
-                        r -> OMCRegistry.DREAM_LOOT_TABLE = r),
-                () -> SubRegistry.boot(new DreamMobsRegistry(),
-                        r -> OMCRegistry.DREAM_MOB = r),
-                () -> SubRegistry.boot(new DreamFeaturesRegistry(),
-                        r -> OMCRegistry.DREAM_FEATURES = r)
-        ));
+    public SubRegistryLoader getRegistryLoader() {
+        return new DreamRegistry();
     }
 
     // ** COMMANDS **
@@ -334,7 +324,7 @@ public class DreamManager extends Feature
         };
 
         for (ItemStack item : armor) {
-            DreamItem dream = OMCRegistry.DREAM_ITEM.getByItemStack(item);
+            DreamItem dream = DreamRegistry.DREAM_ITEM.getByItemStack(item);
 
             if (dream != null && dream.getId().contains("omc_dream:pyjama")) {
                 base += 0.05;

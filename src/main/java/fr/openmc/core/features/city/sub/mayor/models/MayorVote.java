@@ -2,8 +2,8 @@ package fr.openmc.core.features.city.sub.mayor.models;
 
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import lombok.Getter;
 
@@ -11,7 +11,7 @@ import java.util.UUID;
 
 @DatabaseTable(tableName = "mayor_votes")
 public class MayorVote {
-    private final MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
+    private final MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
 
     @DatabaseField(id = true)
     @Getter

@@ -2,10 +2,10 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.a
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.template.ItemQuantityMenuTemplate;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.ShopMoney;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -19,7 +19,7 @@ import java.util.List;
 
 
 public class ConfirmSellMenu extends ItemQuantityMenuTemplate {
-    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
     private final ShopMoney shopItem;
 
     public ConfirmSellMenu(Player owner, ShopMoney shopItem) {

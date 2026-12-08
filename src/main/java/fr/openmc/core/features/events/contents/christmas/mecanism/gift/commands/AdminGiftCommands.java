@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.gift.commands;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.GiftManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -13,7 +13,7 @@ import revxrsal.commands.bukkit.annotation.CommandPermission;
 @Command("christmas admin")
 @CommandPermission("omc.admins.commands.christmas.admin")
 public class AdminGiftCommands {
-    private static final GiftManager GIFT_MANAGER = OMCRegistry.CHRISTMAS_FEATURES.GIFT;
+    private static final GiftManager GIFT_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.GIFT;
 
     @Subcommand("placeGiftBlock")
     @CommandPermission("omc.admins.commands.christmas.admin.placegiftblock")

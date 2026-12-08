@@ -2,11 +2,9 @@ package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
-import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
 import fr.openmc.core.features.dream.mecanism.rng.DreamRngLootEvent;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import org.bukkit.Bukkit;
@@ -21,14 +19,14 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class CloudVault implements Listener {
-    private final CustomLootTable CLOUD_VAULT_LOOT_TABLE = OMCRegistry.DREAM_LOOT_TABLE.CLOUD_VAULT;
+    private final CustomLootTable CLOUD_VAULT_LOOT_TABLE = DreamRegistry.DREAM_LOOT_TABLE.CLOUD_VAULT;
 
     public static void replaceBlockWithVault(Block block) {
         block.setType(Material.VAULT);
 
         if (block.getState() instanceof Vault vault) {
-            vault.setKeyItem(OMCRegistry.DREAM_ITEM.CLOUD_KEY.getBest());
-            vault.setDisplayedItem(OMCRegistry.DREAM_ITEM.CLOUD_KEY.getBest());
+            vault.setKeyItem(DreamRegistry.DREAM_ITEM.CLOUD_KEY.getBest());
+            vault.setDisplayedItem(DreamRegistry.DREAM_ITEM.CLOUD_KEY.getBest());
             vault.update();
         }
     }

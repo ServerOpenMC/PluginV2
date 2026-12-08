@@ -2,8 +2,8 @@ package fr.openmc.core.features.city.sub.mascots.listeners;
 
 import fr.openmc.api.cooldown.CooldownEndEvent;
 import fr.openmc.api.cooldown.CooldownStartEvent;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import org.bukkit.attribute.Attribute;
@@ -14,7 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 public class MascotImmuneListener implements Listener {
-    private final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     @EventHandler
     void onStartMascotImmune(CooldownStartEvent event) {

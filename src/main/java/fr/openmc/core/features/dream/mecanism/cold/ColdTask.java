@@ -1,15 +1,15 @@
 package fr.openmc.core.features.dream.mecanism.cold;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.contents.DreamBiome;
 import fr.openmc.core.features.dream.contents.DreamStructure;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class ColdTask extends BukkitRunnable {
-    private final ColdManager coldManager = OMCRegistry.DREAM_FEATURES.COLD;
+    private final ColdManager coldManager = DreamRegistry.DREAM_FEATURES.COLD;
     private int counter = 0;
     private int lastColdLevel = 0;
     private final DreamPlayer dreamPlayer;

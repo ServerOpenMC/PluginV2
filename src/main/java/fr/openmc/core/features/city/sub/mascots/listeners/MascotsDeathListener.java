@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.mascots.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class MascotsDeathListener implements Listener {
-    private final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     @EventHandler
     void onMascotDied(EntityDeathEvent e) {
@@ -74,7 +74,7 @@ public class MascotsDeathListener implements Listener {
                 player.setVelocity(direction);
             }
 
-            OMCRegistry.CITY_FEATURES.WAR.endWar(war);
+            CityRegistry.CITY_FEATURES.WAR.endWar(war);
         } else {
             // TODO: système de vulnerabilité d'une ville, check si la ville attaquée est vulnérable, si oui la ville attaquée est supprimée
         }

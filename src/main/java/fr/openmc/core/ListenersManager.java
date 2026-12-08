@@ -58,7 +58,7 @@ public class ListenersManager {
      */
     public static void registerEvents(ListenerFactory... listeners) {
         for (ListenerFactory listenerFactory : listeners) {
-            listenerFactory.create(true);
+             listenerFactory.create(true);
         }
     }
 }

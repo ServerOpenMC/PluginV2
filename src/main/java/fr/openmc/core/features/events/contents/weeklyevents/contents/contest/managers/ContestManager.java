@@ -5,7 +5,6 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestFeaturesRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestParticlesUtils;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.commands.ContestCommand;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.events.ContestEndEvent;
@@ -16,14 +15,14 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.men
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.menu.VoteMenu;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestData;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestPlayer;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.lifecycle.integration.DatabaseManager;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.text.ColorUtils;
@@ -48,7 +47,6 @@ import java.text.DecimalFormat;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import static fr.openmc.core.features.mailboxes.utils.MailboxUtils.getHoverEvent;
@@ -90,8 +88,8 @@ public class ContestManager extends Feature implements HasDatabase, HasRegistrie
      */
     @Override
     public void onEnable() {
-        this.tradeYMLManager = OMCRegistry.CONTEST_FEATURES.TRADE_YML;
-        this.contestPlayerManager = OMCRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
+        this.tradeYMLManager = ContestRegistry.CONTEST_FEATURES.TRADE_YML;
+        this.contestPlayerManager = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
 
         // ** LISTENERS **
         if (OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
@@ -123,11 +121,8 @@ public class ContestManager extends Feature implements HasDatabase, HasRegistrie
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return List.of(
-                () -> SubRegistry.boot(new ContestFeaturesRegistry(),
-                        r -> OMCRegistry.CONTEST_FEATURES = r)
-        );
+    public SubRegistryLoader getRegistryLoader() {
+        return new ContestRegistry();
     }
 
     private final DBTable<ContestData, Integer> contestTable = DBTable.of(ContestData.class);
@@ -144,17 +139,22 @@ public class ContestManager extends Feature implements HasDatabase, HasRegistrie
      */
     public void initContestData() {
         try {
-            data = contestTable.loadList().getFirst();
+            List<ContestData> datas = contestTable.loadList();
+            ContestData data = datas.isEmpty() ? null : datas.getFirst();
             if (data == null) {
-                data = new ContestData(
+                this.data = new ContestData(
                         "feature.events.contest.camp.mayonnaise",
                         "feature.events.contest.camp.ketchup",
                         "YELLOW",
                         "RED",
                         0,
                         0);
-                contestTable.create(data);
+                contestTable.create(this.data);
+            } else {
+                this.data = data;
             }
+
+
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

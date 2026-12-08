@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.entity.Entity;
@@ -16,7 +16,7 @@ public class VehicleProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public VehicleProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     @EventHandler(ignoreCancelled = true)

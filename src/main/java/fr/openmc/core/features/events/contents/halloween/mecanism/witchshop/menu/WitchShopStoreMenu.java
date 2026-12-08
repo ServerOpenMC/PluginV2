@@ -12,6 +12,7 @@ import fr.openmc.core.commands.utils.Restart;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopItem;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
@@ -28,8 +29,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class WitchShopStoreMenu extends PaginatedMenu {
-    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
-    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     @Getter
     private final int page;

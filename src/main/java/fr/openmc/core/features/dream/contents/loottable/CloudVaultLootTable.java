@@ -1,7 +1,7 @@
 package fr.openmc.core.features.dream.contents.loottable;
 
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -26,37 +26,37 @@ public class CloudVaultLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.CLOUD_HELMET,
+                        DreamRegistry.DREAM_ITEM.CLOUD_HELMET,
                         0.125,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.CLOUD_CHESTPLATE,
+                        DreamRegistry.DREAM_ITEM.CLOUD_CHESTPLATE,
                         0.125,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.CLOUD_LEGGINGS,
+                        DreamRegistry.DREAM_ITEM.CLOUD_LEGGINGS,
                         0.125,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.CLOUD_BOOTS,
+                        DreamRegistry.DREAM_ITEM.CLOUD_BOOTS,
                         0.125,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.SOMNIFERE,
+                        DreamRegistry.DREAM_ITEM.SOMNIFERE,
                         0.45,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.CLOUD_FISHING_ROD,
+                        DreamRegistry.DREAM_ITEM.CLOUD_FISHING_ROD,
                         0.08,
                         1,
                         1

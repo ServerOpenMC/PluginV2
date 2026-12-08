@@ -3,7 +3,7 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.men
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.MenuUtils;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,10 +22,10 @@ public class TerrorHouseButton {
                             "feature.events.halloween.festival.button.terror_house.lore"
                     ));
                     itemMeta.setItemModel(NamespacedKey.minecraft("air"));
-                }).setOnClick(inventoryClickEvent -> {
+                }).setOnClick(_ -> {
                     menu.getOwner().teleport(
                             new Location(
-                                    OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD,
+                                    HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD,
                                     -58, -59, -67
                             )
                     );

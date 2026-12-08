@@ -3,6 +3,7 @@ package fr.openmc.core.features.city.sub.milestone;
 import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.milestone.requirements.CommandRequirement;
 import fr.openmc.core.features.city.sub.milestone.requirements.EventTemplateRequirement;
 import fr.openmc.core.features.city.sub.milestone.requirements.ItemDepositRequirement;
@@ -258,7 +259,7 @@ public enum CityLevels {
             "feature.city.levels.level_5.description",
             List.of(
                     new TemplateRequirement(
-                            city -> OMCRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.hasNPCS(city.getUniqueId()),
+                            city -> CityRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.hasNPCS(city.getUniqueId()),
                             city -> OMCRegistry.CUSTOM_ITEMS.URNE.getBest(),
                             (city, level) -> TranslationManager.translation("feature.city.levels.requirements.place_urne")
                     ),

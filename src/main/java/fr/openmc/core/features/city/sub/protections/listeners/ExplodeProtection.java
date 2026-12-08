@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -16,7 +16,7 @@ import org.bukkit.event.entity.EntityExplodeEvent;
 import java.util.List;
 
 public class ExplodeProtection implements Listener {
-    private final ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+    private final ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
 
     private static final List<EntityType> NATURAL_EXPLOSIVE_ENTITIES = List.of(
             EntityType.CREEPER,

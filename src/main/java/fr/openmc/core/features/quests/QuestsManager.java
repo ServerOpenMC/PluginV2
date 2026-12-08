@@ -1,15 +1,14 @@
 package fr.openmc.core.features.quests;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.quests.command.QuestCommand;
 import fr.openmc.core.features.quests.objects.Quest;
 import fr.openmc.core.features.quests.quests.*;
+import fr.openmc.core.features.quests.registry.QuestsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import lombok.Getter;
@@ -18,7 +17,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 
 import java.util.*;
-import java.util.function.Supplier;
 
 /**
  * QuestsManager is responsible for managing quests in the game.
@@ -39,7 +37,7 @@ public class QuestsManager extends Feature implements HasCommands, HasRegistries
      */
     @Override
     public void onEnable() {
-        questProgressSaveManager = OMCRegistry.QUEST_FEATURES.QUEST_PROGRESS;
+        questProgressSaveManager = QuestsRegistry.QUESTS_FEATURES.QUEST_PROGRESS;
 
         loadDefaultQuests();
         questProgressSaveManager.loadAllQuestProgress();
@@ -58,11 +56,8 @@ public class QuestsManager extends Feature implements HasCommands, HasRegistries
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return new ArrayList<>(List.of(
-                () -> SubRegistry.boot(new QuestsFeatureRegistry(),
-                        r -> OMCRegistry.QUEST_FEATURES = r)
-        ));
+    public SubRegistryLoader getRegistryLoader() {
+        return new QuestsRegistry();
     }
 
     /**

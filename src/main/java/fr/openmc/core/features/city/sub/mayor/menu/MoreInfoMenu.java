@@ -4,7 +4,7 @@ import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.models.MayorPhase;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -62,7 +62,7 @@ public class MoreInfoMenu extends Menu {
 
         List<Component> lore1 = TranslationManager.translationLore("feature.city.mayor.menu.more_info.reforms.lore");
 
-        MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
+        MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
         MayorPhase phase = mayorManager.getMayorPhase();
 
         inventory.put(11, new ItemMenuBuilder(this, Material.ORANGE_STAINED_GLASS_PANE, itemMeta -> {

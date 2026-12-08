@@ -39,7 +39,7 @@ public class OMCBootstrap implements PluginBootstrap {
         RestartManager.init(context.getDataDirectory().toFile());
 
         // ** REGISTRY MANAGER **
-        OMCRegistry.bootstrapAll(context);
+        OMCRegistry.getInstance().bootstrap(context);
 
         // ** LOAD ITEMS ADDER NAMESPACES **
         ItemsAdderHook.copyContentsToItemsAdder(context, "contents");

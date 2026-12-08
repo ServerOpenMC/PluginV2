@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.deposit.commands.autocomplete;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.deposit.DepositEvent;
+import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
 import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.autocomplete.SuggestionProvider;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
@@ -13,7 +13,7 @@ public class DepositEventIdAutocomplete implements SuggestionProvider<BukkitComm
 
     @Override
     public @NotNull List<String> getSuggestions(@NotNull ExecutionContext<BukkitCommandActor> context) {
-        return OMCRegistry.DEPOSIT_EVENTS.values().stream()
+        return DepositEventsRegistryLoader.DEPOSIT_EVENT.values().stream()
                 .map(DepositEvent::getId)
                 .toList();
     }

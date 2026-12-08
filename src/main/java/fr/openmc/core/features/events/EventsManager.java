@@ -6,9 +6,11 @@ import fr.openmc.core.features.events.commands.EventCommand;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.features.events.models.Event;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.registry.features.Feature;
@@ -142,8 +144,8 @@ public class EventsManager extends Feature implements HasCommands {
     }
 
     public List<Event> getAllEventsRegistred() {
-        List<Event> events = new ArrayList<>(OMCRegistry.DAILY_EVENTS.values());
-        events.addAll(OMCRegistry.WEEKLY_EVENTS.values());
+        List<Event> events = new ArrayList<>(DailyEventsRegistryLoader.DAILY_EVENTS.values());
+        events.addAll(WeeklyEventsRegistryLoader.WEEKLY_EVENTS.values());
         return events;
     }
 

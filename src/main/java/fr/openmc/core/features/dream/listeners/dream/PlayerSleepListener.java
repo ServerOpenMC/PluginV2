@@ -6,6 +6,7 @@ import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.mecanism.sfx.clone.PlayerCloneNpc;
 import fr.openmc.core.features.dream.models.db.DBDreamPlayer;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Pose;
 import org.bukkit.event.EventHandler;
@@ -28,7 +29,7 @@ public class PlayerSleepListener implements Listener {
 
     public PlayerSleepListener(DreamManager manager) {
         this.dreamManager = manager;
-        this.playerCloneNpc = OMCRegistry.DREAM_FEATURES.PLAYER_CLONE_NPC;
+        this.playerCloneNpc = DreamRegistry.DREAM_FEATURES.PLAYER_CLONE_NPC;
     }
 
     private final Set<Player> isPlayerSleeping = new HashSet<>();

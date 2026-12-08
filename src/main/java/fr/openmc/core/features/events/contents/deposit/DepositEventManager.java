@@ -5,18 +5,20 @@ import de.oliver.fancynpcs.api.Npc;
 import de.oliver.fancynpcs.api.NpcManager;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.deposit.commands.DepositEventAdminCommands;
 import fr.openmc.core.features.events.contents.deposit.listener.DepositListener;
 import fr.openmc.core.features.events.contents.deposit.models.DepositDataModel;
+import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEventModel;
-import fr.openmc.core.features.mailboxes.MailboxManager;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.scheduler.OMCScheduler;
@@ -34,7 +36,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class DepositEventManager extends Feature implements HasDatabase, HasCommands, HasListeners {
+public class DepositEventManager extends Feature implements HasDatabase, HasCommands, HasListeners, HasRegistries {
 
     private final Map<String, Map<UUID, DepositDataModel>> depositData = new ConcurrentHashMap<>();
     private final Map<String, DepositEventModel> eventInfo = new ConcurrentHashMap<>();
@@ -43,15 +45,11 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
     private final DBTable<DepositDataModel, String> depositDataTable = DBTable.of(DepositDataModel.class);
     private final DBTable<DepositEventModel, String> eventInfoTable = DBTable.of(DepositEventModel.class);
 
-    private MailboxManager mailboxManager;
-
     @Override
     public void onEnable() {
-        mailboxManager = OMCRegistry.FEATURES.MAILBOX.get();
-
         loadAll();
 
-        for (DepositEvent event : OMCRegistry.DEPOSIT_EVENTS.values()) {
+        for (DepositEvent event : DepositEventsRegistryLoader.DEPOSIT_EVENT.values()) {
             syncWithEventDates(event);
             scheduleEnd(event);
         }
@@ -70,6 +68,11 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
     @Override
     public Set<ListenerFactory> getListeners() {
         return Set.of(DepositListener::new);
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new DepositEventsRegistryLoader();
     }
 
     public void loadAll() {

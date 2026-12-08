@@ -18,7 +18,7 @@ import java.util.UUID;
  */
 public class CustomStructureManager extends Feature implements HasDatabase {
 
-    private static final DBTable<DBPlacedStructure, UUID> placedStructureTable = new DBTable<>(DBPlacedStructure.class);
+    private final DBTable<DBPlacedStructure, UUID> placedStructureTable = new DBTable<>(DBPlacedStructure.class);
 
     public static final File STRUCTURE_FOLDER =
             new File(OMCPlugin.getInstance().getDataFolder(), "data/omc_structure");

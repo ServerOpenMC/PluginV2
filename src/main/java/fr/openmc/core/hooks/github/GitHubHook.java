@@ -7,7 +7,6 @@ import fr.openmc.core.hooks.github.models.DBGithubMinecraft;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
-import fr.openmc.core.registry.hooks.Hooks;
 import fr.openmc.core.registry.hooks.HttpsHook;
 import fr.openmc.core.utils.cache.TtlCache;
 import org.json.simple.JSONArray;
@@ -48,11 +47,6 @@ public class GitHubHook extends HttpsHook implements HasDatabase {
     @Override
     public String getName() {
         return "GitHubHook";
-    }
-
-    @Override
-    public boolean isEnable() {
-        return Hooks.isEnabled(GitHubHook.class);
     }
 
     private void loadAllPlayerLinkGithubData() {

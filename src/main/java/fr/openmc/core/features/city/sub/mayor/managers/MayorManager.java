@@ -139,7 +139,8 @@ public class MayorManager extends Feature implements HasListeners, HasCommands, 
 
     // Load and Save Data Methods
     public void loadMayorConstant() {
-        MayorConstant constant = constantsTable.loadList().getFirst();
+        List<MayorConstant> constants = constantsTable.loadList();
+        MayorConstant constant = constants.isEmpty() ? null : constants.getFirst();
         if (constant == null) {
             constant = new MayorConstant(MayorPhase.OPEN_ELECTION);
 

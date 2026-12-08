@@ -25,14 +25,13 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfi
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox.FishingFurnitureLootTable;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox.LegendaryFishingTreasureLootTable;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox.RareFishingTreasureLootTable;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
 import fr.openmc.core.features.events.contents.halloween.contents.loottable.LootChestLootTable;
 import fr.openmc.core.features.events.contents.halloween.contents.loottable.PumpkinDepositRankLootTable;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.loottable.contents.MachineBallLootTable;
 import fr.openmc.core.registry.loottable.types.rank.RankLootTable;
 
-public class CustomLootTableRegistry extends Registry<String, CustomLootTable> implements KeyedRegistry<String, CustomLootTable> {
+public class CustomLootTableRegistry extends Registry<String, CustomLootTable> {
 
     // ** REGISTER LOOT TABLE **
     public final CustomLootTable MACHINE_BALL = register(new MachineBallLootTable());

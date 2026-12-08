@@ -1,8 +1,9 @@
 package fr.openmc.core.features.dream.contents.mobs.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBiome;
+import fr.openmc.core.features.dream.registry.DreamMobsRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -24,7 +25,7 @@ public class PlainsMobSpawningListener implements Listener {
      * Gère l'événement de spawn de créature.
      * <p>
      * L'événement est annulé si la créature se trouve dans le biome SCULK_PLAINS
-     * de la dimension Dream et qu'un mob est généré selon une probabilité définie dans le {@link fr.openmc.core.features.dream.contents.DreamMobsRegistry}.
+     * de la dimension Dream et qu'un mob est généré selon une probabilité définie dans le {@link DreamMobsRegistry}.
      * </p>
      *
      * @param e l'événement de spawn de créature
@@ -43,13 +44,13 @@ public class PlainsMobSpawningListener implements Listener {
 
         if (e.getEntity().getType().equals(EntityType.CREAKING)) {
             e.setCancelled(false);
-            OMCRegistry.DREAM_MOB.DREAM_CREAKING.apply(e.getEntity());
+            DreamRegistry.DREAM_MOB.DREAM_CREAKING.apply(e.getEntity());
             return;
         }
 
         double choice = Math.random();
         if (choice < dreamSpiderProbability) {
-            OMCRegistry.DREAM_MOB.DREAM_SPIDER.spawn(spawningLoc);
+            DreamRegistry.DREAM_MOB.DREAM_SPIDER.spawn(spawningLoc);
             e.setCancelled(true);
         }
     }

@@ -1,7 +1,7 @@
 package fr.openmc.core.features.dream.mecanism.cloudfishing;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.Sound;
 import org.bukkit.entity.FishHook;
 import org.bukkit.entity.Player;
@@ -21,14 +21,14 @@ public class FishBiteTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (OMCRegistry.DREAM_FEATURES.CLOUD_FISHING.getHookedPlayers().containsKey(player.getUniqueId())) {
+        if (DreamRegistry.DREAM_FEATURES.CLOUD_FISHING.getHookedPlayers().containsKey(player.getUniqueId())) {
             endBite();
             player.playSound(player.getLocation(), Sound.ENTITY_FISHING_BOBBER_RETRIEVE, 1f, 1f);
         }
     }
 
     public void endBite() {
-        OMCRegistry.DREAM_FEATURES.CLOUD_FISHING.getHookedPlayers().remove(player.getUniqueId());
+        DreamRegistry.DREAM_FEATURES.CLOUD_FISHING.getHookedPlayers().remove(player.getUniqueId());
         hook.remove();
         cancel();
     }

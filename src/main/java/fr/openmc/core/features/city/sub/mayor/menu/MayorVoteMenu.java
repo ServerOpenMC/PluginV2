@@ -6,8 +6,8 @@ import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.StaticSlots;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.models.MayorCandidate;
 import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
@@ -64,7 +64,7 @@ public class MayorVoteMenu extends PaginatedMenu {
     public List<ItemStack> getItems() {
         List<ItemStack> items = new ArrayList<>();
         Player player = getOwner();
-        MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
+        MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
 
         City city = City.ofPlayer(player);
         assert city != null;

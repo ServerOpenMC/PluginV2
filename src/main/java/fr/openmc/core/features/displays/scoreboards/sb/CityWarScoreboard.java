@@ -3,8 +3,8 @@ package fr.openmc.core.features.displays.scoreboards.sb;
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.scoreboard.SternalBoard;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.war.War;
 import fr.openmc.core.features.city.sub.war.WarManager;
 import fr.openmc.core.features.displays.scoreboards.BaseScoreboard;
@@ -34,7 +34,7 @@ import static net.kyori.adventure.text.Component.empty;
 import static net.kyori.adventure.text.Component.text;
 
 public class CityWarScoreboard extends BaseScoreboard {
-    private final WarManager warManager = OMCRegistry.CITY_FEATURES.WAR;
+    private final WarManager warManager = CityRegistry.CITY_FEATURES.WAR;
     @Override
     protected void updateTitle(OMCPlayer player, SternalBoard board) {
         board.updateTitle(getTitle());

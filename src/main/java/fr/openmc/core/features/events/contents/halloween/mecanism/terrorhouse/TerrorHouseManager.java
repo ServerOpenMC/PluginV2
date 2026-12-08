@@ -8,6 +8,7 @@ import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.ad
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.floor.Floors;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.model.TerrorHouseDB;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.ambient.CustomAmbient;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.regions.CustomRegion;
@@ -48,7 +49,7 @@ public class TerrorHouseManager extends Feature {
 
     @Override
     public void onEnable() {
-        TerrorHouseDB terrorHouseDB = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT.getTerrorHouseDB();
+        TerrorHouseDB terrorHouseDB = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT.getTerrorHouseDB();
 
         // Advancement
         globalAdvancement = terrorHouseDB.getGlobalAdvancement();

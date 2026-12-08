@@ -7,6 +7,7 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.menu.main.CityMenu;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.menu.MayorElectionMenu;
 import fr.openmc.core.features.city.sub.mayor.perks.Perks;
@@ -232,7 +233,7 @@ public class MayorCreateMenu extends Menu {
         }).setOnClick(_ -> {
             if (canConfirmPerk) {
                 if (type == MenuType.OWNER_1) {
-                    MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
+                    MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
                     mayorManager.put1Perk(City.ofPlayer(player), perk1);
                     MessagesManager.sendMessage(player, TranslationManager.translation(
                             "feature.city.mayor.menu.create.confirm.owner.success",

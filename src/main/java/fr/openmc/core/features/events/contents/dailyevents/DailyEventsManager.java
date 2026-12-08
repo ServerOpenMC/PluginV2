@@ -1,7 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.commands.DailyEventCommand;
 import fr.openmc.core.features.events.contents.dailyevents.listeners.DailyEventAmbientListeners;
 import fr.openmc.core.features.events.contents.dailyevents.listeners.PlayerJoinListener;
@@ -9,6 +8,7 @@ import fr.openmc.core.features.events.contents.dailyevents.models.IncomingEvents
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.SlotDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -16,7 +16,7 @@ import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.RandomUtils;
@@ -39,7 +39,6 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import java.util.function.Supplier;
 
 
 @Credit(developers = {"iambibi_"})
@@ -83,10 +82,8 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return List.of(
-                () -> OMCRegistry.DAILY_EVENTS = new DailyEventsRegistry()
-        );
+    public SubRegistryLoader getRegistryLoader() {
+        return new DailyEventsRegistryLoader();
     }
 
     @Override
@@ -96,7 +93,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
                 PlayerJoinListener::new
         ));
 
-        for (DailyEvent event : OMCRegistry.DAILY_EVENTS.values()) {
+        for (DailyEvent event : DailyEventsRegistryLoader.DAILY_EVENTS.values()) {
             if (!(event instanceof HasListeners hasListeners)) continue;
             listeners.addAll(hasListeners.getListeners());
         }
@@ -159,7 +156,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
             DailyEvent chosen = chooseDailyEvent(copyEvents, slotDate);
 
             if (chosen == null) {
-                List<DailyEvent> available = OMCRegistry.DAILY_EVENTS.values().stream()
+                List<DailyEvent> available = DailyEventsRegistryLoader.DAILY_EVENTS.values().stream()
                         .filter(event -> event.isAvailableAt(slotDate))
                         .toList();
 

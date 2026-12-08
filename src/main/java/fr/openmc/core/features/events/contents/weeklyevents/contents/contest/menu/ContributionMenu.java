@@ -7,6 +7,8 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestPlayerManager;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.ColorUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -28,8 +30,8 @@ import static fr.openmc.core.utils.bukkit.ItemUtils.isSimilar;
 
 public class ContributionMenu extends Menu {
 
-    private final ContestManager contestManager = OMCRegistry.WEEKLY_EVENTS.CONTEST.feature();
-    private final ContestPlayerManager contestPlayerManager = OMCRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
+    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestPlayerManager contestPlayerManager = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
 
     public ContributionMenu(Player owner) {
         super(owner);

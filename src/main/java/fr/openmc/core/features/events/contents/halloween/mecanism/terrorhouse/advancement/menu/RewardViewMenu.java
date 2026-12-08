@@ -8,6 +8,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.PointRewards;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -23,8 +24,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 public class RewardViewMenu extends Menu {
-    private static final TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
-    private static final WitchShopManager witchShopManager = OMCRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     public RewardViewMenu(Player owner) {
         super(owner);

@@ -4,6 +4,7 @@ import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.models.MayorPhase;
 import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
 import fr.openmc.core.features.city.sub.mayor.perks.Perks;
@@ -270,7 +271,7 @@ public class BankManager extends Feature implements HasDatabase, HasCommands {
                 () -> {
                     OMCLogger.info("Applying all player interests...");
                     applyAllPlayerInterests();
-                    OMCRegistry.CITY_FEATURES.CITY_BANK.applyAllCityInterests();
+                    CityRegistry.CITY_FEATURES.CITY_BANK.applyAllCityInterests();
                     OMCLogger.info("All player interests applied successfully.");
 
                     interestTask = null;

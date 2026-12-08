@@ -17,10 +17,6 @@ import java.util.Collections;
 import java.util.Set;
 
 public class WorldGuardHook extends Hooks {
-    public boolean isEnable() {
-        return Hooks.isEnabled(WorldGuardHook.class);
-    }
-
     @Override
     protected Set<String> getPluginsName() {
         return Collections.singleton("WorldGuard");

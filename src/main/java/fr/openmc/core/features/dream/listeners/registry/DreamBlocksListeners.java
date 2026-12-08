@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBlocksManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,7 +16,7 @@ public class DreamBlocksListeners implements Listener {
     private final DreamBlocksManager dreamBlocksManager;
 
     public DreamBlocksListeners() {
-        this.dreamBlocksManager = OMCRegistry.DREAM_FEATURES.DREAM_BLOCKS;
+        this.dreamBlocksManager = DreamRegistry.DREAM_FEATURES.DREAM_BLOCKS;
     }
 
     @EventHandler

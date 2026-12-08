@@ -12,6 +12,7 @@ import fr.openmc.core.features.city.models.CityInvite;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.models.db.*;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.view.CityClaimViewManager;
@@ -19,8 +20,7 @@ import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.world.chunk.ChunkPos;
@@ -33,7 +33,6 @@ import org.jetbrains.annotations.ApiStatus;
 import javax.annotation.Nullable;
 import java.sql.SQLException;
 import java.util.*;
-import java.util.function.Supplier;
 
 @Credit(developers = {"iambibi_", "Gyro", "gab400", "Nocolm", "Axeno", "PuppyTransGirl"}, graphist = {"Tfloa", "Gexary"})
 public class CityManager extends Feature
@@ -52,17 +51,14 @@ public class CityManager extends Feature
 
     @Override
     public void onEnable() {
-        mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
-        cityClaimViewManager = OMCRegistry.CITY_FEATURES.CLAIM_VIEW;
+        mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
+        cityClaimViewManager = CityRegistry.CITY_FEATURES.CLAIM_VIEW;
         loadCities();
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return new ArrayList<>(List.of(
-                () -> SubRegistry.boot(new CityFeaturesRegistry(),
-                        r -> OMCRegistry.CITY_FEATURES = r)
-        ));
+    public SubRegistryLoader getRegistryLoader() {
+        return new CityRegistry();
     }
 
     @Override
@@ -549,7 +545,7 @@ public class CityManager extends Feature
             dynamicCooldownManager.clear(city.getUniqueId(), "city:type", false);
 
         mascotsManager.removeMascotsFromCity(city);
-        OMCRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.removeNPCS(city.getUniqueId());
+        CityRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.removeNPCS(city.getUniqueId());
 
         Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> {
             try {
@@ -563,7 +559,7 @@ public class CityManager extends Feature
                 permissionsDelete.where().eq("city_uuid", city.getUniqueId());
                 permissionsTable.delete(permissionsDelete.prepare());
 
-                OMCRegistry.CITY_FEATURES.RANKS.removeRanks(city);
+                CityRegistry.CITY_FEATURES.RANKS.removeRanks(city);
 
                 DeleteBuilder<DBCityClaim, String> claimsDelete = claimsTable.deleteBuilder();
                 claimsDelete.where().eq("city_uuid", city.getUniqueId());
@@ -573,7 +569,7 @@ public class CityManager extends Feature
                 chestsDelete.where().eq("city_uuid", city.getUniqueId());
                 chestsTable.delete(chestsDelete.prepare());
 
-                OMCRegistry.CITY_FEATURES.MAYOR.removeCity(city);
+                CityRegistry.CITY_FEATURES.MAYOR.removeCity(city);
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

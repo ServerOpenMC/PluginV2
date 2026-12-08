@@ -151,11 +151,10 @@ public class MascotsManager extends Feature implements HasDatabase, HasCommands,
             }
         });
 
-        MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
         UUID mascotUUID = mob.getUniqueId();
         Mascot newMascot = new Mascot(city.getUniqueId(), mascotUUID, 1, true, true, chunk.getX(), chunk.getZ());
-        mascotsManager.getMascotsByCityUUID().put(city.getUniqueId(), newMascot);
-        mascotsManager.getMascotsByEntityUUID().put(mascotUUID, newMascot);
+        this.getMascotsByCityUUID().put(city.getUniqueId(), newMascot);
+        this.getMascotsByEntityUUID().put(mascotUUID, newMascot);
     }
 
     public void removeMascotsFromCity(City city) {

@@ -4,7 +4,7 @@ import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.managers.MayorManager;
 import fr.openmc.core.features.city.sub.mayor.models.MayorCandidate;
 import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
@@ -56,7 +56,7 @@ public class MayorModifyMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
         Player player = getOwner();
-        MayorManager mayorManager = OMCRegistry.CITY_FEATURES.MAYOR;
+        MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
 
         MayorCandidate mayorCandidate = mayorManager.getCandidate(player.getUniqueId());
         Perks perk2 = PerkUtils.getPerkById(mayorCandidate.getIdChoicePerk2());

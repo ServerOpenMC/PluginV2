@@ -1,8 +1,8 @@
 package fr.openmc.core.features.city.sub.mascots.commands;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.commands.autocomplete.CityNameAutoComplete;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -18,7 +18,7 @@ import revxrsal.commands.bukkit.annotation.CommandPermission;
 @Command("admmascot")
 @CommandPermission("omc.admins.commands.adminmascot")
 public class AdminMascotsCommands {
-    private final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
     @Subcommand("remove")
     @CommandPermission("omc.admins.commands.adminmascot.remove")

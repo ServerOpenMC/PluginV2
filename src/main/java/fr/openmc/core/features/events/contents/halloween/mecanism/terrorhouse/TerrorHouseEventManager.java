@@ -1,17 +1,14 @@
 package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse;
 
 import fr.openmc.api.cooldown.DynamicCooldownManager;
-import fr.openmc.api.omcplayer.OMCOfflinePlayer;
-import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.commands.HalloweenCommands;
 import fr.openmc.core.features.events.contents.halloween.listeners.CandyListener;
-import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.protections.*;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.chests.LootChestManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.model.TerrorHouseDB;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchnpc.WitchNPCS;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -19,7 +16,6 @@ import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
-import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -29,9 +25,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.minecraft.core.UUIDUtil;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.inventory.ItemStack;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -50,19 +43,14 @@ public class TerrorHouseEventManager extends Feature implements HasDatabase, Has
 
     public static final String EVENT_GROUP = "halloween_festival_event";
     private final UUID EVENT_UUID = UUIDUtil.createOfflinePlayerUUID(EVENT_GROUP);
-    private final UUID TERROR_HOUSE_UUID = UUIDUtil.createOfflinePlayerUUID("halloween_terror_house");
 
     private DynamicCooldownManager dynamicCooldownManager;
     private TerrorHouseManager terrorHouseManager;
-    private TerrorHouseDimensionManager terrorHouseDimensionManager;
-    private CustomStructureManager customStructureManager;
 
     @Override
     public void onEnable() {
         dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
-        terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
-        terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-        customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
+        terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
         terrorHouseDB = loadEvent();
         participant = terrorHouseDB.getParticipants();
@@ -162,52 +150,6 @@ public class TerrorHouseEventManager extends Feature implements HasDatabase, Has
 
     public void addParticipant(UUID uuid) {
         participant.add(uuid);
-    }
-
-    public void sendMailItems(OMCPlayer player, OMCOfflinePlayer receiver, ItemStack[] items) {
-        Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
-            player.mailbox().sendItemsForce(receiver, items));
-    }
-
-    public void placeWitchStore(Location location) {
-        try {
-            OMCRegistry.CUSTOM_STRUCTURES.WITCH_SHOP.place(EVENT_UUID, location);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public void removeWitchStore() {
-        try {
-            OMCRegistry.CUSTOM_STRUCTURES.WITCH_SHOP.remove(EVENT_UUID);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public void placeTerrorHouse() {
-        try {
-            if (customStructureManager.existsPlacement(TERROR_HOUSE_UUID)) return;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        try {
-            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.place(
-                    TERROR_HOUSE_UUID,
-                    new Location(terrorHouseDimensionManager.HALLOWEEN_WORLD, 0, 0, 0)
-            );
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public void removeTerrorHouse() {
-        try {
-            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.remove(TERROR_HOUSE_UUID);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @Override

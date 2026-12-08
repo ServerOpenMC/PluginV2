@@ -7,6 +7,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.BloodyNightManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -29,7 +30,7 @@ public class BloodyNightMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return OMCRegistry.DAILY_EVENTS.BLOODY_NIGHT.getName();
+        return DailyEventsRegistryLoader.DAILY_EVENTS.BLOODY_NIGHT.getName();
     }
 
     @Override

@@ -1,10 +1,8 @@
 package fr.openmc.core.features.dream.mecanism.singularity;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
-import fr.openmc.core.features.mailboxes.MailboxManager;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -25,12 +23,12 @@ public class SingularityCraftListener implements Listener {
         ItemStack item = event.getCurrentItem();
         if (item == null) return;
 
-        DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(item);
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(item);
         if (dreamItem == null) return;
         if (!(event.getWhoClicked() instanceof Player playerr)) return;
         OMCPlayer player = OMCPlayer.of(playerr);
 
-        if (!dreamItem.getId().equals(OMCRegistry.DREAM_ITEM.SINGULARITY.getId())) return;
+        if (!dreamItem.getId().equals(DreamRegistry.DREAM_ITEM.SINGULARITY.getId())) return;
 
         player.mailbox().sendItems(player, new ItemStack[] { dreamItem.getBest() });
 

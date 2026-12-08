@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.protections;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.Event;
@@ -13,7 +13,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 // dupli
 public class TramplingProtection implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(ignoreCancelled = true)
     public void onEntityInteract(EntityInteractEvent event) {

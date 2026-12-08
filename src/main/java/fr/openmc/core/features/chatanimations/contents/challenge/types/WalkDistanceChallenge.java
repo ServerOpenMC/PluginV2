@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.challenge.types;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -17,7 +17,7 @@ public class WalkDistanceChallenge extends ChallengeAnimation {
     private final Map<UUID, Double> progress = new HashMap<>();
 
     public WalkDistanceChallenge(int target, long time) {
-        this(target, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+        this(target, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     public WalkDistanceChallenge(int target, CustomLootTable reward, long time) {

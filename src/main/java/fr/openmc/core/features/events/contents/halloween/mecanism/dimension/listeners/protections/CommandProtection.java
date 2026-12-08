@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.protections;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,7 +18,7 @@ public class CommandProtection implements Listener {
             "/ia omc_halloween",
             "/iarecipe"
     );
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCommandExecution(PlayerCommandPreprocessEvent event) {

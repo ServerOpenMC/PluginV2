@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.chat;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Description;
@@ -10,7 +10,7 @@ public class CityChatCommand {
     private final CityChatManager cityChatManager;
 
     public CityChatCommand() {
-        this.cityChatManager = OMCRegistry.CITY_FEATURES.CITY_CHAT;
+        this.cityChatManager = CityRegistry.CITY_FEATURES.CITY_CHAT;
     }
 
     @Command({"cc", "city chat", "ville chat"})

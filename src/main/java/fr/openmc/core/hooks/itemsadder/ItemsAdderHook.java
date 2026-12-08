@@ -45,10 +45,6 @@ public class ItemsAdderHook extends Hooks implements ApiHook<ItemsAdder> {
     @Getter
     private static Path extractedGeneratedResourcePack;
 
-    public boolean isEnable() {
-        return Hooks.isEnabled(ItemsAdderHook.class);
-    }
-
     @Override
     protected Set<String> getPluginsName() {
         return Collections.singleton("ItemsAdder");

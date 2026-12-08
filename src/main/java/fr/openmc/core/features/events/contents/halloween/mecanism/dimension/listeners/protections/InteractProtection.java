@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.dimension.lis
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.features.shops.managers.ShopManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -25,7 +26,7 @@ import java.util.Set;
 
 // dupli
 public class InteractProtection implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
     private static final ShopManager shopManager = OMCRegistry.FEATURES.SHOP.get();
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

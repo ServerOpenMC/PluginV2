@@ -9,6 +9,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.shops.managers.PlayerShopManager;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.utils.text.InputUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -28,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class ShopSellingMenu extends PaginatedMenu {
-	private static final PlayerShopManager PLAYER_SHOP = OMCRegistry.SHOP_FEATURES.PLAYER_SHOP;
+	private static final PlayerShopManager PLAYER_SHOP = ShopRegistry.SHOP_FEATURES.PLAYER_SHOP;
 	
 	private final Shop shop;
 	private final Inventory barrelInventory;

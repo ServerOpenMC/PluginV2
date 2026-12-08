@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestPlayer;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Setter;
@@ -16,7 +16,7 @@ import java.util.UUID;
 
 @Setter
 public class ContestPlayerManager extends Feature {
-    private final ContestManager contestManager = OMCRegistry.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
 
     /**
      * Map reliant un nombre de points à un titre correspondant.

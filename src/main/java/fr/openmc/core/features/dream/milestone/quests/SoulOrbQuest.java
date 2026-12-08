@@ -1,11 +1,11 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.items.orb.SoulOrb;
 import fr.openmc.core.features.dream.events.AltarCraftingEvent;
 import fr.openmc.core.features.dream.milestone.DreamSteps;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.quests.objects.QuestTier;
@@ -19,7 +19,7 @@ public class SoulOrbQuest extends MilestoneQuest implements Listener {
 		super(
 				TranslationManager.translation("feature.dream.milestone.quest.soul_orb.name"),
 				TranslationManager.translationLore("feature.dream.milestone.quest.soul_orb.description"),
-				OMCRegistry.DREAM_ITEM.SOUL_ORB,
+				DreamRegistry.DREAM_ITEM.SOUL_ORB,
 				MilestoneType.DREAM,
 				DreamSteps.SOUL_ORB,
 				new QuestTier(1),

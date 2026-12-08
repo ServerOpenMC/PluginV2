@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.contents.mobs.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamBiome;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -43,7 +43,7 @@ public class MudBeachMobSpawningListener implements Listener {
 
         double choice = Math.random();
         if (choice < CORRUPTED_TADPOLE_PROBABILITY) {
-            OMCRegistry.DREAM_MOB.CORRUPTED_TADPOLE.spawn(spawningLoc);
+            DreamRegistry.DREAM_MOB.CORRUPTED_TADPOLE.spawn(spawningLoc);
             e.setCancelled(true);
         }
     }

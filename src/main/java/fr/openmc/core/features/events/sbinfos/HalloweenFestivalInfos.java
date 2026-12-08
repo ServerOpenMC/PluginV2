@@ -1,6 +1,5 @@
 package fr.openmc.core.features.events.sbinfos;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
@@ -8,6 +7,7 @@ import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.Te
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.PointRewards;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.advancement.floor.Floors;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.WitchShopManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
@@ -25,8 +25,8 @@ import java.util.List;
 import static net.kyori.adventure.text.Component.text;
 
 public class HalloweenFestivalInfos implements InfoSwapper {
-    private static final TerrorHouseEventManager TERROR_HOUSE_EVENT_MANAGER = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-    private static final TerrorHouseManager TERROR_HOUSE_MANAGER = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseEventManager TERROR_HOUSE_EVENT_MANAGER = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseManager TERROR_HOUSE_MANAGER = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     @Override
     public boolean isActive() {

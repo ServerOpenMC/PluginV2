@@ -4,6 +4,7 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -27,7 +28,7 @@ public class BlizzardEventMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return OMCRegistry.DAILY_EVENTS.BLIZZARD.getName();
+        return ChristmasRegistry.CHRISTMAS_DAILY_EVENT.BLIZZARD.getName();
     }
 
     @Override

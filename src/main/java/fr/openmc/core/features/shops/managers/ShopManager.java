@@ -3,18 +3,17 @@ package fr.openmc.core.features.shops.managers;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.shops.ShopCommand;
-import fr.openmc.core.features.shops.ShopFeaturesRegistry;
 import fr.openmc.core.features.shops.ShopFurniture;
 import fr.openmc.core.features.shops.ShopListener;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopSale;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.world.WorldUtils;
@@ -28,7 +27,6 @@ import org.bukkit.entity.Player;
 
 import java.sql.SQLException;
 import java.util.*;
-import java.util.function.Supplier;
 
 @Credit(developers = {"gab400", "Nocolm", "Xernas78"}, graphist = {"Gexary"})
 public class ShopManager extends Feature implements HasListeners, HasCommands, HasRegistries {
@@ -42,7 +40,7 @@ public class ShopManager extends Feature implements HasListeners, HasCommands, H
 	
 	@Override
 	protected void onEnable() {
-		shopDatabaseManager = OMCRegistry.SHOP_FEATURES.SHOP_DB;
+		shopDatabaseManager = ShopRegistry.SHOP_FEATURES.SHOP_DB;
 		loadShops();
 		loadShopItems();
 		loadShopSales();
@@ -56,11 +54,8 @@ public class ShopManager extends Feature implements HasListeners, HasCommands, H
 	}
 
 	@Override
-	public List<Supplier<LifecycleRegistry>> getRegistries() {
-		return List.of(
-				() -> SubRegistry.boot(new ShopFeaturesRegistry(),
-						r -> OMCRegistry.SHOP_FEATURES = r)
-		);
+	public SubRegistryLoader getRegistryLoader() {
+		return new ShopRegistry();
 	}
 	
 	@Override

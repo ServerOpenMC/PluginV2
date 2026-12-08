@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.gift.listeners;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasWorldUtils;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.GiftManager;
 import fr.openmc.core.utils.world.block.BlockPos;
@@ -12,7 +12,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 
 public class GiftBreakListener implements Listener {
-    private static final GiftManager GIFT_MANAGER = OMCRegistry.CHRISTMAS_FEATURES.GIFT;
+    private static final GiftManager GIFT_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.GIFT;
 
     @EventHandler
     public void onGiftBreak(BlockBreakEvent event) {

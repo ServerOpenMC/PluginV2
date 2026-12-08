@@ -11,10 +11,6 @@ public class WorldEditHook extends Hooks {
     private static final String WE = "WorldEdit";
     private static final String FAWE = "FastAsyncWorldEdit";
 
-    public boolean isEnable() {
-        return Hooks.isEnabled(WorldEditHook.class);
-    }
-
     @Override
     protected Set<String> getPluginsName() {
         return Set.of(WE, FAWE);

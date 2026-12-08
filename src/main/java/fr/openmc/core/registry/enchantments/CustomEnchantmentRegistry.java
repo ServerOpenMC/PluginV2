@@ -7,8 +7,7 @@ import fr.openmc.core.features.dream.contents.enchantements.Experientastic;
 import fr.openmc.core.features.dream.contents.enchantements.Soulbound;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.enchantments.Vampirism;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.contents.enchantments.Plantation;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
@@ -20,13 +19,14 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.EquipmentSlotGroup;
 
 @SuppressWarnings("UnstableApiUsage")
-public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> implements KeyedRegistry<Key, CustomEnchantment> {
+public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> {
 
     @Override
     public Key key(CustomEnchantment registryObject) {
         return registryObject.getKey();
     }
 
+    // todo: faire un DreamEnchantmentRegistry qui mets tt les enchantements de dream, et qui marche bien avec le bootstrap dcp.
     // ** REGISTER ENCHANTMENT **
     public final CustomEnchantment SOULBOUND = register(new Soulbound());
     public final CustomEnchantment EXPERIENTASTIC = register(new Experientastic());

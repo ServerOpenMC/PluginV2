@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.christmas.listeners;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.RiftManager;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
@@ -17,7 +18,7 @@ import java.sql.SQLException;
 
 public class PlayerJoinListener implements Listener {
     private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
-    private static final RiftManager riftManager = OMCRegistry.CHRISTMAS_FEATURES.RIFT;
+    private static final RiftManager riftManager = ChristmasRegistry.CHRISTMAS_FEATURES.RIFT;
     private static final CustomStructureManager customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
 
     @EventHandler

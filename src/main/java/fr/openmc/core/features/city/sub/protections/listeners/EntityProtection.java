@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import io.papermc.paper.event.entity.EntityBreakByEntityEvent;
 import org.bukkit.entity.Enderman;
@@ -19,7 +19,7 @@ public class EntityProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public EntityProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     @EventHandler(ignoreCancelled = true)

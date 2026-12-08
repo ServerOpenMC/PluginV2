@@ -1,10 +1,11 @@
 package fr.openmc.core.registry.items.contents;
 
 import dev.lone.itemsadder.api.CustomBlock;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.options.BlockBreakableItem;
 import lombok.Getter;
@@ -31,9 +32,6 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
     private final int radius;
     @Getter
     private final int depth;
-
-    private static final ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
 
     public Hammer(String namespacedId, Material vanillaMaterial, int radius, int depth) {
         super(namespacedId);
@@ -87,6 +85,7 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
     }
 
     private boolean breakBlock(World world, Player player, int x, int y, int z, Material targetType) {
+        ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
         Block block = world.getBlockAt(x, y, z);
 
         if (block.getType() != targetType) return false;
@@ -116,6 +115,8 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
 
     @Override
     public void onBlockBreak(Player player, BlockBreakEvent event) {
+        TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+
         if (player.getGameMode() != GameMode.SURVIVAL) return;
         if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
 

@@ -6,6 +6,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.commands.utils.SpawnManager;
 import fr.openmc.core.features.displays.TabList;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.advent.AdventCalendar;
 import fr.openmc.core.features.events.contents.christmas.mecanism.advent.AdventManager;
 import fr.openmc.core.features.friend.FriendManager;
@@ -37,7 +38,7 @@ public class JoinQuitMessageListener implements Listener {
 
     private final SpawnManager spawnManager = OMCRegistry.FEATURES.SPAWN.get();
     private final QuestsManager questsManager = OMCRegistry.FEATURES.QUESTS.get();
-    private final AdventManager christmasManager = OMCRegistry.CHRISTMAS_FEATURES.ADVENT;
+    private final AdventManager christmasManager = ChristmasRegistry.CHRISTMAS_FEATURES.ADVENT;
     private final FriendManager friendManager = OMCRegistry.FEATURES.FRIENDS.get();
     private final TPAManager tpaManager = OMCRegistry.FEATURES.TPA.get();
     private static final LuckPermsHook luckPermsHook = OMCRegistry.HOOKS.LUCK_PERMS;

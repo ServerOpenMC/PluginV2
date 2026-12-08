@@ -226,7 +226,6 @@ public class PlayerSettingsManager extends Feature implements HasDatabase, HasLi
         }
     }
 
-    // todo: chec si utilisé
     /**
      * Checks if a player can receive a friend's join and leave message.
      *

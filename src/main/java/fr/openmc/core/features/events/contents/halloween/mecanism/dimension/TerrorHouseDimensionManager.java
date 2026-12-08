@@ -4,30 +4,33 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.listeners.CandyListener;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.TerrorHouseDimensionListener;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.protections.*;
-import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchnpc.WitchNPCS;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.registry.structures.model.CustomStructureManager;
+import net.minecraft.core.UUIDUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRules;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.SpawnCategory;
 
 import java.util.Set;
+import java.util.UUID;
 
 public class TerrorHouseDimensionManager extends Feature implements HasListeners {
 
     public static final String DIMENSION_NAME = "world_omc_halloween_witch_house";
     public World HALLOWEEN_WORLD;
 
-    private TerrorHouseEventManager terrorHouseEventManager;
+    private CustomStructureManager customStructureManager;
 
     @Override
     public void onEnable() {
+        customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
         HALLOWEEN_WORLD = Bukkit.getWorld(DIMENSION_NAME);
-        terrorHouseEventManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
 
         setupDimension();
     }
@@ -65,9 +68,32 @@ public class TerrorHouseDimensionManager extends Feature implements HasListeners
         HALLOWEEN_WORLD.setThundering(true);
         HALLOWEEN_WORLD.setStorm(true);
 
-        terrorHouseEventManager.placeTerrorHouse();
+        this.placeTerrorHouse();
 
         OMCLogger.infoFormatted("Dimension de la Maison de la Sorcière setup (gamerules, worldborder, time)");
+    }
+
+    private final UUID TERROR_HOUSE_UUID = UUIDUtil.createOfflinePlayerUUID("halloween_terror_house");
+
+    public void placeTerrorHouse() {
+        try {
+            if (customStructureManager.existsPlacement(TERROR_HOUSE_UUID)) return;
+
+            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.place(
+                    TERROR_HOUSE_UUID,
+                    new Location(this.HALLOWEEN_WORLD, 0, 0, 0)
+            );
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void removeTerrorHouse() {
+        try {
+            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.remove(TERROR_HOUSE_UUID);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

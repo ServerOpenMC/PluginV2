@@ -5,6 +5,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.sub.war.WarManager;
 import fr.openmc.core.features.city.sub.war.WarPendingDefense;
@@ -35,7 +36,7 @@ public class WarCommand {
     private final DynamicCooldownManager dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
 
     public WarCommand() {
-        this.warManager = OMCRegistry.CITY_FEATURES.WAR;
+        this.warManager = CityRegistry.CITY_FEATURES.WAR;
     }
 
     @CommandPlaceholder()

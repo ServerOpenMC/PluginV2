@@ -2,9 +2,9 @@ package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.a
 
 import com.sk89q.worldedit.math.BlockVector3;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.mobs.CustomMobEntry;
 import fr.openmc.core.registry.regions.preset.SquareRegion;
@@ -21,7 +21,8 @@ import java.util.List;
 
 @Getter
 public class Floor {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
 
     private final SquareRegion region;
     private final List<CustomMobEntry> entities;
@@ -42,8 +43,6 @@ public class Floor {
     }
 
     public void enableSpawn() {
-        TerrorHouseManager terrorHouseManager = OMCRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
-
         spawnTask = Bukkit.getScheduler().runTaskTimer(OMCPlugin.getInstance(), () -> {
 
             timeTask += 30;

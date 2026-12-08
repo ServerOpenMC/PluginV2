@@ -6,6 +6,7 @@ import dev.lone.itemsadder.api.Events.CustomBlockBreakEvent;
 import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.utils.cache.CacheOfflinePlayer;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -27,7 +28,7 @@ import java.util.Objects;
 
 public class ElevatorBlockListener implements Listener {
     private final ElevatorManager elevatorManager = OMCRegistry.FEATURES.ELEVATOR.get();
-    private final ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+    private final ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
 
     @EventHandler
     public void onPlayerJump(PlayerJumpEvent event) {

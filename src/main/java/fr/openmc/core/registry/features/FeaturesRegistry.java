@@ -49,22 +49,22 @@ import fr.openmc.core.features.toor.DiscordLinkManager;
 import fr.openmc.core.features.tpa.TPAManager;
 import fr.openmc.core.features.updates.UpdateManager;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.features.loading.FeatureEntry;
 import fr.openmc.core.registry.features.loading.FeatureFlag;
 import fr.openmc.core.registry.features.loading.FeatureLoadingType;
 import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.utils.text.MotdUtils;
+import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-public class FeaturesRegistry extends Registry<String, Feature>
-        implements KeyedRegistry<String, Feature> {
+public class FeaturesRegistry extends Registry<String, Feature> {
 
     // * Flags pré enregistrés
     public final FeatureFlag NOT_IN_UNIT_TEST = new FeatureFlag.NotInUnitTest();
@@ -133,25 +133,27 @@ public class FeaturesRegistry extends Registry<String, Feature>
             () -> new CorpseManager(), NEED_FANCY_NPC);
     public final FeatureEntry<ProfileManager> PROFILE = declare(FeatureLoadingType.AFTER_IA,
             ProfileManager::new);
-    // refaire ça dans un registre ou une feature associé au regitre?
+    // todo refaire ça dans un registre ou une feature associé au regitre?
     public final FeatureEntry<CustomStructureManager> CUSTOM_STRUCTURES = declare(FeatureLoadingType.RUNTIME,
             CustomStructureManager::new, NEED_WORLD_EDIT);
-    public final FeatureEntry<HalloweenManager> HALLOWEEN = declare(FeatureLoadingType.RUNTIME,
-            HalloweenManager::new);
+    public final FeatureEntry<WeeklyEventsManager> WEEKLY_EVENTS = declare(FeatureLoadingType.RUNTIME,
+            WeeklyEventsManager::new);
     public final FeatureEntry<QuestsManager> QUESTS = declare(FeatureLoadingType.AFTER_IA,
             QuestsManager::new);
     public final FeatureEntry<ShopManager> SHOP = declare(FeatureLoadingType.AFTER_IA,
             ShopManager::new);
+    public final FeatureEntry<DepositEventManager> DEPOSIT_EVENT = declare(FeatureLoadingType.AFTER_IA,
+            DepositEventManager::new, NEED_FANCY_NPC);
+    public final FeatureEntry<HalloweenManager> HALLOWEEN = declare(FeatureLoadingType.AFTER_IA,
+            HalloweenManager::new);
     public final FeatureEntry<CityManager> CITY = declare(FeatureLoadingType.AFTER_IA,
             CityManager::new);
     public final FeatureEntry<ElevatorManager> ELEVATOR = declare(FeatureLoadingType.AFTER_IA,
             () -> new ElevatorManager(), NEED_ITEMS_ADDER);
-    public final FeatureEntry<WeeklyEventsManager> WEEKLY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
-            WeeklyEventsManager::new);
-    public final FeatureEntry<ChristmasManager> CHRISTMAS = declare(FeatureLoadingType.AFTER_IA,
-            ChristmasManager::new);
     public final FeatureEntry<DailyEventsManager> DAILY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
             DailyEventsManager::new);
+    public final FeatureEntry<ChristmasManager> CHRISTMAS = declare(FeatureLoadingType.AFTER_IA,
+            ChristmasManager::new);
     public final FeatureEntry<ChatAnimationManager> CHAT_ANIMATIONS = declare(FeatureLoadingType.AFTER_IA,
             ChatAnimationManager::new);
     public final FeatureEntry<EventsManager> EVENTS = declare(FeatureLoadingType.AFTER_IA,
@@ -172,8 +174,6 @@ public class FeaturesRegistry extends Registry<String, Feature>
             () -> new LeaderBoardManager(), NOT_IN_UNIT_TEST);
     public final FeatureEntry<MainMenu> MAIN_MENU = declare(FeatureLoadingType.AFTER_IA,
             () -> new MainMenu(), NOT_IN_UNIT_TEST, NEED_PROTOCOL_LIB);
-    public final FeatureEntry<DepositEventManager> DEPOSIT_EVENT = declare(FeatureLoadingType.AFTER_IA,
-            DepositEventManager::new, NEED_FANCY_NPC);
     public final FeatureEntry<HomeIconCacheManager> HOME_ICON_CACHE = declare(FeatureLoadingType.AFTER_IA,
             HomeIconCacheManager::new);
 
@@ -181,6 +181,11 @@ public class FeaturesRegistry extends Registry<String, Feature>
         FeatureEntry<V> entry = new FeatureEntry<>(supplier, type, flags);
         declarations.add(entry);
         return entry;
+    }
+
+    @Override
+    public void bootstrap(BootstrapContext context) throws IOException {
+
     }
 
     @Override

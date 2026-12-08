@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.mascots.utils;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.models.MascotType;
@@ -24,7 +24,7 @@ public class MascotUtils {
 			.map(MascotType::getEntityType)
 			.collect(Collectors.toUnmodifiableSet());
 
-	private static final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+	private static final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 	/**
 	 * Checks if an entity can be a mascot based on their type.
 	 * @param entity The entity to check.
@@ -36,7 +36,7 @@ public class MascotUtils {
 		if (!POSSIBLE_MASCOT_TYPES.contains(entity.getType()))
 			return false;
 
-		return entity.getPersistentDataContainer().has(OMCRegistry.CITY_FEATURES.MASCOTS.getMascotsKey(), PersistentDataType.STRING);
+		return entity.getPersistentDataContainer().has(CityRegistry.CITY_FEATURES.MASCOTS.getMascotsKey(), PersistentDataType.STRING);
 	}
 
 	public static void updateName(LivingEntity entityMascot, Mascot mascot, String newName) {

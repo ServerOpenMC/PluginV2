@@ -5,10 +5,12 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.shops.events.PlaceShopEvent;
 import fr.openmc.core.features.shops.models.Shop;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -34,7 +36,7 @@ public class PlayerShopManager extends Feature {
 
     @Override
     public void onEnable() {
-        shopDatabaseManager = OMCRegistry.SHOP_FEATURES.SHOP_DB;
+        shopDatabaseManager = ShopRegistry.SHOP_FEATURES.SHOP_DB;
     }
     
     /**
@@ -80,7 +82,7 @@ public class PlayerShopManager extends Feature {
 
         if (!location.getWorld().equals(Bukkit.getWorld("world"))) return false;
         if (OMCRegistry.HOOKS.WORLD_GUARD.isRegionConflict(location)) return false;
-        ProtectionsManager protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        ProtectionsManager protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
         if (!protectionsManager.canBypassPlayer.contains(player.getUniqueId())) {
             City city = City.ofPlayer(player.getUniqueId());
             if ((cityManager.isChunkClaimed(location.getChunk())

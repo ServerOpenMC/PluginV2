@@ -7,8 +7,7 @@ import fr.openmc.api.datapacks.injectors.DimensionInjector;
 import fr.openmc.api.datapacks.injectors.DimensionTypesInjector;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasFeature;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.worldtemplates.interfaces.HasGamerules;
 import fr.openmc.core.registry.worldtemplates.interfaces.HasWorldBorder;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
@@ -21,8 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @SuppressWarnings("UnstableApiUsage")
-public class WorldTemplateRegistry extends Registry<String, WorldTemplate>
-        implements KeyedRegistry<String, WorldTemplate> {
+public class WorldTemplateRegistry extends Registry<String, WorldTemplate> {
 
     // ** REGISTER WORLD TEMPLATES **
 
@@ -53,33 +51,31 @@ public class WorldTemplateRegistry extends Registry<String, WorldTemplate>
     }
 
     @Override
-    public void init() {
-        for (WorldTemplate template : values()) {
-            if (template instanceof HasFeature hasFeature)
-                OMCRegistry.FEATURES.register(hasFeature.feature());
+    public void registerValue(WorldTemplate template) {
+        if (template instanceof HasFeature hasFeature)
+            OMCRegistry.FEATURES.register(hasFeature.feature());
 
-            World world = template.getWorld();
+        World world = template.getWorld();
 
-            // * impl HasGamerules
-            if (template instanceof HasGamerules gamerules) {
-                Map<GameRule<?>, Object> gamerulesMap = gamerules.getGamerules();
-                for (Map.Entry<GameRule<?>, Object> entry : gamerulesMap.entrySet()) {
-                    HasGamerules.applyRule(world, entry.getKey(), entry.getValue());
-                }
+        // * impl HasGamerules
+        if (template instanceof HasGamerules gamerules) {
+            Map<GameRule<?>, Object> gamerulesMap = gamerules.getGamerules();
+            for (Map.Entry<GameRule<?>, Object> entry : gamerulesMap.entrySet()) {
+                HasGamerules.applyRule(world, entry.getKey(), entry.getValue());
             }
-
-            // * impl hasWorldBorder
-            if (template instanceof HasWorldBorder worldBorder) {
-                WorldBorder worldBorder1 = world.getWorldBorder();
-
-                worldBorder1.setCenter(worldBorder.getCenter()[0], worldBorder.getCenter()[1]);
-                worldBorder1.setSize(worldBorder.getSize());
-            }
-
-            if (WorldTemplateConfig.hasFirstLoaded(template)) continue;
-            template.firstLoad();
-            WorldTemplateConfig.addFirstLoaded(template);
         }
+
+        // * impl hasWorldBorder
+        if (template instanceof HasWorldBorder worldBorder) {
+            WorldBorder worldBorder1 = world.getWorldBorder();
+
+            worldBorder1.setCenter(worldBorder.getCenter()[0], worldBorder.getCenter()[1]);
+            worldBorder1.setSize(worldBorder.getSize());
+        }
+
+        if (WorldTemplateConfig.hasFirstLoaded(template)) return;
+        template.firstLoad();
+        WorldTemplateConfig.addFirstLoaded(template);
     }
 
     @Override

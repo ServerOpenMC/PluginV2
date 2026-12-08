@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.mecanism.altar;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.contents.DreamBlocksManager;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -19,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class AltarListener implements Listener {
 
-    private final DreamBlocksManager dreamBlocksManager = OMCRegistry.DREAM_FEATURES.DREAM_BLOCKS;
+    private final DreamBlocksManager dreamBlocksManager = DreamRegistry.DREAM_FEATURES.DREAM_BLOCKS;
     private final AltarManager altarManager;
 
     public AltarListener(AltarManager altarManager) {
@@ -52,7 +52,7 @@ public class AltarListener implements Listener {
             return;
         }
 
-        DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByItemStack(handItem);
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(handItem);
 
         if (dreamItem == null) {
             MessagesManager.sendMessage(player,

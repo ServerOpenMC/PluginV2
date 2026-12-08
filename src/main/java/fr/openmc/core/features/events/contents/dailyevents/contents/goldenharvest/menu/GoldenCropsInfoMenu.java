@@ -10,6 +10,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestManager;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -29,7 +30,7 @@ import java.util.*;
 
 public class GoldenCropsInfoMenu extends PaginatedMenu {
     private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
-    private final GoldenHarvestManager goldenHarvestManager = OMCRegistry.DAILY_EVENTS.GOLDEN_HARVEST.feature();
+    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistryLoader.DAILY_EVENTS.GOLDEN_HARVEST.feature();
 
     public GoldenCropsInfoMenu(Player owner) {
         super(owner);

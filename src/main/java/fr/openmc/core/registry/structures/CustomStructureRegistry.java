@@ -2,19 +2,17 @@ package fr.openmc.core.registry.structures;
 
 import fr.openmc.core.hooks.WorldEditHook;
 import fr.openmc.core.lifecycle.interfaces.LoadIfEnable;
-import fr.openmc.core.lifecycle.registries.KeyedRegistry;
-import fr.openmc.core.lifecycle.registries.Registry;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 
 import java.io.File;
 
 import static fr.openmc.core.registry.structures.model.CustomStructureManager.STRUCTURE_FOLDER;
 
 public class CustomStructureRegistry extends Registry<String, CustomStructure>
-        implements KeyedRegistry<String, CustomStructure>, LoadIfEnable<WorldEditHook> {
+        implements LoadIfEnable<WorldEditHook> {
 
     public static final String STRUCTURE_KEY = "omc_structure";
 
-    public final CustomStructure WITCH_SHOP = register("test", "pillar.nbt");
     public final CustomStructure TERROR_HOUSE = register("terror house", "TerrorHouse.schem");
     public final CustomStructure CHRISTMAS_RIFT = register(
             "christmas rift",
@@ -38,6 +36,6 @@ public class CustomStructureRegistry extends Registry<String, CustomStructure>
             throw new IllegalArgumentException("Structure file not found: " + file.getAbsolutePath());
         }
 
-        return KeyedRegistry.super.register(new CustomStructure(STRUCTURE_KEY + name, file));
+        return this.register(new CustomStructure(STRUCTURE_KEY + name, file));
     }
 }

@@ -5,9 +5,9 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.ElectionType;
 import fr.openmc.core.features.city.sub.mayor.models.Mayor;
 import fr.openmc.core.features.city.sub.mayor.perks.PerkUtils;
@@ -198,8 +198,8 @@ public class OwnerNpcMenu extends Menu {
                                 return false;
                             }
 
-                            OMCRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.moveNPC("owner", locationClick, city.getUniqueId());
-                            OMCRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.updateNPCS(city.getUniqueId());
+                            CityRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.moveNPC("owner", locationClick, city.getUniqueId());
+                            CityRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.updateNPCS(city.getUniqueId());
                             return true;
                         },
                         null

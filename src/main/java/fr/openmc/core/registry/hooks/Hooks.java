@@ -36,7 +36,7 @@ public abstract class Hooks {
     /**
      * Verifie la presence du plugin cible, puis initialise le hook si actif.
      */
-    public void startInit() {
+    public final void startInit() {
         if (this instanceof HttpsHook httpsHook) {
             String hookName = httpsHook.getName();
             try {
@@ -57,11 +57,10 @@ public abstract class Hooks {
         }
 
         try {
-            ENABLED.put(getClass(), true);
             this.init();
+            ENABLED.put(getClass(), true);
             OMCLogger.successFormatted("Hook " + hookName + " activé.");
         } catch (Throwable e) {
-            ENABLED.remove(getClass());
             OMCLogger.errorFormatted("Hook " + hookName + " non activé.");
             OMCLogger.error(e.getMessage(), e);
         }
@@ -70,7 +69,7 @@ public abstract class Hooks {
     /**
      * Verifie la presence du plugin cible, puis save le hook si actif.
      */
-    public void startSave() {
+    public final void startSave() {
         if (this instanceof HttpsHook httpsHook) {
             String hookName = httpsHook.getName();
             try {
@@ -108,11 +107,11 @@ public abstract class Hooks {
     /**
      * Retourne l'etat d'activation en cache pour un hook.
      *
-     * @param hookClass Type de hook
-     * @return True si le hook est actif
+     * @return True si le hook est actif, false dans l'autre cas
      */
-    public static boolean isEnabled(Class<? extends Hooks> hookClass) {
-        return ENABLED.getOrDefault(hookClass, false);
+    public final boolean isEnable() {
+        if (this instanceof HttpsHook) return true;
+        return ENABLED.getOrDefault(this.getClass(), false);
     }
 
     /**
@@ -134,5 +133,9 @@ public abstract class Hooks {
      */
     protected void save() {
         // a @Override dans les classes si besoin
+    }
+
+    public static boolean isEnabled(Class<? extends Hooks> classHook) {
+        return ENABLED.getOrDefault(classHook, false);
     }
 }

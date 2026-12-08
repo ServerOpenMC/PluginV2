@@ -9,6 +9,8 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestPlayerManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.TradeYMLManager;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -28,9 +30,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 
 public class TradeMenu extends Menu {
-    private static final ContestManager CONTEST_MANAGER = OMCRegistry.WEEKLY_EVENTS.CONTEST.feature();
-    private static final TradeYMLManager TRADE_YML_MANAGER = OMCRegistry.CONTEST_FEATURES.TRADE_YML;
-    private static final ContestPlayerManager CONTEST_PLAYER_MANAGER = OMCRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
+    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private static final TradeYMLManager TRADE_YML_MANAGER = ContestRegistry.CONTEST_FEATURES.TRADE_YML;
+    private static final ContestPlayerManager CONTEST_PLAYER_MANAGER = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
     private static final MailboxManager MAILBOX_MANAGER = OMCRegistry.FEATURES.MAILBOX.get();
 
     public TradeMenu(Player owner) {

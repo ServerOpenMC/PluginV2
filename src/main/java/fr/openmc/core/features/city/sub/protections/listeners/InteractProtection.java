@@ -2,6 +2,7 @@ package fr.openmc.core.features.city.sub.protections.listeners;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import fr.openmc.core.features.shops.managers.ShopManager;
@@ -31,7 +32,7 @@ public class InteractProtection implements Listener {
     private final ShopManager shopManager = OMCRegistry.FEATURES.SHOP.get();
 
     public InteractProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

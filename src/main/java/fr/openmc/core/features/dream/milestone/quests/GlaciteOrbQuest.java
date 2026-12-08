@@ -1,9 +1,9 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.contents.items.orb.GlaciteOrb;
 import fr.openmc.core.features.dream.events.GlaciteTradeEvent;
 import fr.openmc.core.features.dream.milestone.DreamSteps;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.quests.objects.QuestTier;
@@ -18,7 +18,7 @@ public class GlaciteOrbQuest extends MilestoneQuest implements Listener {
 		super(
 				TranslationManager.translation("feature.dream.milestone.quest.glacite_orb.name"),
 				TranslationManager.translationLore("feature.dream.milestone.quest.glacite_orb.description"),
-				OMCRegistry.DREAM_ITEM.GLACITE_ORB,
+				DreamRegistry.DREAM_ITEM.GLACITE_ORB,
 				MilestoneType.DREAM,
 				DreamSteps.GLACITE_ORB,
 				new QuestTier(1),

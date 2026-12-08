@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.sub.protections.listeners;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.protections.ProtectionsManager;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -16,7 +16,7 @@ public class TeleportProtection implements Listener {
     private final ProtectionsManager protectionsManager;
 
     public TeleportProtection() {
-        this.protectionsManager = OMCRegistry.CITY_FEATURES.PROTECTIONS;
+        this.protectionsManager = CityRegistry.CITY_FEATURES.PROTECTIONS;
     }
 
     private final Set<PlayerTeleportEvent.TeleportCause> illegalCauses = Set.of(

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.dream.contents.loottable;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -26,37 +25,37 @@ public class CloudFishingLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.METEO_WAND,
+                        DreamRegistry.DREAM_ITEM.METEO_WAND,
                         0.05,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.POISSONION,
+                        DreamRegistry.DREAM_ITEM.POISSONION,
                         0.5,
                         1,
                         2
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.MOON_FISH,
+                        DreamRegistry.DREAM_ITEM.MOON_FISH,
                         0.5,
                         1,
                         2
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.SUN_FISH,
+                        DreamRegistry.DREAM_ITEM.SUN_FISH,
                         0.5,
                         1,
                         2
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.DOCKER_FISH,
+                        DreamRegistry.DREAM_ITEM.DOCKER_FISH,
                         0.1,
                         1,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.DREAM_ITEM.SOMNIFERE,
+                        DreamRegistry.DREAM_ITEM.SOMNIFERE,
                         0.4,
                         1,
                         1

@@ -8,10 +8,9 @@ import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.events.PacketEvent;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
-import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.utils.EnumUtils;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -29,8 +28,7 @@ public class MascotsSoundListener {
     );
 
     public MascotsSoundListener() {
-        MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
-        PlayerSettingsManager playerSettingsManager = OMCRegistry.FEATURES.PLAYER_SETTINGS.get();
+        MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
 
         ProtocolLibrary.getProtocolManager().addPacketListener(new PacketAdapter(
                 OMCPlugin.getInstance(),

@@ -1,15 +1,14 @@
 package fr.openmc.core.features.homes;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.homes.command.*;
 import fr.openmc.core.features.homes.models.Home;
 import fr.openmc.core.features.homes.models.HomeLimit;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
-import fr.openmc.core.lifecycle.registries.LifecycleRegistry;
-import fr.openmc.core.lifecycle.registries.SubRegistry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import lombok.Getter;
@@ -19,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 @Credit(developers = {"Axeno"}, graphist = {"Gexary"})
 @Getter
@@ -54,11 +52,8 @@ public class HomesManager extends Feature implements HasDatabase, HasCommands, H
     }
 
     @Override
-    public List<Supplier<LifecycleRegistry>> getRegistries() {
-        return List.of(
-                () -> SubRegistry.boot(new HomeFeaturesRegistry(),
-                        r -> OMCRegistry.HOME_FEATURES = r)
-        );
+    public SubRegistryLoader getRegistryLoader() {
+        return new HomeRegistry();
     }
 
     // DB methods

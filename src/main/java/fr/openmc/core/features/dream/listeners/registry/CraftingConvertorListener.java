@@ -1,9 +1,8 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -36,7 +35,7 @@ public class CraftingConvertorListener implements Listener {
                 String formatIaKey = namespace + ":" + formatKey;
                 formatIaKey = formatIaKey.replaceFirst(".*?(omc_dream)", "$1");
 
-                DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByName(formatIaKey);
+                DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByName(formatIaKey);
 
                 if (dreamItem != null) {
                     event.getInventory().setResult(dreamItem.getBest());
@@ -70,7 +69,7 @@ public class CraftingConvertorListener implements Listener {
 
                 formatIaKey = formatIaKey.replaceFirst(".*?(omc_dream)", "$1");
 
-                DreamItem dreamItem = OMCRegistry.DREAM_ITEM.getByName(formatIaKey);
+                DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByName(formatIaKey);
 
                 if (dreamItem != null) {
                     event.getInventory().setResult(dreamItem.getBest());

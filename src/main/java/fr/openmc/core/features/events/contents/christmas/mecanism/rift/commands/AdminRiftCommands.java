@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.rift.commands;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.RiftManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -11,7 +11,7 @@ import revxrsal.commands.bukkit.annotation.CommandPermission;
 @Command("christmas admin")
 @CommandPermission("omc.admins.commands.christmas.admin")
 public class AdminRiftCommands {
-    private static final RiftManager RIFT_MANAGER = OMCRegistry.CHRISTMAS_FEATURES.RIFT;
+    private static final RiftManager RIFT_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.RIFT;
 
     @Subcommand("placeRiftOrigin")
     @CommandPermission("omc.admins.commands.christmas.admin.placeriftorigin")

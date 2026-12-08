@@ -1,7 +1,7 @@
 package fr.openmc.core.features.city.sub.notation.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.notation.NotationManager;
 import fr.openmc.core.features.city.sub.notation.models.CityNotation;
 import fr.openmc.core.utils.text.DateUtils;
@@ -20,7 +20,7 @@ public class PlayerJoinListener implements Listener {
     private final NotationManager notationManager;
 
     public PlayerJoinListener() {
-        this.notationManager = OMCRegistry.CITY_FEATURES.NOTATION;
+        this.notationManager = CityRegistry.CITY_FEATURES.NOTATION;
     }
 
     @EventHandler

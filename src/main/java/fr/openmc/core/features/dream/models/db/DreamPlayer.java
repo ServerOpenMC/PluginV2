@@ -8,6 +8,7 @@ import fr.openmc.core.features.city.sub.mayor.perks.Perks;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.events.DreamEndEvent;
 import fr.openmc.core.features.dream.mecanism.cold.ColdTask;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.milestones.dialogs.MilestoneDialog;
 import fr.openmc.core.utils.bukkit.serializer.BukkitSerializer;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -110,7 +111,7 @@ public class DreamPlayer {
         if (coldTask != null) {
             coldTask.cancel();
             cold = 0;
-            OMCRegistry.DREAM_FEATURES.COLD.applyColdEffects(player, cold);
+            DreamRegistry.DREAM_FEATURES.COLD.applyColdEffects(player, cold);
             coldTask = null;
         }
     }

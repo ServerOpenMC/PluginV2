@@ -1,8 +1,8 @@
 package fr.openmc.core.features.city.sub.mascots.listeners;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityType;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.city.sub.mascots.models.Mascot;
 import fr.openmc.core.features.city.sub.mascots.utils.MascotRegenerationUtils;
@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.UUID;
 
 public class MascotsDamageListener implements Listener {
-    private final MascotsManager mascotsManager = OMCRegistry.CITY_FEATURES.MASCOTS;
+    private final MascotsManager mascotsManager = CityRegistry.CITY_FEATURES.MASCOTS;
     private static final Set<EntityDamageEvent.DamageCause> BLOCKED_CAUSES = Set.of(
             EntityDamageEvent.DamageCause.SUFFOCATION,
             EntityDamageEvent.DamageCause.FALLING_BLOCK,

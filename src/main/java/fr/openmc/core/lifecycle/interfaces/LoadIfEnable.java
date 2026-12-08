@@ -3,7 +3,6 @@ package fr.openmc.core.lifecycle.interfaces;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.hooks.Hooks;
 
-import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 
@@ -12,7 +11,6 @@ import java.lang.reflect.Type;
  * Le hook est determine par le parametre generique de l'interface.
  */
 public interface LoadIfEnable <T extends Hooks> {
-    // todo; reimpl l'interface dans les listeners ?
 
     /**
      * Indique si la feature doit etre chargee selon l'etat du hook cible.
@@ -21,25 +19,18 @@ public interface LoadIfEnable <T extends Hooks> {
      */
     default boolean shouldLoad() {
         try {
-            Class<? extends Hooks> hookClass = resolveHookClass();
-            if (hookClass == null) {
+            Class<T> hookClass = resolveHookClass();
+            if (hookClass == null)
                 return false;
-            }
 
-            Method method;
-            try {
-                method = hookClass.getMethod("isEnable");
-            } catch (NoSuchMethodException e) {
-                new RuntimeException("Le hook " + hookClass.getSimpleName() + " doit avoir une méthode statique isEnable()").printStackTrace();
-                return false;
-            }
-            Object result = method.invoke(null);
-            return Boolean.TRUE.equals(result);
+            return Hooks.isEnabled(hookClass);
         } catch (Exception e) {
-            e.printStackTrace();
+            OMCLogger.errorFormatted("Le plugin n'arrive pas à lancer la classe {} car une erreur est survenue : {}, ",
+                    this.getClass().getSimpleName(), e.getMessage(), e);
             return false;
         } catch (NoClassDefFoundError e) {
-            OMCLogger.errorFormatted("Plugin has failed to register hooks because " + e.getMessage() + " does not exist.");
+            OMCLogger.errorFormatted("Le plugin n'arrive pas à lancer la classe {} car {} n'existe pas.",
+                    this.getClass().getSimpleName(), e.getMessage(), e);
             return false;
         }
     }
@@ -49,14 +40,14 @@ public interface LoadIfEnable <T extends Hooks> {
      *
      * @return Classe du hook cible, ou null si non resolu
      */
-    private Class<? extends Hooks> resolveHookClass() {
+    private Class<T> resolveHookClass() {
         for (Type type : getClass().getGenericInterfaces()) {
             if (type instanceof ParameterizedType parameterizedType) {
                 Type rawType = parameterizedType.getRawType();
                 if (rawType instanceof Class<?> rawClass && LoadIfEnable.class.isAssignableFrom(rawClass)) {
                     Type arg = parameterizedType.getActualTypeArguments()[0];
                     if (arg instanceof Class<?> hookClass && Hooks.class.isAssignableFrom(hookClass)) {
-                        return (Class<? extends Hooks>) hookClass;
+                        return (Class<T>) hookClass;
                     }
                 }
             }

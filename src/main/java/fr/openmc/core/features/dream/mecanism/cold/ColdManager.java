@@ -2,8 +2,8 @@ package fr.openmc.core.features.dream.mecanism.cold;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamEquipableItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
@@ -52,7 +52,7 @@ public class ColdManager extends Feature implements HasListeners {
 
         for (ItemStack item : armorContents) {
             if (item == null || item.getType() == Material.AIR) continue;
-            if (OMCRegistry.DREAM_ITEM.getByItemStack(item) instanceof DreamEquipableItem dreamEquipableItem) {
+            if (DreamRegistry.DREAM_ITEM.getByItemStack(item) instanceof DreamEquipableItem dreamEquipableItem) {
                 Integer coldResistance = dreamEquipableItem.getColdResistance();
 
                 if (coldResistance != null) {

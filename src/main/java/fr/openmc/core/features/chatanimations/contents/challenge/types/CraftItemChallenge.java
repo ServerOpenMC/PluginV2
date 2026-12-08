@@ -1,7 +1,7 @@
 package fr.openmc.core.features.chatanimations.contents.challenge.types;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeAnimation;
+import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -20,11 +20,11 @@ public class CraftItemChallenge extends ChallengeAnimation {
     private final Map<UUID, Integer> progress = new HashMap<>();
 
     public CraftItemChallenge(CustomItem item, int target, long time) {
-        this(item.getBest(), target, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+        this(item.getBest(), target, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     public CraftItemChallenge(ItemStack item, int target, long time) {
-        this(item, target, OMCRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
+        this(item, target, ChatAnimationRegistry.CHAT_ANIMATION_LOOT_TABLE.CHALLENGE, time);
     }
 
     public CraftItemChallenge(ItemStack item, int target, CustomLootTable reward, long time) {
