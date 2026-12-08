@@ -26,7 +26,6 @@ public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> 
         return registryObject.getKey();
     }
 
-    // todo: faire un DreamEnchantmentRegistry qui mets tt les enchantements de dream, et qui marche bien avec le bootstrap dcp.
     // ** REGISTER ENCHANTMENT **
     public final CustomEnchantment SOULBOUND = register(new Soulbound());
     public final CustomEnchantment EXPERIENTASTIC = register(new Experientastic());
