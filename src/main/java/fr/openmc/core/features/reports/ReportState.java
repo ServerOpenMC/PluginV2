@@ -2,6 +2,6 @@ package fr.openmc.core.features.reports;
 
 public enum ReportState {
     OPEN,
-    INPROGRESS,
+    IN_PROGRESS,
     CLOSED
 }

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.reports.commands;
 
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.commands.autocomplete.AllPlayersAutoComplete;
 import fr.openmc.core.features.reports.ReportType;
 import fr.openmc.core.features.reports.ReportsManager;
@@ -16,20 +15,26 @@ import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
 import revxrsal.commands.annotation.SuggestWith;
 
-import java.sql.SQLException;
-
 @Command({"report", "rpt"})
 public class ReportCommand {
+    
     @CommandPlaceholder
     void mainCommand(CommandSender sender, @Optional @SuggestWith(AllPlayersAutoComplete.class) OMCOfflinePlayer target, @Optional ReportType type, @Optional String description){
-        //TODO : Command report, si pas d'argument ouvrir le menu
         if(sender instanceof Player p) {
             if (target != null) {
+                if(target.getUniqueId().equals(p.getUniqueId())){
+                    MessagesManager.sendMessage(p, TranslationManager.translation("feature.report.commands.report_creation_autoreport"), Prefix.REPORT, MessageType.ERROR, true);
+                    return;
+                }
+                if(!ReportsManager.canCreateReport(p)){
+                    MessagesManager.sendMessage(p, TranslationManager.translation("feature.report.commands.report_creation_delay"), Prefix.REPORT, MessageType.ERROR, true);
+                    return;
+                }
                 if(type == null){
                     MessagesManager.sendMessage(p, TranslationManager.translation("feature.report.commands.report_creation_missing_type"), Prefix.REPORT, MessageType.ERROR, true);
                     return;
                 }
-                if (description == null || description == "") {
+                if (description == null || description.isEmpty()) {
                     //On autorise les descriptions vide pour les insults comme le modo regardera juste le chat
                     if (type == ReportType.INSULT){
                         description = "";
@@ -38,15 +43,9 @@ public class ReportCommand {
                         return;
                     }
                 }
-                try {
-                    ReportsManager.createReport(p,target,description,type);
-                    MessagesManager.sendMessage(p, TranslationManager.translation("feature.report.commands.report_creation_success"), Prefix.REPORT, MessageType.SUCCESS, false);
-                } catch (SQLException e) {
-                    OMCLogger.error(e.getMessage());
-                    MessagesManager.sendMessage(p, TranslationManager.translation("feature.report.commands.report_creation_failed"), Prefix.REPORT, MessageType.ERROR, true);
-                }
+                ReportsManager.createReport(p,target,description,type);
             }else{
-                ReportsManager.openMenu(p);
+                    ReportsManager.openMenu(p);
             }
         }
     }

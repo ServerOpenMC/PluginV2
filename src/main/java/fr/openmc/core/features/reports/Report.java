@@ -3,17 +3,16 @@ package fr.openmc.core.features.reports;
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
 import lombok.Getter;
+import org.bukkit.entity.Player;
 
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 @DatabaseTable(tableName = "reports")
 @Getter
 public class Report {
 
-    public static int maxDuration = 30; // 30 jours
     @DatabaseField(id = true,columnName = "report_uuid")
     private UUID id;
     @DatabaseField(canBeNull = false, columnName = "created_at")
@@ -56,8 +55,9 @@ public class Report {
         this.state = ReportState.OPEN;
     }
 
-    public boolean isValide(){
-        return createdAt.before(Timestamp.from(Instant.now().minus(maxDuration, ChronoUnit.DAYS)));
+    public boolean editDescription(String newDescription, Player p){
+        this.description = newDescription;
+        return ReportsManager.updateReport(this, p);
     }
 
 }
