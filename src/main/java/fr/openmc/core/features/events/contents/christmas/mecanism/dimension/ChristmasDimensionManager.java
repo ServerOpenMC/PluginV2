@@ -29,7 +29,7 @@ public class ChristmasDimensionManager extends Feature implements HasListeners {
     private FileConfiguration seedConfig;
     private boolean seedChanged = false;
 
-    private final ChristmasMusicTask CHRISTMAS_MUSIC_TASK = new ChristmasMusicTask();
+    private final ChristmasMusicTask CHRISTMAS_MUSIC_TASK = new ChristmasMusicTask(CHRISTMAS_WORLD);
 
     @Override
     public void onEnable() {

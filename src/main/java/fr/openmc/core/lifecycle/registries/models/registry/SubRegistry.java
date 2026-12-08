@@ -7,8 +7,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 public abstract class SubRegistry<K, V> implements LifecycleRegistry {
-    // todo: faire qu'ils soient accessible depuis la Feature au lieu du OMCRegistry.
-
     @Getter
     private final Set<V> registry = new LinkedHashSet<>();
     private boolean started;

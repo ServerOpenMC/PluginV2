@@ -1,12 +1,11 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.dimension.task;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
-import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasDimensionManager;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.sound.SoundStop;
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -20,15 +19,19 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ChristmasMusicTask implements Listener {
-    private static final ChristmasDimensionManager CHRISTMAS_DIMENSION_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.CHRISTMAS_DIMENSION;
     private static final Key MUSIC = Key.key("omc_sounds", "christmas");
 
+    public ChristmasMusicTask(World world) {
+        this.world = world;
+    }
+
+    private final World world;
     private final Map<UUID, Long> nextPlay = new HashMap<>();
     private long tick = 0;
     private BukkitTask task;
 
     public void start() {
-        OMCPlugin.registerEvents(ChristmasMusicTask::new);
+        OMCPlugin.registerEvents(() -> new ChristmasMusicTask(world));
         task = Bukkit.getScheduler().runTaskTimer(OMCPlugin.getInstance(),
                 this::run, 20L, 20L);
     }
@@ -43,7 +46,7 @@ public class ChristmasMusicTask implements Listener {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
 
-            if (!player.getWorld().equals(CHRISTMAS_DIMENSION_MANAGER.CHRISTMAS_WORLD)) continue;
+            if (!player.getWorld().equals(world)) continue;
 
             long next = nextPlay.computeIfAbsent(id,
                     _ -> tick + ThreadLocalRandom.current().nextLong(600, 3600));

@@ -18,7 +18,6 @@ public class DailyEventsRegistry extends Registry<String, DailyEvent> {
     @Override
     public void registerValue(DailyEvent value) {
         if (!(value instanceof HasFeature hasFeature)) return;
-        System.out.println("register Val " + value.getClass().getSimpleName() );
         OMCRegistry.FEATURES.register(FeatureEntry.of(hasFeature::feature));
     }
 

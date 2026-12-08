@@ -121,8 +121,6 @@ public class FeaturesRegistry extends Registry<String, Feature> {
             MotdUtils::new);
     public final FeatureEntry<OpenManager> OPEN = declare(FeatureLoadingType.RUNTIME,
             OpenManager::new);
-    public final FeatureEntry<PlayerSettingsManager> PLAYER_SETTINGS = declare(FeatureLoadingType.RUNTIME,
-            PlayerSettingsManager::new);
     public final FeatureEntry<AnimationsManager> ANIMATIONS = declare(FeatureLoadingType.RUNTIME,
             () -> new AnimationsManager(), NOT_IN_UNIT_TEST, NEED_ITEMS_ADDER);
     public final FeatureEntry<MailboxManager> MAILBOX = declare(FeatureLoadingType.RUNTIME,
@@ -131,6 +129,8 @@ public class FeaturesRegistry extends Registry<String, Feature> {
             DiscordLinkManager::new);
     public final FeatureEntry<CorpseManager> CORPSE = declare(FeatureLoadingType.RUNTIME,
             () -> new CorpseManager(), NEED_FANCY_NPC);
+    public final FeatureEntry<PlayerSettingsManager> PLAYER_SETTINGS = declare(FeatureLoadingType.AFTER_IA,
+            PlayerSettingsManager::new);
     public final FeatureEntry<ProfileManager> PROFILE = declare(FeatureLoadingType.AFTER_IA,
             ProfileManager::new);
     // todo refaire ça dans un registre ou une feature associé au regitre?
