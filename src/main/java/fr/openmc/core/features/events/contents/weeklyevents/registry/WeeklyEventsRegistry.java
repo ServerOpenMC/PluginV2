@@ -5,7 +5,6 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.Con
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.lifecycle.registries.models.registry.Registry;
-import fr.openmc.core.registry.features.loading.FeatureEntry;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +16,7 @@ public class WeeklyEventsRegistry extends Registry<String, WeeklyEvent> {
     @Override
     public void registerValue(WeeklyEvent event) {
         if (!(event instanceof HasFeature hasFeature)) return;
-        OMCRegistry.FEATURES.register(FeatureEntry.of(hasFeature::feature));
+        OMCRegistry.FEATURES.register(hasFeature.featureEntry());
     }
 
     @Override

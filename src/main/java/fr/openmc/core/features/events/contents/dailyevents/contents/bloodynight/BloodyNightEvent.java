@@ -21,6 +21,8 @@ import java.util.List;
 
 public class BloodyNightEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasFeature, HasMenu, HasBossBar {
+    private final BloodyNightManager feature = new BloodyNightManager();
+
     @Override
     public String getEventId() {
         return "bloody_night";
@@ -116,6 +118,6 @@ public class BloodyNightEvent extends DailyEvent
 
     @Override
     public BloodyNightManager feature() {
-        return new BloodyNightManager();
+        return feature;
     }
 }

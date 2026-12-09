@@ -2,8 +2,10 @@ package fr.openmc.core.lifecycle.registries;
 
 import fr.openmc.core.CommandsManager;
 import fr.openmc.core.OMCPlugin;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.LoadIfEnable;
 import fr.openmc.core.lifecycle.registries.models.context.RegistryContext;
@@ -59,6 +61,9 @@ public abstract class RegistryLoader implements LifecycleRegistry {
         try {
             if (r instanceof LoadIfEnable<?> loadIfEnable && !loadIfEnable.shouldLoad()) return;
 
+            if (r instanceof HasFeature hasFeature)
+                OMCRegistry.FEATURES.register(hasFeature.featureEntry());
+
             if (r instanceof HasListeners hasListeners)
                 OMCPlugin.registerEvents(hasListeners.getListeners());
 
@@ -94,6 +99,9 @@ public abstract class RegistryLoader implements LifecycleRegistry {
 
             if (r instanceof LoadIfEnable<?> loadIfEnable && !loadIfEnable.shouldLoad()) return;
 
+            if (r instanceof HasFeature hasFeature)
+                OMCRegistry.FEATURES.register(hasFeature.featureEntry());
+
             if (r instanceof HasListeners hasListeners)
                 OMCPlugin.registerEvents(hasListeners.getListeners());
 
@@ -104,7 +112,7 @@ public abstract class RegistryLoader implements LifecycleRegistry {
 
             r.postInit();
         } catch (Throwable e) {
-            OMCLogger.errorFormatted("Erreur lors du chargement du registre lors du bootstrap", e);
+            OMCLogger.errorFormatted("Erreur lors du chargement du registre après ItemsAdder", e);
         }
 
         if (r != null)

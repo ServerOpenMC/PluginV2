@@ -21,6 +21,8 @@ import java.util.List;
 
 public class GoldenHarvestEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasFeature, HasMenu, HasBossBar {
+    private final GoldenHarvestManager feature = new GoldenHarvestManager();
+
     @Override
     public String getEventId() {
         return "golden_harvest";
@@ -101,7 +103,7 @@ public class GoldenHarvestEvent extends DailyEvent
 
     @Override
     public GoldenHarvestManager feature() {
-        return new GoldenHarvestManager();
+        return feature;
     }
 
     @Override

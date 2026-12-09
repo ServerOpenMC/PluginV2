@@ -23,6 +23,8 @@ import java.util.List;
 
 public class MiraculousFishingEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasMenu, HasFeature, HasBossBar {
+    private final MiraculousFishingManager feature = new MiraculousFishingManager();
+
     @Override
     public String getEventId() {
         return "miraculous_fishing";
@@ -115,7 +117,7 @@ public class MiraculousFishingEvent extends DailyEvent
 
     @Override
     public MiraculousFishingManager feature() {
-        return new MiraculousFishingManager();
+        return feature;
     }
 
     @Override

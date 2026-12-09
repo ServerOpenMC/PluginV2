@@ -29,7 +29,7 @@ public class TerrorHouseDimensionManager extends Feature implements HasListeners
 
     @Override
     public void onEnable() {
-        customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
+        customStructureManager = OMCRegistry.CUSTOM_STRUCTURES.feature();
         HALLOWEEN_WORLD = Bukkit.getWorld(DIMENSION_NAME);
 
         setupDimension();

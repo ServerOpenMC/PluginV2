@@ -12,7 +12,6 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.CuboidRegion;
 import com.sk89q.worldedit.session.ClipboardHolder;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.registry.structures.events.CustomStructurePlaceEvent;
 import fr.openmc.core.registry.structures.events.CustomStructureRemoveEvent;
 import fr.openmc.core.registry.structures.model.CustomStructureManager;
@@ -34,15 +33,15 @@ import java.util.UUID;
  * All public methods must be called on the server's main thread.
  */
 public class CustomStructure {
-
-    private static final CustomStructureManager CUSTOM_STRUCTURE_MANAGER = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
     private static final ClipboardFormat BACKUP_FORMAT = BuiltInClipboardFormat.SPONGE_V3_SCHEMATIC;
+    private final CustomStructureManager customStructureManager;
 
     @Getter
     private final String id;
     private final File file;
 
-    public CustomStructure(String id, File file) {
+    public CustomStructure(CustomStructureManager customStructureManager, String id, File file) {
+        this.customStructureManager = customStructureManager;
         this.id = id;
         this.file = file;
     }
@@ -67,7 +66,7 @@ public class CustomStructure {
         if (placementId == null || location == null || location.getWorld() == null)
             throw new IllegalArgumentException("Placement ID, location and world must not be null.");
 
-        if (CUSTOM_STRUCTURE_MANAGER.existsPlacement(placementId))
+        if (customStructureManager.existsPlacement(placementId))
             throw new IllegalStateException("A structure placement with ID " + placementId + " already exists.");
 
         Clipboard structure = readStructure(file);
@@ -109,7 +108,7 @@ public class CustomStructure {
         );
 
         try {
-            CUSTOM_STRUCTURE_MANAGER.savePlacement(placement);
+            customStructureManager.savePlacement(placement);
         } catch (Exception exception) {
             // Roll back the paste if the placement could not be recorded.
             restoreBackup(world, min, backupData);
@@ -135,7 +134,7 @@ public class CustomStructure {
         if (!CustomStructureManager.actionAllow())
             throw new IllegalStateException("WorldEdit or FastAsyncWorldEdit is not enabled.");
 
-        DBPlacedStructure placement = CUSTOM_STRUCTURE_MANAGER.getPlacement(placementId);
+        DBPlacedStructure placement = customStructureManager.getPlacement(placementId);
         if (placement == null || !id.equals(placement.getStructureId()))
             return false;
 
@@ -145,7 +144,7 @@ public class CustomStructure {
 
         BlockVector3 min = BlockVector3.at(placement.getX(), placement.getY(), placement.getZ());
         restoreBackup(world, min, placement.getBackup());
-        CUSTOM_STRUCTURE_MANAGER.deletePlacement(placementId);
+        customStructureManager.deletePlacement(placementId);
 
         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
             CustomStructureRemoveEvent event = new CustomStructureRemoveEvent(placementId, this);

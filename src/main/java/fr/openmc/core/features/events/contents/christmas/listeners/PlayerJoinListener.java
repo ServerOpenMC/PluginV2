@@ -19,7 +19,7 @@ import java.sql.SQLException;
 public class PlayerJoinListener implements Listener {
     private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
     private static final RiftManager riftManager = ChristmasRegistry.CHRISTMAS_FEATURES.RIFT;
-    private static final CustomStructureManager customStructureManager = OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get();
+    private static final CustomStructureManager customStructureManager = OMCRegistry.CUSTOM_STRUCTURES.feature();
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {

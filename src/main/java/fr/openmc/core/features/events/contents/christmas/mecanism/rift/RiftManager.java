@@ -25,7 +25,7 @@ public class RiftManager extends Feature implements HasListeners, HasCommands {
 
     @Override
     public void onEnable() throws SQLException {
-        OMCRegistry.FEATURES.CUSTOM_STRUCTURES.get().getPlacements(OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
+        OMCRegistry.CUSTOM_STRUCTURES.feature().getPlacements(OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
             try {
                 OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.remove(placement.getId());
             } catch (Exception e) {

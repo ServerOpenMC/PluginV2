@@ -7,7 +7,6 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfi
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
 import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.lifecycle.registries.models.registry.Registry;
-import fr.openmc.core.registry.features.loading.FeatureEntry;
 
 public class DailyEventsRegistry extends Registry<String, DailyEvent> {
 
@@ -18,7 +17,7 @@ public class DailyEventsRegistry extends Registry<String, DailyEvent> {
     @Override
     public void registerValue(DailyEvent value) {
         if (!(value instanceof HasFeature hasFeature)) return;
-        OMCRegistry.FEATURES.register(FeatureEntry.of(hasFeature::feature));
+        OMCRegistry.FEATURES.register(hasFeature.featureEntry());
     }
 
     @Override

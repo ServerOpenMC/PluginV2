@@ -53,7 +53,7 @@ public class WorldTemplateRegistry extends Registry<String, WorldTemplate> {
     @Override
     public void registerValue(WorldTemplate template) {
         if (template instanceof HasFeature hasFeature)
-            OMCRegistry.FEATURES.register(hasFeature.feature());
+            OMCRegistry.FEATURES.register(hasFeature.featureEntry());
 
         World world = template.getWorld();
 

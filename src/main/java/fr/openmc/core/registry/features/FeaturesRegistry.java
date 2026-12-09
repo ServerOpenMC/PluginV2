@@ -53,7 +53,6 @@ import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import fr.openmc.core.registry.features.loading.FeatureEntry;
 import fr.openmc.core.registry.features.loading.FeatureFlag;
 import fr.openmc.core.registry.features.loading.FeatureLoadingType;
-import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.utils.text.MotdUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 
@@ -133,9 +132,6 @@ public class FeaturesRegistry extends Registry<String, Feature> {
             PlayerSettingsManager::new);
     public final FeatureEntry<ProfileManager> PROFILE = declare(FeatureLoadingType.AFTER_IA,
             ProfileManager::new);
-    // todo refaire ça dans un registre ou une feature associé au regitre?
-    public final FeatureEntry<CustomStructureManager> CUSTOM_STRUCTURES = declare(FeatureLoadingType.RUNTIME,
-            CustomStructureManager::new, NEED_WORLD_EDIT);
     public final FeatureEntry<WeeklyEventsManager> WEEKLY_EVENTS = declare(FeatureLoadingType.RUNTIME,
             WeeklyEventsManager::new);
     public final FeatureEntry<QuestsManager> QUESTS = declare(FeatureLoadingType.AFTER_IA,

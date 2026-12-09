@@ -23,6 +23,8 @@ import java.util.List;
 public class BlizzardEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasMenu,
         HasFeature, HasBossBar, HasExclusiveMonth {
+    private final BlizzardEventManager feature = new BlizzardEventManager();
+
     @Override
     public String getEventId() {
         return "blizzard";
@@ -108,7 +110,7 @@ public class BlizzardEvent extends DailyEvent
 
     @Override
     public BlizzardEventManager feature() {
-        return new BlizzardEventManager();
+        return feature;
     }
 
     @Override
