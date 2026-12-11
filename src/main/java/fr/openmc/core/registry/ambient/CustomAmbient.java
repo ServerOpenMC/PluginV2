@@ -3,6 +3,7 @@ package fr.openmc.core.registry.ambient;
 import com.google.gson.JsonObject;
 import fr.openmc.api.datapacks.builders.BiomeBuilder;
 import fr.openmc.api.datapacks.injectors.BiomesInjector;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.registry.ambient.builder.AmbientBuilder;
 import fr.openmc.core.utils.MathUtils;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.dimension.DimensionType;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -57,7 +57,7 @@ public abstract class CustomAmbient {
      * @param isJoining Si le joueur est rejoint ou non
      */
     public void apply(Player player, boolean isJoining) {
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
 
         // * On envoie le packet respawn qui applique l'ambience
         PlayerRespawnNMS.sendPacket(
@@ -98,7 +98,7 @@ public abstract class CustomAmbient {
      * @param player le joueur ciblé
      */
     public void reset(Player player) {
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
         ACTIVE_AMBIENTS.remove(player.getUniqueId());
 
         // * On envoie le packet respawn qui remets tout a la normale

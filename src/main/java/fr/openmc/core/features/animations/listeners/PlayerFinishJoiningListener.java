@@ -5,6 +5,7 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.animations.Animation;
 import fr.openmc.core.features.animations.PlayerAnimationInfo;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.NotLoadInUnitTest;
 import org.bukkit.GameMode;
 import org.bukkit.event.EventHandler;
@@ -34,11 +35,12 @@ public class PlayerFinishJoiningListener implements Listener, NotLoadInUnitTest 
 
                 player.getWorld().playSound(player.getLocation(), "omc_sounds:ambient.join_rift", 1.0f, 1.0f);
                 try {
-                    CustomPlayer.playEmote(player, Animation.JOIN_RIFT.getNameAnimation());
-                } catch (Exception _) {
+                    CustomPlayer.playEmote(player.getPlayer(), Animation.JOIN_RIFT.getNameAnimation());
+                } catch (Exception e) {
                     playingAnimations.remove(player);
                     EmoteListener.sendCamera(player, player);
                     player.setInvulnerable(false);
+                    OMCLogger.error("Erreur lors du lancement de l'animation", e);
                 }
             }
         }.runTaskLater(OMCPlugin.getInstance(), 11L);

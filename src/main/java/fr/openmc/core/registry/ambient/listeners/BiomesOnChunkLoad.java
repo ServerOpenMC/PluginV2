@@ -1,5 +1,6 @@
 package fr.openmc.core.registry.ambient.listeners;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.lifecycle.interfaces.NotLoadInUnitTest;
 import fr.openmc.core.registry.ambient.CustomAmbient;
@@ -10,7 +11,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import org.bukkit.craftbukkit.CraftChunk;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -34,7 +34,7 @@ public class BiomesOnChunkLoad implements Listener, NotLoadInUnitTest {
 
         if (!ambientApplied.getAmbientBuilder().utilizeBiome()) return;
 
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
         ChunkAccess chunkAccess = ((CraftChunk) event.getChunk()).getHandle(ChunkStatus.FULL);
         if (!(chunkAccess instanceof LevelChunk nmsChunk)) return;
 

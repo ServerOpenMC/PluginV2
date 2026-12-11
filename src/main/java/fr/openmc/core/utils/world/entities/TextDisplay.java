@@ -1,6 +1,7 @@
 package fr.openmc.core.utils.world.entities;
 
 import com.mojang.math.Transformation;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.kyori.adventure.text.Component;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -20,7 +21,6 @@ import net.minecraft.world.phys.Vec3;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.CraftWorld;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -61,7 +61,7 @@ public class TextDisplay {
     private void addViewer(Player viewer) {
         if (viewerList.contains(viewer.getUniqueId())) return;
         viewerList.add(viewer.getUniqueId());
-        ServerPlayer nmsViewer = ((CraftPlayer) viewer).getHandle();
+        ServerPlayer nmsViewer = OMCPlayer.unwrapCraftPlayer(viewer).getHandle();
 
         // Add Entity Packet
         ClientboundAddEntityPacket addEntityPacket = new ClientboundAddEntityPacket(
@@ -94,7 +94,7 @@ public class TextDisplay {
         viewerList.remove(uuid);
         Player player = Bukkit.getPlayer(uuid);
         if (player == null) return;
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
         ClientboundRemoveEntitiesPacket removeEntitiesPacket = new ClientboundRemoveEntitiesPacket(textDisplayEntity.getId());
         nmsPlayer.connection.send(removeEntitiesPacket);
     }
@@ -135,7 +135,7 @@ public class TextDisplay {
         viewerList.forEach(uuid -> {
             Player viewer = Bukkit.getPlayer(uuid);
             if (viewer != null) {
-                ServerPlayer nmsViewer = ((CraftPlayer) viewer).getHandle();
+                ServerPlayer nmsViewer = OMCPlayer.unwrapCraftPlayer(viewer).getHandle();
                 nmsViewer.connection.send(entityDataPacket);
             }
         });
@@ -146,7 +146,7 @@ public class TextDisplay {
         viewerList.forEach(uuid -> {
             Player viewer = Bukkit.getPlayer(uuid);
             if (viewer != null) {
-                ServerPlayer player = ((CraftPlayer) viewer).getHandle();
+                ServerPlayer player = OMCPlayer.unwrapCraftPlayer(viewer).getHandle();
                 player.connection.send(removeEntitiesPacket);
             }
         });
@@ -172,7 +172,7 @@ public class TextDisplay {
         viewerList.forEach(uuid -> {
             Player viewer = Bukkit.getPlayer(uuid);
             if (viewer != null) {
-                ServerPlayer nmsViewer = ((CraftPlayer) viewer).getHandle();
+                ServerPlayer nmsViewer = OMCPlayer.unwrapCraftPlayer(viewer).getHandle();
                 nmsViewer.connection.send(teleportEntityPacket);
             }
         });

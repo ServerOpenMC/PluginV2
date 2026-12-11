@@ -11,7 +11,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -56,6 +55,6 @@ public class PlayerUtils {
 		ClientboundSetEntityDataPacket packet =
 				new ClientboundSetEntityDataPacket(player.getEntityId(), dataList);
 
-		((CraftPlayer) player).getHandle().connection.send(packet);
+		OMCPlayer.unwrapCraftPlayer(player).getHandle().connection.send(packet);
 	}
 }

@@ -1,5 +1,6 @@
 package fr.openmc.core.utils.nms.entity;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -8,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.Location;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -18,7 +18,7 @@ public class EntitySpawnNMS {
     private EntitySpawnNMS() {}
 
     public static void sendSpawnPacket(Player receiver, EntityType<?> entityType, int entityId, UUID entityUUID, Location loc) {
-        ServerPlayer nmsReceiver = ((CraftPlayer) receiver).getHandle();
+        ServerPlayer nmsReceiver = OMCPlayer.unwrapCraftPlayer(receiver).getHandle();
 
         ClientboundAddEntityPacket packet = new ClientboundAddEntityPacket(
                 entityId,
@@ -38,7 +38,7 @@ public class EntitySpawnNMS {
         List<SynchedEntityData.DataValue<?>> dataValues = entity.getEntityData().getNonDefaultValues();
         if (dataValues == null || dataValues.isEmpty()) return;
         ClientboundSetEntityDataPacket entityDataPacket = new ClientboundSetEntityDataPacket(entity.getId(), dataValues);
-        ((CraftPlayer) receiver).getHandle().connection.send(entityDataPacket);
+        OMCPlayer.unwrapCraftPlayer(receiver).getHandle().connection.send(entityDataPacket);
     }
 
 }

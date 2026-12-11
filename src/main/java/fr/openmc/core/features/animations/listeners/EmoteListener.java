@@ -38,7 +38,6 @@ public class EmoteListener implements Listener, NotLoadInUnitTest {
             player.playSound(player, animation.getSoundName(), 1.0f, 1.0f);
         }
 
-
         playingAnimations.put(player, new PlayerAnimationInfo());
         EmoteListener.setupHead(player);
 

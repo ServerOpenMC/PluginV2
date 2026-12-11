@@ -1,9 +1,9 @@
 package fr.openmc.core.features.mainmenu.listeners;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.mainmenu.MainMenu;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -19,7 +19,7 @@ public class MainMenuListener implements Listener {
     void onPlayerJoin(PlayerJoinEvent event) {
         Player bukkitPlayer = event.getPlayer();
         ServerGamePacketListenerImpl connection =
-                ((CraftPlayer) bukkitPlayer).getHandle().connection;
+                OMCPlayer.unwrapCraftPlayer(bukkitPlayer).getHandle().connection;
 
         MAIN_MENU.inject(bukkitPlayer.getUniqueId(), connection);
     }

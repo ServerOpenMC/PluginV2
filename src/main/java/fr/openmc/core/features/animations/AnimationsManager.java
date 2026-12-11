@@ -50,11 +50,6 @@ public class AnimationsManager extends Feature implements HasListeners, HasComma
         return Set.of(EmoteListener::new, PlayerFinishJoiningListener::new);
     }
 
-    @Override
-    public void onDisable() {
-        // nothing to save
-    }
-
     private JsonObject loadAnimation(OMCPlugin plugin, String resourcePath) {
         try (InputStream inputStream = plugin.getResource(resourcePath)) {
             if (inputStream == null) {

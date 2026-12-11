@@ -1,15 +1,15 @@
 package fr.openmc.core.utils.nms;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.server.level.ServerPlayer;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 public class PlayerWeatherNMS {
     private PlayerWeatherNMS() {}
 
     public static void setWeather(Player player, WeatherType type) {
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
 
         switch (type) {
             case NONE -> {

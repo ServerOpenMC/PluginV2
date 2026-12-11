@@ -1,5 +1,6 @@
 package fr.openmc.core.utils.nms;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -14,7 +15,6 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.Strategy;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.lang.reflect.Field;
@@ -62,7 +62,7 @@ public class PlayerBiomeNMS {
      * @param biome le biome a afficher
      */
     public static void sendBiomes(Player player, Holder<Biome> biome) {
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
         ServerLevel nmsWorld = nmsPlayer.level();
 
         int viewDistance = nmsWorld.getServer().getPlayerList().getViewDistance();

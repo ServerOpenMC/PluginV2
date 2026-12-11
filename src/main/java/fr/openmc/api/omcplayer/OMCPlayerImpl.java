@@ -41,6 +41,7 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
 
     static OMCPlayer of(Player player) {
         if (player == null) throw new IllegalArgumentException("player ne peut pas être null");
+        if (player instanceof OMCPlayer omcPlayer) return omcPlayer;
 
         return CACHE.compute(player.getUniqueId(), (id, cachedPlayer) -> {
             if (cachedPlayer == null) return new OMCPlayerImpl(player);
@@ -51,7 +52,6 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
                     || !cachedBukkitPlayer.isOnline()
                     || cachedBukkitPlayer != player)
                 return new OMCPlayerImpl(player);
-
 
             return cachedPlayer;
         });
@@ -72,11 +72,7 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
 
     @Override
     public @Nullable CraftPlayer getCraftPlayer() {
-        if (player == null) return null;
-        if (player instanceof OMCPlayer omcPlayer)
-            return omcPlayer.getCraftPlayer();
-
-        return (CraftPlayer) player;
+        return player instanceof CraftPlayer craftPlayer ? craftPlayer : null;
     }
 
     @Override

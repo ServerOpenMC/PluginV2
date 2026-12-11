@@ -1,5 +1,6 @@
 package fr.openmc.core.utils.nms;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -8,7 +9,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.clock.ClockNetworkState;
 import net.minecraft.world.clock.WorldClock;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -23,7 +23,7 @@ public class PlayerSetTimeNMS {
      * @param time le temps envoyé
      */
     public static void sendPacketSetTime(Player player, int time) {
-        ServerPlayer serverPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer serverPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
 
         Registry<WorldClock> clockRegistry = MinecraftServer.getServer()
                 .registryAccess()

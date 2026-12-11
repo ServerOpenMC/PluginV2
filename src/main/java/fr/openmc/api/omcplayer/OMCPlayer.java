@@ -39,6 +39,17 @@ public interface OMCPlayer extends OMCOfflinePlayer, Player {
         return OMCPlayerImpl.of(playerUUID);
     }
 
+    static CraftPlayer unwrapCraftPlayer(@Nullable Player player) {
+        if (player instanceof OMCPlayer omcPlayer) {
+            CraftPlayer craftPlayer = omcPlayer.getCraftPlayer();
+            if (craftPlayer != null) return craftPlayer;
+        } else if (player instanceof CraftPlayer craftPlayer) {
+            return craftPlayer;
+        }
+
+        throw new IllegalArgumentException("le joueur doit être un CraftPlayer");
+    }
+
     @Nullable Player getPlayer();
 
     @Nullable CraftPlayer getCraftPlayer();
