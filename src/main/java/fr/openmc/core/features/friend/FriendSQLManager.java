@@ -86,7 +86,7 @@ public class FriendSQLManager {
     }
 
     public static Timestamp getTimestamp(UUID first, UUID second) {
-        return getFriendObject(first, second).getDate();
+        return getFriendObject(first, second).getSince();
     }
 
     public static CompletableFuture<List<UUID>> getAllFriendsAsync(UUID playerUUID) {

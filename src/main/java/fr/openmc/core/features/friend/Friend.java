@@ -8,33 +8,37 @@ import lombok.Setter;
 import java.sql.Timestamp;
 import java.util.UUID;
 
+/**
+ * Original column names are kept as the original ones ("first", "second", "date")
+ * to avoid a database migration. Do not rename them without one.
+ */
 @DatabaseTable(tableName = "friends")
 public class Friend {
     @DatabaseField(generatedId = true)
     private Long id;
-    @DatabaseField(canBeNull = false)
-    private UUID first;
-    @DatabaseField(canBeNull = false)
-    private UUID second;
+    @DatabaseField(canBeNull = false, columnName = "first")
+    private UUID playerId;
+    @DatabaseField(canBeNull = false, columnName = "second")
+    private UUID friendId;
     @Getter
-    @DatabaseField(canBeNull = false)
-    private Timestamp date;
+    @DatabaseField(canBeNull = false, columnName = "date")
+    private Timestamp since;
     @Getter
     @Setter
     @DatabaseField(columnName = "best_friend")
     private boolean bestFriend;
 
     Friend() {
-        // required for ORMLite
+        // required by ORMLite
     }
 
-    Friend(UUID first, UUID second, Timestamp time) {
-        this.first = first;
-        this.second = second;
-        this.date = time;
+    Friend(UUID playerId, UUID friendId, Timestamp time) {
+        this.playerId = playerId;
+        this.friendId = friendId;
+        this.since = time;
     }
 
     public UUID getOther(UUID player) {
-        return player.equals(first) ? second : first;
+        return player.equals(playerId) ? friendId : playerId;
     }
 }
