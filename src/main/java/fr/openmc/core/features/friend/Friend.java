@@ -17,9 +17,9 @@ public class Friend {
     @DatabaseField(generatedId = true)
     private Long id;
     @DatabaseField(canBeNull = false, columnName = "first")
-    private UUID playerId;
+    private UUID playerUUID;
     @DatabaseField(canBeNull = false, columnName = "second")
-    private UUID friendId;
+    private UUID friendUUID;
     @Getter
     @DatabaseField(canBeNull = false, columnName = "date")
     private Timestamp since;
@@ -32,13 +32,13 @@ public class Friend {
         // required by ORMLite
     }
 
-    Friend(UUID playerId, UUID friendId, Timestamp time) {
-        this.playerId = playerId;
-        this.friendId = friendId;
+    Friend(UUID playerUUID, UUID friendUUID, Timestamp time) {
+        this.playerUUID = playerUUID;
+        this.friendUUID = friendUUID;
         this.since = time;
     }
 
     public UUID getOther(UUID player) {
-        return player.equals(playerId) ? friendId : playerId;
+        return player.equals(playerUUID) ? friendUUID : playerUUID;
     }
 }

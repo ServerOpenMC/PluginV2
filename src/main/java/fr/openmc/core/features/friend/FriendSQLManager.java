@@ -12,6 +12,7 @@ import fr.openmc.core.utils.text.DateUtils;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -119,5 +120,30 @@ public class FriendSQLManager {
             }
             return friends;
         });
+    }
+
+    /*
+     * Cache based off EconomyManager
+     */
+    public static List<Friend> loadAll() {
+        try {
+            return friendsDao.queryForAll();
+        } catch (SQLException e) {
+            OMCLogger.error("Failed to load friends", e);
+            return List.of();
+        }
+    }
+
+    public static void saveAll(Collection<Friend> friends) {
+        try {
+            friendsDao.callBatchTasks(() -> {
+                for (Friend friend : friends) {
+                    friendsDao.createOrUpdate(friend);
+                }
+                return null;
+            });
+        } catch (Exception e) {
+            OMCLogger.error("Failed to save friends", e);
+        }
     }
 }
