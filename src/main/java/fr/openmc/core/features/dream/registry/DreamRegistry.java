@@ -21,10 +21,10 @@ public class DreamRegistry extends SubRegistryLoader {
                         r -> DreamRegistry.DREAM_ITEM = r),
                 () -> SubRegistry.boot(new DreamLootTableRegistry(),
                         r -> DreamRegistry.DREAM_LOOT_TABLE = r),
-                () -> SubRegistry.boot(new DreamMobsRegistry(),
-                        r -> DreamRegistry.DREAM_MOB = r),
                 () -> SubRegistry.boot(new DreamFeaturesRegistry(),
-                        r -> DreamRegistry.DREAM_FEATURES = r)
+                        r -> DreamRegistry.DREAM_FEATURES = r),
+                () -> SubRegistry.boot(new DreamMobsRegistry(),
+                        r -> DreamRegistry.DREAM_MOB = r)
         ));
     }
 }

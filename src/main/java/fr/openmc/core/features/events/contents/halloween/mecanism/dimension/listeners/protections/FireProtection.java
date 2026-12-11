@@ -16,7 +16,7 @@ public class FireProtection implements Listener {
     public void onFireIgnite(BlockIgniteEvent event) {
         Location loc = event.getBlock().getLocation();
 
-        if (!loc.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!loc.getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         event.setCancelled(true);

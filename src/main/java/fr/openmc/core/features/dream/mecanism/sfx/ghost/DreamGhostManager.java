@@ -4,6 +4,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.mecanism.sfx.ghost.listeners.DreamPlayerEnteredListener;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.registry.features.Feature;
@@ -31,6 +32,12 @@ import java.util.*;
  */
 public class DreamGhostManager extends Feature implements HasListeners {
     private final Map<UUID, PlayerGhost> playerGhost = new HashMap<>();
+    private DreamDimensionManager dreamDimensionManager;
+
+    @Override
+    public void onEnable() {
+        this.dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
+    }
 
     @Override
     public Set<ListenerFactory> getListeners() {
@@ -115,7 +122,7 @@ public class DreamGhostManager extends Feature implements HasListeners {
         if (ghost.stand() == null) return;
         ghost.stand().remove(Entity.RemovalReason.DISCARDED);
 
-        for (Player other : DreamDimensionManager.DREAM_WORLD.getPlayers()) {
+        for (Player other : dreamDimensionManager.WORLD.getPlayers()) {
             if (other.equals(player)) continue;
 
             EntityRemoveNMS.sendRemovePacket(other, ghost.entityId());

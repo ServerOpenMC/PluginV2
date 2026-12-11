@@ -54,6 +54,8 @@ import java.util.*;
 public class DreamManager extends Feature
         implements HasDatabase, HasCommands, HasListeners, HasRegistries {
     private final SpawnManager spawnManager = OMCRegistry.FEATURES.SPAWN.get();
+    private DreamDimensionManager dreamDimensionManager;
+
     // ** CONSTANTS **
     public static final Long BASE_DREAM_TIME = 300L;
 
@@ -66,6 +68,8 @@ public class DreamManager extends Feature
 
     @Override
     public void onEnable() {
+        this.dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
+
         // ** LOAD DATAS **
         loadAllDreamPlayerData();
         loadAllPlayerSaveData();
@@ -341,9 +345,9 @@ public class DreamManager extends Feature
     public void tpPlayerDream(Player player) {
         Biome biome = DreamBiome.SCULK_PLAINS.getBiome();
 
-        if (DreamDimensionManager.DREAM_WORLD == null) return;
+        if (dreamDimensionManager.WORLD == null) return;
 
-        Location spawningLocation = LocationUtils.findLocationInBiome(DreamDimensionManager.DREAM_WORLD, biome);
+        Location spawningLocation = LocationUtils.findLocationInBiome(dreamDimensionManager.WORLD, biome);
 
         if (spawningLocation == null) return;
 
@@ -355,7 +359,7 @@ public class DreamManager extends Feature
         if (dbDreamPlayer == null) return;
 
         player.teleportAsync(new Location(
-                DreamDimensionManager.DREAM_WORLD,
+                dreamDimensionManager.WORLD,
                 dbDreamPlayer.getDreamX(),
                 dbDreamPlayer.getDreamY(),
                 dbDreamPlayer.getDreamZ()

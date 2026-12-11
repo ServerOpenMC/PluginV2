@@ -19,7 +19,7 @@ public class TramplingProtection implements Listener {
     public void onEntityInteract(EntityInteractEvent event) {
         Block block = event.getBlock();
         if (block.getType() == Material.FARMLAND) {
-            if (!event.getEntity().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!event.getEntity().getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             event.setCancelled(true);
@@ -32,7 +32,7 @@ public class TramplingProtection implements Listener {
         if (event.getAction() == Action.PHYSICAL) {
             if (event.getClickedBlock() == null) return;
             if (event.getClickedBlock().getType() == Material.FARMLAND) {
-                if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+                if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
                     return;
 
                 if (!event.getPlayer().isOp())

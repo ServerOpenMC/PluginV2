@@ -31,9 +31,12 @@ public class DreamBlocksManager extends Feature implements HasListeners {
     private final Map<String, List<DreamBlock>> cacheByType = new HashMap<>();
 
     public AltarManager ALTAR;
+    private DreamDimensionManager dreamDimensionManager;
 
     @Override
     public void onEnable() {
+        this.dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
+
         ConfigurationSerialization.registerClass(DreamBlock.class);
         file = new File(OMCPlugin.getInstance().getDataFolder() + "/data/dream", "registered_blocks.yml");
         load();
@@ -58,13 +61,13 @@ public class DreamBlocksManager extends Feature implements HasListeners {
 
         config = YamlConfiguration.loadConfiguration(file);
 
-        if (DreamDimensionManager.DREAM_WORLD == null) {
+        if (dreamDimensionManager.WORLD == null) {
             OMCLogger.error("[DreamBlocks] Le monde " + DreamDimensionManager.DIMENSION_NAME + " est introuvable !");
             return;
         }
 
         dreamBlocks.clear();
-        if (DreamDimensionManager.DREAM_WORLD.getName().equalsIgnoreCase(DreamDimensionManager.DIMENSION_NAME)
+        if (dreamDimensionManager.WORLD.getName().equalsIgnoreCase(DreamDimensionManager.DIMENSION_NAME)
                 && DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION.hasSeedChanged()) {
             config.set("blocks", new ArrayList<>());
             onDisable();

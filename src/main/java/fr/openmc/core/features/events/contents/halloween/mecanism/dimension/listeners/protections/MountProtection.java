@@ -28,13 +28,13 @@ public class MountProtection implements Listener {
 
             if (ownerUUID == null) return;
 
-            if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!player.isOp())
                 event.setCancelled(true);
         } else {
-            if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!player.isOp())

@@ -20,7 +20,7 @@ public class HangingProtection implements Listener {
         Entity entity = event.getRightClicked();
 
         if (entity instanceof Hanging) {
-            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!event.getPlayer().isOp())
@@ -32,7 +32,7 @@ public class HangingProtection implements Listener {
     public void onHangingBreakByEntity(HangingBreakByEntityEvent event) {
         Entity remover = event.getRemover();
         if (remover != null) {
-            if (!remover.getLocation().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!remover.getLocation().getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             event.setCancelled(true);

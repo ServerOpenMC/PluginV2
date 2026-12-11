@@ -93,7 +93,7 @@ public class Floor {
 
         Location newloc = LocationUtils.randomLocation(
                 LocationUtils.fromVector(
-                        terrorHouseDimensionManager.HALLOWEEN_WORLD,
+                        terrorHouseDimensionManager.WORLD,
                         pos
                 ),
                 RADIUS
@@ -105,7 +105,7 @@ public class Floor {
     }
 
     public boolean hasPlayer() {
-        return terrorHouseDimensionManager.HALLOWEEN_WORLD.getPlayers()
+        return terrorHouseDimensionManager.WORLD.getPlayers()
                 .stream()
                 .filter(p -> region.contains(p.getLocation()))
                 .findAny().orElse(null) != null;

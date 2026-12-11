@@ -20,7 +20,7 @@ public class LootChestManager extends Feature {
     @Override
     public void onEnable() {
         chests = getChests();
-        World world = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD;
+        World world = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION.WORLD;
         placeChest(world);
         startCooldown();
     }

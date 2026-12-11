@@ -4,6 +4,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.milestones.dialogs.MilestoneDialog;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -20,8 +21,9 @@ import org.bukkit.util.Vector;
 import java.util.Comparator;
 
 public class Breezy extends DreamMob<Breeze> implements Listener {
-
+    private static DreamDimensionManager dreamDimensionManager;
     private static final NamespacedKey BREEZY_WIND_CHARGE_KEY = new NamespacedKey(OMCPlugin.getInstance(), "breezy_wind_charge");
+
     public Breezy(String id) {
         super(id,
                 TranslationManager.translation("feature.dream.mob.breezy"),
@@ -31,11 +33,12 @@ public class Breezy extends DreamMob<Breeze> implements Listener {
                 0.7,
                 4.0
         );
+        dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
     }
 
     @Override
     public EntitySnapshot getMobSnapshot() {
-        World world = DreamDimensionManager.DREAM_WORLD;
+        World world = dreamDimensionManager.WORLD;
         if (world == null) return null;
         Mob breeze = world.createEntity(new Location(world, 0, 0, 0), Breeze.class);
 

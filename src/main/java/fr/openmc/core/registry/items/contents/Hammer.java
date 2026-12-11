@@ -118,7 +118,7 @@ public class Hammer extends CustomItem implements BlockBreakableItem {
         TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
 
         if (player.getGameMode() != GameMode.SURVIVAL) return;
-        if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
+        if (player.getWorld().equals(terrorHouseDimensionManager.WORLD)) return;
 
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (tool.getType().isAir()) return;

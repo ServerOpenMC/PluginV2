@@ -55,7 +55,7 @@ public class InteractProtection implements Listener {
             
             if (shopManager.getShopAt(location) != null) return;
 
-            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!event.getPlayer().isOp())
@@ -65,7 +65,7 @@ public class InteractProtection implements Listener {
         if (!isMinecart) return;
         if (isTnt) return;
 
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -87,7 +87,7 @@ public class InteractProtection implements Listener {
         
         if (!INTERACTION_REFUSED.contains(rightClicked.getType())) return;
 
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -96,7 +96,7 @@ public class InteractProtection implements Listener {
 
     @EventHandler
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -105,7 +105,7 @@ public class InteractProtection implements Listener {
 
     @EventHandler
     public void onBucketFill(PlayerBucketFillEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())

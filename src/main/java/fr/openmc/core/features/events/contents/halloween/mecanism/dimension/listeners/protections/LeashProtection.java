@@ -13,7 +13,7 @@ public class LeashProtection implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     void onLeash(PlayerLeashEntityEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -22,7 +22,7 @@ public class LeashProtection implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     void onUnleash(PlayerUnleashEntityEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())

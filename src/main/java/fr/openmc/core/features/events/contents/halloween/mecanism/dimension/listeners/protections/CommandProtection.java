@@ -24,7 +24,7 @@ public class CommandProtection implements Listener {
     public void onCommandExecution(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
 
-        if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
+        if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD)) return;
         if (player.isOp()) return;
 
         String msg = event.getMessage().toLowerCase().trim();
@@ -41,7 +41,7 @@ public class CommandProtection implements Listener {
     public void onCommandSend(PlayerCommandSendEvent event) {
         Player player = event.getPlayer();
 
-        if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
+        if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD)) return;
         if (player.isOp()) return;
 
         Collection<String> commands = event.getCommands();

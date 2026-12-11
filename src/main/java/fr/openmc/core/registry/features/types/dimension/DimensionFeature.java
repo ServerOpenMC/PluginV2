@@ -51,7 +51,6 @@ public abstract class DimensionFeature extends Feature {
     private FileConfiguration loadSeed() {
         if (!seedFile.exists()) {
             OMCLogger.info("La feature {} dit que seed.yml est manquant, il sera créé au saveSeed().", this.getDimensionName());
-            return null;
         }
 
         return seedConfig = YamlConfiguration.loadConfiguration(seedFile);

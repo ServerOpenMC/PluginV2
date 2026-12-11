@@ -29,7 +29,7 @@ public class TeleportProtection implements Listener {
 
         Player player = event.getPlayer();
 
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())

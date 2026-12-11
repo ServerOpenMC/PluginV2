@@ -21,7 +21,7 @@ public class EntityProtection implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -30,7 +30,7 @@ public class EntityProtection implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     void onShear(PlayerShearEntityEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -43,7 +43,7 @@ public class EntityProtection implements Listener {
         Entity entity = event.getRightClicked();
 
         if (entity instanceof Merchant || entity instanceof InventoryHolder) {
-            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!event.getPlayer().isOp())
@@ -54,7 +54,7 @@ public class EntityProtection implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onEntityChangeBlock(EntityChangeBlockEvent event) {
         if (!(event.getEntity() instanceof Enderman enderman)) return;
-        if (!enderman.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!enderman.getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         event.setCancelled(true);
@@ -62,7 +62,7 @@ public class EntityProtection implements Listener {
 
     @EventHandler
     public void onEntityBreak(EntityBreakByEntityEvent event) {
-        if (!event.getRemover().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getRemover().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         event.setCancelled(true);

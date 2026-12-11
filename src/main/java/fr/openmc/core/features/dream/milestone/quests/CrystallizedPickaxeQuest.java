@@ -1,7 +1,6 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.items.tools.CrystalizedPickaxe;
 import fr.openmc.core.features.dream.events.DreamEnterEvent;
@@ -28,7 +27,11 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 	
 	private static final int CUBE_X = -171;
 	private static final int CUBE_Z = -117;
-	private static final Location cubeLoc = new Location(DreamDimensionManager.DREAM_WORLD, CUBE_X, DreamDimensionManager.DREAM_WORLD.getHighestBlockYAt(CUBE_X, CUBE_Z), CUBE_Z);
+	private static final Location cubeLoc = new Location(
+			DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION.WORLD,
+			CUBE_X,
+			DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION.WORLD.getHighestBlockYAt(CUBE_X, CUBE_Z),
+			CUBE_Z);
 
 	public CrystallizedPickaxeQuest() {
 		super(

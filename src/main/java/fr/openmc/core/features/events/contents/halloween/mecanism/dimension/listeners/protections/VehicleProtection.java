@@ -20,7 +20,7 @@ public class VehicleProtection implements Listener {
     public void onVehicleDestroy(VehicleDestroyEvent event) {
         if (!(event.getAttacker() instanceof Player player)) return;
 
-        if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!player.isOp())
@@ -44,7 +44,7 @@ public class VehicleProtection implements Listener {
         }
 
         if (player != null) {
-            if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD))
                 return;
 
             if (!player.isOp())
