@@ -18,17 +18,50 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.sql.SQLException;
 import java.sql.Timestamp;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
+/**
+ * Manages friendships and pending friend requests.
+ * Friendships are cached in memory and persisted through {@link FriendSQLManager}.
+ */
 @Credit(developers = {"Axeno"})
 public class FriendManager extends Feature implements HasDatabase, HasCommands {
 
     private static final long REQUEST_TIMEOUT_TICKS = 6000L;
     private static final Map<FriendRequest, BukkitTask> requestTasks = new HashMap<>();
 
+    private static Map<UUID, Map<UUID, Friend>> friends;
+    private static List<Friend> friendships;
+
     @Getter
     public static final List<FriendRequest> friendsRequests = new ArrayList<>();
+
+    @Override
+    public void init() {
+        loadCache();
+    }
+
+    /**
+     * Loads all friendships from the database and rebuilds the in-memory index.
+     */
+    static void loadCache() {
+        friendships = new ArrayList<>(FriendSQLManager.loadAll());
+        friends = new HashMap<>();
+
+        for (Friend friendship : friendships) {
+            index(friendship.getPlayerUUID(), friendship.getFriendUUID(), friendship);
+            index(friendship.getFriendUUID(), friendship.getPlayerUUID(), friendship);
+        }
+    }
+
+    private static void index(UUID playerUUID, UUID friendUUID, Friend friendship) {
+        friends.computeIfAbsent(playerUUID, _ -> new HashMap<>()).put(friendUUID, friendship);
+    }
 
     @Override
     public Set<Object> getCommands() {
@@ -42,28 +75,63 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         FriendSQLManager.initDB(connectionSource);
     }
 
-    public static CompletableFuture<List<UUID>> getFriendsAsync(UUID playerUUID) {
-        return FriendSQLManager.getAllFriendsAsync(playerUUID);
+    public static List<UUID> getFriends(UUID playerUUID) {
+        if (friends == null) return List.of();
+
+        Map<UUID, Friend> playerFriends = friends.get(playerUUID);
+        if (playerFriends == null) return List.of();
+
+        return List.copyOf(playerFriends.keySet());
     }
 
     public static void addFriend(UUID playerUUID, UUID friendUUID) {
+        if (friends == null || friendships == null) return;
         if (areFriends(playerUUID, friendUUID)) return;
-        FriendSQLManager.addInDatabase(playerUUID, friendUUID);
+
+        Friend friendship = new Friend(playerUUID, friendUUID, new Timestamp(System.currentTimeMillis()));
+        friendships.add(friendship);
+        index(playerUUID, friendUUID, friendship);
+        index(friendUUID, playerUUID, friendship);
 
         removeRequest(getRequestFromTo(playerUUID, friendUUID));
         removeRequest(getRequestFromTo(friendUUID, playerUUID));
     }
 
     public static boolean removeFriend(UUID playerUUID, UUID friendUUID) {
-        return FriendSQLManager.removeInDatabase(playerUUID, friendUUID);
+        if (friends == null) return false;
+
+        Map<UUID, Friend> playerFriends = friends.get(playerUUID);
+        if (playerFriends == null) return false;
+
+        Friend friendship = playerFriends.get(friendUUID);
+        if (friendship == null) return false;
+
+        playerFriends.remove(friendUUID);
+
+        Map<UUID, Friend> friendFriends = friends.get(friendUUID);
+        if (friendFriends != null) {
+            friendFriends.remove(playerUUID);
+        }
+
+        friendships.remove(friendship);
+        return true;
     }
 
     public static boolean areFriends(UUID playerUUID, UUID friendUUID) {
-        return FriendSQLManager.areFriends(playerUUID, friendUUID);
+        if (friends == null) return false;
+
+        Map<UUID, Friend> playerFriends = friends.get(playerUUID);
+        return playerFriends != null && playerFriends.containsKey(friendUUID);
     }
 
     public static Timestamp getTimestamp(UUID playerUUID, UUID friendUUID) {
-        return FriendSQLManager.getTimestamp(playerUUID, friendUUID);
+        if (friends == null) return null;
+
+        Map<UUID, Friend> playerFriends = friends.get(playerUUID);
+        if (playerFriends == null) return null;
+
+        Friend friendship = playerFriends.get(friendUUID);
+        return friendship == null ? null : friendship.getSince();
     }
 
     public static void addRequest(UUID senderUUID, UUID receiverUUID) {
@@ -132,8 +200,16 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
 
     @Override
     protected void save() {
+        saveCache();
+
         requestTasks.values().forEach(BukkitTask::cancel);
         requestTasks.clear();
         friendsRequests.clear();
+    }
+
+    static void saveCache() {
+        if (friendships != null) {
+            FriendSQLManager.saveAll(friendships);
+        }
     }
 }
