@@ -4,9 +4,12 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.listeners.EatKebabFermentedListener;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.listeners.PlayerFishListener;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.listeners.PlayerNotPickUpListener;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.SeaCreatureLoot;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.MoneyLoot;
@@ -24,7 +27,7 @@ import org.bukkit.util.Vector;
 
 import java.util.Set;
 
-public class MiraculousFishingManager extends Feature implements HasListeners {
+public class MiraculousFishingManager extends Feature implements HasListeners, HasRegistries {
 
     public static final NamespacedKey NOT_PICKUP_KEY = new NamespacedKey(OMCPlugin.getInstance(), "not_pickup");
 
@@ -35,6 +38,11 @@ public class MiraculousFishingManager extends Feature implements HasListeners {
                 PlayerNotPickUpListener::new,
                 EatKebabFermentedListener::new
         );
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new MiraculousFishingRegistry();
     }
 
     /**
