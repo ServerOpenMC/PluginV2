@@ -155,9 +155,9 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         return friendship == null ? null : friendship.getSince();
     }
 
-    public static void addRequest(UUID senderUUID, UUID receiverUUID) {
-        if (isRequestPending(senderUUID)) {
-            return;
+    public static boolean addRequest(UUID senderUUID, UUID receiverUUID) {
+        if (hasRequestBetween(senderUUID, receiverUUID)) {
+            return false;
         }
 
         FriendRequest request = new FriendRequest(senderUUID, receiverUUID);
@@ -169,6 +169,7 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
                 REQUEST_TIMEOUT_TICKS
         );
         requestTasks.put(request, task);
+        return true;
     }
 
     public static void removeRequest(FriendRequest request) {
@@ -213,10 +214,6 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         return friendsRequests.stream().anyMatch(request ->
                 request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)
         );
-    }
-
-    public static boolean isRequestPending(UUID uuid) {
-        return friendsRequests.stream().anyMatch(request -> request.containsUUID(uuid));
     }
 
     @Override

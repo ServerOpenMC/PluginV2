@@ -51,16 +51,6 @@ public class FriendCommand {
                 return;
             }
 
-            if (FriendManager.isRequestPending(target.getUniqueId())) {
-                player.message().sendError(TranslationManager.translation("feature.friend.add.already_sent"), Prefix.FRIEND, true);
-                return;
-            }
-
-            if (FriendManager.hasRequestBetween(player.getUniqueId(), target.getUniqueId())) {
-                player.message().sendError(TranslationManager.translation("feature.friend.add.already_sent"), Prefix.FRIEND, true);
-                return;
-            }
-
             if (FriendManager.areFriends(player.getUniqueId(), target.getUniqueId())) {
                 player.message().sendError(
                         TranslationManager.translation("feature.friend.add.already_friend"),
@@ -69,7 +59,33 @@ public class FriendCommand {
                 );
                 return;
             }
-            FriendManager.addRequest(player.getUniqueId(), target.getUniqueId());
+
+            if (FriendManager.hasRequestBetween(player.getUniqueId(), target.getUniqueId())) {
+                boolean alreadySent = FriendManager.getRequestFromTo(
+                        player.getUniqueId(),
+                        target.getUniqueId()
+                ) != null;
+
+                player.message().sendError(
+                        TranslationManager.translation(
+                                alreadySent
+                                        ? "feature.friend.add.already_sent"
+                                        : "feature.friend.add.pending"
+                        ),
+                        Prefix.FRIEND,
+                        true
+                );
+                return;
+            }
+
+            if (!FriendManager.addRequest(player.getUniqueId(), target.getUniqueId())) {
+                player.message().sendError(
+                        TranslationManager.translation("feature.friend.add.error"),
+                        Prefix.FRIEND,
+                        true
+                );
+                return;
+            }
             player.message().sendInfo(
                     TranslationManager.translation(
                             "feature.friend.add.sent",
@@ -347,11 +363,6 @@ public class FriendCommand {
                 return;
             }
 
-            if (!FriendManager.isRequestPending(target.getUniqueId())) {
-                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
-                return;
-            }
-
             if (!FriendManager.hasReceivedRequestFrom(player.getUniqueId(), target.getUniqueId())) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
@@ -403,18 +414,13 @@ public class FriendCommand {
                 return;
             }
 
-            if (!FriendManager.isRequestPending(target.getUniqueId())) {
-                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
-                return;
-            }
-
             FriendRequest request = FriendManager.getRequestFromTo(target.getUniqueId(), player.getUniqueId());
             if (request == null) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
             }
 
-            FriendManager.removeRequest(FriendManager.getRequestFromTo(target.getUniqueId(), player.getUniqueId()));
+            FriendManager.removeRequest(request);
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.denied",
