@@ -46,18 +46,8 @@ public class FriendCommand {
                 return;
             }
 
-            if (!target.settings().canReceiveFriendRequest(target.getUniqueId())) {
+            if (!target.settings().canReceiveFriendRequest(player.getUniqueId())) {
                 player.message().sendError(TranslationManager.translation("feature.friend.add.disabled"), Prefix.FRIEND, true);
-                return;
-            }
-
-            if (FriendManager.isRequestPending(target.getUniqueId())) {
-                player.message().sendError(TranslationManager.translation("feature.friend.add.already_sent"), Prefix.FRIEND, true);
-                return;
-            }
-
-            if (FriendManager.hasRequestBetween(player.getUniqueId(), target.getUniqueId())) {
-                player.message().sendError(TranslationManager.translation("feature.friend.add.already_sent"), Prefix.FRIEND, true);
                 return;
             }
 
@@ -69,7 +59,33 @@ public class FriendCommand {
                 );
                 return;
             }
-            FriendManager.addRequest(player.getUniqueId(), target.getUniqueId());
+
+            if (FriendManager.hasRequestBetween(player.getUniqueId(), target.getUniqueId())) {
+                boolean alreadySent = FriendManager.getRequestFromTo(
+                        player.getUniqueId(),
+                        target.getUniqueId()
+                ) != null;
+
+                player.message().sendError(
+                        TranslationManager.translation(
+                                alreadySent
+                                        ? "feature.friend.add.already_sent"
+                                        : "feature.friend.add.pending"
+                        ),
+                        Prefix.FRIEND,
+                        true
+                );
+                return;
+            }
+
+            if (!FriendManager.addRequest(player.getUniqueId(), target.getUniqueId())) {
+                player.message().sendError(
+                        TranslationManager.translation("feature.friend.add.error"),
+                        Prefix.FRIEND,
+                        true
+                );
+                return;
+            }
             player.message().sendInfo(
                     TranslationManager.translation(
                             "feature.friend.add.sent",
@@ -92,12 +108,13 @@ public class FriendCommand {
                             return;
                         }
 
-                        if (!FriendManager.isRequestPending(player.getUniqueId())) {
+                        FriendRequest request = FriendManager.getRequestFromTo(player.getUniqueId(), target.getUniqueId());
+                        if (request == null) {
                             MessagesManager.sendMessage(target, TranslationManager.translation("feature.friend.request.expired"), Prefix.FRIEND, MessageType.INFO, true);
                             return;
                         }
 
-                        FriendManager.removeRequest(FriendManager.getRequest(player.getUniqueId(), target.getUniqueId()));
+                        FriendManager.removeRequest(request);
                         MessagesManager.sendMessage(
                                 target,
                                 TranslationManager.translation(
@@ -193,144 +210,140 @@ public class FriendCommand {
         int currentPage = (page != null && page > 0) ? page : 1;
         final int ITEMS_PER_PAGE = 7;
 
-        FriendManager.getFriendsAsync(player.getUniqueId()).thenAccept(friends -> {
-            if (friends.isEmpty()) {
-                player.message().send(TranslationManager.translation("feature.friend.list.none"), Prefix.FRIEND, MessageType.ERROR, true);
-                return;
-            }
+        List<UUID> friends = FriendManager.getFriends(player.getUniqueId());
+        if (friends.isEmpty()) {
+            player.message().send(TranslationManager.translation("feature.friend.list.none"), Prefix.FRIEND, MessageType.ERROR, true);
+            return;
+        }
 
-            List<UUID> friendsList = new ArrayList<>(friends);
-            int totalPages = (int) Math.ceil((double) friendsList.size() / ITEMS_PER_PAGE);
+        List<UUID> friendsList = new ArrayList<>(friends);
+        int totalPages = (int) Math.ceil((double) friendsList.size() / ITEMS_PER_PAGE);
 
-            if (currentPage > totalPages) {
-                player.message().send(TranslationManager.translation(
-                                "feature.friend.list.page_invalid",
-                                Component.text(currentPage).color(NamedTextColor.RED),
-                                Component.text(totalPages).color(NamedTextColor.RED)
-                        ),
-                        Prefix.FRIEND,
-                        MessageType.ERROR,
-                        true
+        if (currentPage > totalPages) {
+            player.message().send(TranslationManager.translation(
+                            "feature.friend.list.page_invalid",
+                            Component.text(currentPage).color(NamedTextColor.RED),
+                            Component.text(totalPages).color(NamedTextColor.RED)
+                    ),
+                    Prefix.FRIEND,
+                    MessageType.ERROR,
+                    true
+            );
+            return;
+        }
+
+        int startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, friendsList.size());
+
+        Component header = TranslationManager.translation(
+                        "feature.friend.list.header",
+                        Component.text(currentPage),
+                        Component.text(totalPages)
+                )
+                .color(NamedTextColor.GOLD);
+        player.message().send(header);
+
+        for (int i = startIndex; i < endIndex; i++) {
+            UUID friendUUID = friendsList.get(i);
+            OMCOfflinePlayer friend = OMCOfflinePlayer.of(friendUUID);
+
+            try {
+                Timestamp timestamp = FriendManager.getTimestamp(player.getUniqueId(), friend.getUniqueId());
+                String formattedDate = getFormattedDate(timestamp);
+
+                boolean isOnline = friend.isOnline();
+
+                City city = CityManager.getPlayerCity(friend.getUniqueId());
+                String formattedMoney = EconomyManager.getFormattedBalance(friend.getUniqueId());
+                Component cityComponent = city != null ? Component.text(city.getName()).color(NamedTextColor.YELLOW) :
+                        TranslationManager.translation("feature.friend.list.city.none").color(NamedTextColor.YELLOW);
+                Component moneyComponent = Component.text(formattedMoney).color(NamedTextColor.YELLOW);
+                Component statusComponent = isOnline
+                        ? TranslationManager.translation("feature.friend.status.online").color(NamedTextColor.GREEN)
+                        : TranslationManager.translation("feature.friend.status.offline").color(NamedTextColor.RED);
+
+                TextComponent friendComponent = Component.text("  " + (i + 1) + ". ")
+                        .color(NamedTextColor.GRAY)
+                        .append(friend.getNameWithHead()
+                                .color(isOnline ? NamedTextColor.GREEN : NamedTextColor.YELLOW)
+                                .decoration(TextDecoration.BOLD, isOnline))
+                        .hoverEvent(HoverEvent.showText(
+                                TranslationManager.translation(
+                                        "feature.friend.list.hover",
+                                        cityComponent,
+                                        moneyComponent,
+                                        statusComponent
+                                )));
+
+                Component statusIcon = isOnline
+                        ? Component.text(" ⬤ ").color(NamedTextColor.GREEN)
+                        : Component.text(" ⬤ ").color(NamedTextColor.RED);
+
+                Component dateInfo = TranslationManager.translation(
+                                "feature.friend.list.date_since",
+                                Component.text(formattedDate).color(NamedTextColor.GRAY)
+                        )
+                        .color(NamedTextColor.GRAY);
+
+                Component actions = TranslationManager.translation("feature.friend.list.action.remove")
+                        .color(NamedTextColor.RED)
+                        .clickEvent(ClickEvent.runCommand("/friends remove " + friend.getName()))
+                        .hoverEvent(HoverEvent.showText(TranslationManager.translation("feature.friend.list.action.remove_hover").color(NamedTextColor.RED)));
+
+                player.sendMessage(friendComponent.append(statusIcon).append(dateInfo).appendSpace().append(actions));
+
+            } catch (Exception e) {
+                player.sendMessage(
+                        TranslationManager.translation(
+                                "feature.friend.list.fetch_error",
+                                friend.getNameWithHead().color(NamedTextColor.RED)
+                        ).color(NamedTextColor.RED)
                 );
-                return;
+                throw new RuntimeException(e);
+            }
+        }
+
+        if (totalPages > 1) {
+            Component navigation = Component.empty();
+
+            if (currentPage > 1) {
+                navigation = navigation.append(
+                        TranslationManager.translation("feature.friend.list.navigation.previous")
+                                .color(NamedTextColor.AQUA)
+                                .clickEvent(ClickEvent.runCommand("/friends list " + (currentPage - 1)))
+                                .hoverEvent(HoverEvent.showText(TranslationManager.translation(
+                                        "feature.friend.list.navigation.page",
+                                        Component.text(currentPage - 1)
+                                )))
+                );
+            } else {
+                navigation = navigation.append(
+                        TranslationManager.translation("feature.friend.list.navigation.previous")
+                                .color(NamedTextColor.DARK_GRAY)
+                );
             }
 
-            int startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-            int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, friendsList.size());
+            navigation = navigation.append(TranslationManager.translation("feature.friend.list.navigation.separator").color(NamedTextColor.GRAY));
 
-            Component header = TranslationManager.translation(
-                            "feature.friend.list.header",
-                            Component.text(currentPage),
-                            Component.text(totalPages)
-                    )
-                    .color(NamedTextColor.GOLD);
-            player.message().send(header);
-
-            for (int i = startIndex; i < endIndex; i++) {
-                UUID friendUUID = friendsList.get(i);
-                OMCOfflinePlayer friend = OMCOfflinePlayer.of(friendUUID);
-
-                try {
-                    Timestamp timestamp = FriendManager.getTimestamp(player.getUniqueId(), friend.getUniqueId());
-                    String formattedDate = getFormattedDate(timestamp);
-
-                    boolean isOnline = friend.isOnline();
-
-                    City city = CityManager.getPlayerCity(friend.getUniqueId());
-                    String formattedMoney = EconomyManager.getFormattedBalance(friend.getUniqueId());
-                    Component cityComponent = city != null ? Component.text(city.getName()).color(NamedTextColor.YELLOW) :
-                            TranslationManager.translation("feature.friend.list.city.none").color(NamedTextColor.YELLOW);
-                    Component moneyComponent = Component.text(formattedMoney).color(NamedTextColor.YELLOW);
-                    Component statusComponent = isOnline
-                            ? TranslationManager.translation("feature.friend.status.online").color(NamedTextColor.GREEN)
-                            : TranslationManager.translation("feature.friend.status.offline").color(NamedTextColor.RED);
-
-                    TextComponent friendComponent = Component.text("  " + (i + 1) + ". ")
-                            .color(NamedTextColor.GRAY)
-                            .append(friend.getNameWithHead()
-                                    .color(isOnline ? NamedTextColor.GREEN : NamedTextColor.YELLOW)
-                                    .decoration(TextDecoration.BOLD, isOnline))
-                            .hoverEvent(HoverEvent.showText(
-                                    TranslationManager.translation(
-                                            "feature.friend.list.hover",
-                                            cityComponent,
-                                            moneyComponent,
-                                            statusComponent
-                                    )));
-
-                    Component statusIcon = isOnline
-                            ? Component.text(" ⬤ ").color(NamedTextColor.GREEN)
-                            : Component.text(" ⬤ ").color(NamedTextColor.RED);
-
-                    Component dateInfo = TranslationManager.translation(
-                                    "feature.friend.list.date_since",
-                                    Component.text(formattedDate).color(NamedTextColor.GRAY)
-                            )
-                            .color(NamedTextColor.GRAY);
-
-                    Component actions = TranslationManager.translation("feature.friend.list.action.remove")
-                            .color(NamedTextColor.RED)
-                            .clickEvent(ClickEvent.runCommand("/friends remove " + friend.getName()))
-                            .hoverEvent(HoverEvent.showText(TranslationManager.translation("feature.friend.list.action.remove_hover").color(NamedTextColor.RED)));
-
-                    player.sendMessage(friendComponent.append(statusIcon).append(dateInfo).appendSpace().append(actions));
-
-                } catch (Exception e) {
-                    player.sendMessage(
-                            TranslationManager.translation(
-                                    "feature.friend.list.fetch_error",
-                                    friend.getNameWithHead().color(NamedTextColor.RED)
-                            ).color(NamedTextColor.RED)
-                    );
-                    throw new RuntimeException(e);
-                }
+            if (currentPage < totalPages) {
+                navigation = navigation.append(
+                        TranslationManager.translation("feature.friend.list.navigation.next")
+                                .color(NamedTextColor.AQUA)
+                                .clickEvent(ClickEvent.runCommand("/friends list " + (currentPage + 1)))
+                                .hoverEvent(HoverEvent.showText(TranslationManager.translation(
+                                        "feature.friend.list.navigation.page",
+                                        Component.text(currentPage + 1)
+                                )))
+                );
+            } else {
+                navigation = navigation.append(
+                        TranslationManager.translation("feature.friend.list.navigation.next")
+                                .color(NamedTextColor.DARK_GRAY)
+                );
             }
 
-            if (totalPages > 1) {
-                Component navigation = Component.empty();
-
-                if (currentPage > 1) {
-                    navigation = navigation.append(
-                            TranslationManager.translation("feature.friend.list.navigation.previous")
-                                    .color(NamedTextColor.AQUA)
-                                    .clickEvent(ClickEvent.runCommand("/friends list " + (currentPage - 1)))
-                                    .hoverEvent(HoverEvent.showText(TranslationManager.translation(
-                                            "feature.friend.list.navigation.page",
-                                            Component.text(currentPage - 1)
-                                    )))
-                    );
-                } else {
-                    navigation = navigation.append(
-                            TranslationManager.translation("feature.friend.list.navigation.previous")
-                                    .color(NamedTextColor.DARK_GRAY)
-                    );
-                }
-
-                navigation = navigation.append(TranslationManager.translation("feature.friend.list.navigation.separator").color(NamedTextColor.GRAY));
-
-                if (currentPage < totalPages) {
-                    navigation = navigation.append(
-                            TranslationManager.translation("feature.friend.list.navigation.next")
-                                    .color(NamedTextColor.AQUA)
-                                    .clickEvent(ClickEvent.runCommand("/friends list " + (currentPage + 1)))
-                                    .hoverEvent(HoverEvent.showText(TranslationManager.translation(
-                                            "feature.friend.list.navigation.page",
-                                            Component.text(currentPage + 1)
-                                    )))
-                    );
-                } else {
-                    navigation = navigation.append(
-                            TranslationManager.translation("feature.friend.list.navigation.next")
-                                    .color(NamedTextColor.DARK_GRAY)
-                    );
-                }
-
-                player.sendMessage(navigation);
-            }
-        }).exceptionally(ex -> {
-            player.message().send(TranslationManager.translation("feature.friend.list.error"), Prefix.FRIEND, MessageType.ERROR, true);
-            throw new RuntimeException(ex);
-        });
+            player.sendMessage(navigation);
+        }
     }
 
     @Subcommand("accept")
@@ -350,18 +363,17 @@ public class FriendCommand {
                 return;
             }
 
-            if (!FriendManager.isRequestPending(target.getUniqueId())) {
-                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
-                return;
-            }
-
             if (!FriendManager.hasReceivedRequestFrom(player.getUniqueId(), target.getUniqueId())) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
             }
 
 
-            FriendManager.addFriend(target.getUniqueId(), player.getUniqueId());
+            if (!FriendManager.addFriend(target.getUniqueId(), player.getUniqueId())) {
+                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.accept_error"), Prefix.FRIEND, MessageType.ERROR, true);
+                return;
+            }
+
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.accepted",
@@ -402,18 +414,13 @@ public class FriendCommand {
                 return;
             }
 
-            if (!FriendManager.isRequestPending(target.getUniqueId())) {
-                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
-                return;
-            }
-
-            FriendRequest request = FriendManager.getRequest(target.getUniqueId(), player.getUniqueId());
+            FriendRequest request = FriendManager.getRequestFromTo(target.getUniqueId(), player.getUniqueId());
             if (request == null) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
             }
 
-            FriendManager.removeRequest(FriendManager.getRequest(target.getUniqueId(), player.getUniqueId()));
+            FriendManager.removeRequest(request);
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.denied",

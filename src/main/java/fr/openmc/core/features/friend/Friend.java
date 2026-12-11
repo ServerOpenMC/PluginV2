@@ -8,33 +8,42 @@ import lombok.Setter;
 import java.sql.Timestamp;
 import java.util.UUID;
 
+/**
+ * Original column names are kept as the original ones ("first", "second", "date")
+ * to avoid a database migration. Do not rename them without one.
+ */
 @DatabaseTable(tableName = "friends")
 public class Friend {
     @DatabaseField(generatedId = true)
     private Long id;
-    @DatabaseField(canBeNull = false)
-    private UUID first;
-    @DatabaseField(canBeNull = false)
-    private UUID second;
     @Getter
-    @DatabaseField(canBeNull = false)
-    private Timestamp date;
+    @DatabaseField(canBeNull = false, columnName = "first", uniqueCombo = true, uniqueIndexName = "friends_pair")
+    private UUID playerUUID;
+    @Getter
+    @DatabaseField(canBeNull = false, columnName = "second", uniqueCombo = true, uniqueIndexName = "friends_pair")
+    private UUID friendUUID;
+    @Getter
+    @DatabaseField(canBeNull = false, columnName = "date")
+    private Timestamp since;
     @Getter
     @Setter
     @DatabaseField(columnName = "best_friend")
     private boolean bestFriend;
 
     Friend() {
-        // required for ORMLite
+        // required by ORMLite
     }
 
-    Friend(UUID first, UUID second, Timestamp time) {
-        this.first = first;
-        this.second = second;
-        this.date = time;
+    Friend(UUID playerUUID, UUID friendUUID, Timestamp time) {
+        // Store the pair in a deterministic order so that (A, B) and (B, A)
+        // cannot create two different rows and the unique index is effective.
+        boolean ascending = playerUUID.toString().compareTo(friendUUID.toString()) <= 0;
+        this.playerUUID = ascending ? playerUUID : friendUUID;
+        this.friendUUID = ascending ? friendUUID : playerUUID;
+        this.since = time;
     }
 
     public UUID getOther(UUID player) {
-        return player.equals(first) ? second : first;
+        return player.equals(playerUUID) ? friendUUID : playerUUID;
     }
 }

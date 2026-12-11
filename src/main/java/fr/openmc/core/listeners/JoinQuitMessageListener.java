@@ -2,7 +2,6 @@ package fr.openmc.core.listeners;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.commands.utils.SpawnManager;
 import fr.openmc.core.features.displays.TabList;
 import fr.openmc.core.features.economy.EconomyManager;
@@ -89,26 +88,21 @@ public class JoinQuitMessageListener implements Listener {
             }
         }.runTaskTimer(OMCPlugin.getInstance(), 0L, 100L);
 
-        FriendManager.getFriendsAsync(uuid).thenAccept(friendsUUIDS -> {
-            for (UUID friendUUID : friendsUUIDS) {
-                final Player friend = Bukkit.getPlayer(friendUUID);
-                if (friend == null || !friend.isOnline() || friend.hasMetadata(OMCPlugin.VANISH_META_KEY))
-                    continue;
+        for (UUID friendUUID : FriendManager.getFriends(uuid)) {
+            final Player friend = Bukkit.getPlayer(friendUUID);
+            if (friend == null || !friend.isOnline() || friend.hasMetadata(OMCPlugin.VANISH_META_KEY))
+                continue;
 
-                if (!PlayerSettingsManager.canReceiveFriendJoinLeaveMessages(friendUUID))
-                    continue;
+            if (!PlayerSettingsManager.canReceiveFriendJoinLeaveMessages(friendUUID))
+                continue;
 
-                MessagesManager.sendMessage(friend, TranslationManager.translation(
-                        "core.player.join.friend_online",
-                        Component.object(ObjectContents.playerHead(uuid)).color(NamedTextColor.WHITE)
-                                .appendSpace()
-                                .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.GREEN))
-                ), Prefix.FRIEND, MessageType.NONE, true);
-            }
-        }).exceptionally(throwable -> {
-            OMCLogger.error("An error occurred while loading friends of {} : {}", player.getName(), throwable.getMessage(), throwable);
-            return null;
-        });
+            MessagesManager.sendMessage(friend, TranslationManager.translation(
+                    "core.player.join.friend_online",
+                    Component.object(ObjectContents.playerHead(uuid)).color(NamedTextColor.WHITE)
+                            .appendSpace()
+                            .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.GREEN))
+            ), Prefix.FRIEND, MessageType.NONE, true);
+        }
 
         if (!player.hasMetadata(OMCPlugin.VANISH_META_KEY))
             event.joinMessage(getJoinMessageComponent(player));
@@ -147,26 +141,21 @@ public class JoinQuitMessageListener implements Listener {
             }
         }
 
-        FriendManager.getFriendsAsync(uuid).thenAccept(friendsUUIDS -> {
-            for (UUID friendUUID : friendsUUIDS) {
-                final Player friend = Bukkit.getPlayer(friendUUID);
-                if (friend == null || !friend.isOnline() || friend.hasMetadata(OMCPlugin.VANISH_META_KEY))
-                    continue;
+        for (UUID friendUUID : FriendManager.getFriends(uuid)) {
+            final Player friend = Bukkit.getPlayer(friendUUID);
+            if (friend == null || !friend.isOnline() || friend.hasMetadata(OMCPlugin.VANISH_META_KEY))
+                continue;
 
-                if (!PlayerSettingsManager.canReceiveFriendJoinLeaveMessages(friendUUID))
-                    continue;
+            if (!PlayerSettingsManager.canReceiveFriendJoinLeaveMessages(friendUUID))
+                continue;
 
-                MessagesManager.sendMessage(friend, TranslationManager.translation(
-                        "core.player.quit.friend_offline",
-                        Component.object(ObjectContents.playerHead(uuid)).color(NamedTextColor.WHITE)
-                                .appendSpace()
-                                .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.RED))
-                ), Prefix.FRIEND, MessageType.NONE, true);
-            }
-        }).exceptionally(throwable -> {
-            OMCLogger.error("An error occurred while loading friends of {} : {}", player.getName(), throwable.getMessage(), throwable);
-            return null;
-        });
+            MessagesManager.sendMessage(friend, TranslationManager.translation(
+                    "core.player.quit.friend_offline",
+                    Component.object(ObjectContents.playerHead(uuid)).color(NamedTextColor.WHITE)
+                            .appendSpace()
+                            .append(Component.text(LuckPermsHook.getFormattedPAPIPrefix(player) + player.getName()).color(NamedTextColor.RED))
+            ), Prefix.FRIEND, MessageType.NONE, true);
+        }
 
         if (!player.hasMetadata(OMCPlugin.VANISH_META_KEY))
             event.quitMessage(getQuitMessageComponent(player));
