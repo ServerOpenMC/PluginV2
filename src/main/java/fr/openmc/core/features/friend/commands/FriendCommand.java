@@ -97,7 +97,7 @@ public class FriendCommand {
                             return;
                         }
 
-                        FriendManager.removeRequest(FriendManager.getRequest(player.getUniqueId(), target.getUniqueId()));
+                        FriendManager.removeRequest(FriendManager.getRequestFromTo(player.getUniqueId(), target.getUniqueId()));
                         MessagesManager.sendMessage(
                                 target,
                                 TranslationManager.translation(
@@ -407,13 +407,13 @@ public class FriendCommand {
                 return;
             }
 
-            FriendRequest request = FriendManager.getRequest(target.getUniqueId(), player.getUniqueId());
+            FriendRequest request = FriendManager.getRequestFromTo(target.getUniqueId(), player.getUniqueId());
             if (request == null) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.not_received"), Prefix.FRIEND, MessageType.ERROR, true);
                 return;
             }
 
-            FriendManager.removeRequest(FriendManager.getRequest(target.getUniqueId(), player.getUniqueId()));
+            FriendManager.removeRequest(FriendManager.getRequestFromTo(target.getUniqueId(), player.getUniqueId()));
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.denied",
