@@ -16,8 +16,10 @@ import java.util.UUID;
 public class Friend {
     @DatabaseField(generatedId = true)
     private Long id;
+    @Getter
     @DatabaseField(canBeNull = false, columnName = "first")
     private UUID playerUUID;
+    @Getter
     @DatabaseField(canBeNull = false, columnName = "second")
     private UUID friendUUID;
     @Getter

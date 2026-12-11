@@ -10,13 +10,13 @@ import revxrsal.commands.node.ExecutionContext;
 import java.util.List;
 import java.util.UUID;
 
-import static fr.openmc.core.features.friend.FriendManager.getFriendsAsync;
+import static fr.openmc.core.features.friend.FriendManager.getFriends;
 
 public class FriendsAutoComplete implements SuggestionProvider<BukkitCommandActor> {
 
     @Override
     public @NotNull List<String> getSuggestions(@NotNull ExecutionContext<BukkitCommandActor> context) {
-        List<UUID> friendsUUIDs = getFriendsAsync(context.actor().requirePlayer().getUniqueId()).join();
+        List<UUID> friendsUUIDs = getFriends(context.actor().requirePlayer().getUniqueId());
         return friendsUUIDs.stream()
                 .map(uuid -> CacheOfflinePlayer.getOfflinePlayer(uuid).getName())
                 .filter(name -> !context.actor().requirePlayer().hasMetadata(OMCPlugin.VANISH_META_KEY))
