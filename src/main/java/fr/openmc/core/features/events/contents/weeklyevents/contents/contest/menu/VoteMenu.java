@@ -2,15 +2,13 @@ package fr.openmc.core.features.events.contents.weeklyevents.contents.contest.me
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestPlayer;
 import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.text.ColorUtils;
-import fr.openmc.core.utils.text.messages.MessageType;
-import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -57,7 +55,7 @@ public class VoteMenu extends Menu {
 
     @Override
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
-        Player player = getOwner();
+        OMCPlayer player = getOwner();
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
         Component camp1Name = contestManager.getData().getCamp1();
@@ -156,7 +154,7 @@ public class VoteMenu extends Menu {
             itemMeta.displayName(camp1Name);
             itemMeta.lore(lore1);
             itemMeta.setEnchantmentGlintOverride(ench1);
-        }).setOnClick(inventoryClickEvent -> {
+        }).setOnClick(_ -> {
             if (playerData == null || playerData.getCamp() <= 0) {
                 String campColor = contestManager.getData().getColor1();
 
@@ -175,19 +173,14 @@ public class VoteMenu extends Menu {
                         teamComponent
                 );
 
-                ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                        player,
-                        () -> {
+                player.inputs().sendConfirmMenu(() -> {
                             contestManager.addContestPlayer(player, 1, colorFinal);
                             player.playSound(player.getEyeLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1.0F, 0.2F);
-                            MessagesManager.sendMessage(
-                                    player,
-                                    TranslationManager.translation(
+                            player.message().sendSuccess(TranslationManager.translation(
                                             "feature.events.contest.vote.joined",
                                             teamComponent
                                     ),
                                     Prefix.CONTEST,
-                                    MessageType.SUCCESS,
                                     false
                             );
 
@@ -201,7 +194,6 @@ public class VoteMenu extends Menu {
                         15,
                         11
                 );
-                menu.open();
             }
         }));
 
@@ -228,19 +220,16 @@ public class VoteMenu extends Menu {
                         teamComponent
                 );
 
-                ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                        player,
+                player.inputs().sendConfirmMenu(
                         () -> {
                             contestManager.addContestPlayer(player, 2, colorFinal);
                             player.playSound(player.getEyeLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1.0F, 0.2F);
-                            MessagesManager.sendMessage(
-                                    player,
+                            player.message().sendSuccess(
                                     TranslationManager.translation(
                                             "feature.events.contest.vote.joined",
                                             teamComponent
                                     ),
                                     Prefix.CONTEST,
-                                    MessageType.SUCCESS,
                                     false
                             );
 
@@ -254,7 +243,6 @@ public class VoteMenu extends Menu {
                         15,
                         11
                 );
-                menu.open();
             }
         }));
 

@@ -1,6 +1,5 @@
 package fr.openmc.core.features.city.actions;
 
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.CityManager;
@@ -33,7 +32,7 @@ public class CityDeleteAction {
 
         if (!CityManageConditions.canCityDelete(city, player)) return;
 
-        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
+        player.inputs().sendConfirmMenu(
                 () -> {
                     for (UUID townMember : city.getMembers()) {
                         if (Bukkit.getPlayer(townMember) instanceof Player member) {
@@ -59,6 +58,5 @@ public class CityDeleteAction {
                         TranslationManager.translation("feature.city.delete.confirm.deny")
                 )
         );
-        menu.open();
     }
 }

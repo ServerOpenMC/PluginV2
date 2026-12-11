@@ -56,7 +56,6 @@ public interface OMCPlayer extends OMCOfflinePlayer, Player {
 
     ServerPlayer getServerPlayer();
 
-    // todo: faire un corpse(), ecttttttt
     OMCPlayerChronometer chronometer();
     OMCPlayerInputs inputs();
     OMCPlayerCorpse corpse();

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
@@ -132,8 +131,7 @@ public class CityPlayerListMenu extends PaginatedMenu {
 
                     if (city.hasPermission(playerOffline.getUniqueId(), CityPermission.OWNER)) return;
 
-                    ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                            player,
+                    player.inputs().sendConfirmMenu(
                             () -> {
                                 player.closeInventory();
                                 CityKickAction.startKick(player, playerOffline);
@@ -141,7 +139,6 @@ public class CityPlayerListMenu extends PaginatedMenu {
                             player::closeInventory,
                             List.of(TranslationManager.translation("feature.city.menus.members.kick.confirm", Component.text(playerOffline.getName()).color(NamedTextColor.GRAY))),
                             List.of(TranslationManager.translation("feature.city.menus.members.kick.deny", Component.text(playerOffline.getName()).color(NamedTextColor.GRAY))));
-                    menu.open();
                 }
             }));
         }

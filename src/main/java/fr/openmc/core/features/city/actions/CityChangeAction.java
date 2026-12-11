@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.actions;
 
 import fr.openmc.api.cooldown.DynamicCooldownManager;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.conditions.CityTypeConditions;
@@ -60,8 +59,7 @@ public class CityChangeAction {
         confirmLore.add(Component.empty());
 	    confirmLore.add(TranslationManager.translation("feature.city.type.mascot_losing_level"));
 
-        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                player,
+        player.inputs().sendConfirmMenu(
                 () -> {
                     finishChange(player);
                     player.closeInventory();
@@ -72,7 +70,6 @@ public class CityChangeAction {
 		                TranslationManager.translation("feature.city.type.not_change_type")
                 )
         );
-        menu.open();
     }
 
     public static void finishChange(OMCPlayer sender) {

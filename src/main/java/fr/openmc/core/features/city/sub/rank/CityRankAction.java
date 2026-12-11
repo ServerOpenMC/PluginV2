@@ -1,6 +1,5 @@
 package fr.openmc.core.features.city.sub.rank;
 
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
@@ -137,8 +136,8 @@ public class CityRankAction {
 			player.message().sendError(TranslationManager.translation("feature.city.grade.cannot_exist"), Prefix.CITY, false);
 			return;
 		}
-		
-		new ConfirmMenuTemplate(player, () -> {
+
+		player.inputs().sendConfirmMenu(() -> {
 			try {
 				if (!CityRankCondition.canDeleteRank(city, player, rankName)) {
 					return;
@@ -160,7 +159,7 @@ public class CityRankAction {
 			if (!CityRankCondition.canDeleteRank(city, player, rankName)) return;
 			
 			new CityRankDetailsMenu(player, city, rank).open();
-		}, List.of(TranslationManager.translation("feature.city.rank.delete.confirm.lore")), List.of()).open();
+		}, List.of(TranslationManager.translation("feature.city.rank.delete.confirm.lore")), List.of());
 	}
 	
 	/**

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.menu.chunk;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCPlayer;
@@ -349,8 +348,7 @@ public class CityChunkMenu extends Menu {
             return;
         }
 
-        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                player,
+        player.inputs().sendConfirmMenu(
                 () -> {
                     Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
                         CityClaimAction.startClaim(player, chunkX, chunkZ);
@@ -369,7 +367,6 @@ public class CityChunkMenu extends Menu {
                 },
                 List.of(TranslationManager.translation("feature.city.menus.chunks.confirm_claim.accept")),
                 List.of(TranslationManager.translation("feature.city.menus.chunks.confirm_claim.deny")));
-        menu.open();
     }
 
     private void handleChunkUnclaimClick(OMCPlayer player, int chunkX, int chunkZ, boolean hasPermissionClaim) {
@@ -385,8 +382,7 @@ public class CityChunkMenu extends Menu {
             return;
         }
 
-        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                player,
+        player.inputs().sendConfirmMenu(
                 () -> {
                     Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
                         CityUnclaimAction.startUnclaim(player, chunkX, chunkZ);
@@ -405,6 +401,5 @@ public class CityChunkMenu extends Menu {
                 },
                 List.of(TranslationManager.translation("feature.city.menus.chunks.confirm_unclaim.accept")),
                 List.of(TranslationManager.translation("feature.city.menus.chunks.confirm_unclaim.deny")));
-        menu.open();
     }
 }

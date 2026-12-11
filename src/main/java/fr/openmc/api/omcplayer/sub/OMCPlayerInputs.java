@@ -63,19 +63,18 @@ public class OMCPlayerInputs extends OMCPlayerFeat {
         ItemInteraction.runLocationInteraction(getPlayer(), item, chronometerGroup, chronometerTime, startMessage, endMessage, result, onFail);
     }
 
-    // TODO: pousser au max l'utilisation de ça
     public void sendConfirmMenu(Runnable methodAccept, Runnable methodDeny,
                 List<Component> loreAccept, List<Component> loreDeny) {
-        {
-            new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny, loreAccept, loreDeny).open();
-        }
+        new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny, loreAccept, loreDeny).open();
     }
 
     public void sendConfirmMenu(Runnable methodAccept, Runnable methodDeny,
                 List<Component> loreAccept, List<Component> loreDeny,
                 String texture,
                 InventorySize size, int posAcceptBtn, int posDenyBtn) {
-        new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny, loreAccept, loreDeny).open();
+        new ConfirmMenuTemplate(getPlayer(), methodAccept, methodDeny,
+                loreAccept, loreDeny, texture,
+                size, posAcceptBtn, posDenyBtn).open();
     }
 }
 

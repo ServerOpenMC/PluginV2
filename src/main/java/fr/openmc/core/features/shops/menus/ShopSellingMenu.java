@@ -1,7 +1,6 @@
 package fr.openmc.core.features.shops.menus;
 
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.StaticSlots;
@@ -122,8 +121,7 @@ public class ShopSellingMenu extends PaginatedMenu {
 		map.put(49, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
 			itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.delete.btn.title"));
 			itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.main.delete.btn.lore"));
-		}).setOnClick(_ -> new ConfirmMenuTemplate(
-				getOwner(),
+		}).setOnClick(_ -> getOwner().inputs().sendConfirmMenu(
 				() -> {
 					getOwner().closeInventory();
 					this.shop.setMenuOpened(false);
@@ -135,7 +133,7 @@ public class ShopSellingMenu extends PaginatedMenu {
 				},
 				TranslationManager.translationLore("feature.shop.menu.main.delete.confirm.accept"),
 				TranslationManager.translationLore("feature.shop.menu.main.delete.confirm.refuse")
-		).open()));
+		)));
 		
 		return map;
 	}

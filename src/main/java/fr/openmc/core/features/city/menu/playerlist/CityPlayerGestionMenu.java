@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
@@ -88,12 +87,11 @@ public class CityPlayerGestionMenu extends Menu {
         inventory.put(11, new ItemMenuBuilder(this, Material.OAK_DOOR, itemMeta -> {
             itemMeta.itemName(TranslationManager.translation("feature.city.menus.members.manage.kick.title", Component.text(playerTarget.getName()).color(NamedTextColor.RED)));
             itemMeta.lore(loreKick);
-        }).setOnClick(inventoryClickEvent -> {
+        }).setOnClick(_ -> {
             if (!CityKickCondition.canCityKickPlayer(city, player, playerTarget))
                 return;
 
-            ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                    player,
+            player.inputs().sendConfirmMenu(
                     () -> {
                         player.closeInventory();
                         CityKickAction.startKick(player, playerTarget);
@@ -101,7 +99,6 @@ public class CityPlayerGestionMenu extends Menu {
                     player::closeInventory,
                     List.of(TranslationManager.translation("feature.city.menus.members.kick.confirm", Component.text(playerTarget.getName()))),
                     List.of(TranslationManager.translation("feature.city.menus.members.kick.deny", Component.text(playerTarget.getName()))));
-            menu.open();
         }));
 
 

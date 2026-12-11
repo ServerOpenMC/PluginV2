@@ -1,7 +1,6 @@
 package fr.openmc.core.features.shops.menus;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
@@ -89,8 +88,7 @@ public class ShopMenu extends Menu {
             map.put(0, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
                 itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.delete.btn.title"));
                 itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.main.delete.btn.lore"));
-            }).setOnClick(_ -> new ConfirmMenuTemplate(
-                    getOwner(),
+            }).setOnClick(_ -> getOwner().inputs().sendConfirmMenu(
                     () -> {
                         getOwner().closeInventory();
                         this.shop.setMenuOpened(false);
@@ -102,13 +100,12 @@ public class ShopMenu extends Menu {
                     },
                     TranslationManager.translationLore("feature.shop.menu.main.delete.confirm.accept"),
                     TranslationManager.translationLore("feature.shop.menu.main.delete.confirm.refuse")
-            ).open()));
+            )));
             
             map.put(1, new ItemMenuBuilder(this, Material.RED_DYE, itemMeta -> {
                 itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.remove_item.btn.title"));
                 itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.main.remove_item.btn.lore"));
-            }).setOnClick(_ -> new ConfirmMenuTemplate(
-                    getOwner(),
+            }).setOnClick(_ -> getOwner().inputs().sendConfirmMenu(
                     () -> {
                         getOwner().closeInventory();
                         this.shop.setMenuOpened(false);
@@ -118,7 +115,7 @@ public class ShopMenu extends Menu {
                     () -> new ShopMenu(getOwner(), shop).open(),
                     TranslationManager.translationLore("feature.shop.menu.main.remove_item.confirm.accept"),
                     TranslationManager.translationLore("feature.shop.menu.main.remove_item.confirm.refuse")
-            ).open()));
+            )));
             
             map.put(3, new ItemMenuBuilder(this, Material.PAPER, itemMeta -> {
                 itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.sells.title"));

@@ -1,6 +1,5 @@
 package fr.openmc.core.features.mailboxes;
 
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
@@ -144,8 +143,8 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
         return receiver.settings().canReceiveLetter(sender.getUniqueId());
     }
 
-    public void sendConfirmMenuToCancelLetter(Player player, Letter letter) {
-        new ConfirmMenuTemplate(player,
+    public void sendConfirmMenuToCancelLetter(OMCPlayer player, Letter letter) {
+        player.inputs().sendConfirmMenu(
                 () -> {
                     int letterId = letter.getLetterId();
                     if (letter == null) {
@@ -212,7 +211,7 @@ public class MailboxManager extends Feature implements HasDatabase, HasCommands 
                         "feature.mailboxes.menu.cancel.cancel",
                         Component.text(letter.getLetterId()).color(NamedTextColor.GREEN)
                 ).color(NamedTextColor.GREEN))
-        ).open();
+        );
     }
 
     private @NotNull Title getTitle(int numItems, String name) {

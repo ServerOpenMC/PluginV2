@@ -1,6 +1,5 @@
 package fr.openmc.core.features.city.actions;
 
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.conditions.CityManageConditions;
@@ -22,7 +21,7 @@ public class CityTransferAction {
 
         if (!CityManageConditions.canCityTransfer(city, owner)) return;
 
-        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
+        player.inputs().sendConfirmMenu(
                 () -> {
                     city.changeOwner(playerToTransfer.getUniqueId());
                     player.message().sendSuccess(TranslationManager.translation("feature.city.transfer.success",
@@ -47,6 +46,5 @@ public class CityTransferAction {
                         "feature.city.transfer.confirm.deny",
                         playerToTransfer.getNameWithHead().color(NamedTextColor.GRAY)
                 )));
-        menu.open();
     }
 }

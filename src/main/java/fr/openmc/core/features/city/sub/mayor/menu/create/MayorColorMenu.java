@@ -2,9 +2,9 @@ package fr.openmc.core.features.city.sub.mayor.menu.create;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.ElectionType;
@@ -89,10 +89,10 @@ public class MayorColorMenu extends Menu {
     @Override
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
-        Player player = getOwner();
+        OMCPlayer player = getOwner();
         MayorManager mayorManager = CityRegistry.CITY_FEATURES.MAYOR;
 
-        City city = City.ofPlayer(player);
+        City city = player.city().getCity();
 
         COLOR_SLOT.forEach((color, slot) -> {
             List<Component> loreColor = TranslationManager.translationLore(
@@ -105,7 +105,7 @@ public class MayorColorMenu extends Menu {
                         ColorUtils.getNameFromColor(color).color(color)
                 ));
                 itemMeta.lore(loreColor);
-            }).setOnClick(inventoryClickEvent -> {
+            }).setOnClick(_ -> {
                 if (type.equals("create")) {
                     List<Component> loreAccept = new ArrayList<>(List.of(
                             TranslationManager.translation(
@@ -130,7 +130,7 @@ public class MayorColorMenu extends Menu {
                     loreAccept.add(TranslationManager.translation("feature.city.mayor.menu.color.confirm.final"));
 
 
-                    ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
+                    player.inputs().sendConfirmMenu(
                             () -> {
                                 try {
                                     if (menuType == MenuType.CANDIDATE) {
@@ -139,19 +139,20 @@ public class MayorColorMenu extends Menu {
 
                                         for (UUID uuid : city.getMembers()) {
                                             OfflinePlayer playerMember = CacheOfflinePlayer.getOfflinePlayer(uuid);
-                                            assert playerMember != null;
+
+                                            if (playerMember == null) continue;
                                             if (playerMember == player) continue;
                                             if (playerMember.isOnline()) {
                                                 MessagesManager.sendMessage(playerMember.getPlayer(), TranslationManager.translation(
                                                         "feature.city.mayor.menu.color.candidate.announce",
-                                                        Component.text(player.getName()).color(color).decoration(TextDecoration.ITALIC, false)
+                                                        player.getNameWithHead().color(color).decoration(TextDecoration.ITALIC, false)
                                                 ), Prefix.MAYOR, MessageType.ERROR, false);
                                             }
                                         }
                                     } else { // donc si c MenuType.OWNER
                                         mayorManager.createMayor(player.getName(), player.getUniqueId(), city, perk1, perk2, perk3, color, city.getElectionType());
                                     }
-                                    MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.mayor.menu.color.candidate.success"), Prefix.MAYOR, MessageType.ERROR, false);
+                                    player.message().sendError(TranslationManager.translation("feature.city.mayor.menu.color.candidate.success"), Prefix.MAYOR, false);
                                     player.closeInventory();
                                 } catch (Exception e) {
                                     throw new RuntimeException(e);
@@ -166,11 +167,10 @@ public class MayorColorMenu extends Menu {
                                     )
                             )
                     );
-                    menu.open();
                 } else if (type.equals("change")) {
                     if (city.getElectionType() == ElectionType.OWNER_CHOOSE) {
                         if (city.getMayor() == null) {
-                            MessagesManager.sendMessage(player, TranslationManager.translation("feature.city.mayor.menu.color.error.no_mayor"), Prefix.MAYOR, MessageType.ERROR, false);
+                            player.message().sendError(TranslationManager.translation("feature.city.mayor.menu.color.error.no_mayor"), Prefix.MAYOR, false);
                             return;
                         }
                         NamedTextColor thisColor = city.getMayor().getMayorColor();
@@ -178,14 +178,15 @@ public class MayorColorMenu extends Menu {
                                 .decoration(TextDecoration.ITALIC, false).color(thisColor);
                         Component toColor = TranslationManager.translation("feature.city.mayor.label.this_one")
                                 .decoration(TextDecoration.ITALIC, false).color(color);
-                        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
+
+                        player.inputs().sendConfirmMenu(
                                 () -> {
                                     city.getMayor().setMayorColor(color);
-                                    MessagesManager.sendMessage(player, TranslationManager.translation(
+                                    player.message().sendSuccess(TranslationManager.translation(
                                             "feature.city.mayor.menu.color.change.success",
                                             fromColor,
                                             toColor
-                                    ), Prefix.MAYOR, MessageType.SUCCESS, false);
+                                    ), Prefix.MAYOR, false);
                                     player.closeInventory();
                                 },
                                 player::closeInventory,
@@ -196,7 +197,6 @@ public class MayorColorMenu extends Menu {
                                         TranslationManager.translation("feature.city.mayor.menu.color.change.cancel", fromColor, toColor)
                                 )
                         );
-                        menu.open();
                     } else {
                         MayorCandidate mayorCandidate = mayorManager.getCandidate(player.getUniqueId());
                         NamedTextColor thisColor = mayorCandidate.getCandidateColor();
@@ -204,14 +204,15 @@ public class MayorColorMenu extends Menu {
                                 .decoration(TextDecoration.ITALIC, false).color(thisColor);
                         Component toColor = TranslationManager.translation("feature.city.mayor.label.this_one")
                                 .decoration(TextDecoration.ITALIC, false).color(color);
-                        ConfirmMenuTemplate menu = new ConfirmMenuTemplate(player,
+
+                        player.inputs().sendConfirmMenu(
                                 () -> {
                                     mayorCandidate.setCandidateColor(color);
-                                    MessagesManager.sendMessage(player, TranslationManager.translation(
+                                    player.message().sendSuccess(TranslationManager.translation(
                                             "feature.city.mayor.menu.color.change.success",
                                             fromColor,
                                             toColor
-                                    ), Prefix.CITY, MessageType.SUCCESS, false);
+                                    ), Prefix.CITY, false);
                                     player.closeInventory();
                                 },
                                 player::closeInventory,
@@ -222,7 +223,6 @@ public class MayorColorMenu extends Menu {
                                         TranslationManager.translation("feature.city.mayor.menu.color.change.cancel", fromColor, toColor)
                                 )
                         );
-                        menu.open();
                     }
                 }
             }));

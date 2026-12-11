@@ -1,7 +1,6 @@
 package fr.openmc.core.features.city.menu.main.buttons;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.MenuUtils;
 import fr.openmc.api.omcplayer.OMCPlayer;
@@ -40,7 +39,7 @@ public class LeaveButton {
                     City cityCheck = player.city().getCity();
                     if (!CityLeaveCondition.canCityLeave(cityCheck, player)) return;
 
-                    new ConfirmMenuTemplate(player,
+                    player.inputs().sendConfirmMenu(
                             () -> {
                                 CityLeaveAction.startLeave(player);
                                 player.closeInventory();
@@ -50,7 +49,7 @@ public class LeaveButton {
                                     Component.text(city.getName()).color(NamedTextColor.GRAY))),
                             List.of(TranslationManager.translation("feature.city.menus.main.leave.confirm.deny",
                                     Component.text(city.getName()).color(NamedTextColor.GRAY)))
-                    ).open();
+                    );
                 })
         );
     }
