@@ -6,6 +6,7 @@ import fr.openmc.core.bootstrap.features.Feature;
 import fr.openmc.core.bootstrap.features.annotations.Credit;
 import fr.openmc.core.bootstrap.features.types.HasCommands;
 import fr.openmc.core.bootstrap.features.types.HasDatabase;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.features.friend.commands.FriendCommand;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -50,7 +51,11 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
      * Loads all friendships from the database and rebuilds the in-memory index.
      */
     static void loadCache() {
-        friendships = new ArrayList<>(FriendSQLManager.loadAll());
+        try {
+            friendships = new ArrayList<>(FriendSQLManager.loadAll());
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to load friendships", e);
+        }
         friends = new HashMap<>();
 
         for (Friend friendship : friendships) {
@@ -84,17 +89,26 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         return List.copyOf(playerFriends.keySet());
     }
 
-    public static void addFriend(UUID playerUUID, UUID friendUUID) {
-        if (friends == null || friendships == null) return;
-        if (areFriends(playerUUID, friendUUID)) return;
+    public static boolean addFriend(UUID playerUUID, UUID friendUUID) {
+        if (friends == null || friendships == null) return false;
+        if (areFriends(playerUUID, friendUUID)) return false;
 
         Friend friendship = new Friend(playerUUID, friendUUID, new Timestamp(System.currentTimeMillis()));
+
+        try {
+            FriendSQLManager.create(friendship);
+        } catch (SQLException e) {
+            OMCLogger.error("Failed to add friendship {} <-> {}", playerUUID, friendUUID, e);
+            return false;
+        }
+
         friendships.add(friendship);
         index(playerUUID, friendUUID, friendship);
         index(friendUUID, playerUUID, friendship);
 
         removeRequest(getRequestFromTo(playerUUID, friendUUID));
         removeRequest(getRequestFromTo(friendUUID, playerUUID));
+        return true;
     }
 
     public static boolean removeFriend(UUID playerUUID, UUID friendUUID) {
@@ -105,6 +119,13 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
 
         Friend friendship = playerFriends.get(friendUUID);
         if (friendship == null) return false;
+
+        try {
+            FriendSQLManager.delete(friendship);
+        } catch (SQLException e) {
+            OMCLogger.error("Failed to remove friendship {} <-> {}", playerUUID, friendUUID, e);
+            return false;
+        }
 
         playerFriends.remove(friendUUID);
 
@@ -200,16 +221,9 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
 
     @Override
     protected void save() {
-        saveCache();
-
+        // request state needs to be cleaned up on shutdown.
         requestTasks.values().forEach(BukkitTask::cancel);
         requestTasks.clear();
         friendsRequests.clear();
-    }
-
-    static void saveCache() {
-        if (friendships != null) {
-            FriendSQLManager.saveAll(friendships);
-        }
     }
 }

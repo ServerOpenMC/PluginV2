@@ -46,7 +46,7 @@ public class FriendCommand {
                 return;
             }
 
-            if (!target.settings().canReceiveFriendRequest(target.getUniqueId())) {
+            if (!target.settings().canReceiveFriendRequest(player.getUniqueId())) {
                 player.message().sendError(TranslationManager.translation("feature.friend.add.disabled"), Prefix.FRIEND, true);
                 return;
             }
@@ -92,12 +92,13 @@ public class FriendCommand {
                             return;
                         }
 
-                        if (!FriendManager.isRequestPending(player.getUniqueId())) {
+                        FriendRequest request = FriendManager.getRequestFromTo(player.getUniqueId(), target.getUniqueId());
+                        if (request == null) {
                             MessagesManager.sendMessage(target, TranslationManager.translation("feature.friend.request.expired"), Prefix.FRIEND, MessageType.INFO, true);
                             return;
                         }
 
-                        FriendManager.removeRequest(FriendManager.getRequestFromTo(player.getUniqueId(), target.getUniqueId()));
+                        FriendManager.removeRequest(request);
                         MessagesManager.sendMessage(
                                 target,
                                 TranslationManager.translation(
@@ -357,7 +358,11 @@ public class FriendCommand {
             }
 
 
-            FriendManager.addFriend(target.getUniqueId(), player.getUniqueId());
+            if (!FriendManager.addFriend(target.getUniqueId(), player.getUniqueId())) {
+                MessagesManager.sendMessage(player, TranslationManager.translation("feature.friend.request.accept_error"), Prefix.FRIEND, MessageType.ERROR, true);
+                return;
+            }
+
             player.message().send(
                     TranslationManager.translation(
                             "feature.friend.request.accepted",

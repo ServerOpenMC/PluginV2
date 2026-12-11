@@ -4,10 +4,8 @@ import com.j256.ormlite.dao.Dao;
 import com.j256.ormlite.dao.DaoManager;
 import com.j256.ormlite.support.ConnectionSource;
 import com.j256.ormlite.table.TableUtils;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 
 import java.sql.SQLException;
-import java.util.Collection;
 import java.util.List;
 
 public class FriendSQLManager {
@@ -22,25 +20,28 @@ public class FriendSQLManager {
     /**
      * Loads all friendships from the database.
      */
-    public static List<Friend> loadAll() {
-        try {
-            return friendsDao.queryForAll();
-        } catch (SQLException e) {
-            throw new RuntimeException("Failed to load friendships", e);
-        }
+    public static List<Friend> loadAll() throws SQLException {
+        return friendsDao.queryForAll();
     }
 
     /**
-     * Replaces the table content with the new friendships.
+     * Persists a new friendship.
      */
-    public static void saveAll(Collection<Friend> friendships) {
-        try {
-            TableUtils.clearTable(friendsDao.getConnectionSource(), Friend.class);
-            for (Friend friend : friendships) {
-                friendsDao.createOrUpdate(friend);
-            }
-        } catch (SQLException e) {
-            OMCLogger.error("Failed to save friendships", e);
-        }
+    public static void create(Friend friend) throws SQLException {
+        friendsDao.create(friend);
+    }
+
+    /**
+     * Deletes a friendship.
+     */
+    public static void delete(Friend friend) throws SQLException {
+        friendsDao.delete(friend);
+    }
+
+    /**
+     * Updates a friendship.
+     */
+    public static void update(Friend friend) throws SQLException {
+        friendsDao.update(friend);
     }
 }
