@@ -1,8 +1,6 @@
 package fr.openmc.api.omcplayer;
 
-import fr.openmc.api.omcplayer.sub.OMCPlayerCity;
-import fr.openmc.api.omcplayer.sub.OMCPlayerMessage;
-import fr.openmc.api.omcplayer.sub.OMCPlayerSettings;
+import fr.openmc.api.omcplayer.sub.*;
 import lombok.experimental.Delegate;
 import net.minecraft.server.level.ServerPlayer;
 import org.bukkit.Bukkit;
@@ -24,17 +22,26 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
     private final OMCPlayerCity city;
     private final OMCPlayerSettings settings;
 
+    private final OMCPlayerChronometer chronometer;
+    private final OMCPlayerInputs intpus;
+    private final OMCPlayerCorpse corpse;
+    private final OMCPlayerTPA tpa;
+
     private OMCPlayerImpl(Player player) {
         super(player);
         this.player = player;
         this.message = new OMCPlayerMessage(player);
         this.city = new OMCPlayerCity(player);
         this.settings = new OMCPlayerSettings(player);
+        this.chronometer = new OMCPlayerChronometer(player);
+        this.intpus = new OMCPlayerInputs(player);
+        this.corpse = new OMCPlayerCorpse(player);
+        this.tpa = new OMCPlayerTPA(player);
     }
 
     static OMCPlayer of(Player player) {
         if (player == null) throw new IllegalArgumentException("player ne peut pas être null");
-
+        if (player instanceof OMCPlayer omcPlayer) return omcPlayer;
 
         return CACHE.compute(player.getUniqueId(), (id, cachedPlayer) -> {
             if (cachedPlayer == null) return new OMCPlayerImpl(player);
@@ -65,11 +72,7 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
 
     @Override
     public @Nullable CraftPlayer getCraftPlayer() {
-        if (player == null) return null;
-        if (player instanceof OMCPlayer omcPlayer)
-            return omcPlayer.getCraftPlayer();
-
-        return (CraftPlayer) player;
+        return player instanceof CraftPlayer craftPlayer ? craftPlayer : null;
     }
 
     @Override
@@ -88,18 +91,23 @@ public class OMCPlayerImpl extends OMCOfflinePlayerImpl implements OMCPlayer {
     }
 
     @Override
-    public OMCPlayerMessage message() {
-        return message;
+    public OMCPlayerChronometer chronometer() {
+        return chronometer;
     }
 
     @Override
-    public OMCPlayerCity city() {
-        return city;
+    public OMCPlayerInputs inputs() {
+        return intpus;
     }
 
     @Override
-    public OMCPlayerSettings settings() {
-        return settings;
+    public OMCPlayerCorpse corpse() {
+        return corpse;
+    }
+
+    @Override
+    public OMCPlayerTPA tpa() {
+        return tpa;
     }
 
     @Override

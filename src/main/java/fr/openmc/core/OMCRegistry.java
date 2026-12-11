@@ -1,15 +1,14 @@
 package fr.openmc.core;
 
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.bootstrap.registries.LifecycleRegistry;
-import fr.openmc.core.bootstrap.registries.RegistryContext;
-import fr.openmc.core.bootstrap.registries.RegistryLoadingType;
-import fr.openmc.core.features.events.contents.dailyevents.DailyEventsRegistry;
-import fr.openmc.core.features.events.contents.deposit.DepositEventsRegistry;
-import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsRegistry;
+import fr.openmc.core.features.dream.registry.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
+import fr.openmc.core.lifecycle.registries.RegistryLoader;
+import fr.openmc.core.lifecycle.registries.models.context.RegistryContext;
+import fr.openmc.core.lifecycle.registries.models.context.RegistryLoadingType;
 import fr.openmc.core.registry.ambient.CustomAmbientRegistry;
 import fr.openmc.core.registry.enchantments.CustomEnchantmentRegistry;
+import fr.openmc.core.registry.features.FeaturesRegistry;
+import fr.openmc.core.registry.hooks.HooksRegistry;
 import fr.openmc.core.registry.items.CustomItemRegistry;
 import fr.openmc.core.registry.lootboxes.CustomLootboxRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTableRegistry;
@@ -18,16 +17,21 @@ import fr.openmc.core.registry.regions.CustomRegionRegistry;
 import fr.openmc.core.registry.structures.CustomStructureRegistry;
 import fr.openmc.core.registry.worldtemplates.WorldTemplateRegistry;
 import fr.openmc.riftengine.api.registry.scanner.ScannerRegistry;
-import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-@SuppressWarnings("UnstableApiUsage")
-public final class OMCRegistry {
+public class OMCRegistry extends RegistryLoader {
+    private static final OMCRegistry INSTANCE = new OMCRegistry();
+
+    public static OMCRegistry getInstance() {
+        return INSTANCE;
+    }
+
     // * Registre globaux
+    public static FeaturesRegistry FEATURES;
+    public static HooksRegistry HOOKS;
+
     public static CustomItemRegistry CUSTOM_ITEMS;
     public static CustomMobRegistry CUSTOM_MOBS;
     public static CustomEnchantmentRegistry CUSTOM_ENCHANTS;
@@ -38,23 +42,24 @@ public final class OMCRegistry {
     public static CustomRegionRegistry CUSTOM_REGIONS;
     public static WorldTemplateRegistry WORLD_TEMPLATES;
 
-    // * Registre des features
-    public static WeeklyEventsRegistry WEEKLY_EVENTS;
-    public static DailyEventsRegistry DAILY_EVENTS;
-    public static DepositEventsRegistry DEPOSIT_EVENTS;
-
     // * Registres internes
     public static ScannerRegistry SCANNERS;
 
-    private static final List<LifecycleRegistry> LOADED = new ArrayList<>();
-
-    private static final List<RegistryContext> ALL = List.of(
+    @Override
+    protected List<RegistryContext> getContexts() {
+        return new ArrayList<>(List.of(
+            new RegistryContext(
+                    () -> HOOKS = new HooksRegistry(),
+                    RegistryLoadingType.RUNTIME),
             new RegistryContext(
                     () -> CUSTOM_ITEMS = new CustomItemRegistry(),
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(
                     () -> CUSTOM_ENCHANTS = new CustomEnchantmentRegistry(),
                     RegistryLoadingType.BOOTSTRAP, RegistryLoadingType.AFTER_IA),
+            new RegistryContext(
+                    () -> DreamRegistry.DREAM_ITEM = new DreamItemRegistry(),
+                    RegistryLoadingType.BOOTSTRAP),
             new RegistryContext(
                     () -> CUSTOM_LOOT_TABLES = new CustomLootTableRegistry(),
                     RegistryLoadingType.AFTER_IA),
@@ -70,100 +75,14 @@ public final class OMCRegistry {
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> WORLD_TEMPLATES = new WorldTemplateRegistry(),
                     RegistryLoadingType.BOOTSTRAP, RegistryLoadingType.RUNTIME),
-            new RegistryContext(() -> WEEKLY_EVENTS = new WeeklyEventsRegistry(),
-                    RegistryLoadingType.AFTER_IA),
-            new RegistryContext(() -> DAILY_EVENTS = new DailyEventsRegistry(),
-                    RegistryLoadingType.AFTER_IA),
-            new RegistryContext(() -> DEPOSIT_EVENTS = new DepositEventsRegistry(),
-                    RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> CUSTOM_REGIONS = new CustomRegionRegistry(),
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(
+                    () -> FEATURES = new FeaturesRegistry(),
+                    RegistryLoadingType.RUNTIME, RegistryLoadingType.AFTER_IA),
+            new RegistryContext(
                     () -> SCANNERS = new ScannerRegistry(),
                     RegistryLoadingType.RUNTIME)
-    );
-
-    private OMCRegistry() {}
-
-    public static void bootstrapAll(BootstrapContext context) {
-        for (RegistryContext ctx : OMCRegistry.ALL) {
-            if (isNotTyped(ctx, RegistryLoadingType.BOOTSTRAP)) continue;
-
-            LifecycleRegistry r = null;
-            try {
-                r = load(ctx);
-                r.bootstrap(context);
-            } catch (IOException e) {
-                OMCLogger.errorFormatted("Erreur lors du chargement du registre lors du bootstrap");
-                OMCLogger.error(e.getMessage());
-            }
-            OMCLogger.successFormatted("Registre {} chargé pendant le bootstrap", r.getClass().getSimpleName());
-        }
-    }
-
-    public static void initAll() {
-        for (RegistryContext ctx : OMCRegistry.ALL) {
-            if (isTyped(ctx, RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) continue;
-            if (isNotTyped(ctx, RegistryLoadingType.RUNTIME)) continue;
-
-            LifecycleRegistry r = null;
-            try {
-                r = load(ctx);
-
-                if (r instanceof HasListeners hasListeners)
-                    OMCPlugin.registerEvents(hasListeners.getListeners());
-
-                r.init();
-            } catch (Exception e) {
-                OMCLogger.errorFormatted("Erreur lors du chargement du registre lors du runtime");
-                OMCLogger.error(e.getMessage());
-            }
-            OMCLogger.successFormatted("Registre {} chargé pendant le runtime", r.getClass().getSimpleName());
-        }
-    }
-
-    public static void postInitAll() {
-        for (RegistryContext ctx : OMCRegistry.ALL) {
-            if (isTyped(ctx, RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) continue;
-            if (isNotTyped(ctx, RegistryLoadingType.AFTER_IA)) continue;
-
-            LifecycleRegistry r = null;
-
-            try {
-                r = load(ctx);
-
-                if (r instanceof HasListeners hasListeners)
-                    OMCPlugin.registerEvents(hasListeners.getListeners());
-
-                r.postInit();
-            } catch (Exception e) {
-                OMCLogger.errorFormatted("Erreur lors du chargement du registre apres ItemsAdder");
-                OMCLogger.error(e.getMessage());
-            }
-
-            OMCLogger.successFormatted("Registre {} chargé après ItemsAdder", r.getClass().getSimpleName());
-        }
-    }
-
-    public static void stopAll() {
-        for (LifecycleRegistry r : LOADED) {
-            r.stop();
-            OMCLogger.successFormatted("Registre {} stoppé", r.getClass().getSimpleName());
-        }
-        LOADED.clear();
-    }
-
-    private static LifecycleRegistry load(RegistryContext ctx) {
-        LifecycleRegistry registry = ctx.registry().get();
-        LOADED.add(registry);
-        return registry;
-    }
-
-    private static boolean isNotTyped(RegistryContext ctx, RegistryLoadingType type) {
-        return Arrays.stream(ctx.loadingTypes()).noneMatch(t -> t == type);
-    }
-
-    private static boolean isTyped(RegistryContext ctx, RegistryLoadingType type) {
-        return Arrays.stream(ctx.loadingTypes()).anyMatch(t -> t == type);
+        ));
     }
 }

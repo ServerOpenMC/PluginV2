@@ -1,8 +1,9 @@
 package fr.openmc.api.omcplayer;
 
-import fr.openmc.api.omcplayer.sub.OMCPlayerCity;
-import fr.openmc.api.omcplayer.sub.OMCPlayerMessage;
-import fr.openmc.api.omcplayer.sub.OMCPlayerSettings;
+import fr.openmc.api.omcplayer.sub.OMCPlayerChronometer;
+import fr.openmc.api.omcplayer.sub.OMCPlayerCorpse;
+import fr.openmc.api.omcplayer.sub.OMCPlayerInputs;
+import fr.openmc.api.omcplayer.sub.OMCPlayerTPA;
 import net.minecraft.server.level.ServerPlayer;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
@@ -38,16 +39,25 @@ public interface OMCPlayer extends OMCOfflinePlayer, Player {
         return OMCPlayerImpl.of(playerUUID);
     }
 
+    static CraftPlayer unwrapCraftPlayer(@Nullable Player player) {
+        if (player instanceof OMCPlayer omcPlayer) {
+            CraftPlayer craftPlayer = omcPlayer.getCraftPlayer();
+            if (craftPlayer != null) return craftPlayer;
+        } else if (player instanceof CraftPlayer craftPlayer) {
+            return craftPlayer;
+        }
+
+        throw new IllegalArgumentException("le joueur doit être un CraftPlayer");
+    }
+
     @Nullable Player getPlayer();
 
     @Nullable CraftPlayer getCraftPlayer();
 
     ServerPlayer getServerPlayer();
 
-    OMCPlayerMessage message();
-
-    OMCPlayerCity city();
-
-    OMCPlayerSettings settings();
-
+    OMCPlayerChronometer chronometer();
+    OMCPlayerInputs inputs();
+    OMCPlayerCorpse corpse();
+    OMCPlayerTPA tpa();
 }

@@ -1,7 +1,6 @@
 package fr.openmc.core.features.milestones.tutorial.quests;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.milestones.MilestonesManager;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.milestones.tutorial.TutorialSteps;
@@ -24,7 +23,7 @@ public class PlaceShopQuest extends MilestoneQuest implements Listener {
         super(
                 TranslationManager.translation("feature.milestones.tutorial.quest.place_shop.name"),
                 TranslationManager.translationLore("feature.milestones.tutorial.quest.place_shop.description"),
-                OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_SHOP,
+                HomeRegistry.ITEMS.HOMES_ICON_SHOP,
                 MilestoneType.TUTORIAL,
                 TutorialSteps.PLACE_SHOP,
                 new QuestTier(
@@ -44,7 +43,7 @@ public class PlaceShopQuest extends MilestoneQuest implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onPlayerPlaceShop(PlaceShopEvent event) {
-        if (MilestonesManager.getPlayerStep(type, event.getPlayer()) != step.ordinal()) return;
+        if (milestonesManager.getPlayerStep(type, event.getPlayer()) != step.ordinal()) return;
 
         Player player = event.getPlayer();
         this.incrementProgress(player.getUniqueId());

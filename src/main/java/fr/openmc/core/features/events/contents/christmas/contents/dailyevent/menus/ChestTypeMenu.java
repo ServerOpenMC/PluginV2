@@ -3,7 +3,7 @@ package fr.openmc.core.features.events.contents.christmas.contents.dailyevent.me
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -46,29 +46,29 @@ public class ChestTypeMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        inventory.put(11, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_PACK_WHITE_GIFT_BOX_BLOCK, itemMeta -> {
-            itemMeta.displayName(OMCRegistry.CUSTOM_LOOT_TABLES.SMALL_CHRISTMAS_CHEST.getName());
+        inventory.put(11, new ItemMenuBuilder(this, ChristmasRegistry.ITEMS.CHRISTMAS_PACK_WHITE_GIFT_BOX_BLOCK, itemMeta -> {
+            itemMeta.displayName(ChristmasRegistry.LOOT_TABLES.SMALL_CHRISTMAS_CHEST.getName());
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.dailyevents.blizzard.menu.info.small_chest.lore"
             ));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.SMALL_CHRISTMAS_CHEST.openMenu(getOwner())));
+                ChristmasRegistry.LOOT_TABLES.SMALL_CHRISTMAS_CHEST.openMenu(getOwner())));
 
-        inventory.put(13, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_PACK_BLUE_GIFT_BOX_BLOCK, itemMeta -> {
-            itemMeta.displayName(OMCRegistry.CUSTOM_LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.getName());
+        inventory.put(13, new ItemMenuBuilder(this, ChristmasRegistry.ITEMS.CHRISTMAS_PACK_BLUE_GIFT_BOX_BLOCK, itemMeta -> {
+            itemMeta.displayName(ChristmasRegistry.LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.getName());
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.dailyevents.blizzard.menu.info.medium_chest.lore"
             ));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.openMenu(getOwner())));
+                ChristmasRegistry.LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.openMenu(getOwner())));
 
-        inventory.put(15, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_PACK_YELLOW_GIFT_BOX_BLOCK, itemMeta -> {
-            itemMeta.displayName(OMCRegistry.CUSTOM_LOOT_TABLES.LARGE_CHRISTMAS_CHEST.getName());
+        inventory.put(15, new ItemMenuBuilder(this, ChristmasRegistry.ITEMS.CHRISTMAS_PACK_YELLOW_GIFT_BOX_BLOCK, itemMeta -> {
+            itemMeta.displayName(ChristmasRegistry.LOOT_TABLES.LARGE_CHRISTMAS_CHEST.getName());
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.dailyevents.blizzard.menu.info.large_chest.lore"
             ));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.LARGE_CHRISTMAS_CHEST.openMenu(getOwner())));
+                ChristmasRegistry.LOOT_TABLES.LARGE_CHRISTMAS_CHEST.openMenu(getOwner())));
 
         inventory.put(18, new ItemMenuBuilder(this, Material.ARROW, true));
 

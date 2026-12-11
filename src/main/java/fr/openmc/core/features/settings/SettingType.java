@@ -1,6 +1,7 @@
 package fr.openmc.core.features.settings;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.settings.policy.CityPolicy;
 import fr.openmc.core.features.settings.policy.FriendPolicy;
 import fr.openmc.core.features.settings.policy.GlobalPolicy;
@@ -19,11 +20,11 @@ public enum SettingType {
     FRIEND_REQUESTS_POLICY(ValueType.ENUM, FriendPolicy.EVERYONE, "feature.settings.type.friend_requests.name",
             Material.PLAYER_HEAD, "feature.settings.type.friend_requests.description"),
     FRIEND_JOIN_LEAVE_MESSAGES(ValueType.BOOLEAN, true, "feature.settings.type.friend_join_leave_messages.name",
-            OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_INFORMATION, "feature.settings.type.friend_join_leave_messages.description"),
+            HomeRegistry.ITEMS.HOMES_ICON_INFORMATION, "feature.settings.type.friend_join_leave_messages.description"),
 
     // - City settings
     CITY_JOIN_REQUESTS_POLICY(ValueType.ENUM, CityPolicy.EVERYONE, "feature.settings.type.city_join_requests.name",
-            OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_CHATEAU, "feature.settings.type.city_join_requests.description"),
+            HomeRegistry.ITEMS.HOMES_ICON_CHATEAU, "feature.settings.type.city_join_requests.description"),
     MASCOT_PLAY_SOUND_POLICY(ValueType.BOOLEAN, true, "feature.settings.type.mascot_play_sound.name",
             Material.MUSIC_DISC_LAVA_CHICKEN, Material.GRAY_DYE, "feature.settings.type.mascot_play_sound.description", DataComponentTypes.JUKEBOX_PLAYABLE),
 

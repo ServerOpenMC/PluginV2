@@ -1,15 +1,14 @@
 package fr.openmc.core.utils.nms.toast;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import io.papermc.paper.adventure.PaperAdventure;
 import net.kyori.adventure.text.Component;
 import net.minecraft.advancements.*;
 import net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import org.bukkit.Material;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 
@@ -19,6 +18,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public class ToastUtils {
+    private ToastUtils() {}
     private static final Identifier TOAST_IDENTIFIER = Identifier.fromNamespaceAndPath("omc", "custom_toast");
     private static final AdvancementRequirements ADV_REQUIREMENTS = AdvancementRequirements.allOf(Set.of("c"));
 
@@ -80,7 +80,7 @@ public class ToastUtils {
         progress.update(ADV_REQUIREMENTS);
         progress.grantProgress("c");
 
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
         nmsPlayer.connection.send(new ClientboundUpdateAdvancementsPacket(
                 false,
                 List.of(positionedAdvancement),

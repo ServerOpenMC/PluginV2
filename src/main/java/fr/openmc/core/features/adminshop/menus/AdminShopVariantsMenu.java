@@ -24,6 +24,8 @@ import java.util.*;
 import java.util.stream.IntStream;
 
 public abstract class AdminShopVariantsMenu extends PaginatedMenu {
+    private static final AdminShopManager adminShopManager = OMCRegistry.FEATURES.ADMIN_SHOP.get();
+
     private static final int[] SLOTS = {
             11, 12, 13, 14, 15,
             20, 21, 22, 23, 24,
@@ -113,8 +115,8 @@ public abstract class AdminShopVariantsMenu extends PaginatedMenu {
                         menu.open();
                     };
 
-                    AdminShopManager.registerNewItem(categoryId, variantItem.getId(), variantItem);
-                    AdminShopManager.handleShopClick(getOwner(), categoryId, variantItem, event, back);
+                    adminShopManager.registerNewItem(categoryId, variantItem.getId(), variantItem);
+                    adminShopManager.handleShopClick(getOwner(), categoryId, variantItem, event, back);
                 }));
 
                 itemsCache = items;

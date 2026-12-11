@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import org.bukkit.entity.FishHook;
@@ -15,6 +16,8 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class FishingAttributeManager {
+    private FishingAttributeManager() {}
+
     public static final double FISHING_SPEED_MODIFIER = 0.4;
     public static final double DOUBLE_HOOK_MODIFIER = 0;
 
@@ -22,10 +25,10 @@ public class FishingAttributeManager {
     public static final double ARMOR_DOUBLE_HOOK_MODIFIER = 0.03;
 
     private static final Set<CustomItem> FISHER_ARMOR = Set.of(
-            OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_HELMET,
-            OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_CHESTPLATE,
-            OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_LEGGINGS,
-            OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_BOOTS
+            MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_HELMET,
+            MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_CHESTPLATE,
+            MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_LEGGINGS,
+            MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_BOOTS
     );
 
     /**

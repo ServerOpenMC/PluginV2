@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -22,7 +22,7 @@ public class VampireSlave extends CustomMob<Zombie> {
     public Zombie spawn(Location spawnLocation) {
         Zombie zombie = this.getPreBuildMob(spawnLocation);
 
-        zombie.getEquipment().setHelmet(OMCRegistry.CUSTOM_ITEMS.VAMPIRE_HEAD.getBest());
+        zombie.getEquipment().setHelmet(BloodyNightRegistry.ITEMS.VAMPIRE_HEAD.getBest());
         zombie.getEquipment().setHelmetDropChance(0);
 
         zombie.setAggressive(true);

@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.contents.items;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.options.LootboxBlock;
 import fr.openmc.core.registry.lootboxes.CustomLootbox;
@@ -19,6 +19,6 @@ public class ChristmasFurnitureLootbox extends CustomItem implements LootboxBloc
 
     @Override
     public CustomLootbox getLootbox() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.CHRISTMAS_FURNITURE;
+        return ChristmasRegistry.LOOTBOXES.CHRISTMAS_FURNITURE;
     }
 }

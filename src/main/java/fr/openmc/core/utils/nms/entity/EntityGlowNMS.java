@@ -1,12 +1,12 @@
 package fr.openmc.core.utils.nms.entity;
 
-import fr.openmc.core.bootstrap.features.types.NotLoadInUnitTest;
+import fr.openmc.api.omcplayer.OMCPlayer;
+import fr.openmc.core.lifecycle.interfaces.NotLoadInUnitTest;
 import net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.TeamColor;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -84,12 +84,12 @@ public class EntityGlowNMS implements Listener, NotLoadInUnitTest {
 
     private static void sendPacket(ClientboundSetPlayerTeamPacket packet) {
         for (Player player : Bukkit.getOnlinePlayers()) {
-            ((CraftPlayer) player).getHandle().connection.send(packet);
+            OMCPlayer.unwrapCraftPlayer(player).getHandle().connection.send(packet);
         }
     }
 
     private static void sendPacketTo(Player player, ClientboundSetPlayerTeamPacket packet) {
-        ((CraftPlayer) player).getHandle().connection.send(packet);
+        OMCPlayer.unwrapCraftPlayer(player).getHandle().connection.send(packet);
     }
 
     @EventHandler

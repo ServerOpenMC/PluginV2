@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.listeners;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -25,7 +26,7 @@ public class EatKebabFermentedListener implements Listener {
     public void onFoodEated(PlayerItemConsumeEvent event) {
         Optional<CustomItem> customItem = OMCRegistry.CUSTOM_ITEMS.get(event.getItem());
 
-        if (customItem.isEmpty() || !customItem.get().getId().equals(OMCRegistry.CUSTOM_ITEMS.KEBAB_FERMENTED.getId())) return;
+        if (customItem.isEmpty() || !customItem.get().getId().equals(MiraculousFishingRegistry.ITEMS.KEBAB_FERMENTED.getId())) return;
 
         proutAction(event.getPlayer());
     }
@@ -36,14 +37,12 @@ public class EatKebabFermentedListener implements Listener {
     private void proutAction(Player player) {
         player.sendMessage(TranslationManager.translation("feature.dailyevents.miraculousfishing.eat_kebab_fermented.smelt"));
 
-        if(player.isInsideVehicle()){
-            if(player.getVehicle() instanceof Boat boat){
-                ItemStack itemBoat = ItemStack.of(boat.getBoatMaterial());
-                player.getVehicle().remove();
-                player.getWorld().dropItemNaturally(boat.getLocation(), itemBoat);
+        if (player.isInsideVehicle() && player.getVehicle() instanceof Boat boat) {
+            ItemStack itemBoat = ItemStack.of(boat.getBoatMaterial());
+            player.getVehicle().remove();
+            player.getWorld().dropItemNaturally(boat.getLocation(), itemBoat);
 
-                player.sendMessage(TranslationManager.translation("feature.dailyevents.miraculousfishing.eat_kebab_fermented.boat"));
-            }
+            player.sendMessage(TranslationManager.translation("feature.dailyevents.miraculousfishing.eat_kebab_fermented.boat"));
         }
 
         // Make the player jump

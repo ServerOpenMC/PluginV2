@@ -3,10 +3,10 @@ package fr.openmc.api.menulib;
 import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmBuyMenu;
 import fr.openmc.core.features.adminshop.menus.confirm.ConfirmSellMenu;
 import fr.openmc.core.features.homes.menu.HomeDeleteConfirmMenu;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import lombok.Getter;
 import net.kyori.adventure.key.Key;
@@ -47,7 +47,7 @@ public final class MenuLib implements Listener {
         ignoredMenus.add(HomeDeleteConfirmMenu.class);
     }
     @Getter
-    private static NamespacedKey itemIdKey;
+    private static final NamespacedKey itemIdKey = new NamespacedKey(OMCPlugin.getInstance(), "itemId");
 
     /**
      * Constructs a new {@code MenuLib} instance and registers it as an event listener.
@@ -57,7 +57,6 @@ public final class MenuLib implements Listener {
      */
     private MenuLib(JavaPlugin plugin) {
         Bukkit.getPluginManager().registerEvents(this, plugin);
-        itemIdKey = new NamespacedKey(plugin, "itemId");
     }
 
     /**

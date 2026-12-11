@@ -1,11 +1,11 @@
 package fr.openmc.core.registry.loottable.types.rank;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
@@ -32,7 +32,7 @@ public abstract class RankLootTable extends CustomLootTable {
     }
 
     @Override
-    public void openMenu(Player player) {
+    public void openMenu(OMCPlayer player) {
         new RankLootsMenu(player, this.getName(), this.getSortedRanks()).open();
     }
 
@@ -47,7 +47,7 @@ public abstract class RankLootTable extends CustomLootTable {
     }
 
     @Override
-    public LootReward rollLoots(OfflinePlayer receiver) {
+    public LootReward rollLoots(OMCOfflinePlayer receiver) {
         throw new Error("rollLoots non supporté dans RankLootTable");
     }
 
@@ -57,12 +57,12 @@ public abstract class RankLootTable extends CustomLootTable {
     }
 
     @Override
-    public LootReward rollLootsWithAmount(Player receiver, int amountRoll) {
+    public LootReward rollLootsWithAmount(OMCPlayer receiver, int amountRoll) {
         throw new Error("rollLootsWithAmount non supporté dans RankLootTable");
     }
 
     @Override
-    public LootReward rollLootsWithoutGuarantee(Player receiver) {
+    public LootReward rollLootsWithoutGuarantee(OMCPlayer receiver) {
         throw new Error("rollLootsWithoutGuarantee non supporté dans RankLootTable");
     }
 
@@ -77,7 +77,7 @@ public abstract class RankLootTable extends CustomLootTable {
     }
 
     @Override
-    public LootReward generateChestLoot(Block block, Player receiver) {
+    public LootReward generateChestLoot(Block block, OMCPlayer receiver) {
         throw new Error("generateChestLoot non supporté dans RankLootTable");
     }
 }

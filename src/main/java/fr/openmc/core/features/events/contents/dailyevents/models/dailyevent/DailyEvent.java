@@ -1,5 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.models.dailyevent;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.models.Event;
 import fr.openmc.core.utils.scheduler.OMCScheduler;
@@ -12,9 +13,8 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
-import static fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager.outgoingEvent;
-
 public abstract class DailyEvent extends Event {
+    private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
     /**
      * L'identifiant de l'evenement afin de le serialize dans la db
      * @return un string
@@ -75,9 +75,9 @@ public abstract class DailyEvent extends Event {
         this.onStart().run();
 
         // * Programmation de la fin de l'evenement
-        DailyEventsManager.endEventTask = OMCScheduler.runAt(
-                outgoingEvent.getScheduledEndDate(),
-                () -> outgoingEvent.getDailyEvent().end());
+        dailyEventsManager.setEndEventTask(OMCScheduler.runAt(
+                dailyEventsManager.getOutgoingEvent().getScheduledEndDate(),
+                () -> dailyEventsManager.getOutgoingEvent().getDailyEvent().end()));
     }
 
     /**
@@ -89,8 +89,8 @@ public abstract class DailyEvent extends Event {
                 .filter(p -> p.getWorld().getName().equals(this.getWorldEvent()))
                 .collect(Collectors.toSet());
 
-        outgoingEvent = null;
-        DailyEventsManager.endEventTask = null;
+        dailyEventsManager.setOutgoingEvent(null);
+        dailyEventsManager.setEndEventTask(null);
 
         // * Arret de l'evenement
         this.onEnd().run();

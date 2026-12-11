@@ -1,7 +1,7 @@
 package fr.openmc.core.utils.text.messages;
 
 import fr.openmc.core.hooks.BedrockHook;
-import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
+import fr.openmc.core.utils.text.SmallCapsUtils;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;

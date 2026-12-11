@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -15,7 +15,7 @@ import java.util.Set;
 public class LegendaryFishingTreasureLootTable extends CustomLootTable {
     @Override
     public @NonNull Component getName() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.LEGENDARY_FISHING_TREASURE.getName();
+        return MiraculousFishingRegistry.LOOTBOXES.LEGENDARY_FISHING_TREASURE.getName();
     }
 
     @Override
@@ -26,9 +26,9 @@ public class LegendaryFishingTreasureLootTable extends CustomLootTable {
     @Override
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_HELMET, 0.10, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_BOOTS, 0.10, 1),
-                new ItemLoot(DreamItemRegistry.EWENITE_BLOCK, 0.006, 1)
+                new ItemLoot(MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_HELMET, 0.10, 1),
+                new ItemLoot(MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_BOOTS, 0.10, 1),
+                new ItemLoot(DreamRegistry.DREAM_ITEM.EWENITE_BLOCK, 0.006, 1)
         ));
     }
 }

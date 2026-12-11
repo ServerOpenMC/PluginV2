@@ -35,7 +35,7 @@ public class GiftItem extends CustomItem implements UsableItem {
     }
 
     @Override
-    public void onClickOnEntity(Player p, PlayerInteractAtEntityEvent event) {
+    public void onClickOnEntity(OMCPlayer p, PlayerInteractAtEntityEvent event) {
         if (!(event.getRightClicked() instanceof Player p2)) return;
 
         ItemStack itemHand = p.getEquipment().getItemInMainHand();
@@ -45,16 +45,15 @@ public class GiftItem extends CustomItem implements UsableItem {
         LootReward reward = type.getGiftTable().rollLoots();
         ItemUtils.removeItemsFromPlayerInventory(p, this.getBest(), 1);
 
-        for (CustomLoot loot : reward.loots()) {
-            loot.run(p);
-            loot.run(p2);
-        }
-
-        OMCPlayer player = OMCPlayer.of(p);
         OMCPlayer player2 = OMCPlayer.of(p2);
 
+        for (CustomLoot loot : reward.loots()) {
+            loot.run(p);
+            loot.run(player2);
+        }
+
         Component lootComponent = reward.buildComponent();
-        player.message().sendInfo(
+        p.message().sendInfo(
                 TranslationManager.translation("feature.events.christmas.gift.gift_gived",
                         this.getBest().displayName(),
                         player2.getNameWithHead(),
@@ -65,7 +64,7 @@ public class GiftItem extends CustomItem implements UsableItem {
         );
         player2.message().sendInfo(
                 TranslationManager.translation("feature.events.christmas.gift.player_gave",
-                        player.getNameWithHead(),
+                        p.getNameWithHead(),
                         this.getBest().displayName(),
                         lootComponent
                 ),
@@ -75,7 +74,7 @@ public class GiftItem extends CustomItem implements UsableItem {
 
         switch (type) {
             case COMMON, RARE -> {
-                player.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.twinkle"), Sound.Source.AMBIENT, 1, 1.3f));
+                p.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.twinkle"), Sound.Source.AMBIENT, 1, 1.3f));
                 player2.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.twinkle"), Sound.Source.AMBIENT, 1, 1.3f));
 
                 ParticleUtils.spawnDispersingParticles(player2.getLocation(), Particle.FIREWORK, 40, 40, 0.1, null);
@@ -83,7 +82,7 @@ public class GiftItem extends CustomItem implements UsableItem {
             case LEGENDARY -> {
                 Location loc = player2.getLocation().add(0, 1, 0);
 
-                player.playSound(Sound.sound(Key.key("minecraft:ui.toast.challenge_complete"), Sound.Source.AMBIENT, 1, 1f));
+                p.playSound(Sound.sound(Key.key("minecraft:ui.toast.challenge_complete"), Sound.Source.AMBIENT, 1, 1f));
                 player2.playSound(Sound.sound(Key.key("minecraft:ui.toast.challenge_complete"), Sound.Source.AMBIENT, 1, 1f));
                 player2.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.launch"), Sound.Source.AMBIENT, 1, 0.8f));
 
@@ -94,7 +93,7 @@ public class GiftItem extends CustomItem implements UsableItem {
                 );
 
                 Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
-                    player.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.blast"), Sound.Source.AMBIENT, 1, 0.9f));
+                    p.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.blast"), Sound.Source.AMBIENT, 1, 0.9f));
                     player2.playSound(Sound.sound(Key.key("minecraft:entity.firework_rocket.blast"), Sound.Source.AMBIENT, 1, 0.9f));
                     player2.playSound(Sound.sound(Key.key("minecraft:entity.player.levelup"), Sound.Source.AMBIENT, 1, 1.2f));
 
@@ -113,7 +112,7 @@ public class GiftItem extends CustomItem implements UsableItem {
                 Color violet = Color.fromRGB(150, 60, 255);
                 Color cyan = Color.fromRGB(80, 255, 230);
 
-                player.playSound(Sound.sound(Key.key("minecraft:block.beacon.activate"), Sound.Source.AMBIENT, 1, 0.7f));
+                p.playSound(Sound.sound(Key.key("minecraft:block.beacon.activate"), Sound.Source.AMBIENT, 1, 0.7f));
                 player2.playSound(Sound.sound(Key.key("minecraft:block.beacon.activate"), Sound.Source.AMBIENT, 1, 0.7f));
                 player2.playSound(Sound.sound(Key.key("minecraft:block.end_portal.spawn"), Sound.Source.AMBIENT, 0.6f, 1.5f));
 
@@ -134,7 +133,7 @@ public class GiftItem extends CustomItem implements UsableItem {
                         }
 
                         float pitch = 0.8f + tick * 0.2f;
-                        player.playSound(Sound.sound(Key.key("minecraft:block.amethyst_block.resonate"), Sound.Source.AMBIENT, 1, pitch));
+                        p.playSound(Sound.sound(Key.key("minecraft:block.amethyst_block.resonate"), Sound.Source.AMBIENT, 1, pitch));
                         player2.playSound(Sound.sound(Key.key("minecraft:block.amethyst_block.resonate"), Sound.Source.AMBIENT, 1, pitch));
 
                         ParticleUtils.spawnDispersingParticles(
@@ -149,7 +148,7 @@ public class GiftItem extends CustomItem implements UsableItem {
                 }.runTaskTimer(OMCPlugin.getInstance(), 10L, 6L);
 
                 Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {
-                    player.playSound(Sound.sound(Key.key("minecraft:entity.ender_dragon.growl"), Sound.Source.AMBIENT, 0.5f, 1.5f));
+                    p.playSound(Sound.sound(Key.key("minecraft:entity.ender_dragon.growl"), Sound.Source.AMBIENT, 0.5f, 1.5f));
                     player2.playSound(Sound.sound(Key.key("minecraft:entity.ender_dragon.growl"), Sound.Source.AMBIENT, 0.5f, 1.5f));
                     player2.playSound(Sound.sound(Key.key("minecraft:ui.toast.challenge_complete"), Sound.Source.AMBIENT, 1, 0.6f));
 

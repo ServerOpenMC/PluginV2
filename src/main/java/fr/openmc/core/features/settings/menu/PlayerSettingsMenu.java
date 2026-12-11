@@ -2,11 +2,11 @@ package fr.openmc.core.features.settings.menu;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.PaginatedMenu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.settings.PlayerSettings;
 import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.features.settings.SettingType;
@@ -35,10 +35,11 @@ import java.util.stream.IntStream;
 public class PlayerSettingsMenu extends PaginatedMenu {
 
     private final PlayerSettings settings;
+    private static final PlayerSettingsManager PLAYER_SETTINGS = OMCRegistry.FEATURES.PLAYER_SETTINGS.get();
 
     public PlayerSettingsMenu(Player player) {
         super(player);
-        this.settings = PlayerSettingsManager.getPlayerSettings(player);
+        this.settings = PLAYER_SETTINGS.getPlayerSettings(player);
     }
 
     @Override
@@ -65,11 +66,11 @@ public class PlayerSettingsMenu extends PaginatedMenu {
     public Map<Integer, ItemMenuBuilder> getButtons() {
         Map<Integer, ItemMenuBuilder> buttons = new HashMap<>();
 
-        buttons.put(45, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED, meta -> {
+        buttons.put(45, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED, meta ->
             meta.displayName(TranslationManager.translation("feature.settings.reset.title")
-                    .decoration(TextDecoration.ITALIC, false));
-        }).setOnClick(_ ->
-                new ConfirmMenuTemplate(getOwner(), () -> {
+                    .decoration(TextDecoration.ITALIC, false))
+        ).setOnClick(_ ->
+                getOwner().inputs().sendConfirmMenu(() -> {
                     settings.resetAllSettings();
                     this.refresh();
                     MessagesManager.sendMessage(getOwner(),
@@ -86,7 +87,7 @@ public class PlayerSettingsMenu extends PaginatedMenu {
                     List.of(
                         TranslationManager.translation("feature.settings.reset.cancel")
                                 .decoration(TextDecoration.ITALIC, false))
-                ).open()
+                )
         ));
 
         buttons.put(48, ItemMenuTemplate.BTN_PREVIOUS_PAGE_WHITE.apply(this));

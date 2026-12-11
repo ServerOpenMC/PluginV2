@@ -1,14 +1,14 @@
 package fr.openmc.core.features.friend;
 
-import com.j256.ormlite.support.ConnectionSource;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.annotations.Credit;
-import fr.openmc.core.bootstrap.features.types.HasCommands;
-import fr.openmc.core.bootstrap.features.types.HasDatabase;
 import fr.openmc.core.features.friend.commands.FriendCommand;
+import fr.openmc.core.features.friend.registry.FriendsRegistry;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
+import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.registry.features.annotations.Credit;
 import lombok.Getter;
 
-import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,10 +17,18 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 @Credit(developers = {"Axeno"})
-public class FriendManager extends Feature implements HasDatabase, HasCommands {
+public class FriendManager extends Feature implements HasCommands, HasRegistries {
 
     @Getter
-    public static final List<FriendRequest> friendsRequests = new ArrayList<>();
+    public final List<FriendRequest> friendsRequests = new ArrayList<>();
+
+    private FriendSQLManager friendSQLManager;
+
+    @Override
+    public void onEnable() {
+        friendSQLManager = FriendsRegistry.FRIENDS_FEATURES.FRIEND_DB;
+    }
+
 
     @Override
     public Set<Object> getCommands() {
@@ -30,34 +38,34 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
     }
 
     @Override
-    public void initDB(ConnectionSource connectionSource) throws SQLException {
-        FriendSQLManager.initDB(connectionSource);
+    public SubRegistryLoader getRegistryLoader() {
+        return new FriendsRegistry();
     }
 
-    public static CompletableFuture<List<UUID>> getFriendsAsync(UUID playerUUID) {
-        return FriendSQLManager.getAllFriendsAsync(playerUUID);
+    public CompletableFuture<List<UUID>> getFriendsAsync(UUID playerUUID) {
+        return friendSQLManager.getAllFriendsAsync(playerUUID);
     }
 
-    public static void addFriend(UUID senderUUID, UUID receiverUUID) {
-        FriendSQLManager.addInDatabase(senderUUID, receiverUUID);
+    public void addFriend(UUID senderUUID, UUID receiverUUID) {
+        friendSQLManager.addInDatabase(senderUUID, receiverUUID);
 
         removeRequest(getRequest(senderUUID, receiverUUID));
         removeRequest(getRequest(receiverUUID, senderUUID));
     }
 
-    public static boolean removeFriend(UUID firstUUID, UUID secondUUID) {
-        return FriendSQLManager.removeInDatabase(firstUUID, secondUUID);
+    public boolean removeFriend(UUID firstUUID, UUID secondUUID) {
+        return friendSQLManager.removeInDatabase(firstUUID, secondUUID);
     }
 
-    public static boolean areFriends(UUID firstUUID, UUID secondUUID) {
-        return FriendSQLManager.areFriends(firstUUID, secondUUID);
+    public boolean areFriends(UUID firstUUID, UUID secondUUID) {
+        return friendSQLManager.areFriends(firstUUID, secondUUID);
     }
 
-    public static Timestamp getTimestamp(UUID firstUUID, UUID secondUUID) {
-        return FriendSQLManager.getTimestamp(firstUUID, secondUUID);
+    public Timestamp getTimestamp(UUID firstUUID, UUID secondUUID) {
+        return friendSQLManager.getTimestamp(firstUUID, secondUUID);
     }
 
-    public static void addRequest(UUID firstUUID, UUID secondUUID) {
+    public void addRequest(UUID firstUUID, UUID secondUUID) {
         if (isRequestPending(firstUUID)) {
             return;
         }
@@ -67,7 +75,7 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         friendsRequests.add(friendsRequest);
     }
 
-    public static void removeRequest(FriendRequest friendsRequest) {
+    public void removeRequest(FriendRequest friendsRequest) {
         if (friendsRequest != null) {
             if (!friendsRequest.isCancelled()) {
                 friendsRequest.cancel();
@@ -77,7 +85,7 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         friendsRequests.remove(friendsRequest);
     }
 
-    public static FriendRequest getRequest(UUID uuid) {
+    public FriendRequest getRequest(UUID uuid) {
         for (FriendRequest friendsRequests : friendsRequests) {
             if (friendsRequests.containsUUID(uuid)) {
                 return friendsRequests;
@@ -86,7 +94,7 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         return null;
     }
 
-    public static FriendRequest getRequest(UUID senderUUID, UUID receiverUUID) {
+    public FriendRequest getRequest(UUID senderUUID, UUID receiverUUID) {
         for (FriendRequest request : friendsRequests) {
             if (request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)) {
                 return request;
@@ -95,20 +103,20 @@ public class FriendManager extends Feature implements HasDatabase, HasCommands {
         return null;
     }
 
-    public static boolean hasRequestBetween(UUID senderUUID, UUID receiverUUID) {
+    public boolean hasRequestBetween(UUID senderUUID, UUID receiverUUID) {
         return friendsRequests.stream().anyMatch(request ->
                 (request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)) ||
                         (request.getSenderUUID().equals(receiverUUID) && request.getReceiverUUID().equals(senderUUID))
         );
     }
 
-    public static boolean hasReceivedRequestFrom(UUID receiverUUID, UUID senderUUID) {
+    public boolean hasReceivedRequestFrom(UUID receiverUUID, UUID senderUUID) {
         return friendsRequests.stream().anyMatch(request ->
                 request.getSenderUUID().equals(senderUUID) && request.getReceiverUUID().equals(receiverUUID)
         );
     }
 
-    public static boolean isRequestPending(UUID uuid) {
+    public boolean isRequestPending(UUID uuid) {
         return friendsRequests.stream().anyMatch(request -> request.containsUUID(uuid));
     }
 }

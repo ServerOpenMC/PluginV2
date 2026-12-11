@@ -6,7 +6,9 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.BloodyNightManager;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -21,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 public class BloodyNightMenu extends Menu {
+    private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
 
     public BloodyNightMenu(Player owner) {
         super(owner);
@@ -28,7 +31,7 @@ public class BloodyNightMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return OMCRegistry.DAILY_EVENTS.BLOODY_NIGHT.getName();
+        return DailyEventsRegistry.DAILY_EVENTS.BLOODY_NIGHT.getName();
     }
 
     @Override
@@ -50,8 +53,8 @@ public class BloodyNightMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        boolean isActived = DailyEventsManager.isActiveDailyEvent()
-                && DailyEventsManager.getActiveDailyEvent() instanceof MiraculousFishingEvent;
+        boolean isActived = dailyEventsManager.isActiveDailyEvent()
+                && dailyEventsManager.getActiveDailyEvent() instanceof MiraculousFishingEvent;
 
         inventory.put(11, new ItemMenuBuilder(this, Material.STRIDER_SPAWN_EGG, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.menu.info.bloody_monster.name"));
@@ -60,14 +63,14 @@ public class BloodyNightMenu extends Menu {
             itemMeta.setEnchantmentGlintOverride(isActived);
         }).setOnClick(_ -> new BloodyMonsterMenu(getOwner()).open()));
 
-    inventory.put(13, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.VAMPIRE_HEAD, itemMeta -> {
+    inventory.put(13, new ItemMenuBuilder(this, BloodyNightRegistry.ITEMS.VAMPIRE_HEAD, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.menu.info.vampire_boss.name"));
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.dailyevents.bloody_night.menu.info.vampire_boss.lore",
                     Component.text(BloodyNightManager.VAMPIRE_SPAWN_TIME / 60 / 20, NamedTextColor.RED)));
             itemMeta.setEnchantmentGlintOverride(isActived);
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.VAMPIRE.openMenu(getOwner())));
+            BloodyNightRegistry.LOOT_TABLES.VAMPIRE.openMenu(getOwner())));
 
         inventory.put(15, new ItemMenuBuilder(this, Material.NETHERITE_SPEAR, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.menu.info.bloody_raid.name"));

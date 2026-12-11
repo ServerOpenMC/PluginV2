@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.registry.mobs.CustomMob;
@@ -22,7 +22,7 @@ public class GiantElderGuardian extends CustomMob<ElderGuardian> implements List
                 100,
                 4,
                 List.of(
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_CHESTPLATE, 0.3, 1),
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_CHESTPLATE, 0.3, 1),
                         new XpLoot(100, 120, 1)
                 ),
                 new CustomMobAttribute(Attribute.SCALE, 7)

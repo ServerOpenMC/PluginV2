@@ -1,7 +1,8 @@
 package fr.openmc.core.registry.loottable.loots;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.RandomUtils;
 import lombok.Getter;
@@ -9,7 +10,6 @@ import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Collections;
@@ -43,13 +43,13 @@ public class MoneyLoot implements CustomLoot, RepresentedItem {
     }
 
     @Override
-    public LootReward run(OfflinePlayer receiver) {
-        EconomyManager.addBalance(receiver.getUniqueId(), money);
+    public LootReward run(OMCOfflinePlayer receiver) {
+        receiver.economy().addBalance(money);
         return LootReward.loots(Collections.singleton(this));
     }
 
     @Override
     public ItemStack getRepresentativeItem() {
-        return OMCRegistry.CUSTOM_ITEMS.COIN.getBest();
+        return MiraculousFishingRegistry.ITEMS.COIN.getBest();
     }
 }

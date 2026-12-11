@@ -1,22 +1,19 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.hard;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
-import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Zombie;
-import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-public class HouseZombieLV3 extends CustomMob<Zombie> {
-
+public class HouseZombieLV3 extends TerrorHouseMob<Zombie> {
     public HouseZombieLV3(String id) {
         super(id,
                 TranslationManager.translation("feature.events.halloween.festival.mob.zombie.name.2"),
@@ -25,11 +22,11 @@ public class HouseZombieLV3 extends CustomMob<Zombie> {
                 7.0,
                 List.of(
                         new XpLoot(120, 200, 0.85),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN, 0.9, 4, 10),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_GREEN, 0.4, 1, 5),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BLUE, 0.1, 1, 2),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_RED, 0.02, 1),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_YELLOW, 0.05, 1)
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BROWN, 0.9, 4, 10),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_GREEN, 0.4, 1, 5),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BLUE, 0.1, 1, 2),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_RED, 0.02, 1),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_YELLOW, 0.05, 1)
                 )
         );
     }
@@ -50,11 +47,5 @@ public class HouseZombieLV3 extends CustomMob<Zombie> {
         );
 
         return zombie;
-    }
-
-    @Override
-    public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
     }
 }

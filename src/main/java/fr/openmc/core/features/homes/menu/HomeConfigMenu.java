@@ -1,15 +1,14 @@
 package fr.openmc.core.features.homes.menu;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
-import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.api.input.dialog.DialogInput;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.homes.models.Home;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.homes.utils.HomeUtil;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -65,7 +64,7 @@ public class HomeConfigMenu extends Menu {
         content.put(22, new ItemMenuBuilder(this, Material.NAME_TAG, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.homes.config.rename.name"));
             itemMeta.lore(TranslationManager.translationLore("feature.homes.config.rename.lore"));
-        }).setOnClick(e -> DialogInput.send(getOwner(), TranslationManager.translation("feature.homes.config.rename.prompt"), MAX_LENGTH_HOME_NAME, input -> {
+        }).setOnClick(_ -> player.inputs().sendStringDialogInput(TranslationManager.translation("feature.homes.config.rename.prompt"), MAX_LENGTH_HOME_NAME, input -> {
             if (input == null) return;
 
             if (!HomeUtil.isValidHomeName(input)) return;
@@ -83,7 +82,7 @@ public class HomeConfigMenu extends Menu {
             getOwner().home().renameHome(home, input);
         })));
 
-        content.put(24, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED, itemMeta -> {
+        content.put(24, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.homes.config.delete.name"));
             itemMeta.lore(TranslationManager.translationLore("feature.homes.config.delete.lore"));
         }).setOnClick(_ -> new HomeDeleteConfirmMenu(getOwner(), home).open()));

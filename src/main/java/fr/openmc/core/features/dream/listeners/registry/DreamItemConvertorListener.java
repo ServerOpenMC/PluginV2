@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.listeners.registry;
 
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -72,7 +72,7 @@ public class DreamItemConvertorListener implements Listener {
         if (!container.has(key, PersistentDataType.STRING)) return null;
 
         String dreamId = container.get(key, PersistentDataType.STRING);
-        DreamItem dreamItem = DreamItemRegistry.getByName(dreamId);
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByName(dreamId);
         if (dreamItem == null) return null;
 
         ItemStack newItem = dreamItem.getBest();

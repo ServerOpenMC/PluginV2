@@ -2,8 +2,8 @@ package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
 import fr.openmc.core.features.dream.contents.mobs.Breezy;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -29,7 +29,7 @@ public class BossCloudSpawner implements Listener {
         if (block.getState() instanceof TrialSpawner spawner) {
             TrialSpawnerConfiguration normal = spawner.getNormalConfiguration();
 
-            normal.setSpawnedEntity(DreamMobsRegistry.BREEZY.getMobSnapshot());
+            normal.setSpawnedEntity(DreamRegistry.DREAM_MOB.BREEZY.getMobSnapshot());
 
             NamespacedKey lootKey = new NamespacedKey("openmc", "cloud_castle/boss_spawner");
             LootTable lootTable = Bukkit.getLootTable(lootKey);
@@ -74,7 +74,7 @@ public class BossCloudSpawner implements Listener {
     @EventHandler
     public void onBossLoad(EntitiesLoadEvent event) {
         event.getEntities().stream()
-                .filter(entity -> entity instanceof Breeze)
+                .filter(Breeze.class::isInstance)
                 .filter(entity -> DreamUtils.isDreamWorld(entity.getLocation()))
                 .forEach(entity -> {
                     Breeze breeze = (Breeze) entity;

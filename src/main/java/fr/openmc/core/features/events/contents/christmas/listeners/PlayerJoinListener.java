@@ -1,7 +1,9 @@
 package fr.openmc.core.features.events.contents.christmas.listeners;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.RiftManager;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.registry.structures.model.DBPlacedStructure;
@@ -15,15 +17,18 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import java.sql.SQLException;
 
 public class PlayerJoinListener implements Listener {
+    private static final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
+    private static final RiftManager riftManager = ChristmasRegistry.FEATURES.RIFT;
+    private static final CustomStructureManager customStructureManager = OMCRegistry.CUSTOM_STRUCTURES.feature();
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        if (!DailyEventsManager.isActiveDailyEvent()
-                || !(DailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent)) return;
+        if (!dailyEventsManager.isActiveDailyEvent()
+                || !(dailyEventsManager.getActiveDailyEvent() instanceof BlizzardEvent)) return;
 
-        RiftManager.getRifts().forEach(uuid -> {
+        riftManager.getRifts().forEach(uuid -> {
             try {
-                DBPlacedStructure structure = CustomStructureManager.getPlacement(uuid);
+                DBPlacedStructure structure = customStructureManager.getPlacement(uuid);
 
                 event.getPlayer().sendMessage(TranslationManager.translation("feature.dailyevents.blizzard.rift.summoned",
                         Component.text(structure.getX()).color(NamedTextColor.AQUA),

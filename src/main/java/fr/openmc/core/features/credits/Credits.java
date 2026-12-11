@@ -1,8 +1,5 @@
 package fr.openmc.core.features.credits;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.annotations.Credit;
 import fr.openmc.core.features.adminshop.AdminShopManager;
 import fr.openmc.core.features.animations.AnimationsManager;
 import fr.openmc.core.features.bits.BitsManager;
@@ -12,13 +9,16 @@ import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.corpse.CorpseManager;
 import fr.openmc.core.features.displays.holograms.HologramLoader;
 import fr.openmc.core.features.dream.DreamManager;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.friend.FriendManager;
 import fr.openmc.core.features.homes.HomesManager;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorManager;
+import fr.openmc.core.features.itemsadder.elevator.registry.ElevatorRegistry;
 import fr.openmc.core.features.leaderboards.LeaderBoardManager;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.features.mainmenu.MainMenu;
@@ -28,8 +28,11 @@ import fr.openmc.core.features.profile.ProfileManager;
 import fr.openmc.core.features.quests.QuestsManager;
 import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.features.shops.managers.ShopManager;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.features.tickets.TicketManager;
 import fr.openmc.core.features.tpa.TPAManager;
+import fr.openmc.core.registry.features.Feature;
+import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.registry.items.CustomItem;
 import lombok.Getter;
 import org.bukkit.Material;
@@ -46,32 +49,32 @@ public enum Credits {
     BITS(Material.LAPIS_LAZULI, "feature.credits.feature.bits", BitsManager.class),
     CUBE(Material.LAPIS_BLOCK, "feature.credits.feature.cube", Set.of("iambibi_")),
     CHAT_ANIMATION(Material.FIREWORK_ROCKET, "feature.credits.feature.chat_animation", ChatAnimationManager.class),
-    CITY(OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_AXENQ, "feature.credits.feature.city", CityManager.class),
+    CITY(HomeRegistry.ITEMS.HOMES_ICON_AXENQ, "feature.credits.feature.city", CityManager.class),
     CORPSE(Material.PLAYER_HEAD, "feature.credits.feature.corpse", CorpseManager.class),
     DREAM(Material.SCULK, "feature.credits.feature.dream", DreamManager.class),
-    DREAM_MILESTONE(DreamItemRegistry.SINGULARITY, "feature.credits.feature.dream_milestone", Set.of("gab400", "Rylo42 (histoire et dialogues)")),
+    DREAM_MILESTONE(DreamRegistry.DREAM_ITEM.SINGULARITY, "feature.credits.feature.dream_milestone", Set.of("gab400", "Rylo42 (histoire et dialogues)")),
     MASCOTS(Material.ZOMBIE_SPAWN_EGG, "feature.credits.feature.mascots", MascotsManager.class),
-    MAYOR(OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BANK, "feature.credits.feature.mayor", Set.of("iambibi_"), Set.of("Gexary")),
+    MAYOR(HomeRegistry.ITEMS.HOMES_ICON_BANK, "feature.credits.feature.mayor", Set.of("iambibi_"), Set.of("Gexary")),
     CITY_MILESTONE(Material.NETHER_STAR, "feature.credits.feature.city_milestone", Set.of("iambibi_")),
     WAR(Material.IRON_SWORD, "feature.credits.feature.war", Set.of("iambibi_")),
     NOTATION(Material.PAPER, "feature.credits.feature.notation", Set.of("iambibi_")),
     RANK(Material.VAULT, "feature.credits.feature.rank", Set.of("gab400")),
-    CONTEST(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL, "feature.credits.feature.contest", ContestManager.class),
+    CONTEST(ContestRegistry.ITEMS.CONTEST_SHELL, "feature.credits.feature.contest", ContestManager.class),
     WEEKLY_EVENTS(Material.FIREWORK_ROCKET, "feature.credits.feature.weekly_events", WeeklyEventsManager.class),
     HOLOGRAMS(Material.OAK_HANGING_SIGN, "feature.credits.feature.holograms", HologramLoader.class),
     ECONOMY(Material.GOLD_BLOCK, "feature.credits.feature.economy", EconomyManager.class),
-    ELEVATOR(OMCRegistry.CUSTOM_ITEMS.ELEVATOR_BLUE, "feature.credits.feature.elevator", ElevatorManager.class),
+    ELEVATOR(ElevatorRegistry.ITEMS.ELEVATOR_BLUE, "feature.credits.feature.elevator", ElevatorManager.class),
     FRIENDS(Material.EMERALD_BLOCK, "feature.credits.feature.friends", FriendManager.class),
-    HOMES(OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_MAISON, "feature.credits.feature.homes", HomesManager.class),
+    HOMES(HomeRegistry.ITEMS.HOMES_ICON_MAISON, "feature.credits.feature.homes", HomesManager.class),
     LEADERBOARD(Material.ANCIENT_DEBRIS, "feature.credits.feature.leaderboard", LeaderBoardManager.class),
     MAILBOX(Material.PAPER, "feature.credits.feature.mailbox", MailboxManager.class),
-    MAINMENU(OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_INFORMATION, "feature.credits.feature.mainmenu", MainMenu.class),
+    MAINMENU(HomeRegistry.ITEMS.HOMES_ICON_INFORMATION, "feature.credits.feature.mainmenu", MainMenu.class),
     MILESTONES(Material.SEA_LANTERN, "feature.credits.feature.milestones", MilestonesManager.class),
     PRIVATEMESSAGE(Material.ZOMBIE_HEAD, "feature.credits.feature.privatemessage", PrivateMessageManager.class),
     PROFILE(Material.PLAYER_HEAD, "feature.credits.feature.profile", ProfileManager.class),
-    QUEST(OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_CHATEAU, "feature.credits.feature.quest", QuestsManager.class),
+    QUEST(HomeRegistry.ITEMS.HOMES_ICON_CHATEAU, "feature.credits.feature.quest", QuestsManager.class),
     SETTINGS(Material.REDSTONE_TORCH, "feature.credits.feature.settings", PlayerSettingsManager.class),
-    SHOPS(OMCRegistry.CUSTOM_ITEMS.CAISSE, "feature.credits.feature.shops", ShopManager.class),
+    SHOPS(ShopRegistry.ITEMS.CAISSE, "feature.credits.feature.shops", ShopManager.class),
     TICKETS(Material.BOOK, "feature.credits.feature.tickets", TicketManager.class),
     TPA(Material.ENDER_PEARL, "feature.credits.feature.tpa", TPAManager.class),
     RTP(Material.ENDER_PEARL, "feature.credits.feature.rtp", Set.of("miseur")),

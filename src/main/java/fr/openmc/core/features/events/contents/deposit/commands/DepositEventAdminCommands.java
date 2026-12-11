@@ -6,10 +6,11 @@ import de.oliver.fancynpcs.api.NpcData;
 import de.oliver.fancynpcs.api.NpcManager;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.deposit.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
-import fr.openmc.core.features.events.contents.deposit.NpcSettings;
 import fr.openmc.core.features.events.contents.deposit.commands.autocomplete.DepositEventIdAutocomplete;
+import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
+import fr.openmc.core.features.events.contents.deposit.models.NpcSettings;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.utils.text.messages.Prefix;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.EntityType;
@@ -23,6 +24,7 @@ import java.time.Duration;
 @Command({"deposit admin"})
 @CommandPermission("omc.admins.commands.depositevent")
 public class DepositEventAdminCommands {
+    private static final DepositEventManager DEPOSIT_EVENT_MANAGER = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
 
     @Subcommand("placenpc")
     public void placeNpc(OMCPlayer player,
@@ -63,7 +65,7 @@ public class DepositEventAdminCommands {
                       int hours) {
         DepositEvent event = find(player, eventId);
         if (event == null) return;
-        DepositEventManager.start(event, Duration.ofHours(hours));
+        DEPOSIT_EVENT_MANAGER.start(event, Duration.ofHours(hours));
         player.message().send(Component.text("Event démarré pour " + hours + "h !"), Prefix.STAFF);
     }
 
@@ -71,18 +73,18 @@ public class DepositEventAdminCommands {
     public void end(OMCPlayer player,
                     @SuggestWith(DepositEventIdAutocomplete.class) String eventId) {
         DepositEvent event = find(player, eventId);
-        if (event != null) DepositEventManager.end(event);
+        if (event != null) DEPOSIT_EVENT_MANAGER.end(event);
     }
 
     @Subcommand("reset")
     public void reset(OMCPlayer player,
                       @SuggestWith(DepositEventIdAutocomplete.class) String eventId) {
         DepositEvent event = find(player, eventId);
-        if (event != null) DepositEventManager.reset(event);
+        if (event != null) DEPOSIT_EVENT_MANAGER.reset(event);
     }
 
     private DepositEvent find(OMCPlayer player, String id) {
-        return OMCRegistry.DEPOSIT_EVENTS.get(id).orElseGet(() -> {
+        return DepositEventsRegistry.DEPOSIT_EVENT.get(id).orElseGet(() -> {
             player.message().sendError(Component.text("Event inconnu : " + id), Prefix.STAFF);
             return null;
         });

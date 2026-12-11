@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.commands.autocomplete;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.autocomplete.SuggestionProvider;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
@@ -13,7 +13,7 @@ public class DailyEventAutoComplete implements SuggestionProvider<BukkitCommandA
 
     @Override
     public @NotNull List<String> getSuggestions(@NotNull ExecutionContext<BukkitCommandActor> context) {
-        return OMCRegistry.DAILY_EVENTS.values().stream()
+        return DailyEventsRegistry.DAILY_EVENTS.values().stream()
                 .map(DailyEvent::getEventId)
                 .toList();
     }

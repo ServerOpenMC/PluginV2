@@ -1,22 +1,19 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.easy;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
-import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Zombie;
-import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-public class HouseZombieLV1 extends CustomMob<Zombie> {
-
+public class HouseZombieLV1 extends TerrorHouseMob<Zombie> {
     public HouseZombieLV1(String id) {
         super(id,
                 TranslationManager.translation("feature.events.halloween.festival.mob.zombie.name.0"),
@@ -25,7 +22,7 @@ public class HouseZombieLV1 extends CustomMob<Zombie> {
                 3.0	,
                 List.of(
                         new XpLoot(50, 75, 0.5),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN, 0.6, 1, 4)
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BROWN, 0.6, 1, 4)
                 )
         );
     }
@@ -59,11 +56,5 @@ public class HouseZombieLV1 extends CustomMob<Zombie> {
         ));
 
         return zombie;
-    }
-
-    @Override
-    public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
     }
 }

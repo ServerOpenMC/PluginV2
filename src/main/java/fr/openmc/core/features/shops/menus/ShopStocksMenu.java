@@ -5,9 +5,9 @@ import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.StaticSlots;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.utils.bukkit.ContainerUtils;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -73,11 +73,11 @@ public class ShopStocksMenu extends PaginatedMenu {
         Map<Integer, ItemMenuBuilder> map = new HashMap<>();
         
         map.put(45, ItemMenuTemplate.BTN_CANCEL.apply(this).setBackButton());
-        map.put(48, new ItemMenuBuilder(this, Material.BARREL, itemMeta -> {
+        map.put(48, new ItemMenuBuilder(this, Material.BARREL, itemMeta ->
             itemMeta.displayName(item.isFull() ?
                     TranslationManager.translation("feature.shop.menu.stocks.fill.name.full") :
-                    TranslationManager.translation("feature.shop.menu.stocks.fill.name.not_full", Component.text(barrelStocks).color(NamedTextColor.GREEN)));
-        }).setOnClick(_ -> {
+                    TranslationManager.translation("feature.shop.menu.stocks.fill.name.not_full", Component.text(barrelStocks).color(NamedTextColor.GREEN)))
+        ).setOnClick(_ -> {
             if (barrelStocks == 0) return;
             if (item.isFull()) return;
             
@@ -91,7 +91,7 @@ public class ShopStocksMenu extends PaginatedMenu {
             MessagesManager.sendMessage(getOwner(), TranslationManager.translation("feature.shop.menu.stocks.fill.success"), Prefix.SHOP, MessageType.SUCCESS, true);
             new ShopStocksMenu(getOwner(), shop).open();
         }));
-        map.put(50, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.COMPANY_BOX.getBest(), itemMeta -> {
+        map.put(50, new ItemMenuBuilder(this, ShopRegistry.ITEMS.COMPANY_BOX.getBest(), itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.shop.menu.stocks.empty.name"));
             itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.stocks.empty.lore", Component.text(item.getAmount()).color(NamedTextColor.GRAY)));
         }).setOnClick(_ -> {

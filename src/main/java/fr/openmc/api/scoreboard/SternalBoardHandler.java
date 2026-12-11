@@ -1,5 +1,6 @@
 package fr.openmc.api.scoreboard;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import lombok.Getter;
 import net.minecraft.network.chat.numbers.BlankFormat;
 import net.minecraft.network.chat.numbers.FixedFormat;
@@ -438,7 +439,7 @@ public abstract class SternalBoardHandler<T> {
         }
 
         if (this.player.isOnline()) {
-            CraftPlayer craftPlayer = (CraftPlayer) this.player;
+            CraftPlayer craftPlayer = OMCPlayer.unwrapCraftPlayer(this.player);
             ServerPlayer entityPlayer = craftPlayer.getHandle();
             SEND_PACKET.invoke(entityPlayer.connection, packet);
         }

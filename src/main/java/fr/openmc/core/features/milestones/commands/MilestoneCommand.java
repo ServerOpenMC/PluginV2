@@ -1,8 +1,7 @@
 package fr.openmc.core.features.milestones.commands;
 
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.menu.NoCityMenu;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.features.city.sub.milestone.menu.CityMilestoneMenu;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.milestones.MilestonesManager;
@@ -36,7 +35,7 @@ public class MilestoneCommand {
 
         if (milestoneName.equalsIgnoreCase("city")) {
             // Même comportement que le bouton "Ville" du menu principal
-            City city = CityManager.getPlayerCity(player.getUniqueId());
+            City city = City.ofPlayer(player.getUniqueId());
 
             if (city == null) new NoCityMenu(player).open();
             else new CityMilestoneMenu(player, city).open();

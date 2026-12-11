@@ -7,10 +7,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public class OpenListener implements Listener {
+    private static final OpenManager OPEN_MANAGER = OMCRegistry.FEATURES.OPEN.get();
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        if (!OpenManager.isOpeningActive()) return;
+        if (!OPEN_MANAGER.isOpeningActive()) return;
 
         OMCRegistry.CUSTOM_AMBIENTS.OPEN.apply(event.getPlayer(), true);
     }
@@ -19,6 +20,6 @@ public class OpenListener implements Listener {
     public void onCooldownEnd(CooldownEndEvent event) {
         if (!event.getGroup().equals(OpenManager.COOLDOWN_NAME)) return;
 
-        OpenManager.endOpening();
+        OPEN_MANAGER.endOpening();
     }
 }

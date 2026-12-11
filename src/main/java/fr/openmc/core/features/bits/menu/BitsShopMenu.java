@@ -3,8 +3,7 @@ package fr.openmc.core.features.bits.menu;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.bits.BitsManager;
+import fr.openmc.core.features.bits.registry.BitsRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -52,20 +51,19 @@ public class BitsShopMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        inventory.put(11, createBuyButton(OMCRegistry.CUSTOM_ITEMS.MODERN_BOX, 500));
-        inventory.put(12, createBuyButton(OMCRegistry.CUSTOM_ITEMS.MEDIEVAL_BOX, 500));
-        inventory.put(14, createBuyButton(OMCRegistry.CUSTOM_ITEMS.OFFICE_BOX, 500));
-        inventory.put(15, createBuyButton(OMCRegistry.CUSTOM_ITEMS.KITCHEN_BOX, 500));
+        inventory.put(11, createBuyButton(BitsRegistry.ITEMS.MODERN_BOX, 500));
+        inventory.put(12, createBuyButton(BitsRegistry.ITEMS.MEDIEVAL_BOX, 500));
+        inventory.put(14, createBuyButton(BitsRegistry.ITEMS.OFFICE_BOX, 500));
+        inventory.put(15, createBuyButton(BitsRegistry.ITEMS.KITCHEN_BOX, 500));
 
-        inventory.put(22, createBuyButton(OMCRegistry.CUSTOM_ITEMS.PELUCHE_ROOT, 2000));
+        inventory.put(22, createBuyButton(BitsRegistry.ITEMS.PELUCHE_ROOT, 2000));
 
         return inventory;
     }
 
     private ItemMenuBuilder createBuyButton(CustomItem item, double price) {
         Component itemName = item.getBest().getItemMeta().displayName();
-        double bits = BitsManager.getBitsPlayer(getOwner().getUniqueId()) == null ? 0d :
-                BitsManager.getBitsPlayer(getOwner().getUniqueId()).getBits();
+        double bits = getOwner().bits().getBits();
         return new ItemMenuBuilder(this, item, itemMeta -> {
             itemMeta.displayName(itemName);
             itemMeta.lore(TranslationManager.translationLore("feature.bits.menu.shop.buy.lore",
@@ -77,7 +75,7 @@ public class BitsShopMenu extends Menu {
                 return;
             }
 
-            BitsManager.withdrawBits(getOwner().getUniqueId(), price);
+            getOwner().bits().withdrawBits(price);
             ItemUtils.giveItem(getOwner(), item.getBest(), 1);
         });
     }

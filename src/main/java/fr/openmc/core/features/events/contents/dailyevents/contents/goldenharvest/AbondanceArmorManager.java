@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import org.bukkit.entity.Player;
@@ -11,17 +12,18 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AbondanceArmorManager {
+    private AbondanceArmorManager() {}
+
     public static final double DOUBLE_CROPS_MODIFIER = 0;
 
     public static final double DOUBLE_CROPS_ARMOR_MODIFIER = 0.05;
     public static final double LUCK_GOLDEN_CROPS_ARMOR_MODIFIER = 0.015;
 
-
     private static final Set<CustomItem> ABONDANCE_ARMOR = Set.of(
-            OMCRegistry.CUSTOM_ITEMS.ABONDANCE_HELMET,
-            OMCRegistry.CUSTOM_ITEMS.ABONDANCE_CHESTPLATE,
-            OMCRegistry.CUSTOM_ITEMS.ABONDANCE_LEGGINGS,
-            OMCRegistry.CUSTOM_ITEMS.ABONDANCE_BOOTS
+            GoldenHarvestRegistry.ITEMS.ABONDANCE_HELMET,
+            GoldenHarvestRegistry.ITEMS.ABONDANCE_CHESTPLATE,
+            GoldenHarvestRegistry.ITEMS.ABONDANCE_LEGGINGS,
+            GoldenHarvestRegistry.ITEMS.ABONDANCE_BOOTS
     );
 
     public static double getDoubleCropsModifier(Player player) {

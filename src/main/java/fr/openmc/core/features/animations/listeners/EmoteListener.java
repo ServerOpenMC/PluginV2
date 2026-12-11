@@ -6,9 +6,9 @@ import com.comphenix.protocol.events.PacketContainer;
 import dev.lone.itemsadder.api.Events.PlayerEmoteEndEvent;
 import dev.lone.itemsadder.api.Events.PlayerEmotePlayEvent;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.bootstrap.features.types.NotLoadInUnitTest;
 import fr.openmc.core.features.animations.Animation;
 import fr.openmc.core.features.animations.PlayerAnimationInfo;
+import fr.openmc.core.lifecycle.interfaces.NotLoadInUnitTest;
 import fr.openmc.core.utils.EnumUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
@@ -21,9 +21,10 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class EmoteListener implements Listener, NotLoadInUnitTest {
-    public static final HashMap<Player, PlayerAnimationInfo> playingAnimations = new HashMap<>();
+    public static final Map<Player, PlayerAnimationInfo> playingAnimations = new HashMap<>();
 
     @EventHandler
     public void onAnimationStart(PlayerEmotePlayEvent e) {
@@ -36,7 +37,6 @@ public class EmoteListener implements Listener, NotLoadInUnitTest {
         if (animation.getSoundName() != null) {
             player.playSound(player, animation.getSoundName(), 1.0f, 1.0f);
         }
-
 
         playingAnimations.put(player, new PlayerAnimationInfo());
         EmoteListener.setupHead(player);

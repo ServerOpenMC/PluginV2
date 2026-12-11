@@ -6,6 +6,7 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.attacks.VampireBatAttack;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.tasks.SummoningEffectTask;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.tasks.VampireAttackTask;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.registry.mobs.CustomMobAttribute;
 import fr.openmc.core.registry.mobs.MobAttack;
@@ -37,6 +38,7 @@ import static fr.openmc.core.features.events.contents.dailyevents.contents.blood
 @SuppressWarnings("UnstableApiUsage")
 @Getter
 public class VampireBoss extends CustomMob<Mannequin> implements MobBossbarImpl, Listener {
+    private static final VampireBossLootManager VAMPIRE_BOSS_LOOT = new VampireBossLootManager();
     private final Random random = ThreadLocalRandom.current();
     private final List<MobAttack> attacks;
     private Mannequin mannequin;
@@ -84,9 +86,9 @@ public class VampireBoss extends CustomMob<Mannequin> implements MobBossbarImpl,
                 null
         );
 
-        VampireBossLootManager.giveContributions(thisMob);
+        VAMPIRE_BOSS_LOOT.giveContributions(thisMob);
 
-        VampireBossLootManager.damageContributions.clear();
+        VAMPIRE_BOSS_LOOT.damageContributions.clear();
         mannequin = null;
     }
 
@@ -181,15 +183,15 @@ public class VampireBoss extends CustomMob<Mannequin> implements MobBossbarImpl,
         if (effectiveDamage > 0) {
             double actualDamage = 0;
 
-            if (VampireBossLootManager.damageContributions.containsKey(player.getUniqueId())) {
-                actualDamage = VampireBossLootManager.damageContributions.get(player.getUniqueId());
+            if (VAMPIRE_BOSS_LOOT.damageContributions.containsKey(player.getUniqueId())) {
+                actualDamage = VAMPIRE_BOSS_LOOT.damageContributions.get(player.getUniqueId());
             }
 
-            VampireBossLootManager.damageContributions.put(player.getUniqueId(), actualDamage + effectiveDamage);
+            VAMPIRE_BOSS_LOOT.damageContributions.put(player.getUniqueId(), actualDamage + effectiveDamage);
         }
 
         if (ThreadLocalRandom.current().nextDouble() < 0.25) {
-            Entity spawned = OMCRegistry.CUSTOM_MOBS.VAMPIRE_SLAVE.spawn(
+            Entity spawned = BloodyNightRegistry.MOBS.VAMPIRE_SLAVE.spawn(
                     LocationUtils.randomLocation(player.getLocation(), 3.0));
             if (spawned instanceof Zombie zombie)
                 zombie.setTarget(player);

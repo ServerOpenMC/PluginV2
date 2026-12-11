@@ -1,21 +1,18 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.normal;
 
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseManager;
+import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
-import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Skeleton;
-import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
-public class HouseSkeletonLV2 extends CustomMob<Skeleton> {
-
+public class HouseSkeletonLV2 extends TerrorHouseMob<Skeleton> {
     public HouseSkeletonLV2(String id) {
         super(id,
                 TranslationManager.translation("feature.events.halloween.festival.mob.skeleton.name.1"),
@@ -24,9 +21,9 @@ public class HouseSkeletonLV2 extends CustomMob<Skeleton> {
                 4.0,
                 List.of(
                         new XpLoot(75, 110, 0.7),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN, 0.6, 1, 4),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_GREEN, 0.4, 1, 4),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BLUE, 0.1, 1)
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BROWN, 0.6, 1, 4),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_GREEN, 0.4, 1, 4),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BLUE, 0.1, 1)
                 )
         );
     }
@@ -40,11 +37,5 @@ public class HouseSkeletonLV2 extends CustomMob<Skeleton> {
         skeleton.getEquipment().setItemInMainHand(new ItemStack(Material.BOW));
 
         return skeleton;
-    }
-
-    @Override
-    public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        if (TerrorHouseManager.entityCount > 0)
-            TerrorHouseManager.entityCount -= 1;
     }
 }

@@ -3,8 +3,8 @@ package fr.openmc.core.features.bits.menu;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.bits.BitsManager;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BitsMenu extends Menu {
-
     public BitsMenu(Player owner) {
         super(owner);
     }
@@ -48,8 +47,7 @@ public class BitsMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        double bits = BitsManager.getBitsPlayer(getOwner().getUniqueId()) == null ? 0 :
-                BitsManager.getBitsPlayer(getOwner().getUniqueId()).getBits();
+        double bits = getOwner().bits().getBits();
 
         inventory.put(12, new ItemMenuBuilder(this, Material.DIAMOND, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.bits.menu.main.bits"));
@@ -60,7 +58,7 @@ public class BitsMenu extends Menu {
             ));
         }));
 
-        inventory.put(14, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_SHOP, itemMeta -> {
+        inventory.put(14, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_SHOP, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.bits.menu.main.shop"));
             itemMeta.lore(TranslationManager.translationLore("feature.bits.menu.main.shop.lore"));
         }).setOnClick(_ ->

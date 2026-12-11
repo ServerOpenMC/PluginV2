@@ -1,17 +1,15 @@
 package fr.openmc.core.features.city.menu.playerlist;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
-import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.actions.CityKickAction;
 import fr.openmc.core.features.city.conditions.CityKickCondition;
 import fr.openmc.core.features.city.menu.CityPermsMenu;
+import fr.openmc.core.features.city.models.CityPermission;
+import fr.openmc.core.features.city.models.city.City;
 import fr.openmc.core.utils.bukkit.SkullUtils;
 import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -61,7 +59,7 @@ public class CityPlayerGestionMenu extends Menu {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
         OMCPlayer player = getOwner();
 
-        City city = CityManager.getPlayerCity(player.getUniqueId());
+        City city = player.city().getCity();
         assert city != null;
 
         boolean hasPermissionKick = city.hasPermission(player.getUniqueId(), CityPermission.KICK);
@@ -89,12 +87,11 @@ public class CityPlayerGestionMenu extends Menu {
         inventory.put(11, new ItemMenuBuilder(this, Material.OAK_DOOR, itemMeta -> {
             itemMeta.itemName(TranslationManager.translation("feature.city.menus.members.manage.kick.title", Component.text(playerTarget.getName()).color(NamedTextColor.RED)));
             itemMeta.lore(loreKick);
-        }).setOnClick(inventoryClickEvent -> {
+        }).setOnClick(_ -> {
             if (!CityKickCondition.canCityKickPlayer(city, player, playerTarget))
                 return;
 
-            ConfirmMenuTemplate menu = new ConfirmMenuTemplate(
-                    player,
+            player.inputs().sendConfirmMenu(
                     () -> {
                         player.closeInventory();
                         CityKickAction.startKick(player, playerTarget);
@@ -102,7 +99,6 @@ public class CityPlayerGestionMenu extends Menu {
                     player::closeInventory,
                     List.of(TranslationManager.translation("feature.city.menus.members.kick.confirm", Component.text(playerTarget.getName()))),
                     List.of(TranslationManager.translation("feature.city.menus.members.kick.deny", Component.text(playerTarget.getName()))));
-            menu.open();
         }));
 
 

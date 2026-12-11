@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.registry.mobs.CustomMob;
@@ -27,10 +27,10 @@ public class PoissonSteve extends CustomMob<Mannequin> {
                 List.of(
                         new ItemLoot(Material.TROPICAL_FISH,
                                 1, 10, 20),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.POISSON_STEVE_HEAD,
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.POISSON_STEVE_HEAD,
                                 0.5, 1),
                         new XpLoot(20, 35, 1),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.POISSON_STEVE_DISC,
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.POISSON_STEVE_DISC,
                                 0.05, 1)
                 )
         );
@@ -45,7 +45,7 @@ public class PoissonSteve extends CustomMob<Mannequin> {
         mannequin.setProfile(ResolvableProfile.resolvableProfile()
                 .uuid(UUID.fromString("d715d08e-c54c-45e6-b6d0-fe6caf2716a7"))
                 .build());
-        mannequin.getEquipment().setHelmet(OMCRegistry.CUSTOM_ITEMS.POISSON_STEVE_HEAD.getBest());
+        mannequin.getEquipment().setHelmet(MiraculousFishingRegistry.ITEMS.POISSON_STEVE_HEAD.getBest());
 
         return mannequin;
     }

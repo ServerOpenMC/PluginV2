@@ -2,11 +2,10 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight
 
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasFeature;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.menu.BloodyNightMenu;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.*;
 import fr.openmc.core.features.events.models.HasMenu;
+import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.registry.ambient.CustomAmbient;
 import fr.openmc.core.utils.nms.toast.CustomToastData;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -22,6 +21,8 @@ import java.util.List;
 
 public class BloodyNightEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasFeature, HasMenu, HasBossBar {
+    private final BloodyNightManager feature = new BloodyNightManager();
+
     @Override
     public String getEventId() {
         return "bloody_night";
@@ -116,7 +117,7 @@ public class BloodyNightEvent extends DailyEvent
     }
 
     @Override
-    public Feature getFeature() {
-        return new BloodyNightManager();
+    public BloodyNightManager feature() {
+        return feature;
     }
 }

@@ -9,6 +9,8 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharves
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.obesecrops.ObeseCropsRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -35,16 +37,18 @@ import static fr.openmc.core.features.events.contents.dailyevents.contents.golde
  * Listener qui prends en charge les loots donnée par les crops et par les obese crops
  */
 public class GoldenCropsListener implements Listener {
+    private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
+    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistry.DAILY_EVENTS.GOLDEN_HARVEST.feature();
 
     @EventHandler(ignoreCancelled = true)
     public void onCropBreak(BlockBreakEvent event) {
-        if (!DailyEventsManager.isActiveDailyEvent()
-                || !(DailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
+        if (!dailyEventsManager.isActiveDailyEvent()
+                || !(dailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
         if (ThreadLocalRandom.current().nextDouble() > AbondanceArmorManager.getLuckGoldenCropsModifier(event.getPlayer())) return;
 
         BlockType blockType = event.getBlock().getType().asBlockType();
         KeyBlock keyBlock = KeyBlock.vanilla(blockType);
-        ItemLoot itemLoot = GoldenHarvestManager.getGoldenCropsOnBreakMapping().get(keyBlock);
+        ItemLoot itemLoot = goldenHarvestManager.getGoldenCropsOnBreakMapping().get(keyBlock);
         if (itemLoot == null) return;
 
         List<CustomLoot> loots = itemLoot.run(event.getPlayer(), event.getBlock().getLocation()).loots();
@@ -55,15 +59,15 @@ public class GoldenCropsListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onObeseCropBreak(CustomBlockBreakEvent event) {
-        if (!DailyEventsManager.isActiveDailyEvent()
-                || !(DailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
+        if (!dailyEventsManager.isActiveDailyEvent()
+                || !(dailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
         if (ThreadLocalRandom.current().nextDouble() > GoldenHarvestManager.GOLDEN_CROP_ON_OBESE_CHANCE) return;
         if (!ObeseCropsRegistry.isObeseCrop(event.getBlock().getLocation())) return;
 
         CustomBlock customBlock = CustomBlock.byItemStack(event.getCustomBlockItem());
         KeyBlock keyBlock = KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.getOrThrow(customBlock.getItemStack()));
 
-        ItemLoot itemLoot = GoldenHarvestManager.getGoldenCropsOnBreakMapping().get(keyBlock);
+        ItemLoot itemLoot = goldenHarvestManager.getGoldenCropsOnBreakMapping().get(keyBlock);
         if (itemLoot == null) return;
 
         giveRewards(itemLoot, event.getPlayer(), event.getBlock());
@@ -71,11 +75,11 @@ public class GoldenCropsListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onCropFullyGrowed(BlockGrowEvent event) {
-        if (!DailyEventsManager.isActiveDailyEvent()
-                || !(DailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
+        if (!dailyEventsManager.isActiveDailyEvent()
+                || !(dailyEventsManager.getActiveDailyEvent() instanceof GoldenHarvestEvent)) return;
         BlockType blockType = event.getNewState().getType().asBlockType();
         KeyBlock keyBlock = KeyBlock.vanilla(blockType);
-        KeyBlock keyBlockGolden = GoldenHarvestManager.getGoldenCropsOnGrowMapping().get(keyBlock);
+        KeyBlock keyBlockGolden = goldenHarvestManager.getGoldenCropsOnGrowMapping().get(keyBlock);
         if (keyBlockGolden == null) return;
 
         if (ThreadLocalRandom.current().nextDouble() > GoldenHarvestManager.GOLDEN_CROP_ON_CROP_CHANCE) return;
@@ -83,10 +87,12 @@ public class GoldenCropsListener implements Listener {
         CustomBlock customBlock = keyBlockGolden.getCustomBlock();
         if (customBlock == null) return;
         if (BlocksUtils.isNearbyBlocks(
-                KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.AYWENITE_LAMP_ON),
+                KeyBlock.custom(GoldenHarvestRegistry.ITEMS.AYWENITE_LAMP_ON),
                 event.getBlock(),
                 30)
-        ) return;
+        ) {
+            return;
+        }
 
         Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () ->
                 customBlock.place(event.getBlock().getLocation()), 1L);

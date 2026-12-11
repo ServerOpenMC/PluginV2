@@ -3,11 +3,11 @@ package fr.openmc.core.features.events.contents.opening;
 import fr.openmc.api.cooldown.DynamicCooldownManager;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasCommands;
-import fr.openmc.core.bootstrap.features.types.HasListeners;
-import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.commands.utils.SpawnManager;
+import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
@@ -28,16 +28,24 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class OpenManager extends Feature implements HasCommands, HasListeners {
     @Getter
-    private static Player starter;
+    private Player starter;
     static final String COOLDOWN_NAME = "opening";
-    private static final long COOLDOWN_DURATION = 60 * 60 * 1000L;
+    private final long COOLDOWN_DURATION = 60 * 60 * 1000L;
 
-    private static final Random RANDOM = ThreadLocalRandom.current();
-    private static final Color[] COLORS = {
+    private final Random RANDOM = ThreadLocalRandom.current();
+    private final Color[] COLORS = {
             Color.RED, Color.ORANGE, Color.YELLOW, Color.PURPLE, Color.AQUA, Color.FUCHSIA, Color.WHITE
     };
-    private static BukkitTask fireworkTask;
+    private BukkitTask fireworkTask;
 
+    private SpawnManager spawnManager;
+    private DynamicCooldownManager cooldownManager;
+
+    @Override
+    public void onEnable() {
+        this.spawnManager = OMCRegistry.FEATURES.SPAWN.get();
+        this.cooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
+    }
 
     @Override
     public Set<Object> getCommands() {
@@ -51,28 +59,28 @@ public class OpenManager extends Feature implements HasCommands, HasListeners {
         return Set.of(OpenListener::new);
     }
 
-    public static void startOpening(Player starter) {
-        DynamicCooldownManager.use(starter.getUniqueId(), COOLDOWN_NAME, COOLDOWN_DURATION);
-        OpenManager.starter = starter;
+    public void startOpening(Player starter) {
+        cooldownManager.use(starter.getUniqueId(), COOLDOWN_NAME, COOLDOWN_DURATION);
+        this.starter = starter;
 
         OMCRegistry.CUSTOM_AMBIENTS.OPEN.apply(new HashSet<>(Bukkit.getOnlinePlayers()));
         playIntro();
         startFireworks();
     }
 
-    public static void endOpening() {
-        OpenManager.starter = null;
+    public void endOpening() {
+        this.starter = null;
 
         OMCRegistry.CUSTOM_AMBIENTS.OPEN.reset(new HashSet<>(Bukkit.getOnlinePlayers()));
         stopFireworks();
     }
 
-    public static boolean isOpeningActive() {
+    public boolean isOpeningActive() {
         return starter != null;
     }
 
-    public static void playIntro() {
-        Location spawn = SpawnManager.getSpawnLocation();
+    public void playIntro() {
+        Location spawn = spawnManager.getSpawnLocation();
         World world = spawn.getWorld();
 
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -100,11 +108,11 @@ public class OpenManager extends Feature implements HasCommands, HasListeners {
         }
     }
 
-    public static void startFireworks() {
+    public void startFireworks() {
         stopFireworks();
 
         fireworkTask = Bukkit.getScheduler().runTaskTimer(OMCPlugin.getInstance(), () -> {
-            if (!OpenManager.isOpeningActive()) {
+            if (!this.isOpeningActive()) {
                 stopFireworks();
                 return;
             }
@@ -123,14 +131,14 @@ public class OpenManager extends Feature implements HasCommands, HasListeners {
         }, 20L * 30, 20L * 30);
     }
 
-    public static void stopFireworks() {
+    public void stopFireworks() {
         if (fireworkTask != null) {
             fireworkTask.cancel();
             fireworkTask = null;
         }
     }
 
-    private static void launchFirework(Location loc) {
+    private void launchFirework(Location loc) {
         loc.getWorld().spawn(loc, Firework.class, firework -> {
             FireworkMeta meta = firework.getFireworkMeta();
             FireworkEffect.Type[] types = FireworkEffect.Type.values();

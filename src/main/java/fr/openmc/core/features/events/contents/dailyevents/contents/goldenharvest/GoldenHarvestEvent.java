@@ -2,11 +2,10 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.goldenharve
 
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.features.Feature;
-import fr.openmc.core.bootstrap.features.types.HasFeature;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.menu.GoldenHarvestMenu;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.*;
 import fr.openmc.core.features.events.models.HasMenu;
+import fr.openmc.core.lifecycle.interfaces.HasFeature;
 import fr.openmc.core.registry.ambient.CustomAmbient;
 import fr.openmc.core.utils.nms.toast.CustomToastData;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -22,6 +21,8 @@ import java.util.List;
 
 public class GoldenHarvestEvent extends DailyEvent
         implements HasToast, HasAmbient, HasBroadcast, HasFeature, HasMenu, HasBossBar {
+    private final GoldenHarvestManager feature = new GoldenHarvestManager();
+
     @Override
     public String getEventId() {
         return "golden_harvest";
@@ -101,8 +102,8 @@ public class GoldenHarvestEvent extends DailyEvent
     }
 
     @Override
-    public Feature getFeature() {
-        return new GoldenHarvestManager();
+    public GoldenHarvestManager feature() {
+        return feature;
     }
 
     @Override

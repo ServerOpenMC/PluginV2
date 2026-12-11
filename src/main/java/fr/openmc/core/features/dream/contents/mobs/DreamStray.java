@@ -1,8 +1,8 @@
 package fr.openmc.core.features.dream.contents.mobs;
 
 import fr.openmc.core.features.dream.DreamDimensionManager;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -13,6 +13,7 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 
 public class DreamStray extends DreamMob<Stray> {
+    private static DreamDimensionManager dreamDimensionManager;
 
     public DreamStray(String id) {
         super(id,
@@ -23,11 +24,12 @@ public class DreamStray extends DreamMob<Stray> {
                 0.2,
                 1.2
         );
+        dreamDimensionManager = DreamRegistry.DREAM_FEATURES.DREAM_DIMENSION;
     }
 
     @Override
     public EntitySnapshot getMobSnapshot() {
-        World world = DreamDimensionManager.DREAM_WORLD;
+        World world = dreamDimensionManager.WORLD;
         if (world == null) return null;
         LivingEntity stray = world.createEntity(new Location(world, 0, 0, 0), Stray.class);
 
@@ -36,7 +38,7 @@ public class DreamStray extends DreamMob<Stray> {
         stray.setGlowing(true);
         EntityEquipment equipment = stray.getEquipment();
         if (stray.canUseEquipmentSlot(EquipmentSlot.FEET)) {
-            equipment.setBoots(DreamItemRegistry.CLOUD_BOOTS.getBest());
+            equipment.setBoots(DreamRegistry.DREAM_ITEM.CLOUD_BOOTS.getBest());
             equipment.setBootsDropChance(0.0f);
         }
 

@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -15,7 +15,7 @@ import java.util.Set;
 public class RareFishingTreasureLootTable extends CustomLootTable {
     @Override
     public @NonNull Component getName() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.RARE_FISHING_TREASURE.getName();
+        return MiraculousFishingRegistry.LOOTBOXES.RARE_FISHING_TREASURE.getName();
     }
 
     @Override
@@ -31,7 +31,7 @@ public class RareFishingTreasureLootTable extends CustomLootTable {
                 new ItemLoot(Material.TROPICAL_FISH, 0.4, 32, 64),
                 new ItemLoot(Material.PUFFERFISH, 0.4, 15, 32),
                 new ItemLoot(Material.NAUTILUS_SHELL,0.25, 2, 4),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.EPIC_FISHING_TREASURE, 0.3, 1)
+                new ItemLoot(MiraculousFishingRegistry.ITEMS.EPIC_FISHING_TREASURE, 0.3, 1)
 
         ));
     }

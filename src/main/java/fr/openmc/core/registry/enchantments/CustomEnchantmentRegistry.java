@@ -2,13 +2,12 @@ package fr.openmc.core.registry.enchantments;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.bootstrap.registries.KeyedRegistry;
-import fr.openmc.core.bootstrap.registries.Registry;
 import fr.openmc.core.features.dream.contents.enchantements.DreamSleeper;
 import fr.openmc.core.features.dream.contents.enchantements.Experientastic;
 import fr.openmc.core.features.dream.contents.enchantements.Soulbound;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.enchantments.Vampirism;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.contents.enchantments.Plantation;
+import fr.openmc.core.lifecycle.registries.models.registry.Registry;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
@@ -20,7 +19,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.EquipmentSlotGroup;
 
 @SuppressWarnings("UnstableApiUsage")
-public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> implements KeyedRegistry<Key, CustomEnchantment> {
+public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> {
 
     @Override
     public Key key(CustomEnchantment registryObject) {

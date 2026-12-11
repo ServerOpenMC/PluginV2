@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -14,7 +14,7 @@ import java.util.Set;
 public class FishingFurnitureLootTable extends CustomLootTable {
     @Override
     public @NonNull Component getName() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.FISHING_FURNITURE.getName();
+        return MiraculousFishingRegistry.LOOTBOXES.FISHING_FURNITURE.getName();
     }
 
     @Override
@@ -26,87 +26,87 @@ public class FishingFurnitureLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_BLUE_FISH,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_BLUE_FISH,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_CYAN_FISH,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_CYAN_FISH,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_ORANGE_FISH,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_ORANGE_FISH,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_RED_FISH,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_RED_FISH,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_BOAT,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_BOAT,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_CHAIR,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_CHAIR,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_FISH_BOX,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_FISH_BOX,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_FISH_RACK,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_FISH_RACK,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_FISHING_POLE,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_FISHING_POLE,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_FISHINGPOLE_RACK,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_FISHINGPOLE_RACK,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_FLOATIE,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_FLOATIE,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_HANGING_FISH,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_HANGING_FISH,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_LANDING_NET,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_LANDING_NET,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_LARGE_FISHNET,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_LARGE_FISHNET,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_LOBSTER_TRAP,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_LOBSTER_TRAP,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_STAND,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_STAND,
                         0.2,
                         1
                 ),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.FISHERMAN_TABLE,
+                        MiraculousFishingRegistry.ITEMS.FISHERMAN_TABLE,
                         0.2,
                         1
                 )

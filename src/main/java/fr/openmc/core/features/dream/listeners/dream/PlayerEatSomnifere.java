@@ -1,14 +1,14 @@
 package fr.openmc.core.features.dream.listeners.dream;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.dimopener.listener.DimensionAccessListener;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.DreamManager;
 import fr.openmc.core.features.dream.DreamUtils;
-import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.db.DBDreamPlayer;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
+import fr.openmc.core.features.dream.registry.DreamRegistry;
 import net.kyori.adventure.key.Key;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
@@ -19,14 +19,20 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 
 public class PlayerEatSomnifere implements Listener {
+    private final DreamManager dreamManager;
+
+    public PlayerEatSomnifere(DreamManager manager) {
+        this.dreamManager = manager;
+    }
+
     @EventHandler
     public void onFoodEated(PlayerItemConsumeEvent event) {
-        DreamItem dreamItem = DreamItemRegistry.getByItemStack(event.getItem());
+        DreamItem dreamItem = DreamRegistry.DREAM_ITEM.getByItemStack(event.getItem());
 
-        if (dreamItem == null || !dreamItem.getId().equals("omc_dream:somnifere")) return;
+        if (dreamItem == null || !dreamItem.getId().equals(DreamRegistry.DREAM_ITEM.SOMNIFERE.getId())) return;
 
         Player player = event.getPlayer();
-        if (!DimensionAccessListener.checkAccess(player, DreamDimensionManager.DIMENSION_NAME, event)) return;
+        if (!OMCRegistry.FEATURES.DIMENSION_OPENER.get().checkAccess(player, DreamDimensionManager.DIMENSION_NAME, event)) return;
 
         // somnifere se stack par 1, aucun check est nécessaire
         event.setItem(null);
@@ -38,18 +44,18 @@ public class PlayerEatSomnifere implements Listener {
 
             player.setHealth(attribute.getValue());
 
-            DreamPlayer dreamPlayer = DreamManager.getDreamPlayer(player);
+            DreamPlayer dreamPlayer = dreamManager.getDreamPlayer(player);
 
             if (dreamPlayer == null) return;
 
             dreamPlayer.addTime(60L);
         } else {
-            DBDreamPlayer dbDreamPlayer = DreamManager.getCacheDreamPlayer(player);
+            DBDreamPlayer dbDreamPlayer = dreamManager.getCacheDreamPlayer(player);
 
             if (dbDreamPlayer == null || (dbDreamPlayer.getDreamX() == null || dbDreamPlayer.getDreamY() == null || dbDreamPlayer.getDreamZ() == null)) {
-                DreamManager.tpPlayerDream(player);
+                dreamManager.tpPlayerDream(player);
             } else {
-                DreamManager.tpPlayerToLastDreamLocation(player);
+                dreamManager.tpPlayerToLastDreamLocation(player);
             }
         }
         applyPostEffect(player);

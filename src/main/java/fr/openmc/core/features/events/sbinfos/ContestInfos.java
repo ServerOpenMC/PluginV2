@@ -1,11 +1,13 @@
 package fr.openmc.core.features.events.sbinfos;
 
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.Contest;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestPhase;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestData;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -23,18 +25,20 @@ import java.util.List;
 import static net.kyori.adventure.text.Component.text;
 
 public class ContestInfos implements InfoSwapper {
+    private static final WeeklyEventsManager WEEKLY_EVENTS_MANAGER = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
+    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
 
     @Override
     public boolean isActive() {
-        if (WeeklyEventsManager.isEventActive() && WeeklyEventsManager.getCurrentEvent() instanceof Contest) {
-            return WeeklyEventsManager.getCurrentPhase() != ContestPhase.VOTE_CAMP.getPhase();
+        if (WEEKLY_EVENTS_MANAGER.isEventActive() && WEEKLY_EVENTS_MANAGER.getCurrentEvent() instanceof Contest) {
+            return WEEKLY_EVENTS_MANAGER.getCurrentPhase() != ContestPhase.VOTE_CAMP.getPhase();
         }
         return false;
     }
 
     @Override
     public void addInfosTo(Player player, List<Component> lines) {
-        ContestData data = ContestManager.data;
+        ContestData data = CONTEST_MANAGER.getData();
 
         lines.add(MiniMessage.miniMessage().deserialize(
                 "<gradient:#FFB800:#F0DF49><title></gradient>",

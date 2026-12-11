@@ -14,8 +14,10 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.man
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.TradeYMLManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.menu.ContributionMenu;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.menu.VoteMenu;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -36,10 +38,15 @@ import java.util.Map;
 @Command("contest")
 @Description("Ouvre l'interface des festivals, et quand un festival commence, vous pouvez choisir votre camp")
 public class ContestCommand {
+    private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
+    private final ContestManager contestManager = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestPlayerManager contestPlayerManager = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
+    private final TradeYMLManager tradeYMLManager = ContestRegistry.CONTEST_FEATURES.TRADE_YML;
+
     @Cooldown(4)
     @CommandPlaceholder()
     public static void mainCommand(Player player) {
-        WeeklyEvent contest = OMCRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (!contest.isActive()) {
             int days = (ContestPhase.VOTE_CAMP.getPhase().getStartDay().getValue()
@@ -58,7 +65,7 @@ public class ContestCommand {
         if (activePhase.equals(ContestPhase.VOTE_CAMP.getPhase())) {
             new VoteMenu(player).open();
         } else if (activePhase.equals(ContestPhase.TRADE_PHASE.getPhase())) {
-            if (ContestManager.dataPlayer.get(player.getUniqueId()) != null) {
+            if (WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature().getDataPlayer().get(player.getUniqueId()) != null) {
                 new ContributionMenu(player).open();
             } else {
                 new VoteMenu(player).open();
@@ -72,8 +79,8 @@ public class ContestCommand {
     @Description("Permet de lancer une procédure de phase")
     @CommandPermission("omc.admin.commands.contest.setphase")
     public void setPhase(@Named("phase") @SuggestWith(ContestPhaseAutoComplete.class) String phase) {
-        WeeklyEventsManager.forceEventAtPhase(
-                OMCRegistry.WEEKLY_EVENTS.getEvent(Contest.class),
+        weeklyEventsManager.forceEventAtPhase(
+                WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class),
                 ContestPhase.valueOf(phase).getPhase());
     }
 
@@ -87,7 +94,7 @@ public class ContestCommand {
             @Named("nom du camp 2") String camp2,
             @Named("couleur du camp 2") @SuggestWith(ColorContestAutoComplete.class) String color2
     ) {
-        WeeklyEvent contest = OMCRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (!contest.isActive()) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.command.setcontest.not_active"), Prefix.STAFF, MessageType.ERROR, true);
@@ -99,10 +106,10 @@ public class ContestCommand {
             return;
         }
 
-        // It is unique, but it is for performance reasons
-        if (new HashSet<>(ContestManager.getColorContestList()).containsAll(Arrays.asList(color1, color2))) {
-            ContestManager.clearDB();
-            ContestManager.insertCustomContest(camp1, color1, camp2, color2);
+        // It is unique, but it is for performance reasons - tout ce qui est bizzare marche bien
+        if (new HashSet<>(contestManager.getColorContestList()).containsAll(Arrays.asList(color1, color2))) {
+            contestManager.clearDB();
+            contestManager.insertCustomContest(camp1, color1, camp2, color2);
             MessagesManager.sendMessage(player,
                     TranslationManager.translation(
                             "feature.events.contest.command.setcontest.saved",
@@ -124,7 +131,7 @@ public class ContestCommand {
             @Named("tradeAmount") int amount,
             @Named("shellAmount") int amountShell
     ) {
-        YamlConfiguration config = TradeYMLManager.getContestConfig();
+        YamlConfiguration config = ContestRegistry.CONTEST_FEATURES.TRADE_YML.getContestConfig();
         List<Map<?, ?>> trades = config.getMapList("contestTrades");
 
         boolean tradeFound = false;
@@ -139,7 +146,7 @@ public class ContestCommand {
         }
 
         if (tradeFound) {
-            TradeYMLManager.saveContestConfig();
+            tradeYMLManager.saveContestConfig();
             MessagesManager.sendMessage(player, TranslationManager.translation(
                     "feature.events.contest.command.settrade.updated",
                     Component.text(trade).color(NamedTextColor.YELLOW),
@@ -159,14 +166,14 @@ public class ContestCommand {
             @Named("membre") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
             @Named("points") Integer points
     ) {
-        WeeklyEvent contest = OMCRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (contest.getActivePhase() != ContestPhase.TRADE_PHASE.getPhase()) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.command.addpoints.not_started"), Prefix.STAFF, MessageType.ERROR, true);
             return;
         }
 
-        if (ContestManager.dataPlayer.get(target.getUniqueId()) == null) {
+        if (contestManager.getDataPlayer().get(target.getUniqueId()) == null) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.command.addpoints.not_registered"), Prefix.STAFF, MessageType.ERROR, true);
             return;
         }
@@ -176,7 +183,7 @@ public class ContestCommand {
             return;
         }
 
-        ContestPlayerManager.setPointsPlayer(target.getUniqueId() ,points + ContestManager.dataPlayer.get(target.getUniqueId()).getPoints());
+        contestPlayerManager.setPointsPlayer(target.getUniqueId(), points + contestManager.getDataPlayer().get(target.getUniqueId()).getPoints());
         MessagesManager.sendMessage(player,
                 TranslationManager.translation(
                         "feature.events.contest.command.addpoints.success",

@@ -4,6 +4,7 @@ import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.protection.managers.RegionManager;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
@@ -11,7 +12,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.*;
 import org.bukkit.craftbukkit.CraftParticle;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -24,6 +24,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
 public class ParticleUtils {
+    private ParticleUtils() {}
 
     /**
      * based on {@link org.bukkit.craftbukkit.CraftParticle}
@@ -97,7 +98,7 @@ public class ParticleUtils {
     }
 
     public static <T> void sendParticlePacket(Player player, Particle particle, Location location, int count, double offsetX, double offsetY, double offsetZ, double speed, T data) {
-        ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+        ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
 
         // * Fallback pour les data de particule
         Object resolvedData;
@@ -159,7 +160,7 @@ public class ParticleUtils {
 
                     if (player.getLocation().distanceSquared(origin) > 100) continue;
 
-                    ServerPlayer nmsPlayer = ((CraftPlayer) player).getHandle();
+                    ServerPlayer nmsPlayer = OMCPlayer.unwrapCraftPlayer(player).getHandle();
                     ClientboundLevelParticlesPacket packet = new ClientboundLevelParticlesPacket(
                             dust, true, true,
                             position.x, position.y, position.z,

@@ -1,13 +1,13 @@
 package fr.openmc.core.features.homes.menu;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
-import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.homes.models.Home;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -51,7 +51,7 @@ public class HomeDeleteConfirmMenu extends Menu {
 
         content.put(2, new ItemMenuBuilder(
                         this,
-                        OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED,
+                        HomeRegistry.ITEMS.HOMES_ICON_BIN_RED,
                         itemMeta -> {
                             itemMeta.displayName(TranslationManager.translation("feature.homes.delete.confirm.name"));
                             itemMeta.lore(TranslationManager.translationLore("feature.homes.delete.confirm.lore"));
@@ -81,7 +81,7 @@ public class HomeDeleteConfirmMenu extends Menu {
 
         content.put(6, new ItemMenuBuilder(
                 this,
-                OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN, true)
+                HomeRegistry.ITEMS.HOMES_ICON_BIN, true)
         );
 
         return content;

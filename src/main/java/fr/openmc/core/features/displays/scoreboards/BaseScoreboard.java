@@ -1,24 +1,23 @@
 package fr.openmc.core.features.displays.scoreboards;
 
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.scoreboard.SternalBoard;
+import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.scoreboards.sb.InfoSwapper;
 import fr.openmc.core.features.settings.PlayerSettings;
-import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.features.settings.SettingType;
 import fr.openmc.core.features.settings.values.SwappingValues;
-import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import org.bukkit.entity.Player;
 
 import java.util.List;
 
 public abstract class BaseScoreboard {
-    protected static final boolean canShowLogo = ItemsAdderHook.isEnable();
+    protected static final boolean canShowLogo = OMCRegistry.HOOKS.ITEMS_ADDER.isEnable();
 
     private int currentSwappingTime = 200; // Pour éviter d'attendre XXs au début
     private int currentSwappingInfoIndex = 0;
@@ -30,7 +29,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur
      * @param board Le scoreboard à initialiser
      */
-    public void init(Player player, SternalBoard board) {
+    public void init(OMCPlayer player, SternalBoard board) {
         updateTitle(player, board);
         update(player, board);
     }
@@ -41,7 +40,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur du scoreboard à mettre à jour
      * @param board Le scoreboard à mettre à jour
      */
-    protected abstract void updateTitle(Player player, SternalBoard board);
+    protected abstract void updateTitle(OMCPlayer player, SternalBoard board);
 
     /**
      * Met à jour les lignes du scoreboard
@@ -49,7 +48,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur
      * @param board Le scoreboard à mettre à jour
      */
-    protected abstract void update(Player player, SternalBoard board);
+    protected abstract void update(OMCPlayer player, SternalBoard board);
 
     /**
      * Met à jour les lignes "swap" du scoreboard
@@ -57,7 +56,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur
      * @param lines les lines dont il faut ajouter les éléments du swapping
      */
-    protected void updateSwapping(Player player, List<Component> lines) {
+    protected void updateSwapping(OMCPlayer player, List<Component> lines) {
         currentSwappingTime += updateInterval(player);
 
         int playerSwappingTime = getSwappingTime(player);
@@ -92,8 +91,8 @@ public abstract class BaseScoreboard {
     /**
      * Récupère la le temps de "swap" du joueur
      */
-    protected int getSwappingTime(Player player) {
-        PlayerSettings settings = PlayerSettingsManager.getPlayerSettings(player);
+    protected int getSwappingTime(OMCPlayer player) {
+        PlayerSettings settings = player.settings().getSettings();
 
         if (settings == null)
             return SwappingValues.NORMAL.getSwappingTime();
@@ -109,7 +108,7 @@ public abstract class BaseScoreboard {
      * @param player Le joueur à vérifier
      * @return true si le scoreboard doit être affiché, false sinon
      */
-    protected abstract boolean shouldDisplay(Player player);
+    protected abstract boolean shouldDisplay(OMCPlayer player);
 
     /**
      * @return La priorité du scoreboard (plus la valeur est haute, plus la priorité est élevée).
@@ -119,7 +118,7 @@ public abstract class BaseScoreboard {
     /**
      * @return L'intervalle de mise à jour en secondes
      */
-    protected int updateInterval(Player player) {
+    protected int updateInterval(OMCPlayer player) {
         return 5; // Toutes les 5 secondes par défaut
     }
 
@@ -127,7 +126,7 @@ public abstract class BaseScoreboard {
      * @return Un {@link Component} pour le titre
      */
     public Component getTitle() {
-        return canShowLogo
+        return canShowLogo()
                 ? Component.text(FontImageWrapper.replaceFontImages(":openmc:"))
                 : TranslationManager.translation("feature.displays.scoreboard.title.text").color(NamedTextColor.LIGHT_PURPLE);
     }
@@ -160,5 +159,9 @@ public abstract class BaseScoreboard {
         currentSwappingInfoIndex = (currentSwappingInfoIndex + 1) % infos.size();
         return infos.get(currentSwappingInfoIndex);
 
+    }
+
+    protected boolean canShowLogo() {
+        return OMCRegistry.HOOKS.ITEMS_ADDER.isEnable();
     }
 }
