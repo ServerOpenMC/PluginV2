@@ -41,7 +41,7 @@ public class TerrorHouseDimensionListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (player.getWorld().equals(terrorHouseDimensionManager.WORLD))
             player.teleport(spawnManager.getSpawnLocation());
     }
 
@@ -49,7 +49,7 @@ public class TerrorHouseDimensionListener implements Listener {
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getPlayer();
 
-        if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) {
+        if (player.getWorld().equals(terrorHouseDimensionManager.WORLD)) {
             player.teleport(spawnManager.getSpawnLocation());
             event.setCancelled(true);
         }
@@ -60,15 +60,15 @@ public class TerrorHouseDimensionListener implements Listener {
         Player player = event.getPlayer();
 
         if (terrorHouseEventManager.getTerrorHouseDB().isActive()) {
-            if (event.getFrom().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (event.getFrom().equals(terrorHouseDimensionManager.WORLD))
                 terrorHouseManager.getWitchHouseAmbient().reset(player);
 
-            if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+            if (player.getWorld().equals(terrorHouseDimensionManager.WORLD))
                 terrorHouseManager.getWitchHouseAmbient().apply(player);
         } else {
             if (player.isOp()) return;
 
-            if (player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) {
+            if (player.getWorld().equals(terrorHouseDimensionManager.WORLD)) {
                 player.teleport(spawnManager.getSpawnLocation());
                 MessagesManager.sendMessage(player,
                         TranslationManager.translation("feature.events.halloween.festival.player_not_allow"),
@@ -84,7 +84,7 @@ public class TerrorHouseDimensionListener implements Listener {
     public void onHouseRegionEnter(EntityCustomRegionEnterEvent event) {
         CustomRegion region = event.getRegion();
 
-        if (!region.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!region.getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         Entity entity = event.getEntity();
@@ -101,7 +101,7 @@ public class TerrorHouseDimensionListener implements Listener {
     public void onPlayerInteract(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
 
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (block != null && block.getType().equals(Material.CHEST)) {
@@ -129,7 +129,7 @@ public class TerrorHouseDimensionListener implements Listener {
 
     @EventHandler
     public void onPlayerBreakBlock(BlockBreakEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -138,7 +138,7 @@ public class TerrorHouseDimensionListener implements Listener {
 
     @EventHandler
     public void onPlayerPlaceBlock(BlockPlaceEvent event) {
-        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD))
+        if (!event.getPlayer().getWorld().equals(terrorHouseDimensionManager.WORLD))
             return;
 
         if (!event.getPlayer().isOp())
@@ -148,7 +148,7 @@ public class TerrorHouseDimensionListener implements Listener {
     @EventHandler
     public void onPlayerToggleGlide(EntityToggleGlideEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        if (!player.getWorld().equals(terrorHouseDimensionManager.HALLOWEEN_WORLD)) return;
+        if (!player.getWorld().equals(terrorHouseDimensionManager.WORLD)) return;
 
         if (event.isGliding()) {
             event.setCancelled(true);
