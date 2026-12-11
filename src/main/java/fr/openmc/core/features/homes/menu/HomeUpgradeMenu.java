@@ -48,7 +48,7 @@ public class HomeUpgradeMenu extends Menu {
 
         HomeLimits nextUpgrade = homeUpgradeManager.getNextUpgrade(homeUpgradeManager.getCurrentUpgrade(getOwner()));
 
-        items.put(4, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_UPGRADE, itemMeta -> {
+        items.put(4, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_UPGRADE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.homes.upgrade.item.name"));
             if (nextUpgrade == null) {
                 itemMeta.lore(TranslationManager.translationLore(

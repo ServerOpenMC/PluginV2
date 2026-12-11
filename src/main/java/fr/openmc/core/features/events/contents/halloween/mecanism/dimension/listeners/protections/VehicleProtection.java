@@ -14,7 +14,7 @@ import org.bukkit.event.vehicle.VehicleDestroyEvent;
 
 // dupli
 public class VehicleProtection implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(ignoreCancelled = true)
     public void onVehicleDestroy(VehicleDestroyEvent event) {

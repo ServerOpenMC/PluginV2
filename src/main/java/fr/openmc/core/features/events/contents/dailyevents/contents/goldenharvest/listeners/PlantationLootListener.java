@@ -5,7 +5,8 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestManager;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -25,7 +26,7 @@ import java.util.List;
 
 public class PlantationLootListener implements Listener {
     private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
-    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistryLoader.DAILY_EVENTS.GOLDEN_HARVEST.feature();
+    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistry.DAILY_EVENTS.GOLDEN_HARVEST.feature();
 
     @EventHandler(ignoreCancelled = true)
     public void onCropBreak(BlockBreakEvent event) {
@@ -40,7 +41,7 @@ public class PlantationLootListener implements Listener {
         if (ageable.getAge() != ageable.getMaximumAge()) return;
 
         OMCPlayer player = OMCPlayer.of(event.getPlayer());
-        List<CustomLoot> loots = OMCRegistry.CUSTOM_LOOT_TABLES.CROPS.rollLootsWithoutGuarantee(player).loots();
+        List<CustomLoot> loots = GoldenHarvestRegistry.LOOT_TABLES.CROPS.rollLootsWithoutGuarantee(player).loots();
 
         if (loots.isEmpty()) return;
 

@@ -3,8 +3,8 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.BloodyNightManager;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -54,7 +54,7 @@ public class BloodyMonsterMenu extends Menu {
                     "feature.dailyevents.bloody_night.menu.info.bloody_monster.lore",
                     Component.text(BloodyNightManager.CORRUPTED_CHANCE * 100 + "%", NamedTextColor.DARK_RED)));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.CORRUPTED_MOB.openMenu(getOwner())));
+                BloodyNightRegistry.LOOT_TABLES.CORRUPTED_MOB.openMenu(getOwner())));
 
         inventory.put(12, new ItemMenuBuilder(this, Material.RED_DYE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.loot_table.cursed_mob"));
@@ -62,7 +62,7 @@ public class BloodyMonsterMenu extends Menu {
                     "feature.dailyevents.bloody_night.menu.info.bloody_monster.lore",
                     Component.text(BloodyNightManager.CURSED_CHANCE * 100 + "%", NamedTextColor.RED)));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.CURSED_MOB.openMenu(getOwner())));
+                BloodyNightRegistry.LOOT_TABLES.CURSED_MOB.openMenu(getOwner())));
 
         inventory.put(14, new ItemMenuBuilder(this, Material.PURPLE_DYE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.loot_table.enraged_mob"));
@@ -70,7 +70,7 @@ public class BloodyMonsterMenu extends Menu {
                     "feature.dailyevents.bloody_night.menu.info.bloody_monster.lore",
                     Component.text(BloodyNightManager.ENRAGED_CHANCE * 100 + "%", NamedTextColor.DARK_PURPLE)));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.ENRAGED_MOB.openMenu(getOwner())));
+                BloodyNightRegistry.LOOT_TABLES.ENRAGED_MOB.openMenu(getOwner())));
 
         inventory.put(15, new ItemMenuBuilder(this, Material.YELLOW_DYE, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.bloody_night.loot_table.ancient_mob"));
@@ -78,7 +78,7 @@ public class BloodyMonsterMenu extends Menu {
                     "feature.dailyevents.bloody_night.menu.info.bloody_monster.lore",
                     Component.text(BloodyNightManager.ANCIENT_CHANCE * 100 + "%", NamedTextColor.YELLOW)));
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.ANCIENT_MOB.openMenu(getOwner())));
+                BloodyNightRegistry.LOOT_TABLES.ANCIENT_MOB.openMenu(getOwner())));
 
         inventory.put(18, new ItemMenuBuilder(this, Material.ARROW, true));
 

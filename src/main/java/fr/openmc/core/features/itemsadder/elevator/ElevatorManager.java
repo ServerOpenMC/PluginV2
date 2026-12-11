@@ -2,8 +2,11 @@ package fr.openmc.core.features.itemsadder.elevator;
 
 import dev.lone.itemsadder.api.CustomBlock;
 import dev.lone.itemsadder.api.CustomStack;
+import fr.openmc.core.features.itemsadder.elevator.registry.ElevatorRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import org.bukkit.Location;
@@ -21,7 +24,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Credit(developers = {"Nocolm"}, graphist = {"Gexary"})
-public class ElevatorManager extends Feature implements HasListeners {
+public class ElevatorManager extends Feature implements HasListeners, HasRegistries {
 
     // Map<(X,Z), Set<Y>>
     public Map<Vector2i, Set<Integer>> elevatorsPerColumn = new HashMap<>();
@@ -195,5 +198,10 @@ public class ElevatorManager extends Feature implements HasListeners {
     @Override
     public Set<ListenerFactory> getListeners() {
         return Set.of(ElevatorBlockListener::new);
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new ElevatorRegistry();
     }
 }

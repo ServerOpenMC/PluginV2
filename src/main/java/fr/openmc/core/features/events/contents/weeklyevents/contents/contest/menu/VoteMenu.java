@@ -7,7 +7,7 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestPlayer;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.text.ColorUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 public class VoteMenu extends Menu {
-    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestManager contestManager = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
 
     public VoteMenu(Player owner) {
         super(owner);

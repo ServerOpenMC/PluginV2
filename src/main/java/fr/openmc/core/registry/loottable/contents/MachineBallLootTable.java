@@ -1,6 +1,7 @@
 package fr.openmc.core.registry.loottable.contents;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.tickets.registry.TicketsRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -17,7 +18,7 @@ import java.util.Set;
 public class MachineBallLootTable extends CustomLootTable {
     @Override
     public @NonNull Component getName() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.MACHINE_BALL.getName();
+        return TicketsRegistry.LOOTBOXES.MACHINE_BALL.getName();
     }
 
     @Override

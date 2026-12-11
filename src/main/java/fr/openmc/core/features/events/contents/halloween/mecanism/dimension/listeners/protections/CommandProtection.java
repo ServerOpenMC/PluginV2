@@ -18,7 +18,7 @@ public class CommandProtection implements Listener {
             "/ia omc_halloween",
             "/iarecipe"
     );
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCommandExecution(PlayerCommandPreprocessEvent event) {

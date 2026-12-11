@@ -6,6 +6,7 @@ import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.FishingAttributeManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingManager;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.MethodLoot;
@@ -52,7 +53,7 @@ public class PlayerFishListener implements Listener {
                 caughtItem.remove();
             }
 
-            CustomLootTable fishingLootTable = OMCRegistry.CUSTOM_LOOT_TABLES.MIRACULOUS_FISHING;
+            CustomLootTable fishingLootTable = MiraculousFishingRegistry.LOOT_TABLES.MIRACULOUS_FISHING;
 
             List<CustomLoot> loots = fishingLootTable.rollLoots().loots();
 

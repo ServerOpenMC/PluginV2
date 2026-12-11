@@ -6,6 +6,7 @@ import fr.openmc.core.features.events.contents.christmas.listeners.PlayerJoinLis
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.commands.AdminRiftCommands;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.listeners.RegionListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.rift.listeners.StructureListener;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -25,9 +26,9 @@ public class RiftManager extends Feature implements HasListeners, HasCommands {
 
     @Override
     public void onEnable() throws SQLException {
-        OMCRegistry.CUSTOM_STRUCTURES.feature().getPlacements(OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
+        OMCRegistry.CUSTOM_STRUCTURES.feature().getPlacements(ChristmasRegistry.STRUCTURES.CHRISTMAS_RIFT.getId()).forEach((placement) -> {
             try {
-                OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.remove(placement.getId());
+                ChristmasRegistry.STRUCTURES.CHRISTMAS_RIFT.remove(placement.getId());
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -54,7 +55,7 @@ public class RiftManager extends Feature implements HasListeners, HasCommands {
         UUID riftUUID = UUID.randomUUID();
         try {
             rifts.add(riftUUID);
-            OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.place(riftUUID, loc);
+            ChristmasRegistry.STRUCTURES.CHRISTMAS_RIFT.place(riftUUID, loc);
         } catch (Exception exception) {
             rifts.remove(riftUUID);
             OMCLogger.error("Erreur lors de la création de la faille de noel", exception);
@@ -63,7 +64,7 @@ public class RiftManager extends Feature implements HasListeners, HasCommands {
 
     public void removeRift(UUID riftUUID) {
         try {
-            OMCRegistry.CUSTOM_STRUCTURES.CHRISTMAS_RIFT.remove(riftUUID);
+            ChristmasRegistry.STRUCTURES.CHRISTMAS_RIFT.remove(riftUUID);
             rifts.remove(riftUUID);
         } catch (Exception exception) {
             OMCLogger.error("Erreur lors de la création de la faille de noel", exception);

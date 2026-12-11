@@ -1,4 +1,4 @@
-package fr.openmc.core.features.events.contents.christmas;
+package fr.openmc.core.features.events.contents.christmas.registry;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.advent.AdventManager;

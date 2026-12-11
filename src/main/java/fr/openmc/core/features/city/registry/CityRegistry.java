@@ -10,12 +10,15 @@ import java.util.function.Supplier;
 
 public class CityRegistry extends SubRegistryLoader {
     public static CityFeaturesRegistry CITY_FEATURES;
+    public static CityItemsRegistry ITEMS;
 
     @Override
     protected List<Supplier<LifecycleRegistry>> getRegistries() {
         return new ArrayList<>(List.of(
                 () -> SubRegistry.boot(new CityFeaturesRegistry(),
-                r -> CityRegistry.CITY_FEATURES = r)
+                r -> CityRegistry.CITY_FEATURES = r),
+                () -> SubRegistry.boot(new CityItemsRegistry(),
+                r -> CityRegistry.ITEMS = r)
         ));
     }
 }

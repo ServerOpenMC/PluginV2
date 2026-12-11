@@ -1,10 +1,9 @@
 package fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasWorldUtils;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.GiftManager;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -18,7 +17,7 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class ReplaceBlockListener implements Listener {
-    private static final GiftManager giftManager = ChristmasRegistry.CHRISTMAS_FEATURES.GIFT;
+    private static final GiftManager giftManager = ChristmasRegistry.FEATURES.GIFT;
 
     private static final NamespacedKey PROCESSED_KEY =
             new NamespacedKey(OMCPlugin.getInstance(), "cp");
@@ -66,16 +65,16 @@ public class ReplaceBlockListener implements Listener {
                     switch (toReplace.material) {
                         case CHISELED_SULFUR -> {
                             block.setType(Material.CHEST);
-                            OMCRegistry.CUSTOM_LOOT_TABLES.SMALL_CHRISTMAS_CHEST.generateChestLoot(block);
+                            ChristmasRegistry.LOOT_TABLES.SMALL_CHRISTMAS_CHEST.generateChestLoot(block);
                         }
                         case CHISELED_CINNABAR -> {
 
                             block.setType(Material.CHEST);
-                            OMCRegistry.CUSTOM_LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.generateChestLoot(block);
+                            ChristmasRegistry.LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.generateChestLoot(block);
                         }
                         case REINFORCED_DEEPSLATE -> {
                             block.setType(Material.CHEST);
-                            OMCRegistry.CUSTOM_LOOT_TABLES.LARGE_CHRISTMAS_CHEST.generateChestLoot(block);
+                            ChristmasRegistry.LOOT_TABLES.LARGE_CHRISTMAS_CHEST.generateChestLoot(block);
                         }
                         case HONEYCOMB_BLOCK -> {
                             block.setType(Material.CHEST);
@@ -83,11 +82,11 @@ public class ReplaceBlockListener implements Listener {
                             double chance = ThreadLocalRandom.current().nextDouble();
 
                             if (chance < 0.5) {
-                                OMCRegistry.CUSTOM_LOOT_TABLES.SMALL_CHRISTMAS_CHEST.generateChestLoot(block);
+                                ChristmasRegistry.LOOT_TABLES.SMALL_CHRISTMAS_CHEST.generateChestLoot(block);
                             } else if (chance < 0.8) {
-                                OMCRegistry.CUSTOM_LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.generateChestLoot(block);
+                                ChristmasRegistry.LOOT_TABLES.MEDIUM_CHRISTMAS_CHEST.generateChestLoot(block);
                             } else {
-                                OMCRegistry.CUSTOM_LOOT_TABLES.LARGE_CHRISTMAS_CHEST.generateChestLoot(block);
+                                ChristmasRegistry.LOOT_TABLES.LARGE_CHRISTMAS_CHEST.generateChestLoot(block);
                             }
                         }
                         case ICE -> {

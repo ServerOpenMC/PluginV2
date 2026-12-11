@@ -7,9 +7,12 @@ import com.google.gson.JsonParser;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.displays.holograms.Hologram;
 import fr.openmc.core.features.displays.holograms.HologramLoader;
+import fr.openmc.core.features.tickets.registry.TicketsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -26,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Credit(developers = {"Axeno"}, graphist = {"Tfloa"})
 @Getter
-public class TicketManager extends Feature implements HasListeners {
+public class TicketManager extends Feature implements HasListeners, HasRegistries {
 
     private HologramLoader hologramLoader = null;
 
@@ -49,6 +52,11 @@ public class TicketManager extends Feature implements HasListeners {
     @Override
     public void onEnable() {
         this.loadPlayerStats(statsDirectory);
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new TicketsRegistry();
     }
 
     @Override

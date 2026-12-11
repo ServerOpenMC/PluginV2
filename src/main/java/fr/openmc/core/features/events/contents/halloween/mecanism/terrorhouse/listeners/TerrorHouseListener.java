@@ -7,7 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 public class TerrorHouseListener implements Listener {
-    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
 
     @EventHandler
     public void onEventEnd(CooldownEndEvent event) {

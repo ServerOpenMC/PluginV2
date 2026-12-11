@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 public class AdvancementMenu extends Menu {
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     public AdvancementMenu(Player owner) {
         super(owner);
@@ -67,7 +67,7 @@ public class AdvancementMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> content = new HashMap<>();
 
-        content.put(22, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.CANDY_RED, itemMeta -> {
+        content.put(22, new ItemMenuBuilder(this, HalloweenRegistry.ITEMS.CANDY_RED, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.events.halloween.festival.menu.advancement.item_name"));
             itemMeta.lore(List.of(
                     TranslationManager.translation(

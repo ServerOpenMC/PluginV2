@@ -11,12 +11,15 @@ import java.util.function.Supplier;
 
 public class ShopRegistry extends SubRegistryLoader {
     public static ShopFeaturesRegistry SHOP_FEATURES;
+    public static ShopItemsRegistry ITEMS;
 
     @Override
     protected List<Supplier<LifecycleRegistry>> getRegistries() {
         return new ArrayList<>(List.of(
                 () -> SubRegistry.boot(new ShopFeaturesRegistry(),
-                r -> ShopRegistry.SHOP_FEATURES = r)
+                r -> ShopRegistry.SHOP_FEATURES = r),
+                () -> SubRegistry.boot(new ShopItemsRegistry(),
+                r -> ShopRegistry.ITEMS = r)
         ));
     }
 }

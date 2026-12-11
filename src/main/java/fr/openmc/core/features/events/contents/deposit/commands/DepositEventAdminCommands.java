@@ -10,7 +10,7 @@ import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
 import fr.openmc.core.features.events.contents.deposit.commands.autocomplete.DepositEventIdAutocomplete;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.models.NpcSettings;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.utils.text.messages.Prefix;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.EntityType;
@@ -84,7 +84,7 @@ public class DepositEventAdminCommands {
     }
 
     private DepositEvent find(OMCPlayer player, String id) {
-        return DepositEventsRegistryLoader.DEPOSIT_EVENT.get(id).orElseGet(() -> {
+        return DepositEventsRegistry.DEPOSIT_EVENT.get(id).orElseGet(() -> {
             player.message().sendError(Component.text("Event inconnu : " + id), Prefix.STAFF);
             return null;
         });

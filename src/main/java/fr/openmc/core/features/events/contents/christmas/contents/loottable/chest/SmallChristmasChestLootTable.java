@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.contents.loottable.chest;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.EmptyLoot;
@@ -31,12 +31,12 @@ public class SmallChristmasChestLootTable extends CustomLootTable {
         return new LinkedHashSet<>(List.of(
                 new EmptyLoot(0.9),
                 new ItemLoot(Material.SNOWBALL,0.4, 3, 6),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.COMMON_GIFT,0.3, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,0.3, 1, 2),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,0.2, 5),
+                new ItemLoot(ChristmasRegistry.ITEMS.COMMON_GIFT,0.3, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD,0.3, 1, 2),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD,0.2, 5),
                 new ItemLoot(ItemType.OMINOUS_BOTTLE.createItemStack(e -> e
                         .setAmplifier(1)), 0.1, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.RARE_GIFT,0.01, 1)
+                new ItemLoot(ChristmasRegistry.ITEMS.RARE_GIFT,0.01, 1)
         ));
     }
 }

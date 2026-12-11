@@ -32,9 +32,6 @@ public class OMCBootstrap implements PluginBootstrap {
         // ** LOAD DATAPACKS **
         DatapackLoader.loadAllInResource(context);
 
-        // ** LOAD ITEMS ADDER NAMESPACES **
-        ItemsAdderHook.copyContentsToItemsAdder(context, "contents");
-
         // ** MANAGER RESTART **
         RestartManager.init(context.getDataDirectory().toFile());
 

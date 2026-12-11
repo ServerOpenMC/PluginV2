@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.contents.loottable.chest;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.EmptyLoot;
@@ -29,20 +29,20 @@ public class LargeChristmasChestLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
                 new EmptyLoot(0.9),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD,0.4, 45, 64),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.RARE_GIFT,0.3, 2, 5),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEGENDARY_GIFT,0.2, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.RARE_GIFT,0.03, 8),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD,0.4, 45, 64),
+                new ItemLoot(ChristmasRegistry.ITEMS.RARE_GIFT,0.3, 2, 5),
+                new ItemLoot(ChristmasRegistry.ITEMS.LEGENDARY_GIFT,0.2, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.RARE_GIFT,0.03, 8),
                 new ItemLoot(ItemType.OMINOUS_BOTTLE.createItemStack(e -> e
                         .setAmplifier(4)), 0.2, 1),
 
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_HELMET, 0.01, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_CHESTPLATE, 0.01, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_LEGGINGS, 0.01, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_BOOTS, 0.01, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD_HELMET, 0.01, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD_CHESTPLATE, 0.01, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD_LEGGINGS, 0.01, 1),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD_BOOTS, 0.01, 1),
 
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEGENDARY_GIFT,0.008, 5),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ONIRISIME_GIFT, 0.003, 1)
+                new ItemLoot(ChristmasRegistry.ITEMS.LEGENDARY_GIFT,0.008, 5),
+                new ItemLoot(ChristmasRegistry.ITEMS.ONIRISIME_GIFT, 0.003, 1)
         ));
     }
 }

@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.bukkit.EntityUtils;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
@@ -54,7 +54,7 @@ public class CursedMonster extends CustomMob<Monster> {
                 Monster.class,
                 1d,
                 1d,
-                OMCRegistry.CUSTOM_LOOT_TABLES.CURSED_MOB
+                BloodyNightRegistry.LOOT_TABLES.CURSED_MOB
         );
     }
 

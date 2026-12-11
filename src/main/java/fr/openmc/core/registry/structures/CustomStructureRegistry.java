@@ -17,12 +17,6 @@ public class CustomStructureRegistry extends Registry<String, CustomStructure>
 
     private final CustomStructureManager feature = new CustomStructureManager();
 
-    public final CustomStructure TERROR_HOUSE = register("terror house", "TerrorHouse.schem");
-    public final CustomStructure CHRISTMAS_RIFT = register(
-            "christmas rift",
-            "christmas_rift.schem"
-    );
-
     @Override
     public CustomStructureManager feature() {
         return feature;

@@ -71,7 +71,7 @@ public class CityCreateAction {
     }
 
     private static ItemStack getMascotStick() {
-        ItemStack stick = OMCRegistry.CUSTOM_ITEMS.MASCOT_STICK.getBest();
+        ItemStack stick = CityRegistry.ITEMS.MASCOT_STICK.getBest();
 
         ItemMeta meta = stick.getItemMeta();
         if (meta != null) {

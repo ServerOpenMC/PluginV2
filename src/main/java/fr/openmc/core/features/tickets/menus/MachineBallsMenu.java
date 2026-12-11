@@ -6,6 +6,7 @@ import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.tickets.PlayerStats;
 import fr.openmc.core.features.tickets.TicketManager;
+import fr.openmc.core.features.tickets.registry.TicketsRegistry;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -108,7 +109,7 @@ public class MachineBallsMenu extends Menu {
                     }
 
                     if (ticketManager.useTicket(getOwner().getUniqueId())) {
-                        OMCRegistry.CUSTOM_LOOTBOXES.MACHINE_BALL.open(getOwner());
+                        TicketsRegistry.LOOTBOXES.MACHINE_BALL.open(getOwner());
                     }
                 }
         ));

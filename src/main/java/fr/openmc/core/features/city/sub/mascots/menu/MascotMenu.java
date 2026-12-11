@@ -154,7 +154,7 @@ public class MascotMenu extends Menu {
 
                         mascotsManager.addMovingMascot(city);
 
-                        ItemStack mascotsMoveItem = OMCRegistry.CUSTOM_ITEMS.MASCOT_STICK.getBest();
+                        ItemStack mascotsMoveItem = CityRegistry.ITEMS.MASCOT_STICK.getBest();
                         ItemMeta meta = mascotsMoveItem.getItemMeta();
 
                         if (meta != null) {

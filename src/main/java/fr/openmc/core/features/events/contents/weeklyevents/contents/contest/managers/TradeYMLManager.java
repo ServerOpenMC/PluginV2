@@ -2,7 +2,7 @@ package fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ma
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestData;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.utils.YmlUtils;
@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  * Permet le chargement, la sauvegarde et la modification de la configuration des trades et contests.
  */
 public class TradeYMLManager extends Feature {
-    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestManager contestManager = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
 
     private final Random random = ThreadLocalRandom.current();
 

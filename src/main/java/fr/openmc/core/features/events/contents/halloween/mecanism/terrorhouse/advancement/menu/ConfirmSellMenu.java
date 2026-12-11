@@ -19,7 +19,7 @@ import java.util.List;
 
 
 public class ConfirmSellMenu extends ItemQuantityMenuTemplate {
-    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.FEATURES.WITCH_SHOP;
     private final ShopMoney shopItem;
 
     public ConfirmSellMenu(Player owner, ShopMoney shopItem) {

@@ -5,7 +5,7 @@ import fr.openmc.api.menulib.template.ConfirmMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.StaticSlots;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.shops.managers.PlayerShopManager;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
@@ -113,13 +113,13 @@ public class ShopSellingMenu extends PaginatedMenu {
 	@Override
 	public Map<Integer, ItemMenuBuilder> getButtons() {
 		Map<Integer, ItemMenuBuilder> map = new HashMap<>();
-		
-		map.put(8, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_INFORMATION.getBest(), itemMeta -> {
+
+		map.put(8, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_INFORMATION.getBest(), itemMeta -> {
 			itemMeta.displayName(TranslationManager.translation("feature.shop.menu.selling.info.title"));
 			itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.selling.info.lore"));
 		}));
 		
-		map.put(49, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
+		map.put(49, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
 			itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.delete.btn.title"));
 			itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.main.delete.btn.lore"));
 		}).setOnClick(_ -> new ConfirmMenuTemplate(

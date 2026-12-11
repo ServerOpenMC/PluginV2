@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 public class RewardViewMenu extends Menu {
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     public RewardViewMenu(Player owner) {
         super(owner);

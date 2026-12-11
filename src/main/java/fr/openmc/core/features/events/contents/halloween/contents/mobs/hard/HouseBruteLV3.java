@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.hard;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -21,11 +21,11 @@ public class HouseBruteLV3 extends TerrorHouseMob<PiglinBrute> {
                 8.0,
                 List.of(
                         new XpLoot(200, 350, 1.0),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN, 0.9, 4, 10),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_GREEN, 0.4, 1, 5),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BLUE, 0.1, 1, 2),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_RED, 0.02, 1),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_YELLOW, 0.05, 1)
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BROWN, 0.9, 4, 10),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_GREEN, 0.4, 1, 5),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BLUE, 0.1, 1, 2),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_RED, 0.02, 1),
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_YELLOW, 0.05, 1)
                 )
         );
     }

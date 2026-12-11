@@ -142,10 +142,10 @@ public class FeaturesRegistry extends Registry<String, Feature> {
             DepositEventManager::new, NEED_FANCY_NPC);
     public final FeatureEntry<HalloweenManager> HALLOWEEN = declare(FeatureLoadingType.AFTER_IA,
             HalloweenManager::new);
-    public final FeatureEntry<CityManager> CITY = declare(FeatureLoadingType.AFTER_IA,
-            CityManager::new);
     public final FeatureEntry<ElevatorManager> ELEVATOR = declare(FeatureLoadingType.AFTER_IA,
             () -> new ElevatorManager(), NEED_ITEMS_ADDER);
+    public final FeatureEntry<CityManager> CITY = declare(FeatureLoadingType.AFTER_IA,
+            CityManager::new);
     public final FeatureEntry<DailyEventsManager> DAILY_EVENTS = declare(FeatureLoadingType.AFTER_IA,
             DailyEventsManager::new);
     public final FeatureEntry<ChristmasManager> CHRISTMAS = declare(FeatureLoadingType.AFTER_IA,

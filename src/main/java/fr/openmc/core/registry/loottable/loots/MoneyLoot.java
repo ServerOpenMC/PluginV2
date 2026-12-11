@@ -1,8 +1,8 @@
 package fr.openmc.core.registry.loottable.loots;
 
 import fr.openmc.api.omcplayer.OMCOfflinePlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.RandomUtils;
 import lombok.Getter;
@@ -50,6 +50,6 @@ public class MoneyLoot implements CustomLoot, RepresentedItem {
 
     @Override
     public ItemStack getRepresentativeItem() {
-        return OMCRegistry.CUSTOM_ITEMS.COIN.getBest();
+        return MiraculousFishingRegistry.ITEMS.COIN.getBest();
     }
 }

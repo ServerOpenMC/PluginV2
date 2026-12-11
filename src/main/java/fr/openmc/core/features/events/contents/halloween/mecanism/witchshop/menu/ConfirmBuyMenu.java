@@ -16,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 public class ConfirmBuyMenu extends ItemQuantityMenuTemplate {
-    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.FEATURES.WITCH_SHOP;
 
     private final WitchShopItem shopItem;
 

@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.dailyevents.contents.goldenharve
 
 import dev.lone.itemsadder.api.CustomBlock;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
 import fr.openmc.core.hooks.itemsadder.behaviours.BehaviourUpBlock;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.keys.KeyBlock;
@@ -22,10 +23,10 @@ import java.util.Map;
 
 public class PeeledObeseCropsListener implements Listener {
     private final Map<KeyBlock, CustomItem> peeledObeseCropMapping = new HashMap<>(Map.of(
-            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_CARROT), OMCRegistry.CUSTOM_ITEMS.PEELED_OBESE_CARROT,
-            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_POTATO), OMCRegistry.CUSTOM_ITEMS.PEELED_OBESE_POTATO,
-            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_BEETROOT), OMCRegistry.CUSTOM_ITEMS.PEELED_OBESE_BEETROOT,
-            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_ONION), OMCRegistry.CUSTOM_ITEMS.PEELED_OBESE_ONION
+            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_CARROT), GoldenHarvestRegistry.ITEMS.PEELED_OBESE_CARROT,
+            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_POTATO), GoldenHarvestRegistry.ITEMS.PEELED_OBESE_POTATO,
+            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_BEETROOT), GoldenHarvestRegistry.ITEMS.PEELED_OBESE_BEETROOT,
+            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_ONION), GoldenHarvestRegistry.ITEMS.PEELED_OBESE_ONION
     ));
 
     @EventHandler(ignoreCancelled = true)

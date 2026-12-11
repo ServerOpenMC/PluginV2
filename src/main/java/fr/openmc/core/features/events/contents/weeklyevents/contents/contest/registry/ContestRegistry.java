@@ -10,12 +10,15 @@ import java.util.function.Supplier;
 
 public class ContestRegistry extends SubRegistryLoader {
     public static ContestFeaturesRegistry CONTEST_FEATURES;
+    public static ContestItemsRegistry ITEMS;
 
     @Override
     protected List<Supplier<LifecycleRegistry>> getRegistries() {
         return new ArrayList<>(List.of(
                 () -> SubRegistry.boot(new ContestFeaturesRegistry(),
-                r -> ContestRegistry.CONTEST_FEATURES = r)
+                r -> ContestRegistry.CONTEST_FEATURES = r),
+                () -> SubRegistry.boot(new ContestItemsRegistry(),
+                r -> ContestRegistry.ITEMS = r)
         ));
     }
 }

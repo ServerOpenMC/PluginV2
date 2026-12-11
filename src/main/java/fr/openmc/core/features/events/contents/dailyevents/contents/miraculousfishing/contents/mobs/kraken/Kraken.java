@@ -4,6 +4,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.kraken.goal.KrakenDashGoal;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.kraken.goal.KrakenJumpGoal;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.registry.mobs.CustomMob;
@@ -35,9 +36,9 @@ public class Kraken extends CustomMob<Squid> implements Listener {
                 100,
                 20,
                 List.of(
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.KRAKEN_HEAD,
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.KRAKEN_HEAD,
                                 0.35, 1, 1),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ANCIENT_FISHER_LEGGINGS, 0.2, 1, 1),
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.ANCIENT_FISHER_LEGGINGS, 0.2, 1, 1),
                         new XpLoot(120, 150, 1)
                 ),
                 new CustomMobAttribute(Attribute.SCALE, 90)

@@ -50,7 +50,7 @@ public class TerrorHouseEventManager extends Feature implements HasDatabase, Has
     @Override
     public void onEnable() {
         dynamicCooldownManager = OMCRegistry.FEATURES.DYNAMIC_COOLDOWN.get();
-        terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+        terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
         terrorHouseDB = loadEvent();
         participant = terrorHouseDB.getParticipants();

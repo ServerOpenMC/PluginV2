@@ -38,8 +38,8 @@ public class WitchShopManager extends Feature {
 
     @Override
     public void onEnable() {
-        terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-        terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+        terrorHouseEventManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
+        terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
         witchStoreItems = getWitchStoreItems();
         paginateWitchStoreItems = getPaginateWitchStoreItems();
@@ -220,50 +220,50 @@ public class WitchShopManager extends Feature {
     private LinkedHashSet<WitchShopItem> getWitchStoreItems() {
         LinkedHashSet<WitchShopItem> items = new LinkedHashSet<>();
 
-        items.add(new WitchShopItem(Floors.FLOOR_1, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_CANDLE, 10));
-        items.add(new WitchShopItem(Floors.FLOOR_1, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_PUMPKIN, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_1, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_CANDLE, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_1, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_PUMPKIN, 10));
 
-        items.add(new WitchShopItem(Floors.FLOOR_2, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_1, 15));
-        items.add(new WitchShopItem(Floors.FLOOR_2, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_WOOD_CROSS, 15));
+        items.add(new WitchShopItem(Floors.FLOOR_2, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_1, 15));
+        items.add(new WitchShopItem(Floors.FLOOR_2, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_WOOD_CROSS, 15));
 
-        items.add(new WitchShopItem(Floors.FLOOR_3, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_SKULL_JAR, 20));
-        items.add(new WitchShopItem(Floors.FLOOR_3, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_TOMBE_1, 20));
+        items.add(new WitchShopItem(Floors.FLOOR_3, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_SKULL_JAR, 20));
+        items.add(new WitchShopItem(Floors.FLOOR_3, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_TOMBE_1, 20));
 
-        items.add(new WitchShopItem(Floors.FLOOR_4, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_2, 25));
-        items.add(new WitchShopItem(Floors.FLOOR_4, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_CAULDRON, 25));
+        items.add(new WitchShopItem(Floors.FLOOR_4, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_2, 25));
+        items.add(new WitchShopItem(Floors.FLOOR_4, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_CAULDRON, 25));
 
-        items.add(new WitchShopItem(Floors.FLOOR_5, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_SPIDER_IN_JAR, ShopMoney.GREEN_CANDY, 5));
+        items.add(new WitchShopItem(Floors.FLOOR_5, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_SPIDER_IN_JAR, ShopMoney.GREEN_CANDY, 5));
 
-        items.add(new WitchShopItem(Floors.FLOOR_6, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_ROSE_IN_GLASS, ShopMoney.GREEN_CANDY, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_6, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_ROSE_IN_GLASS, ShopMoney.GREEN_CANDY, 10));
 
-        items.add(new WitchShopItem(Floors.FLOOR_7, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_PICTURE, ShopMoney.GREEN_CANDY, 10));
-        items.add(new WitchShopItem(Floors.FLOOR_7, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_TOMBE_2, ShopMoney.GREEN_CANDY, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_7, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_PICTURE, ShopMoney.GREEN_CANDY, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_7, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_TOMBE_2, ShopMoney.GREEN_CANDY, 10));
 
-        items.add(new WitchShopItem(Floors.FLOOR_8, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_3, ShopMoney.BLUE_CANDY, 5));
-        items.add(new WitchShopItem(Floors.FLOOR_8, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_COFFIN_OPEN, ShopMoney.BLUE_CANDY, 5));
+        items.add(new WitchShopItem(Floors.FLOOR_8, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_3, ShopMoney.BLUE_CANDY, 5));
+        items.add(new WitchShopItem(Floors.FLOOR_8, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_COFFIN_OPEN, ShopMoney.BLUE_CANDY, 5));
 
-        items.add(new WitchShopItem(Floors.FLOOR_9, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_WALL_LAMP, ShopMoney.BLUE_CANDY, 5));
-        items.add(new WitchShopItem(Floors.FLOOR_9, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_TOILE_2, ShopMoney.BLUE_CANDY, 5));
+        items.add(new WitchShopItem(Floors.FLOOR_9, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_WALL_LAMP, ShopMoney.BLUE_CANDY, 5));
+        items.add(new WitchShopItem(Floors.FLOOR_9, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_TOILE_2, ShopMoney.BLUE_CANDY, 5));
 
-        items.add(new WitchShopItem(Floors.FLOOR_10, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_WITCH_POT, ShopMoney.BLUE_CANDY, 10));
-        items.add(new WitchShopItem(Floors.FLOOR_10, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_PUMPKIN_HAT, ShopMoney.BLUE_CANDY, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_10, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_WITCH_POT, ShopMoney.BLUE_CANDY, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_10, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_PUMPKIN_HAT, ShopMoney.BLUE_CANDY, 10));
 
-        items.add(new WitchShopItem(Floors.FLOOR_11, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_SCARECROW, 10));
+        items.add(new WitchShopItem(Floors.FLOOR_11, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_SCARECROW, 10));
 
-        items.add(new WitchShopItem(Floors.FLOOR_12, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_TOMB_STONE_1, ShopMoney.RED_CANDY, 2));
+        items.add(new WitchShopItem(Floors.FLOOR_12, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_TOMB_STONE_1, ShopMoney.RED_CANDY, 2));
 
-        items.add(new WitchShopItem(Floors.FLOOR_13, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_SKULL_SUN_FLOWER, ShopMoney.RED_CANDY, 2));
+        items.add(new WitchShopItem(Floors.FLOOR_13, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_SKULL_SUN_FLOWER, ShopMoney.RED_CANDY, 2));
 
-        items.add(new WitchShopItem(Floors.FLOOR_14, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_TOMB_STONE_2, ShopMoney.RED_CANDY, 2));
-        items.add(new WitchShopItem(Floors.FLOOR_14, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_COFFIN_CLOSE, ShopMoney.RED_CANDY, 2));
+        items.add(new WitchShopItem(Floors.FLOOR_14, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_TOMB_STONE_2, ShopMoney.RED_CANDY, 2));
+        items.add(new WitchShopItem(Floors.FLOOR_14, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_COFFIN_CLOSE, ShopMoney.RED_CANDY, 2));
 
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_TRICK_OR_TREAT_BOWL, ShopMoney.RED_CANDY, 3));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_BROOM, ShopMoney.RED_CANDY, 3));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_CELLING_LAMP, ShopMoney.RED_CANDY, 3));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_MR_THING, ShopMoney.RED_CANDY, 4));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_4, ShopMoney.RED_CANDY, 4));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_DECORATION_V1_SMILE_FLAG, ShopMoney.RED_CANDY, 4));
-        items.add(new WitchShopItem(Floors.FLOOR_15, OMCRegistry.CUSTOM_ITEMS.HALLOWEEN_PACK_TOILE_1, ShopMoney.RED_CANDY, 4));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_TRICK_OR_TREAT_BOWL, ShopMoney.RED_CANDY, 3));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_BROOM, ShopMoney.RED_CANDY, 3));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_CELLING_LAMP, ShopMoney.RED_CANDY, 3));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_MR_THING, ShopMoney.RED_CANDY, 4));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_PUMPKIN_4, ShopMoney.RED_CANDY, 4));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_DECORATION_V1_SMILE_FLAG, ShopMoney.RED_CANDY, 4));
+        items.add(new WitchShopItem(Floors.FLOOR_15, HalloweenRegistry.ITEMS.HALLOWEEN_PACK_TOILE_1, ShopMoney.RED_CANDY, 4));
 
         return items;
     }

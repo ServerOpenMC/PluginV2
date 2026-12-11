@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.weeklyevents.contents.contest;
 
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
@@ -44,7 +44,7 @@ public enum ContestPhase {
 
         @Override
         public Runnable runAction() {
-            return WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature()::initPhase1;
+            return WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature()::initPhase1;
         }
     }),
     TRADE_PHASE(new WeeklyEventPhase() {
@@ -80,7 +80,7 @@ public enum ContestPhase {
 
         @Override
         public Runnable runAction() {
-            return WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature()::initPhase2;
+            return WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature()::initPhase2;
         }
     }),
     END_PHASE(new WeeklyEventPhase() {
@@ -116,7 +116,7 @@ public enum ContestPhase {
 
         @Override
         public Runnable runAction() {
-            return WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature()::initPhase3;
+            return WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature()::initPhase3;
         }
     })
     ;

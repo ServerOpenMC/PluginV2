@@ -33,7 +33,7 @@ public class WitchNPCS extends Feature implements Listener {
 
     @Override
     public void onEnable() {
-        terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
+        terrorHouseEventManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
 
         // fetch les npcs apres 30 secondes le temps que fancy npc s'initialise.
         Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () -> {

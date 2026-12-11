@@ -1,7 +1,7 @@
 package fr.openmc.core.features.milestones.tutorial.quests;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.homes.events.HomeUpgradeEvent;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.milestones.tutorial.TutorialSteps;
@@ -23,7 +23,7 @@ public class HomeUpgradeQuest extends MilestoneQuest implements Listener {
         super(
                 TranslationManager.translation("feature.milestones.tutorial.quest.home_upgrade.name"),
                 TranslationManager.translationLore("feature.milestones.tutorial.quest.home_upgrade.description"),
-                OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_UPGRADE,
+                HomeRegistry.ITEMS.HOMES_ICON_UPGRADE,
                 MilestoneType.TUTORIAL,
                 TutorialSteps.HOME_UPGRADE,
                 new QuestTier(

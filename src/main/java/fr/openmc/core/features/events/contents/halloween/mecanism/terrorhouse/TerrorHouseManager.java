@@ -49,7 +49,7 @@ public class TerrorHouseManager extends Feature {
 
     @Override
     public void onEnable() {
-        TerrorHouseDB terrorHouseDB = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT.getTerrorHouseDB();
+        TerrorHouseDB terrorHouseDB = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT.getTerrorHouseDB();
 
         // Advancement
         globalAdvancement = terrorHouseDB.getGlobalAdvancement();

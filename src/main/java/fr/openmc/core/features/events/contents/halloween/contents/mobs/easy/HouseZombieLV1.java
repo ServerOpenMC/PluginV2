@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.easy;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.utils.RandomUtils;
@@ -22,7 +22,7 @@ public class HouseZombieLV1 extends TerrorHouseMob<Zombie> {
                 3.0	,
                 List.of(
                         new XpLoot(50, 75, 0.5),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN, 0.6, 1, 4)
+                        new ItemLoot(HalloweenRegistry.ITEMS.CANDY_BROWN, 0.6, 1, 4)
                 )
         );
     }

@@ -1,8 +1,8 @@
 package fr.openmc.core.features.events.contents.christmas.listeners;
 
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasWorldUtils;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -19,7 +19,7 @@ public class GingerbreadListener implements Listener {
         if (!(event.getEntity().getKiller() instanceof Player player)) return;
         if (!hasFullGingerbreadArmor(player)) return;
 
-        player.getWorld().dropItemNaturally(player.getLocation(), OMCRegistry.CUSTOM_ITEMS.GINGERBREAD.getBest());
+        player.getWorld().dropItemNaturally(player.getLocation(), ChristmasRegistry.ITEMS.GINGERBREAD.getBest());
     }
 
     @EventHandler
@@ -27,7 +27,7 @@ public class GingerbreadListener implements Listener {
         if (!ChristmasWorldUtils.isChristmasWorld(event.getWorld())) return;
 
         for (Player player : event.getWinners()) {
-            ItemUtils.giveItem(OMCPlayer.of(player), OMCRegistry.CUSTOM_ITEMS.GINGERBREAD.getBest(), 150);
+            ItemUtils.giveItem(OMCPlayer.of(player), ChristmasRegistry.ITEMS.GINGERBREAD.getBest(), 150);
         }
     }
 
@@ -37,9 +37,9 @@ public class GingerbreadListener implements Listener {
         ItemStack leggings = player.getEquipment().getLeggings();
         ItemStack boots = player.getEquipment().getBoots();
 
-        return ItemUtils.isSimilar(helmet, OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_HELMET) &&
-                ItemUtils.isSimilar(chestplate, OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_CHESTPLATE) &&
-                ItemUtils.isSimilar(leggings, OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_LEGGINGS) &&
-                ItemUtils.isSimilar(boots, OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_BOOTS);
+        return ItemUtils.isSimilar(helmet, ChristmasRegistry.ITEMS.GINGERBREAD_HELMET) &&
+                ItemUtils.isSimilar(chestplate, ChristmasRegistry.ITEMS.GINGERBREAD_CHESTPLATE) &&
+                ItemUtils.isSimilar(leggings, ChristmasRegistry.ITEMS.GINGERBREAD_LEGGINGS) &&
+                ItemUtils.isSimilar(boots, ChristmasRegistry.ITEMS.GINGERBREAD_BOOTS);
     }
 }

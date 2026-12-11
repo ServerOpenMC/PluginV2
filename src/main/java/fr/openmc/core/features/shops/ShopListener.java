@@ -8,6 +8,7 @@ import fr.openmc.core.features.shops.managers.ShopManager;
 import fr.openmc.core.features.shops.menus.ShopMenu;
 import fr.openmc.core.features.shops.menus.ShopSellingMenu;
 import fr.openmc.core.features.shops.models.Shop;
+import fr.openmc.core.features.shops.registry.ShopRegistry;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -97,7 +98,7 @@ public class ShopListener implements Listener {
     public void onFurnitureBreak(FurnitureBreakEvent e) {
         CustomFurniture furniture = e.getFurniture();
         
-        if (furniture == null || !furniture.getNamespacedID().equals(OMCRegistry.CUSTOM_ITEMS.CAISSE.getId())) return;
+        if (furniture == null || !furniture.getNamespacedID().equals(ShopRegistry.ITEMS.CAISSE.getId())) return;
         
         Entity furnitureEntity = furniture.getEntity();
         if (furnitureEntity == null) return;
@@ -109,7 +110,7 @@ public class ShopListener implements Listener {
     public void onFurnitureInteract(FurnitureInteractEvent e) {
 		CustomFurniture furniture = e.getFurniture();
         
-        if (furniture == null || !furniture.getNamespacedID().equals(OMCRegistry.CUSTOM_ITEMS.CAISSE.getId())) return;
+        if (furniture == null || !furniture.getNamespacedID().equals(ShopRegistry.ITEMS.CAISSE.getId())) return;
         
         Player player = e.getPlayer();
         Entity furnitureEntity = furniture.getEntity();

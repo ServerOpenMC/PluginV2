@@ -2,7 +2,7 @@ package fr.openmc.core.features.events.contents.halloween.commands;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.TerrorHouseDimensionManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.TerrorHouseEventManager;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchnpc.WitchNPCS;
@@ -20,21 +20,21 @@ public class HalloweenCommands {
 
     // two weeks 14L * 24 * 60 * 60 * 1000 = 1_209_600_000
     private static final DepositEventManager depositEventManager = OMCRegistry.FEATURES.DEPOSIT_EVENT.get();
-    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-    private static final WitchNPCS witchNPCS = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_NPC;
+    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final WitchNPCS witchNPCS = HalloweenRegistry.FEATURES.WITCH_NPC;
 
     @Subcommand("start")
     @CommandPermission("omc.admins.commands.halloween.start")
     public void startHalloweenEvent(long duration) {
-        depositEventManager.start(DepositEventsRegistryLoader.DEPOSIT_EVENT.HALLOWEEN, Duration.ofMillis(duration));
+        depositEventManager.start(DepositEventsRegistry.DEPOSIT_EVENT.HALLOWEEN, Duration.ofMillis(duration));
         terrorHouseEventManager.startEvent(duration);
     }
 
     @Subcommand("force-end")
     @CommandPermission("omc.admins.commands.halloween.force-end")
     public void endHalloweenFestival() {
-        depositEventManager.end(DepositEventsRegistryLoader.DEPOSIT_EVENT.HALLOWEEN);
+        depositEventManager.end(DepositEventsRegistry.DEPOSIT_EVENT.HALLOWEEN);
         terrorHouseEventManager.forceStopEvent();
     }
 

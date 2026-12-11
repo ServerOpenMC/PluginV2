@@ -5,6 +5,7 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.models.CityLaw;
 import fr.openmc.core.features.city.sub.mayor.models.Mayor;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -75,7 +76,7 @@ public class MayorSetWarpAction {
         List<Component> loreItemInterraction = List.of(
                 TranslationManager.translation("feature.city.mayor.warp.wand.lore")
         );
-        ItemStack item = OMCRegistry.CUSTOM_ITEMS.WARP_STICK.getBest();
+        ItemStack item = CityRegistry.ITEMS.WARP_STICK.getBest();
         ItemMeta itemMeta = item.getItemMeta();
 
         itemMeta.displayName(TranslationManager.translation("feature.city.mayor.warp.wand.name"));

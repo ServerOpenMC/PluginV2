@@ -1,6 +1,7 @@
 package fr.openmc.core.lifecycle.registries;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.registries.models.context.RegistryContext;
 import fr.openmc.core.lifecycle.registries.models.registry.LifecycleRegistry;
 
@@ -16,8 +17,9 @@ public abstract class SubRegistryLoader {
         for (Supplier<LifecycleRegistry> registrySupplier : getRegistries()) {
             RegistryContext emptyCtx = new RegistryContext(registrySupplier);
 
-            parentRegistry.initRegistry(emptyCtx);
-            parentRegistry.postInitRegistry(emptyCtx);
+            parentRegistry.initRegistry(emptyCtx, false);
+            parentRegistry.postInitRegistry(emptyCtx, false);
+            OMCLogger.successFormatted("Registre {} chargé", emptyCtx.get().getClass().getSimpleName());
         }
     }
 }

@@ -10,7 +10,7 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.man
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestPlayerManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.TradeYMLManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -30,7 +30,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 
 public class TradeMenu extends Menu {
-    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
     private static final TradeYMLManager TRADE_YML_MANAGER = ContestRegistry.CONTEST_FEATURES.TRADE_YML;
     private static final ContestPlayerManager CONTEST_PLAYER_MANAGER = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
     private static final MailboxManager MAILBOX_MANAGER = OMCRegistry.FEATURES.MAILBOX.get();
@@ -67,7 +67,7 @@ public class TradeMenu extends Menu {
         Component campName = CONTEST_PLAYER_MANAGER.getPlayerCampComponent(player);
         NamedTextColor campColor = CONTEST_MANAGER.getDataPlayer().get(player.getUniqueId()).getColor();
 
-        ItemStack shellContest = OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL.getBest();
+        ItemStack shellContest = ContestRegistry.ITEMS.CONTEST_SHELL.getBest();
 
         List<Component> loreInfo = TranslationManager.translationLore("feature.events.contest.trade.info.lore");
 
@@ -202,7 +202,7 @@ public class TradeMenu extends Menu {
      * @param amount le nombre total de coquillages à attribuer
      */
     private void giveShells(OMCPlayer player, int amount) {
-        ItemStack baseShell = OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL.getBest();
+        ItemStack baseShell = ContestRegistry.ITEMS.CONTEST_SHELL.getBest();
         List<ItemStack> stacks = ItemUtils.splitAmountIntoStack(baseShell, amount);
         List<ItemStack> leftovers = new ArrayList<>();
         for (ItemStack stack : stacks) {
@@ -218,7 +218,7 @@ public class TradeMenu extends Menu {
 
     /**
      * Envoie un message de succès au joueur après un trade réussi.
-     *
+     * <p>
      * Le message indique le nombre d'items échangés et le nombre de coquillages obtenus.
      *
      * @param player       le joueur destinataire du message

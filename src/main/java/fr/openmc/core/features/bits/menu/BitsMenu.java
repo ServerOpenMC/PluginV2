@@ -3,8 +3,8 @@ package fr.openmc.core.features.bits.menu;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.bits.BitsManager;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -58,7 +58,7 @@ public class BitsMenu extends Menu {
             ));
         }));
 
-        inventory.put(14, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_SHOP, itemMeta -> {
+        inventory.put(14, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_SHOP, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.bits.menu.main.shop"));
             itemMeta.lore(TranslationManager.translationLore("feature.bits.menu.main.shop.lore"));
         }).setOnClick(_ ->

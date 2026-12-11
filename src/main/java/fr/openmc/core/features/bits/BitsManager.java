@@ -5,13 +5,16 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.bits.commands.BitsCommands;
 import fr.openmc.core.features.bits.models.BitsPlayer;
+import fr.openmc.core.features.bits.registry.BitsRegistry;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.hooks.github.GitHubHook;
 import fr.openmc.core.hooks.github.models.ContributorStats;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
 import fr.openmc.core.lifecycle.interfaces.db.HasDatabase;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.features.annotations.Credit;
 import lombok.Getter;
@@ -21,7 +24,7 @@ import org.bukkit.scheduler.BukkitTask;
 import java.util.*;
 
 @Credit(developers = {"iambibi_"})
-public class BitsManager extends Feature implements HasDatabase, HasCommands {
+public class BitsManager extends Feature implements HasDatabase, HasCommands, HasRegistries {
     private final GitHubHook gitHubHook = OMCRegistry.HOOKS.GITHUB;
 
     @Getter
@@ -39,6 +42,11 @@ public class BitsManager extends Feature implements HasDatabase, HasCommands {
         loadAllBits();
         updateBitsUpdateTimer();
 
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new BitsRegistry();
     }
 
     @Override

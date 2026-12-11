@@ -6,6 +6,7 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.shops.managers.PlayerShopManager;
 import fr.openmc.core.features.shops.models.Shop;
 import fr.openmc.core.features.shops.models.ShopItem;
@@ -85,7 +86,7 @@ public class ShopMenu extends Menu {
         Map<Integer, ItemMenuBuilder> map = new HashMap<>();
         
         if (this.isShopOwner) {
-            map.put(0, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
+            map.put(0, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED.getBest(), itemMeta -> {
                 itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.delete.btn.title"));
                 itemMeta.lore(TranslationManager.translationLore("feature.shop.menu.main.delete.btn.lore"));
             }).setOnClick(_ -> new ConfirmMenuTemplate(
@@ -147,7 +148,7 @@ public class ShopMenu extends Menu {
             
             map.put(8, new ItemMenuBuilder(this, Material.GREEN_BANNER, itemMeta -> itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.yours"))));
             
-            map.put(31, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_SHOP, itemMeta ->
+            map.put(31, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_SHOP, itemMeta ->
                     itemMeta.displayName(TranslationManager.translation("feature.shop.menu.main.modify_price.title"))).setOnClick(_ ->
                     getOwner().inputs().sendStringDialogInput(
                             TranslationManager.translation("feature.shop.menu.selling.price_input"),

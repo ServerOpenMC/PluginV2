@@ -4,7 +4,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.commands.autocomplete.DailyEventAutoComplete;
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.utils.text.DateUtils;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
@@ -30,7 +30,7 @@ public class DailyEventCommand {
 
         // * on lance le evenement rentré en param
         dailyEventsManager.setOutgoingEvent(new ScheduleDailyEvent(
-                DailyEventsRegistryLoader.DAILY_EVENTS.getOrThrow(dailyEvent), DateUtils.getLocalDateTime()));
+                DailyEventsRegistry.DAILY_EVENTS.getOrThrow(dailyEvent), DateUtils.getLocalDateTime()));
         dailyEventsManager.getOutgoingEvent().getDailyEvent().start();
     }
 

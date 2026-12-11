@@ -3,7 +3,7 @@ package fr.openmc.core.features.bits.menu;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.bits.registry.BitsRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -51,12 +51,12 @@ public class BitsShopMenu extends Menu {
     public @NotNull Map<Integer, ItemMenuBuilder> getContent() {
         Map<Integer, ItemMenuBuilder> inventory = new HashMap<>();
 
-        inventory.put(11, createBuyButton(OMCRegistry.CUSTOM_ITEMS.MODERN_BOX, 500));
-        inventory.put(12, createBuyButton(OMCRegistry.CUSTOM_ITEMS.MEDIEVAL_BOX, 500));
-        inventory.put(14, createBuyButton(OMCRegistry.CUSTOM_ITEMS.OFFICE_BOX, 500));
-        inventory.put(15, createBuyButton(OMCRegistry.CUSTOM_ITEMS.KITCHEN_BOX, 500));
+        inventory.put(11, createBuyButton(BitsRegistry.ITEMS.MODERN_BOX, 500));
+        inventory.put(12, createBuyButton(BitsRegistry.ITEMS.MEDIEVAL_BOX, 500));
+        inventory.put(14, createBuyButton(BitsRegistry.ITEMS.OFFICE_BOX, 500));
+        inventory.put(15, createBuyButton(BitsRegistry.ITEMS.KITCHEN_BOX, 500));
 
-        inventory.put(22, createBuyButton(OMCRegistry.CUSTOM_ITEMS.PELUCHE_ROOT, 2000));
+        inventory.put(22, createBuyButton(BitsRegistry.ITEMS.PELUCHE_ROOT, 2000));
 
         return inventory;
     }

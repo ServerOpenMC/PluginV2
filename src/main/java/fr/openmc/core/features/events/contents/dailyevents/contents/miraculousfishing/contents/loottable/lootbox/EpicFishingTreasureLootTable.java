@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.loottable.lootbox;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -19,7 +20,7 @@ import java.util.Set;
 public class EpicFishingTreasureLootTable extends CustomLootTable {
     @Override
     public @NonNull Component getName() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.EPIC_FISHING_TREASURE.getName();
+        return MiraculousFishingRegistry.LOOTBOXES.EPIC_FISHING_TREASURE.getName();
     }
 
     @Override
@@ -32,12 +33,12 @@ public class EpicFishingTreasureLootTable extends CustomLootTable {
         return new LinkedHashSet<>(List.of(
                 new ItemLoot((_) -> this.generateEnchantedBook(), Material.ENCHANTED_BOOK, 0.2, 1, 2),
                 new ItemLoot(
-                        OMCRegistry.CUSTOM_ITEMS.KEBAB_FERMENTED,
+                        MiraculousFishingRegistry.ITEMS.KEBAB_FERMENTED,
                         0.1,
                         1,
                         3
                 ),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEGENDARY_FISHING_TREASURE, 0.7, 1),
+                new ItemLoot(MiraculousFishingRegistry.ITEMS.LEGENDARY_FISHING_TREASURE, 0.7, 1),
                 new ItemLoot(
                         OMCRegistry.CUSTOM_ITEMS.AYWENITE_BLOCK,
                         0.07,

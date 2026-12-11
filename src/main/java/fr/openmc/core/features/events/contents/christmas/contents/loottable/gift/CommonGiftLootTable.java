@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.christmas.contents.loottable.gif
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -29,9 +30,9 @@ public class CommonGiftLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return new LinkedHashSet<>(List.of(
                 new MoneyLoot(50, 100, 0.35),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 0.30, 5, 10),
+                new ItemLoot(ChristmasRegistry.ITEMS.GINGERBREAD, 0.30, 5, 10),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 0.25, 5, 10),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.RARE_GIFT, 0.01, 1)
+                new ItemLoot(ChristmasRegistry.ITEMS.RARE_GIFT, 0.01, 1)
         ));
     }
 }

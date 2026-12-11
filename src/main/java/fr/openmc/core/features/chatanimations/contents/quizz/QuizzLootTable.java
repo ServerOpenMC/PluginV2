@@ -4,6 +4,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.Contest;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestPhase;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -31,7 +32,7 @@ public class QuizzLootTable extends CustomLootTable {
     public Set<CustomLoot> getLoots() {
         return Set.of(
                 new MoneyLoot(100, 300, 1),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL,
+                new ItemLoot(ContestRegistry.ITEMS.CONTEST_SHELL,
                         weeklyEventsManager.isEventActive()
                                 && weeklyEventsManager.getCurrentEvent() instanceof Contest
                                 && ContestPhase.TRADE_PHASE.getPhase() == weeklyEventsManager.getCurrentPhase(),

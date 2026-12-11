@@ -2,7 +2,7 @@ package fr.openmc.core.features.leaderboards;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.features.leaderboards.commands.LeaderBoardCommands;
 import fr.openmc.core.features.leaderboards.leaderboards.*;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
@@ -94,7 +94,7 @@ public class LeaderBoardManager extends Feature implements NotLoadInUnitTest, Ha
         registerLeaderBoard(PLAYTIME_LEADERBOARD);
         registerLeaderBoard(DEATH_COUNT_LEADERBOARD);
 
-        for (DepositEvent e : DepositEventsRegistryLoader.DEPOSIT_EVENT.values()) {
+        for (DepositEvent e : DepositEventsRegistry.DEPOSIT_EVENT.values()) {
             registerLeaderBoard(new DepositLeaderBoard(e));
         }
 

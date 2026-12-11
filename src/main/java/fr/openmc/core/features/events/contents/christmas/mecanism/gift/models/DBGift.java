@@ -2,8 +2,8 @@ package fr.openmc.core.features.events.contents.christmas.mecanism.gift.models;
 
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
-import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasDimensionManager;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.utils.world.block.BlockPos;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +15,7 @@ import java.util.UUID;
 @DatabaseTable(tableName = "christmas_gift")
 @Getter
 public class DBGift {
-    private static final ChristmasDimensionManager CHRISTMAS_DIMENSION_MANAGER = ChristmasRegistry.CHRISTMAS_FEATURES.CHRISTMAS_DIMENSION;
+    private static final ChristmasDimensionManager CHRISTMAS_DIMENSION_MANAGER = ChristmasRegistry.FEATURES.CHRISTMAS_DIMENSION;
 
     @DatabaseField(generatedId = true)
     private Integer id;

@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.items;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.options.LootboxBlock;
 import fr.openmc.core.registry.lootboxes.CustomLootbox;
@@ -19,6 +19,6 @@ public class EpicFishingTreasureLootbox extends CustomItem implements LootboxBlo
 
     @Override
     public CustomLootbox getLootbox() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.EPIC_FISHING_TREASURE;
+        return MiraculousFishingRegistry.LOOTBOXES.EPIC_FISHING_TREASURE;
     }
 }

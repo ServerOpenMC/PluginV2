@@ -8,7 +8,7 @@ import lombok.Getter;
 import net.kyori.adventure.text.Component;
 
 public class WitchShopItem {
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     @Getter public final Floors advancements;
     @Getter public final CustomItem item;

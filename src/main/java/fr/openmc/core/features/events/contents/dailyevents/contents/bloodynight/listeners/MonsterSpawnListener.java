@@ -8,6 +8,7 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.BloodyNightManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireBoss;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireSlave;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.registry.mobs.CustomMob;
 import org.bukkit.Bukkit;
@@ -31,7 +32,7 @@ public class MonsterSpawnListener implements Listener {
         if (monster.getPersistentDataContainer().has(BloodyNightManager.RAID_MONSTER_KEY)) {
             BloodyNightManager.applyBloodyMonster(monster);
         } else {
-            OMCRegistry.CUSTOM_MOBS.CORRUPTED_MONSTER.apply(monster);
+            BloodyNightRegistry.MOBS.CORRUPTED_MONSTER.apply(monster);
         }
     }
 

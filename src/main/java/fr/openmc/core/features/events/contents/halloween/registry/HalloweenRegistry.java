@@ -9,16 +9,28 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class HalloweenRegistry extends SubRegistryLoader {
-    public static HalloweenMobsRegistry HALLOWEEN_MOB;
-    public static HalloweenFeaturesRegistry HALLOWEEN_FEATURES;
+    public static HalloweenMobsRegistry MOBS;
+    public static HalloweenItemsRegistry ITEMS;
+    public static HalloweenLootTableRegistry LOOT_TABLES;
+    public static HalloweenFeaturesRegistry FEATURES;
+    public static HalloweenRegionsRegistry REGIONS;
+    public static HalloweenStructuresRegistry STRUCTURES;
 
     @Override
     protected List<Supplier<LifecycleRegistry>> getRegistries() {
         return new ArrayList<>(List.of(
+                () -> SubRegistry.boot(new HalloweenItemsRegistry(),
+                        r -> HalloweenRegistry.ITEMS = r),
+                () -> SubRegistry.boot(new HalloweenRegionsRegistry(),
+                        r -> HalloweenRegistry.REGIONS = r),
+                () -> SubRegistry.boot(new HalloweenStructuresRegistry(),
+                        r -> HalloweenRegistry.STRUCTURES = r),
                 () -> SubRegistry.boot(new HalloweenMobsRegistry(),
-                        r -> HalloweenRegistry.HALLOWEEN_MOB = r),
+                        r -> HalloweenRegistry.MOBS = r),
+                () -> SubRegistry.boot(new HalloweenLootTableRegistry(),
+                        r -> HalloweenRegistry.LOOT_TABLES = r),
                 () -> SubRegistry.boot(new HalloweenFeaturesRegistry(),
-                        r -> HalloweenRegistry.HALLOWEEN_FEATURES = r)
+                        r -> HalloweenRegistry.FEATURES = r)
         ));
     }
 }

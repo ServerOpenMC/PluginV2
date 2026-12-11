@@ -21,8 +21,8 @@ import java.util.List;
 
 @Getter
 public class Floor {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     private final SquareRegion region;
     private final List<CustomMobEntry> entities;

@@ -1,6 +1,6 @@
 package fr.openmc.core.features.bits.contents.items;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.bits.registry.BitsRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.options.LootboxBlock;
 import fr.openmc.core.registry.lootboxes.CustomLootbox;
@@ -20,6 +20,6 @@ public class MedievalBox extends CustomItem implements LootboxBlock {
 
     @Override
     public CustomLootbox getLootbox() {
-        return OMCRegistry.CUSTOM_LOOTBOXES.MEDIEVAL_BOX;
+        return BitsRegistry.LOOTBOXES.MEDIEVAL_BOX;
     }
 }

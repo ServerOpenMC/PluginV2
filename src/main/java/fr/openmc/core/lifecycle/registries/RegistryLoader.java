@@ -49,11 +49,11 @@ public abstract class RegistryLoader implements LifecycleRegistry {
         for (RegistryContext ctx : contexts()) {
             if (!ctx.has(RegistryLoadingType.RUNTIME)) continue;
 
-            initRegistry(ctx);
+            initRegistry(ctx, true);
         }
     }
 
-    public void initRegistry(RegistryContext registryContext) {
+    public void initRegistry(RegistryContext registryContext, boolean showLog) {
         if (registryContext.has(RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) return;
 
         LifecycleRegistry r = load(registryContext);
@@ -73,7 +73,8 @@ public abstract class RegistryLoader implements LifecycleRegistry {
                 }
 
             r.onStart();
-            OMCLogger.successFormatted("Registre {} chargé pendant le runtime", r.getClass().getSimpleName());
+            if (showLog)
+                OMCLogger.successFormatted("Registre {} chargé pendant le runtime", r.getClass().getSimpleName());
         } catch (Throwable e) {
             OMCLogger.errorFormatted("Erreur lors du chargement du registre '{}' lors du runtime",
                     r != null ? r.getClass().getSimpleName() : registryContext.toString(), e);
@@ -85,11 +86,11 @@ public abstract class RegistryLoader implements LifecycleRegistry {
         for (RegistryContext ctx : contexts()) {
             if (!ctx.has(RegistryLoadingType.AFTER_IA)) continue;
 
-            postInitRegistry(ctx);
+            postInitRegistry(ctx, true);
         }
     }
 
-    public void postInitRegistry(RegistryContext registryContext) {
+    public void postInitRegistry(RegistryContext registryContext, boolean showLog) {
         if (registryContext.has(RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) return;
 
         LifecycleRegistry r = null;
@@ -115,7 +116,7 @@ public abstract class RegistryLoader implements LifecycleRegistry {
             OMCLogger.errorFormatted("Erreur lors du chargement du registre après ItemsAdder", e);
         }
 
-        if (r != null)
+        if (r != null && showLog)
             OMCLogger.successFormatted("Registre {} chargé après ItemsAdder", r.getClass().getSimpleName());
     }
 

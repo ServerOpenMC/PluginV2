@@ -3,7 +3,7 @@ package fr.openmc.core.features.events.contents.weeklyevents;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventsData;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.interfaces.db.DBTable;
@@ -44,7 +44,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
 
     @Override
     public SubRegistryLoader getRegistryLoader() {
-        return new WeeklyEventsRegistryLoader();
+        return new WeeklyEventsRegistry();
     }
 
     /**
@@ -55,7 +55,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
         WeeklyEventsData data = datas.isEmpty() ? null : datas.getFirst();
 
         if (data == null) {
-            WeeklyEvent contest = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST;
+            WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST;
             data = new WeeklyEventsData(contest, null);
             weeklyEventsDataTable.create(data);
         }
@@ -77,7 +77,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
      * Retourne l'event en cours.
      */
     public WeeklyEvent getCurrentEvent() {
-        return WeeklyEventsRegistryLoader.WEEKLY_EVENTS.get(data.getCurrentEvent()).orElse(null);
+        return WeeklyEventsRegistry.WEEKLY_EVENTS.get(data.getCurrentEvent()).orElse(null);
     }
 
     /**
@@ -200,7 +200,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
      */
     private void advanceToNextEvent() {
         WeeklyEvent current = getCurrentEvent();
-        WeeklyEvent next = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getNextEvent(current)
+        WeeklyEvent next = WeeklyEventsRegistry.WEEKLY_EVENTS.getNextEvent(current)
                 .orElseThrow(() -> new IllegalStateException("Aucun event enregistré"));
 
         data.setActive(false);
@@ -223,7 +223,7 @@ public class WeeklyEventsManager extends Feature implements HasDatabase, HasRegi
         if (current == null) return event.getFirstPhase();
 
         return event.getNextPhase(current)
-                .or(() -> WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getNextEvent(event).map(WeeklyEvent::getFirstPhase))
+                .or(() -> WeeklyEventsRegistry.WEEKLY_EVENTS.getNextEvent(event).map(WeeklyEvent::getFirstPhase))
                 .orElse(null);
     }
 }

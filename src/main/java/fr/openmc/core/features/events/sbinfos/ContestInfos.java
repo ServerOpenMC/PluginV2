@@ -7,7 +7,7 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.Con
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestPhase;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.models.ContestData;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -26,7 +26,7 @@ import static net.kyori.adventure.text.Component.text;
 
 public class ContestInfos implements InfoSwapper {
     private static final WeeklyEventsManager WEEKLY_EVENTS_MANAGER = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
-    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private static final ContestManager CONTEST_MANAGER = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
 
     @Override
     public boolean isActive() {

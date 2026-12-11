@@ -1,8 +1,8 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.attacks;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bat.AbstractVampireBat;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireBoss;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.mobs.CustomMobEntry;
 import fr.openmc.core.registry.mobs.MobAttack;
 import org.bukkit.GameMode;
@@ -32,9 +32,9 @@ public class VampireBatAttack implements MobAttack {
     public void execute() {
         if (bats.isEmpty()) {
             bats.addAll(List.of(
-                    OMCRegistry.CUSTOM_MOBS.EXPLOSIVE_VAMPIRE_BAT,
-                    OMCRegistry.CUSTOM_MOBS.POISON_VAMPIRE_BAT,
-                    OMCRegistry.CUSTOM_MOBS.LEVITATION_VAMPIRE_BAT
+                    BloodyNightRegistry.MOBS.EXPLOSIVE_VAMPIRE_BAT,
+                    BloodyNightRegistry.MOBS.POISON_VAMPIRE_BAT,
+                    BloodyNightRegistry.MOBS.LEVITATION_VAMPIRE_BAT
             ));
         }
 

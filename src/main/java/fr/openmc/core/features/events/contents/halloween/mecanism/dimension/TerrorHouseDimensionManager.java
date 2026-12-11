@@ -5,6 +5,7 @@ import fr.openmc.core.features.events.contents.halloween.listeners.CandyListener
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.TerrorHouseDimensionListener;
 import fr.openmc.core.features.events.contents.halloween.mecanism.dimension.listeners.protections.*;
 import fr.openmc.core.features.events.contents.halloween.mecanism.witchnpc.WitchNPCS;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
@@ -79,7 +80,7 @@ public class TerrorHouseDimensionManager extends Feature implements HasListeners
         try {
             if (customStructureManager.existsPlacement(TERROR_HOUSE_UUID)) return;
 
-            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.place(
+            HalloweenRegistry.STRUCTURES.TERROR_HOUSE.place(
                     TERROR_HOUSE_UUID,
                     new Location(this.HALLOWEEN_WORLD, 0, 0, 0)
             );
@@ -90,7 +91,7 @@ public class TerrorHouseDimensionManager extends Feature implements HasListeners
 
     public void removeTerrorHouse() {
         try {
-            OMCRegistry.CUSTOM_STRUCTURES.TERROR_HOUSE.remove(TERROR_HOUSE_UUID);
+            HalloweenRegistry.STRUCTURES.TERROR_HOUSE.remove(TERROR_HOUSE_UUID);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -10,6 +10,7 @@ import fr.openmc.core.features.city.sub.milestone.requirements.ItemDepositRequir
 import fr.openmc.core.features.city.sub.milestone.requirements.TemplateRequirement;
 import fr.openmc.core.features.city.sub.milestone.rewards.*;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -70,7 +71,7 @@ public enum CityLevels {
                     ),
                     new TemplateRequirement(
                             city -> city.getLaw().getWarp() != null,
-                            city -> OMCRegistry.CUSTOM_ITEMS.WARP_STICK.getBest(),
+                            city -> CityRegistry.ITEMS.WARP_STICK.getBest(),
                             (city, ignore) -> TranslationManager.translation("feature.city.levels.requirements.setwarp")
                     ),
                     new ItemDepositRequirement(Material.GOLD_INGOT, 128)
@@ -222,7 +223,7 @@ public enum CityLevels {
                             (city, scope) -> Objects.requireNonNull(city.getOrCreateStat(scope))
                                     .asInt() >= 1,
 
-                            city -> OMCRegistry.CUSTOM_ITEMS.URNE.getBest(),
+                            city -> CityRegistry.ITEMS.URNE.getBest(),
                             
                             (city, level, scope) -> TranslationManager.translation("feature.city.levels.requirements.craft_urne"),
                             "craft_urne",
@@ -230,7 +231,7 @@ public enum CityLevels {
                             (event, scope) -> {
                                 CraftItemEvent eventCraft = (CraftItemEvent) event;
                                 ItemStack item = eventCraft.getCurrentItem();
-                                if (item == null || !ItemUtils.isSimilar(item, OMCRegistry.CUSTOM_ITEMS.URNE.getBest()))
+                                if (item == null || !ItemUtils.isSimilar(item, CityRegistry.ITEMS.URNE.getBest()))
                                     return;
 
                                 Player player = (Player) eventCraft.getWhoClicked();
@@ -260,7 +261,7 @@ public enum CityLevels {
             List.of(
                     new TemplateRequirement(
                             city -> CityRegistry.CITY_FEATURES.MAYOR.mayorNPCManager.hasNPCS(city.getUniqueId()),
-                            city -> OMCRegistry.CUSTOM_ITEMS.URNE.getBest(),
+                            city -> CityRegistry.ITEMS.URNE.getBest(),
                             (city, level) -> TranslationManager.translation("feature.city.levels.requirements.place_urne")
                     ),
 
@@ -709,7 +710,7 @@ public enum CityLevels {
                             )
                     ),
                     new ItemDepositRequirement(OMCRegistry.CUSTOM_ITEMS.AYWENITE_BLOCK, 64),
-                    new ItemDepositRequirement(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL, 128),
+                    new ItemDepositRequirement(ContestRegistry.ITEMS.CONTEST_SHELL, 128),
                     new ItemDepositRequirement(Material.SCULK, 1028),
                     new ItemDepositRequirement(Material.PEARLESCENT_FROGLIGHT, 64)
             ),

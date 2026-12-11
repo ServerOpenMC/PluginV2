@@ -2,6 +2,7 @@ package fr.openmc.core.features.events.contents.christmas;
 
 import fr.openmc.core.features.events.contents.christmas.commands.AdminChristmasCommands;
 import fr.openmc.core.features.events.contents.christmas.listeners.GingerbreadListener;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;

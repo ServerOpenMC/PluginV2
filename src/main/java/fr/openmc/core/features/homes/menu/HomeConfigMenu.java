@@ -7,8 +7,8 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
 import fr.openmc.api.omcplayer.OMCPlayer;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.homes.models.Home;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.homes.utils.HomeUtil;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -82,7 +82,7 @@ public class HomeConfigMenu extends Menu {
             getOwner().home().renameHome(home, input);
         })));
 
-        content.put(24, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED, itemMeta -> {
+        content.put(24, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.homes.config.delete.name"));
             itemMeta.lore(TranslationManager.translationLore("feature.homes.config.delete.lore"));
         }).setOnClick(_ -> new HomeDeleteConfirmMenu(getOwner(), home).open()));

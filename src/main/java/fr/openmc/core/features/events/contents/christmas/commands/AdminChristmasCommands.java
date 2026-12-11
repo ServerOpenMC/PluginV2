@@ -2,7 +2,7 @@ package fr.openmc.core.features.events.contents.christmas.commands;
 
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.utils.text.DateUtils;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
@@ -26,12 +26,12 @@ public class AdminChristmasCommands {
 
         Duration duration = Duration.between(now, newYear);
 
-        depositEventManager.start(DepositEventsRegistryLoader.DEPOSIT_EVENT.CHRISTMAS, duration);
+        depositEventManager.start(DepositEventsRegistry.DEPOSIT_EVENT.CHRISTMAS, duration);
     }
 
     @Subcommand("force-end")
     @CommandPermission("omc.admins.commands.christmas.admin.force-end")
     void end(Player player) {
-        depositEventManager.end(DepositEventsRegistryLoader.DEPOSIT_EVENT.CHRISTMAS);
+        depositEventManager.end(DepositEventsRegistry.DEPOSIT_EVENT.CHRISTMAS);
     }
 }

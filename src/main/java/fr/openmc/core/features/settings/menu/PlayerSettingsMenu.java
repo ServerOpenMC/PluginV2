@@ -7,6 +7,7 @@ import fr.openmc.api.menulib.template.ItemMenuTemplate;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.settings.PlayerSettings;
 import fr.openmc.core.features.settings.PlayerSettingsManager;
 import fr.openmc.core.features.settings.SettingType;
@@ -66,7 +67,7 @@ public class PlayerSettingsMenu extends PaginatedMenu {
     public Map<Integer, ItemMenuBuilder> getButtons() {
         Map<Integer, ItemMenuBuilder> buttons = new HashMap<>();
 
-        buttons.put(45, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_BIN_RED, meta ->
+        buttons.put(45, new ItemMenuBuilder(this, HomeRegistry.ITEMS.HOMES_ICON_BIN_RED, meta ->
             meta.displayName(TranslationManager.translation("feature.settings.reset.title")
                     .decoration(TextDecoration.ITALIC, false))
         ).setOnClick(_ ->

@@ -13,7 +13,7 @@ import java.util.UUID;
 
 // dupli
 public class MountProtection implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(ignoreCancelled = true)
     public void onEntityMount(EntityMountEvent event) {

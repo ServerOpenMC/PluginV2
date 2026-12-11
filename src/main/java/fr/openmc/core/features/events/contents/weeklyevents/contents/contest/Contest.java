@@ -1,9 +1,9 @@
 package fr.openmc.core.features.events.contents.weeklyevents.contents.contest;
 
 import fr.openmc.api.menulib.Menu;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.menu.MoreInfoMenu;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
 import fr.openmc.core.features.events.models.HasMenu;
@@ -31,7 +31,7 @@ public class Contest extends WeeklyEvent implements HasMenu, HasFeature {
 
     @Override
     public ItemStack getIcon() {
-        return OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL.getBest();
+        return ContestRegistry.ITEMS.CONTEST_SHELL.getBest();
     }
 
     @Override

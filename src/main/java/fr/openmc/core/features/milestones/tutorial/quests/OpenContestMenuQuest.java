@@ -2,7 +2,7 @@ package fr.openmc.core.features.milestones.tutorial.quests;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.mailboxes.MailboxManager;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
 import fr.openmc.core.features.milestones.tutorial.TutorialSteps;
@@ -27,13 +27,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OpenContestMenuQuest extends MilestoneQuest implements Listener {
-	private static final MailboxManager MAILBOX_MANAGER = OMCRegistry.FEATURES.MAILBOX.get();
-
-    public OpenContestMenuQuest() {
+	public OpenContestMenuQuest() {
         super(
                 TranslationManager.translation("feature.milestones.tutorial.quest.open_contest.name"),
                 TranslationManager.translationLore("feature.milestones.tutorial.quest.open_contest.description"),
-                OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL,
+                ContestRegistry.ITEMS.CONTEST_SHELL,
                 MilestoneType.TUTORIAL,
                 TutorialSteps.OPEN_CONTEST,
                 new QuestTier(

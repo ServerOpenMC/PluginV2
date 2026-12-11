@@ -4,7 +4,7 @@ import com.j256.ormlite.field.DataType;
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -35,7 +35,7 @@ public class IncomingEventsDB {
      */
     public List<DailyEvent> getDailyEventsIncomings() {
         return Arrays.stream(dailyEventsIdIncomings)
-                .map(id -> DailyEventsRegistryLoader.DAILY_EVENTS.values().stream()
+                .map(id -> DailyEventsRegistry.DAILY_EVENTS.values().stream()
                         .filter(event -> event.getEventId().equals(id))
                         .findFirst()
                         .orElseThrow(() -> new IllegalStateException("Aucun daily event trouvé pour l'id : " + id)))

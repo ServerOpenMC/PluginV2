@@ -1,7 +1,7 @@
 package fr.openmc.core.features.quests.quests;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.events.ContestEndEvent;
+import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.quests.objects.Quest;
 import fr.openmc.core.features.quests.objects.QuestTier;
 import fr.openmc.core.features.quests.rewards.QuestItemReward;
@@ -21,7 +21,7 @@ public class WinContestQuest extends Quest implements Listener {
                 Material.NAUTILUS_SHELL
         );
         
-        this.addTier(new QuestTier(1, new QuestItemReward(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL, 5)));
+        this.addTier(new QuestTier(1, new QuestItemReward(ContestRegistry.ITEMS.CONTEST_SHELL, 5)));
     }
     
     @EventHandler

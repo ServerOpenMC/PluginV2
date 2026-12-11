@@ -10,7 +10,7 @@ import fr.openmc.core.features.events.contents.deposit.listener.DepositListener;
 import fr.openmc.core.features.events.contents.deposit.models.DepositDataModel;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEventModel;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -49,7 +49,7 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
     public void onEnable() {
         loadAll();
 
-        for (DepositEvent event : DepositEventsRegistryLoader.DEPOSIT_EVENT.values()) {
+        for (DepositEvent event : DepositEventsRegistry.DEPOSIT_EVENT.values()) {
             syncWithEventDates(event);
             scheduleEnd(event);
         }
@@ -72,7 +72,7 @@ public class DepositEventManager extends Feature implements HasDatabase, HasComm
 
     @Override
     public SubRegistryLoader getRegistryLoader() {
-        return new DepositEventsRegistryLoader();
+        return new DepositEventsRegistry();
     }
 
     public void loadAll() {

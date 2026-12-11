@@ -8,7 +8,7 @@ import org.bukkit.event.player.PlayerFishEvent;
 
 // dupli
 public class FishProtection implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
 
     @EventHandler(ignoreCancelled = true)
     void onFish(PlayerFishEvent event) {

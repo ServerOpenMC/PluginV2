@@ -1,6 +1,6 @@
 package fr.openmc.core.features.events.contents.christmas.contents.depositevent;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
 import fr.openmc.core.features.events.contents.deposit.models.NpcSettings;
 import fr.openmc.core.registry.loottable.types.rank.RankLootTable;
@@ -29,7 +29,7 @@ public class GingerbreadDepositEvent extends DepositEvent {
 
     @Override
     public ItemStack getRequiredItem() {
-        return OMCRegistry.CUSTOM_ITEMS.GINGERBREAD_ITEM.getBest();
+        return ChristmasRegistry.ITEMS.GINGERBREAD.getBest();
     }
 
     @Override
@@ -42,7 +42,7 @@ public class GingerbreadDepositEvent extends DepositEvent {
 
     @Override
     public @Nullable RankLootTable getRewards() {
-        return OMCRegistry.CUSTOM_LOOT_TABLES.GINGERBREAD_DEPOSIT;
+        return ChristmasRegistry.LOOT_TABLES.GINGERBREAD_DEPOSIT;
     }
 
     @Override

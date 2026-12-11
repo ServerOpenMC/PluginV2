@@ -25,7 +25,7 @@ public class TerrorHouseButton {
                 }).setOnClick(_ -> {
                     menu.getOwner().teleport(
                             new Location(
-                                    HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD,
+                                    HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION.HALLOWEEN_WORLD,
                                     -58, -59, -67
                             )
                     );

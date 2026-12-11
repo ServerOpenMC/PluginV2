@@ -1,19 +1,6 @@
 package fr.openmc.core.registry.mobs;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.events.contents.christmas.contents.mobs.GiftMob;
-import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bat.ExplosiveVampireBat;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bat.LevitationVampireBat;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bat.PoisonVampireBat;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.AncientMonster;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.CorruptedMonster;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.CursedMonster;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.bloodytypes.EnragedMonster;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireBoss;
-import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireSlave;
-import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.*;
-import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.kraken.Kraken;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
 import fr.openmc.core.lifecycle.registries.models.registry.Registry;
@@ -35,112 +22,6 @@ public class CustomMobRegistry extends Registry<String, CustomMobEntry> implemen
 
     public static final NamespacedKey CUSTOM_MOB_KEY =
             new NamespacedKey("openmc", "custom_mob");
-
-    // ** REGISTER MOBS **
-    public final CustomMobEntry SEA_GUARD = register(new CustomMobEntry(
-            "omc_daily_events:sea_guard",
-            SeaGuard::new
-    ));
-
-    public final CustomMobEntry CHICKEN_JOCKEY = register(new CustomMobEntry(
-            "omc_daily_events:chicken_jockey",
-            ChickenJockey::new
-    ));
-
-    public final CustomMobEntry ANCIENT_VILLAGER = register(new CustomMobEntry(
-            "omc_daily_events:ancient_villager",
-            AncientVillager::new
-    ));
-
-    public final CustomMobEntry POISSON_STEVE = register(new CustomMobEntry(
-            "omc_daily_events:poisson_steve",
-            PoissonSteve::new
-    ));
-
-    public final CustomMobEntry LEVIATHAN = register(new CustomMobEntry(
-            "omc_daily_events:leviathan",
-            Leviathan::new
-    ));
-
-    public final CustomMobEntry ANGRY_WITCH = register(new CustomMobEntry(
-            "omc_daily_events:angry_witch",
-            AngryWitch::new
-    ));
-
-    public final CustomMobEntry KRAKEN = register(new CustomMobEntry(
-            "omc_daily_events:kraken",
-            Kraken::new
-    ));
-
-    public final CustomMobEntry GIANT_ELDER_GUARDIAN = register(new CustomMobEntry(
-            "omc_daily_events:giant_elder_guardian",
-            GiantElderGuardian::new
-    ));
-
-    public final CustomMobEntry ANCIENT_MONSTER = register(new CustomMobEntry(
-            "omc_daily_events:ancient_monster",
-            AncientMonster::new
-    ));
-
-    public final CustomMobEntry CURSED_MONSTER = register(new CustomMobEntry(
-            "omc_daily_events:cursed_monster",
-            CursedMonster::new
-    ));
-
-    public final CustomMobEntry ENRAGED_MONSTER = register(new CustomMobEntry(
-            "omc_daily_events:enraged_monster",
-            EnragedMonster::new
-    ));
-
-    public final CustomMobEntry CORRUPTED_MONSTER = register(new CustomMobEntry(
-            "omc_daily_events:corrupted_monster",
-            CorruptedMonster::new
-    ));
-
-    public final CustomMobEntry EXPLOSIVE_VAMPIRE_BAT = register(new CustomMobEntry(
-            "omc_daily_events:explosive_vampire_bat",
-            ExplosiveVampireBat::new
-    ));
-
-    public final CustomMobEntry POISON_VAMPIRE_BAT = register(new CustomMobEntry(
-            "omc_daily_events:poison_vampire_bat",
-            PoisonVampireBat::new
-    ));
-
-    public final CustomMobEntry LEVITATION_VAMPIRE_BAT = register(new CustomMobEntry(
-            "omc_daily_events:levitation_vampire_bat",
-            LevitationVampireBat::new
-    ));
-
-    public final CustomMobEntry VAMPIRE_BOSS = register(new CustomMobEntry(
-            "omc_daily_events:vampire_boss",
-            VampireBoss::new
-    ));
-
-    public final CustomMobEntry VAMPIRE_SLAVE = register(new CustomMobEntry(
-            "omc_daily_events:vampire_slave",
-            VampireSlave::new
-    ));
-
-    public final CustomMobEntry GIFT_COMMON = register(new CustomMobEntry(
-            "omc_christmas:gift_common",
-            (id) -> new GiftMob(id, GiftType.COMMON)
-    ));
-
-    public final CustomMobEntry GIFT_RARE = register(new CustomMobEntry(
-            "omc_christmas:gift_rare",
-            (id) -> new GiftMob(id, GiftType.RARE)
-    ));
-
-    public final CustomMobEntry GIFT_LEGENDARY = register(new CustomMobEntry(
-            "omc_christmas:gift_legendary",
-            (id) -> new GiftMob(id, GiftType.LEGENDARY)
-    ));
-
-    public final CustomMobEntry GIFT_ONIRISME = register(new CustomMobEntry(
-            "omc_christmas:gift_onirisme",
-            (id) -> new GiftMob(id, GiftType.ONIRISME)
-    ));
 
     public static final Set<UUID> HAS_BOSSBAR = new HashSet<>();
 

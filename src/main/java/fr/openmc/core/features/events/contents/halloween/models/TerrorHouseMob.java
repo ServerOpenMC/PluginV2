@@ -41,7 +41,7 @@ public abstract class TerrorHouseMob<T extends Entity> extends CustomMob<T> {
 
     @Override
     public void onDeath(CustomMob<?> thisMob, EntityDeathEvent event) {
-        TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+        TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
         if (terrorHouseManager.entityCount > 0)
             terrorHouseManager.entityCount -= 1;
     }

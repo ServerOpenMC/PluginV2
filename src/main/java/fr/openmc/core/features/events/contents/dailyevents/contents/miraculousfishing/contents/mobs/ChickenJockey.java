@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.registry.mobs.CustomMob;
@@ -25,7 +25,7 @@ public class ChickenJockey extends CustomMob<Chicken> {
                 67,
                 RandomUtils.randomBetween(0.4, 0.5),
                 List.of(
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.TENDERS,
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.TENDERS,
                                 0.7, 1),
                         new XpLoot(10, 30, 1)
                 )

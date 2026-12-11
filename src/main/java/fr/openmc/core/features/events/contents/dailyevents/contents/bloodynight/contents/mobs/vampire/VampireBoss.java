@@ -6,6 +6,7 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.attacks.VampireBatAttack;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.tasks.SummoningEffectTask;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.tasks.VampireAttackTask;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.registry.mobs.CustomMobAttribute;
 import fr.openmc.core.registry.mobs.MobAttack;
@@ -190,7 +191,7 @@ public class VampireBoss extends CustomMob<Mannequin> implements MobBossbarImpl,
         }
 
         if (ThreadLocalRandom.current().nextDouble() < 0.25) {
-            Entity spawned = OMCRegistry.CUSTOM_MOBS.VAMPIRE_SLAVE.spawn(
+            Entity spawned = BloodyNightRegistry.MOBS.VAMPIRE_SLAVE.spawn(
                     LocationUtils.randomLocation(player.getLocation(), 3.0));
             if (spawned instanceof Zombie zombie)
                 zombie.setTarget(player);

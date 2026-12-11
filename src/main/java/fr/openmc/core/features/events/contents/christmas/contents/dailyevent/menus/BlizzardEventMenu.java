@@ -4,8 +4,8 @@ import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.events.contents.christmas.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.christmas.contents.dailyevent.BlizzardEvent;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -28,7 +28,7 @@ public class BlizzardEventMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return ChristmasRegistry.CHRISTMAS_DAILY_EVENT.BLIZZARD.getName();
+        return ChristmasRegistry.DAILY_EVENT.BLIZZARD.getName();
     }
 
     @Override
@@ -68,7 +68,7 @@ public class BlizzardEventMenu extends Menu {
             itemMeta.setEnchantmentGlintOverride(isActived);
         }));
 
-        inventory.put(13, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, itemMeta -> {
+        inventory.put(13, new ItemMenuBuilder(this, ChristmasRegistry.ITEMS.GINGERBREAD, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.blizzard.menu.info.gingerbread.name"));
             itemMeta.lore(TranslationManager.translationLore(
                     "feature.dailyevents.blizzard.menu.info.gingerbread.lore"

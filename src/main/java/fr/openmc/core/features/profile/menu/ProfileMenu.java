@@ -9,6 +9,7 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.menu.list.CityListDetailsMenu;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.homes.registry.HomeRegistry;
 import fr.openmc.core.features.mailboxes.menu.PlayerMailbox;
 import fr.openmc.core.features.mailboxes.menu.letter.SendingLetter;
 import fr.openmc.core.features.toor.DiscordLinkManager;
@@ -214,7 +215,7 @@ public class ProfileMenu extends Menu {
         if (city == null) {
             inventory.put(15, new ItemMenuBuilder(
                     this,
-                    OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_CHATEAU,
+                    HomeRegistry.ITEMS.HOMES_ICON_CHATEAU,
                     meta -> {
                         meta.displayName(TranslationManager.translation(
                                 "feature.profile.item.city.name.none"
@@ -229,7 +230,7 @@ public class ProfileMenu extends Menu {
 
         inventory.put(15, new ItemMenuBuilder(
                 this,
-                OMCRegistry.CUSTOM_ITEMS.HOMES_ICON_CHATEAU,
+                HomeRegistry.ITEMS.HOMES_ICON_CHATEAU,
                 meta -> {
                     meta.displayName(TranslationManager.translation(
                             "feature.profile.item.city.name"

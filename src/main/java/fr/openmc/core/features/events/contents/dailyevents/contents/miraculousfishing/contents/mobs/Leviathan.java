@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.registry.mobs.CustomMob;
@@ -34,9 +34,9 @@ public class Leviathan extends CustomMob<Nautilus> {
                 20,
                 RandomUtils.randomBetween(0.3, 0.5),
                 List.of(
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEVIATHAN_HEAD,
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.LEVIATHAN_HEAD,
                                 0.50, 1),
-                        new ItemLoot(OMCRegistry.CUSTOM_ITEMS.FISHING_FURNITURE_BOX, 0.20, 1),
+                        new ItemLoot(MiraculousFishingRegistry.ITEMS.FISHING_FURNITURE_BOX, 0.20, 1),
                         new XpLoot(30, 60, 1)
                 )
         );
@@ -92,7 +92,7 @@ public class Leviathan extends CustomMob<Nautilus> {
         drowned.setShouldBurnInDay(false);
         drowned.setAggressive(true);
         drowned.getEquipment().setItemInMainHand(getDrownedTrident());
-        drowned.getEquipment().setHelmet(OMCRegistry.CUSTOM_ITEMS.LEVIATHAN_HEAD.getBest());
+        drowned.getEquipment().setHelmet(MiraculousFishingRegistry.ITEMS.LEVIATHAN_HEAD.getBest());
         drowned.getEquipment().setHelmetDropChance(0f);
 
         AttributeInstance maxHealth = drowned.getAttribute(Attribute.MAX_HEALTH);

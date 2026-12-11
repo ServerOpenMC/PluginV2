@@ -1,6 +1,7 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.loottable;
 
 import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -34,7 +35,7 @@ public class VampireLootTable extends CustomLootTable {
                         o -> o.setAmplifier(4)),0.7, 1),
                 new ItemLoot(ItemType.SPLASH_POTION.createItemStack(p ->
                         p.addCustomEffect(new PotionEffect(PotionEffectType.INSTANT_HEALTH, 5, 1), true)), 0.7, 1, 3),
-                new ItemLoot(OMCRegistry.CUSTOM_ITEMS.VAMPIRE_HEAD, 0.5, 1),
+                new ItemLoot(BloodyNightRegistry.ITEMS.VAMPIRE_HEAD, 0.5, 1),
                 new ItemLoot(
                         OMCRegistry.CUSTOM_ENCHANTS.VAMPIRISM.getEnchantedBookItem(1, 2),
                         0.35,

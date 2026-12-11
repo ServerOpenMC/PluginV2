@@ -1,8 +1,8 @@
 package fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.chests;
 
 import com.sk89q.worldedit.math.BlockVector3;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.mecanism.terrorhouse.chests.menu.LootChestMenu;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.LootReward;
 import fr.openmc.core.utils.text.DateUtils;
@@ -15,7 +15,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
-
 import java.util.Map;
 import java.util.UUID;
 
@@ -25,7 +24,7 @@ public class LootChest {
     private final int timeToReload;
     @Getter public final BlockVector3 pos;
 
-    private final CustomLootTable lootTable = OMCRegistry.CUSTOM_LOOT_TABLES.TERROR_HOUSE_CHEST;
+    private final CustomLootTable lootTable = HalloweenRegistry.LOOT_TABLES.TERROR_HOUSE_CHEST;
 
     public LootChest(int timeToReload, BlockVector3 pos) {
         this.timeToReload = timeToReload;

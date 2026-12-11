@@ -13,7 +13,7 @@ import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.economy.utils.EconomyUtils;
 import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
 import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
-import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.deposit.registry.DepositEventsRegistry;
 import fr.openmc.core.features.events.sbinfos.ContestInfos;
 import fr.openmc.core.features.events.sbinfos.HalloweenFestivalInfos;
 import fr.openmc.core.hooks.LuckPermsHook;
@@ -149,7 +149,7 @@ public class MainScoreboard extends BaseScoreboard {
                 .append(location.color(TextColor.color(0xFF06DC)))
         );
 
-        for (DepositEvent event : DepositEventsRegistryLoader.DEPOSIT_EVENT.values()) {
+        for (DepositEvent event : DepositEventsRegistry.DEPOSIT_EVENT.values()) {
             if (!depositEventsManager.isActive(event)) continue;
 
             String count = EconomyUtils.getFormattedSimplifiedNumber(

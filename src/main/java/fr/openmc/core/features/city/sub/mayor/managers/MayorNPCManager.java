@@ -7,9 +7,9 @@ import de.oliver.fancynpcs.api.events.NpcInteractEvent;
 import de.oliver.fancynpcs.api.utils.NpcEquipmentSlot;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.CityPermission;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.city.sub.mayor.ElectionType;
 import fr.openmc.core.features.city.sub.mayor.menu.npc.MayorNpcMenu;
 import fr.openmc.core.features.city.sub.mayor.menu.npc.OwnerNpcMenu;
@@ -82,10 +82,10 @@ public class MayorNPCManager implements Listener, LoadIfEnable<FancyNpcsHook> {
             dataMayor.setSkin(mayorName);
             dataMayor.setDisplayName("<gold><lang:feature.city.mayor.npc.display.mayor:" + mayorName + "></gold>");
 
-            dataMayor.addEquipment(NpcEquipmentSlot.HEAD, OMCRegistry.CUSTOM_ITEMS.SUIT_HELMET.getBest());
-            dataMayor.addEquipment(NpcEquipmentSlot.CHEST, OMCRegistry.CUSTOM_ITEMS.SUIT_CHESTPLATE.getBest());
-            dataMayor.addEquipment(NpcEquipmentSlot.LEGS, OMCRegistry.CUSTOM_ITEMS.SUIT_LEGGINGS.getBest());
-            dataMayor.addEquipment(NpcEquipmentSlot.FEET, OMCRegistry.CUSTOM_ITEMS.SUIT_BOOTS.getBest());
+            dataMayor.addEquipment(NpcEquipmentSlot.HEAD, CityRegistry.ITEMS.SUIT_HELMET.getBest());
+            dataMayor.addEquipment(NpcEquipmentSlot.CHEST, CityRegistry.ITEMS.SUIT_CHESTPLATE.getBest());
+            dataMayor.addEquipment(NpcEquipmentSlot.LEGS, CityRegistry.ITEMS.SUIT_LEGGINGS.getBest());
+            dataMayor.addEquipment(NpcEquipmentSlot.FEET, CityRegistry.ITEMS.SUIT_BOOTS.getBest());
         } else {
             dataMayor.setSkin("https://s.namemc.com/i/1971f3c39cb8e3ef.png");
             dataMayor.setDisplayName("<dark_gray><lang:feature.city.mayor.npc.display.unknown></dark_gray>");

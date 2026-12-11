@@ -10,8 +10,11 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireBoss;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireSlave;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.listeners.MonsterSpawnListener;
+import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.registry.BloodyNightRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.world.LocationUtils;
@@ -24,7 +27,7 @@ import org.bukkit.scheduler.BukkitTask;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class BloodyNightManager extends Feature implements HasListeners {
+public class BloodyNightManager extends Feature implements HasListeners, HasRegistries {
     // * CONSTANTES
     public static final NamespacedKey RAID_MONSTER_KEY = new NamespacedKey("omc_daily_events", "raid_monster");
 
@@ -63,7 +66,7 @@ public class BloodyNightManager extends Feature implements HasListeners {
 
         vampireTask = Bukkit.getScheduler().runTaskLater(
                 OMCPlugin.getInstance(),
-                () -> OMCRegistry.CUSTOM_MOBS.VAMPIRE_BOSS.spawn(vampireSpawnLocation),
+                () -> BloodyNightRegistry.MOBS.VAMPIRE_BOSS.spawn(vampireSpawnLocation),
                 VAMPIRE_SPAWN_TIME
         );
 
@@ -179,13 +182,13 @@ public class BloodyNightManager extends Feature implements HasListeners {
     public static void applyBloodyMonster(LivingEntity entity) {
         double random = ThreadLocalRandom.current().nextDouble();
         if (random < CORRUPTED_CHANCE) {
-            OMCRegistry.CUSTOM_MOBS.CORRUPTED_MONSTER.apply(entity);
+            BloodyNightRegistry.MOBS.CORRUPTED_MONSTER.apply(entity);
         } else if (random < CORRUPTED_CHANCE + ENRAGED_CHANCE) {
-            OMCRegistry.CUSTOM_MOBS.ENRAGED_MONSTER.apply(entity);
+            BloodyNightRegistry.MOBS.ENRAGED_MONSTER.apply(entity);
         } else if (random < CORRUPTED_CHANCE + ENRAGED_CHANCE + CURSED_CHANCE) {
-            OMCRegistry.CUSTOM_MOBS.CURSED_MONSTER.apply(entity);
+            BloodyNightRegistry.MOBS.CURSED_MONSTER.apply(entity);
         } else {
-            OMCRegistry.CUSTOM_MOBS.ANCIENT_MONSTER.apply(entity);
+            BloodyNightRegistry.MOBS.ANCIENT_MONSTER.apply(entity);
         }
     }
 
@@ -198,7 +201,12 @@ public class BloodyNightManager extends Feature implements HasListeners {
             if (MascotUtils.canBeAMascot(entity)) continue;
             if (!(entity instanceof Monster monster)) continue;
 
-            OMCRegistry.CUSTOM_MOBS.CORRUPTED_MONSTER.apply(monster);
+            BloodyNightRegistry.MOBS.CORRUPTED_MONSTER.apply(monster);
         }
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new BloodyNightRegistry();
     }
 }

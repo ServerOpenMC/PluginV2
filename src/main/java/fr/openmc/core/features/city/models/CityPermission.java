@@ -1,6 +1,6 @@
 package fr.openmc.core.features.city.models;
 
-import fr.openmc.core.OMCRegistry;
+import fr.openmc.core.features.itemsadder.elevator.registry.ElevatorRegistry;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
@@ -34,7 +34,7 @@ public enum CityPermission {
     LAUNCH_WAR(TranslationManager.translation("feature.city.permission.launch_war"), Material.IRON_SWORD, false),
     MANAGE_RANKS(TranslationManager.translation("feature.city.permission.manage_grade"), Material.PAPER, false),
     ASSIGN_RANKS(TranslationManager.translation("feature.city.permission.assign_grade"), Material.BOOK, false),
-    USE_ELEVATOR(TranslationManager.translation("feature.city.permission.utilize_elevator"), OMCRegistry.CUSTOM_ITEMS.ELEVATOR_GRAY, true)
+    USE_ELEVATOR(TranslationManager.translation("feature.city.permission.utilize_elevator"), ElevatorRegistry.ITEMS.ELEVATOR_GRAY, true)
     ;
 
     private final Component displayName;

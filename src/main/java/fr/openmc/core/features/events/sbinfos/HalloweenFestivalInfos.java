@@ -25,8 +25,8 @@ import java.util.List;
 import static net.kyori.adventure.text.Component.text;
 
 public class HalloweenFestivalInfos implements InfoSwapper {
-    private static final TerrorHouseEventManager TERROR_HOUSE_EVENT_MANAGER = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-    private static final TerrorHouseManager TERROR_HOUSE_MANAGER = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final TerrorHouseEventManager TERROR_HOUSE_EVENT_MANAGER = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseManager TERROR_HOUSE_MANAGER = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     @Override
     public boolean isActive() {

@@ -1,24 +1,20 @@
 package fr.openmc.core.features.events.contents.deposit.registry;
 
-import fr.openmc.core.features.events.contents.christmas.contents.depositevent.GingerbreadDepositEvent;
-import fr.openmc.core.features.events.contents.deposit.models.DepositEvent;
-import fr.openmc.core.features.events.contents.halloween.contents.depositevent.HalloweenPumpkinDepositEvent;
-import fr.openmc.core.lifecycle.registries.models.registry.Registry;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
+import fr.openmc.core.lifecycle.registries.models.registry.LifecycleRegistry;
 
-public class DepositEventsRegistry extends Registry<String, DepositEvent> {
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
-    public final DepositEvent HALLOWEEN = register(new HalloweenPumpkinDepositEvent());
-    public final DepositEvent CHRISTMAS = register(new GingerbreadDepositEvent());
+public class DepositEventsRegistry extends SubRegistryLoader {
+    public static DepositEventsContentRegistry DEPOSIT_EVENT;
 
     @Override
-    public String key(DepositEvent registryObject) {
-        return registryObject.getId();
-    }
-
-    public DepositEvent getEvent(Class<? extends DepositEvent> eventClass) {
-        return entries.values().stream()
-                .filter(weeklyEvent -> weeklyEvent.getClass().equals(eventClass))
-                .findFirst()
-                .orElse(null);
+    protected List<Supplier<LifecycleRegistry>> getRegistries() {
+        return new ArrayList<>(List.of(
+                () -> DepositEventsRegistry.DEPOSIT_EVENT = new DepositEventsContentRegistry()
+        ));
     }
 }
+

@@ -17,7 +17,7 @@ import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.men
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEvent;
 import fr.openmc.core.features.events.contents.weeklyevents.models.WeeklyEventPhase;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.text.DateUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -39,14 +39,14 @@ import java.util.Map;
 @Description("Ouvre l'interface des festivals, et quand un festival commence, vous pouvez choisir votre camp")
 public class ContestCommand {
     private final WeeklyEventsManager weeklyEventsManager = OMCRegistry.FEATURES.WEEKLY_EVENTS.get();
-    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestManager contestManager = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
     private final ContestPlayerManager contestPlayerManager = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
     private final TradeYMLManager tradeYMLManager = ContestRegistry.CONTEST_FEATURES.TRADE_YML;
 
     @Cooldown(4)
     @CommandPlaceholder()
     public static void mainCommand(Player player) {
-        WeeklyEvent contest = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (!contest.isActive()) {
             int days = (ContestPhase.VOTE_CAMP.getPhase().getStartDay().getValue()
@@ -65,7 +65,7 @@ public class ContestCommand {
         if (activePhase.equals(ContestPhase.VOTE_CAMP.getPhase())) {
             new VoteMenu(player).open();
         } else if (activePhase.equals(ContestPhase.TRADE_PHASE.getPhase())) {
-            if (WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature().getDataPlayer().get(player.getUniqueId()) != null) {
+            if (WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature().getDataPlayer().get(player.getUniqueId()) != null) {
                 new ContributionMenu(player).open();
             } else {
                 new VoteMenu(player).open();
@@ -80,7 +80,7 @@ public class ContestCommand {
     @CommandPermission("omc.admin.commands.contest.setphase")
     public void setPhase(@Named("phase") @SuggestWith(ContestPhaseAutoComplete.class) String phase) {
         weeklyEventsManager.forceEventAtPhase(
-                WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getEvent(Contest.class),
+                WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class),
                 ContestPhase.valueOf(phase).getPhase());
     }
 
@@ -94,7 +94,7 @@ public class ContestCommand {
             @Named("nom du camp 2") String camp2,
             @Named("couleur du camp 2") @SuggestWith(ColorContestAutoComplete.class) String color2
     ) {
-        WeeklyEvent contest = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (!contest.isActive()) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.command.setcontest.not_active"), Prefix.STAFF, MessageType.ERROR, true);
@@ -166,7 +166,7 @@ public class ContestCommand {
             @Named("membre") @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
             @Named("points") Integer points
     ) {
-        WeeklyEvent contest = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.getEvent(Contest.class);
+        WeeklyEvent contest = WeeklyEventsRegistry.WEEKLY_EVENTS.getEvent(Contest.class);
 
         if (contest.getActivePhase() != ContestPhase.TRADE_PHASE.getPhase()) {
             MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.command.addpoints.not_started"), Prefix.STAFF, MessageType.ERROR, true);

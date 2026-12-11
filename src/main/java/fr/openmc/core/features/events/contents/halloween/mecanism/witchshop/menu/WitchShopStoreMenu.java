@@ -29,8 +29,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class WitchShopStoreMenu extends PaginatedMenu {
-    private static final WitchShopManager witchShopManager = HalloweenRegistry.HALLOWEEN_FEATURES.WITCH_SHOP;
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
+    private static final WitchShopManager witchShopManager = HalloweenRegistry.FEATURES.WITCH_SHOP;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
 
     @Getter
     private final int page;

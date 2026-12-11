@@ -3,11 +3,11 @@ package fr.openmc.core.features.events.contents.christmas.mecanism.gift;
 import com.j256.ormlite.stmt.QueryBuilder;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.commands.AdminGiftCommands;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.listeners.GiftBreakListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.DBGift;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.models.GiftType;
+import fr.openmc.core.features.events.contents.christmas.registry.ChristmasRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -109,7 +109,7 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
     public void placeGiftInBlock(Block block, boolean bypassRandom) {
         if (!bypassRandom && ThreadLocalRandom.current().nextDouble() >= 0.1) return;
 
-        CustomLoot loot = OMCRegistry.CUSTOM_LOOT_TABLES.CHRISTMAS_ICE.selectRandomLoot();
+        CustomLoot loot = ChristmasRegistry.LOOT_TABLES.CHRISTMAS_ICE.selectRandomLoot();
 
         if (!(loot instanceof IdLoot idLoot && idLoot.getId() != null)) return;
 
@@ -118,19 +118,19 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
 
         switch (idLoot.getId()) {
             case "common" -> {
-                Entity entity = OMCRegistry.CUSTOM_MOBS.GIFT_COMMON.spawn(center);
+                Entity entity = ChristmasRegistry.MOBS.GIFT_COMMON.spawn(center);
                 addGift(GiftType.COMMON, b, entity);
             }
             case "rare" -> {
-                Entity entity = OMCRegistry.CUSTOM_MOBS.GIFT_RARE.spawn(center);
+                Entity entity = ChristmasRegistry.MOBS.GIFT_RARE.spawn(center);
                 addGift(GiftType.RARE, b, entity);
             }
             case "legendary" -> {
-                Entity entity = OMCRegistry.CUSTOM_MOBS.GIFT_LEGENDARY.spawn(center);
+                Entity entity = ChristmasRegistry.MOBS.GIFT_LEGENDARY.spawn(center);
                 addGift(GiftType.LEGENDARY, b, entity);
             }
             case "onirisme" -> {
-                Entity entity = OMCRegistry.CUSTOM_MOBS.GIFT_ONIRISME.spawn(center);
+                Entity entity = ChristmasRegistry.MOBS.GIFT_ONIRISME.spawn(center);
                 addGift(GiftType.ONIRISME, b, entity);
             }
             default -> {}
@@ -156,7 +156,7 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
                         );
                         ItemUtils.giveItem(
                                 player,
-                                OMCRegistry.CUSTOM_ITEMS.COMMON_GIFT.getBest(),
+                                ChristmasRegistry.ITEMS.COMMON_GIFT.getBest(),
                                 1);
                     }
                     case RARE -> {
@@ -170,7 +170,7 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
                         );
                         ItemUtils.giveItem(
                                 player,
-                                OMCRegistry.CUSTOM_ITEMS.RARE_GIFT.getBest(),
+                                ChristmasRegistry.ITEMS.RARE_GIFT.getBest(),
                                 1);
                     }
                     case LEGENDARY -> {
@@ -184,7 +184,7 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
                         );
                         ItemUtils.giveItem(
                                 player,
-                                OMCRegistry.CUSTOM_ITEMS.LEGENDARY_GIFT.getBest(),
+                                ChristmasRegistry.ITEMS.LEGENDARY_GIFT.getBest(),
                                 1);
                     }
                     case ONIRISME -> {
@@ -198,7 +198,7 @@ public class GiftManager extends Feature implements HasDatabase, HasListeners, H
                         );
                         ItemUtils.giveItem(
                                 player,
-                                OMCRegistry.CUSTOM_ITEMS.ONIRISIME_GIFT.getBest(),
+                                ChristmasRegistry.ITEMS.ONIRISIME_GIFT.getBest(),
                                 1);
                     }
                 }

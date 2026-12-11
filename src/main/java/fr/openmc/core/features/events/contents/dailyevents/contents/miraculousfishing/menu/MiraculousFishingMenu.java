@@ -7,7 +7,8 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.FishingAttributeManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.registry.MiraculousFishingRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -30,7 +31,7 @@ public class MiraculousFishingMenu extends Menu {
 
     @Override
     public @NotNull Component getName() {
-        return DailyEventsRegistryLoader.DAILY_EVENTS.MIRACULOUS_FISHING.getName();
+        return DailyEventsRegistry.DAILY_EVENTS.MIRACULOUS_FISHING.getName();
     }
 
     @Override
@@ -69,14 +70,14 @@ public class MiraculousFishingMenu extends Menu {
             itemMeta.lore(TranslationManager.translationLore("feature.dailyevents.miraculousfishing.menu.info.sea_creature.lore"));
             itemMeta.setEnchantmentGlintOverride(isActived);
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.SEA_CREATURE.openMenu(getOwner())));
+                MiraculousFishingRegistry.LOOT_TABLES.SEA_CREATURE.openMenu(getOwner())));
 
         inventory.put(15, new ItemMenuBuilder(this, Material.MAP, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.dailyevents.miraculousfishing.menu.info.loot_table.name"));
             itemMeta.lore(TranslationManager.translationLore("feature.dailyevents.miraculousfishing.menu.info.loot_table.lore"));
             itemMeta.setEnchantmentGlintOverride(isActived);
         }).setOnClick(_ ->
-                OMCRegistry.CUSTOM_LOOT_TABLES.MIRACULOUS_FISHING.openMenu(getOwner())));
+                MiraculousFishingRegistry.LOOT_TABLES.MIRACULOUS_FISHING.openMenu(getOwner())));
 
         inventory.put(18, new ItemMenuBuilder(this, Material.ARROW, true));
 

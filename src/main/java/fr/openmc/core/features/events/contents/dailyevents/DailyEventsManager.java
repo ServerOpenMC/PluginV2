@@ -8,7 +8,7 @@ import fr.openmc.core.features.events.contents.dailyevents.models.IncomingEvents
 import fr.openmc.core.features.events.contents.dailyevents.models.ScheduleDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.SlotDailyEvent;
 import fr.openmc.core.features.events.contents.dailyevents.models.dailyevent.DailyEvent;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.interfaces.HasCommands;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
@@ -83,7 +83,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
 
     @Override
     public SubRegistryLoader getRegistryLoader() {
-        return new DailyEventsRegistryLoader();
+        return new DailyEventsRegistry();
     }
 
     @Override
@@ -93,7 +93,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
                 PlayerJoinListener::new
         ));
 
-        for (DailyEvent event : DailyEventsRegistryLoader.DAILY_EVENTS.values()) {
+        for (DailyEvent event : DailyEventsRegistry.DAILY_EVENTS.values()) {
             if (!(event instanceof HasListeners hasListeners)) continue;
             listeners.addAll(hasListeners.getListeners());
         }
@@ -156,7 +156,7 @@ public class DailyEventsManager extends Feature implements HasDatabase, HasListe
             DailyEvent chosen = chooseDailyEvent(copyEvents, slotDate);
 
             if (chosen == null) {
-                List<DailyEvent> available = DailyEventsRegistryLoader.DAILY_EVENTS.values().stream()
+                List<DailyEvent> available = DailyEventsRegistry.DAILY_EVENTS.values().stream()
                         .filter(event -> event.isAvailableAt(slotDate))
                         .toList();
 

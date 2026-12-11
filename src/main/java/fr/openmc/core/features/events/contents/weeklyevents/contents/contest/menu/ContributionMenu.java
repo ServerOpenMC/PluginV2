@@ -8,7 +8,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestPlayerManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.registry.ContestRegistry;
-import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.weeklyevents.registry.WeeklyEventsRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.ColorUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -30,7 +30,7 @@ import static fr.openmc.core.utils.bukkit.ItemUtils.isSimilar;
 
 public class ContributionMenu extends Menu {
 
-    private final ContestManager contestManager = WeeklyEventsRegistryLoader.WEEKLY_EVENTS.CONTEST.feature();
+    private final ContestManager contestManager = WeeklyEventsRegistry.WEEKLY_EVENTS.CONTEST.feature();
     private final ContestPlayerManager contestPlayerManager = ContestRegistry.CONTEST_FEATURES.CONTEST_PLAYER;
 
     public ContributionMenu(Player owner) {
@@ -90,10 +90,10 @@ public class ContributionMenu extends Menu {
             itemMeta.lore(loreRang);
         }));
 
-        inventory.put(11, new ItemMenuBuilder(this, OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL, itemMeta -> {
+        inventory.put(11, new ItemMenuBuilder(this, ContestRegistry.ITEMS.CONTEST_SHELL, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.events.contest.trade.main.name"));
             itemMeta.lore(loreTrade);
-        }).setOnClick(inventoryClickEvent -> new TradeMenu(getOwner()).open()));
+        }).setOnClick(_ -> new TradeMenu(getOwner()).open()));
 
         inventory.put(15, new ItemMenuBuilder(this, m, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation(
@@ -101,14 +101,14 @@ public class ContributionMenu extends Menu {
                     TranslationManager.translation("feature.events.contest.team.label", campName.colorIfAbsent(campColor))
             ));
             itemMeta.lore(loreContribute);
-        }).setOnClick(inventoryClickEvent -> {
+        }).setOnClick(_ -> {
             if (!OMCRegistry.HOOKS.ITEMS_ADDER.isEnable()) {
                 MessagesManager.sendMessage(player, TranslationManager.translation("feature.events.contest.contribution.unavailable"), Prefix.CONTEST, MessageType.ERROR, true);
                 return;
             }
 
             try {
-                ItemStack shellContestItem = OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL.getBest();
+                ItemStack shellContestItem = ContestRegistry.ITEMS.CONTEST_SHELL.getBest();
                 int shellCount = Arrays.stream(player.getInventory().getContents()).filter(is -> is != null && isSimilar(shellContestItem, is)).mapToInt(ItemStack::getAmount).sum();
 
                 if (ItemUtils.hasEnoughItems(player, shellContestItem, shellCount)) {
@@ -140,7 +140,7 @@ public class ContributionMenu extends Menu {
         inventory.put(35, new ItemMenuBuilder(this, Material.EMERALD, itemMeta -> {
             itemMeta.displayName(TranslationManager.translation("feature.events.contest.vote.info.name"));
             itemMeta.lore(loreInfo);
-        }).setOnClick(inventoryClickEvent -> new MoreInfoMenu(getOwner()).open()));
+        }).setOnClick(_ -> new MoreInfoMenu(getOwner()).open()));
 
         return inventory;
     }

@@ -1,12 +1,14 @@
 package fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest;
 
 import dev.lone.itemsadder.api.CustomBlock;
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.listeners.*;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.obesecrops.ObeseCropsRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
 import fr.openmc.core.hooks.itemsadder.behaviours.BehaviourUpBlock;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
+import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
+import fr.openmc.core.lifecycle.registries.SubRegistryLoader;
 import fr.openmc.core.registry.features.Feature;
 import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.registry.items.keys.KeyBlock;
@@ -20,7 +22,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class GoldenHarvestManager extends Feature implements HasListeners {
+public class GoldenHarvestManager extends Feature implements HasListeners, HasRegistries {
     public Map<KeyBlock, Map<Double, CustomItem>> obeseCropsMapping = null;
     public static final double OBESE_CROP_CHANCE = 0.05; // 10% d'avoir une crop obèse
 
@@ -37,6 +39,11 @@ public class GoldenHarvestManager extends Feature implements HasListeners {
     @Override
     public void onDisable() {
         ObeseCropsRegistry.save();
+    }
+
+    @Override
+    public SubRegistryLoader getRegistryLoader() {
+        return new GoldenHarvestRegistry();
     }
 
     @Override
@@ -60,11 +67,11 @@ public class GoldenHarvestManager extends Feature implements HasListeners {
             obeseCropsMapping = new HashMap<>(
                     Map.of(
                             KeyBlock.vanilla(BlockType.POTATOES), new TreeMap<>(Map.of(
-                                    0.05, OMCRegistry.CUSTOM_ITEMS.OBESE_POISONOUS_POTATO,
-                                    1d, OMCRegistry.CUSTOM_ITEMS.OBESE_POTATO)),
-                            KeyBlock.vanilla(BlockType.CARROTS), Map.of(1d, OMCRegistry.CUSTOM_ITEMS.OBESE_CARROT),
-                            KeyBlock.vanilla(BlockType.BEETROOTS), Map.of(1d, OMCRegistry.CUSTOM_ITEMS.OBESE_BEETROOT),
-                            KeyBlock.vanilla(BlockType.NETHER_WART), Map.of(1d, OMCRegistry.CUSTOM_ITEMS.OBESE_NETHER_WART)
+                                    0.05, GoldenHarvestRegistry.ITEMS.OBESE_POISONOUS_POTATO,
+                                    1d, GoldenHarvestRegistry.ITEMS.OBESE_POTATO)),
+                            KeyBlock.vanilla(BlockType.CARROTS), Map.of(1d, GoldenHarvestRegistry.ITEMS.OBESE_CARROT),
+                            KeyBlock.vanilla(BlockType.BEETROOTS), Map.of(1d, GoldenHarvestRegistry.ITEMS.OBESE_BEETROOT),
+                            KeyBlock.vanilla(BlockType.NETHER_WART), Map.of(1d, GoldenHarvestRegistry.ITEMS.OBESE_NETHER_WART)
                     )
                     // todo: add obese onion, obese cabbage and more with ItemsAdder CropsApi
             );
@@ -82,20 +89,20 @@ public class GoldenHarvestManager extends Feature implements HasListeners {
             goldenCropsOnBreakMapping = new HashMap<>(
                     Map.of(
                             KeyBlock.vanilla(BlockType.POTATOES),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GOLDEN_POTATO, 1, 1),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.GOLDEN_POTATO, 1, 1),
                             KeyBlock.vanilla(BlockType.WHEAT),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GOLDEN_WHEAT, 1, 1),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.GOLDEN_WHEAT, 1, 1),
                             KeyBlock.vanilla(BlockType.CARROTS),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.REALLY_GOLDEN_CARROT, 1, 1),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.REALLY_GOLDEN_CARROT, 1, 1),
                             KeyBlock.vanilla(BlockType.BEETROOTS),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GOLDEN_BEETROOT, 1, 1),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.GOLDEN_BEETROOT, 1, 1),
 
-                            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_POTATO),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GOLDEN_POTATO, 1, 3, 6),
-                            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_CARROT),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.REALLY_GOLDEN_CARROT, 3, 6),
-                            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.OBESE_BEETROOT),
-                            new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GOLDEN_BEETROOT, 1, 3, 6)
+                            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_POTATO),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.GOLDEN_POTATO, 1, 3, 6),
+                            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_CARROT),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.REALLY_GOLDEN_CARROT, 3, 6),
+                            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.OBESE_BEETROOT),
+                            new ItemLoot(GoldenHarvestRegistry.ITEMS.GOLDEN_BEETROOT, 1, 3, 6)
                     )
             );
         }
@@ -113,9 +120,9 @@ public class GoldenHarvestManager extends Feature implements HasListeners {
             goldenCropsOnGrowMapping = new HashMap<>(
                     Map.of(
                             KeyBlock.vanilla(BlockType.MELON),
-                            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.GOLDEN_MELON),
+                            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.GOLDEN_MELON),
                             KeyBlock.vanilla(BlockType.PUMPKIN),
-                            KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.GOLDEN_PUMPKIN)
+                            KeyBlock.custom(GoldenHarvestRegistry.ITEMS.GOLDEN_PUMPKIN)
                     )
             );
         }

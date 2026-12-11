@@ -4,6 +4,7 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.models.city.City;
+import fr.openmc.core.features.city.registry.CityRegistry;
 import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -56,10 +57,10 @@ public class ImpotCollection implements Listener {
 
             EntityEquipment equipment = zombie.getEquipment();
             if (equipment != null) {
-                equipment.setHelmet(OMCRegistry.CUSTOM_ITEMS.SUIT_HELMET.getBest());
-                equipment.setChestplate(OMCRegistry.CUSTOM_ITEMS.SUIT_CHESTPLATE.getBest());
-                equipment.setLeggings(OMCRegistry.CUSTOM_ITEMS.SUIT_LEGGINGS.getBest());
-                equipment.setBoots(OMCRegistry.CUSTOM_ITEMS.SUIT_BOOTS.getBest());
+                equipment.setHelmet(CityRegistry.ITEMS.SUIT_HELMET.getBest());
+                equipment.setChestplate(CityRegistry.ITEMS.SUIT_CHESTPLATE.getBest());
+                equipment.setLeggings(CityRegistry.ITEMS.SUIT_LEGGINGS.getBest());
+                equipment.setBoots(CityRegistry.ITEMS.SUIT_BOOTS.getBest());
             }
 
             zombie.setShouldBurnInDay(false);

@@ -1,7 +1,7 @@
 package fr.openmc.core.features.events.contents.halloween.contents.mobs.normal;
 
-import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.events.contents.halloween.models.TerrorHouseMob;
+import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.XpLoot;
 import fr.openmc.core.utils.text.messages.TranslationManager;
@@ -25,19 +25,19 @@ public class HouseWitherSkeletonLV2 extends TerrorHouseMob<WitherSkeleton> {
                 List.of(
                         new XpLoot(90, 130, 0.75),
                         new ItemLoot(
-                                OMCRegistry.CUSTOM_ITEMS.CANDY_BROWN,
+                                HalloweenRegistry.ITEMS.CANDY_BROWN,
                                 0.6,
                                 1,
                                 4
                         ),
                         new ItemLoot(
-                                OMCRegistry.CUSTOM_ITEMS.CANDY_GREEN,
+                                HalloweenRegistry.ITEMS.CANDY_GREEN,
                                 0.4,
                                 1,
                                 2
                         ),
                         new ItemLoot(
-                                OMCRegistry.CUSTOM_ITEMS.CANDY_BLUE,
+                                HalloweenRegistry.ITEMS.CANDY_BLUE,
                                 0.2,
                                 1
                         )

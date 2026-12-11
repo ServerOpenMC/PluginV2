@@ -24,15 +24,15 @@ public abstract class SubRegistry<K, V> implements LifecycleRegistry {
 
     public abstract Registry<K, ? super V> getParentRegistry();
 
+    public void start() {
+        started = true;
+        for (V value : registry) pushToParent(value);
+    }
+
     public <T extends V> T register(T value) {
         registry.add(value);
         if (started) pushToParent(value);
         return value;
-    }
-
-    public void start() {
-        started = true;
-        for (V value : registry) pushToParent(value);
     }
 
     private void pushToParent(V value) {

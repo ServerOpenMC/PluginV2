@@ -9,7 +9,8 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharves
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.GoldenHarvestManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.obesecrops.ObeseCropsRegistry;
-import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistryLoader;
+import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.registry.GoldenHarvestRegistry;
+import fr.openmc.core.features.events.contents.dailyevents.registry.DailyEventsRegistry;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
@@ -37,7 +38,7 @@ import static fr.openmc.core.features.events.contents.dailyevents.contents.golde
  */
 public class GoldenCropsListener implements Listener {
     private final DailyEventsManager dailyEventsManager = OMCRegistry.FEATURES.DAILY_EVENTS.get();
-    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistryLoader.DAILY_EVENTS.GOLDEN_HARVEST.feature();
+    private final GoldenHarvestManager goldenHarvestManager = DailyEventsRegistry.DAILY_EVENTS.GOLDEN_HARVEST.feature();
 
     @EventHandler(ignoreCancelled = true)
     public void onCropBreak(BlockBreakEvent event) {
@@ -86,10 +87,12 @@ public class GoldenCropsListener implements Listener {
         CustomBlock customBlock = keyBlockGolden.getCustomBlock();
         if (customBlock == null) return;
         if (BlocksUtils.isNearbyBlocks(
-                KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.AYWENITE_LAMP_ON),
+                KeyBlock.custom(GoldenHarvestRegistry.ITEMS.AYWENITE_LAMP_ON),
                 event.getBlock(),
                 30)
-        ) return;
+        ) {
+            return;
+        }
 
         Bukkit.getScheduler().runTaskLater(OMCPlugin.getInstance(), () ->
                 customBlock.place(event.getBlock().getLocation()), 1L);

@@ -7,6 +7,7 @@ import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
 import fr.openmc.core.features.chatanimations.contents.quizz.Quizz;
 import fr.openmc.core.features.chatanimations.contents.quizz.QuizzListener;
 import fr.openmc.core.features.chatanimations.registry.ChatAnimationRegistry;
+import fr.openmc.core.features.itemsadder.elevator.registry.ElevatorRegistry;
 import fr.openmc.core.lifecycle.interfaces.HasListeners;
 import fr.openmc.core.lifecycle.interfaces.HasRegistries;
 import fr.openmc.core.lifecycle.listeners.ListenerFactory;
@@ -80,7 +81,7 @@ public class ChatAnimationManager extends Feature implements HasListeners, HasRe
                 new PlaceBlocksChallenge(KeyBlock.vanilla(BlockType.OAK_PLANKS), 50, 60L),
                 new PlaceBlocksChallenge(KeyBlock.vanilla(BlockType.TORCH), 20, 45L),
                 new PlaceBlocksChallenge(KeyBlock.vanilla(BlockType.WHITE_WOOL), 10, 60L),
-                new PlaceBlocksChallenge(KeyBlock.custom(OMCRegistry.CUSTOM_ITEMS.ELEVATOR_GRAY), 1, 120L),
+                new PlaceBlocksChallenge(KeyBlock.custom(ElevatorRegistry.ITEMS.ELEVATOR_GRAY), 1, 120L),
 
                 new WalkDistanceChallenge(200, 60L),
                 new WalkDistanceChallenge(500, 120L),

@@ -30,10 +30,10 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
 public class TerrorHouseDimensionListener implements Listener {
-    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_DIMENSION;
-    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE_EVENT;
-    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.HALLOWEEN_FEATURES.TERROR_HOUSE;
-    private static final LootChestManager lootChestManager = HalloweenRegistry.HALLOWEEN_FEATURES.LOOT_CHEST;
+    private static final TerrorHouseDimensionManager terrorHouseDimensionManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_DIMENSION;
+    private static final TerrorHouseEventManager terrorHouseEventManager = HalloweenRegistry.FEATURES.TERROR_HOUSE_EVENT;
+    private static final TerrorHouseManager terrorHouseManager = HalloweenRegistry.FEATURES.TERROR_HOUSE;
+    private static final LootChestManager lootChestManager = HalloweenRegistry.FEATURES.LOOT_CHEST;
     private static final SpawnManager spawnManager = OMCRegistry.FEATURES.SPAWN.get();
 
 
