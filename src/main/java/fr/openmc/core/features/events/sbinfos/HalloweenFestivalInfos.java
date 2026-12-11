@@ -10,7 +10,7 @@ import fr.openmc.core.features.events.contents.halloween.mecanism.witchshop.Witc
 import fr.openmc.core.features.events.contents.halloween.registry.HalloweenRegistry;
 import fr.openmc.core.utils.bedrock.CharRemplacementUtils;
 import fr.openmc.core.utils.text.DateUtils;
-import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
+import fr.openmc.core.utils.text.SmallCapsUtils;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.key.Key;

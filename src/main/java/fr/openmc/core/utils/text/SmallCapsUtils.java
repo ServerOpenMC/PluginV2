@@ -1,4 +1,4 @@
-package fr.openmc.core.utils.text.fonts;
+package fr.openmc.core.utils.text;
 
 import fr.openmc.core.hooks.BedrockHook;
 import net.kyori.adventure.key.Key;

@@ -28,8 +28,8 @@ import org.bukkit.entity.LivingEntity;
 import java.util.ArrayList;
 import java.util.List;
 
-import static fr.openmc.core.utils.text.fonts.SmallCapsUtils.toSmall;
-import static fr.openmc.core.utils.text.fonts.SmallCapsUtils.toSmallComponent;
+import static fr.openmc.core.utils.text.SmallCapsUtils.toSmall;
+import static fr.openmc.core.utils.text.SmallCapsUtils.toSmallComponent;
 import static net.kyori.adventure.text.Component.empty;
 import static net.kyori.adventure.text.Component.text;
 

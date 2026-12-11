@@ -7,7 +7,7 @@ import fr.openmc.core.hooks.BedrockHook;
 import fr.openmc.core.lifecycle.integration.OMCLogger;
 import fr.openmc.core.lifecycle.integration.ResourcePacksGenerator;
 import fr.openmc.core.utils.text.ComponentUtils;
-import fr.openmc.core.utils.text.fonts.SmallCapsUtils;
+import fr.openmc.core.utils.text.SmallCapsUtils;
 import fr.openmc.core.utils.types.MultiResourceBundle;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import net.kyori.adventure.key.Key;
