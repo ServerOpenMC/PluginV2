@@ -34,12 +34,18 @@ public enum CityPermission {
     LAUNCH_WAR(TranslationManager.translation("feature.city.permission.launch_war"), Material.IRON_SWORD, false),
     MANAGE_RANKS(TranslationManager.translation("feature.city.permission.manage_grade"), Material.PAPER, false),
     ASSIGN_RANKS(TranslationManager.translation("feature.city.permission.assign_grade"), Material.BOOK, false),
-    USE_ELEVATOR(TranslationManager.translation("feature.city.permission.utilize_elevator"), ElevatorRegistry.ITEMS.ELEVATOR_GRAY, true)
+    USE_ELEVATOR(TranslationManager.translation("feature.city.permission.utilize_elevator"), Material.GRAY_WOOL, true)
     ;
 
     private final Component displayName;
     private final ItemStack icon;
     private final boolean externalPermission;
+
+    public ItemStack getIcon() {
+        if (this == USE_ELEVATOR && ElevatorRegistry.ITEMS != null)
+            return ElevatorRegistry.ITEMS.ELEVATOR_GRAY.getBest();
+        return icon;
+    }
 
     CityPermission(Component displayName, CustomItem icon, boolean externalPermission) {
         this.displayName = displayName;
