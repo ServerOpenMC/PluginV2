@@ -8,11 +8,7 @@ import lombok.Setter;
 import java.sql.Timestamp;
 import java.util.UUID;
 
-/**
- * TODO: Supprimer les columnName pour la V3 si recréation de la DB.
- * Les noms de colonnes d'origine ("first", "second", "date") sont conservés
- * pour éviter une migration de base de données.
- */
+// TODO: Supprimer les columnName pour la V3 si recréation de la DB.
 @DatabaseTable(tableName = "friends")
 public class Friend {
     @DatabaseField(generatedId = true)
