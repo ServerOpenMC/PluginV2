@@ -21,8 +21,8 @@ public class FriendsRequestAutoComplete implements SuggestionProvider<BukkitComm
         Player sender = context.actor().requirePlayer();
 
         List<UUID> requestUUIDs = friendsRequests.stream()
-                .filter(request -> request.getReceiverUUID().equals(sender.getUniqueId()))
-                .map(FriendRequest::getSenderUUID)
+                .filter(request -> request.receiverUUID().equals(sender.getUniqueId()))
+                .map(FriendRequest::senderUUID)
                 .toList();
 
         return requestUUIDs.stream()
