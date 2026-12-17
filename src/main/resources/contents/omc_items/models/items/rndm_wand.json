@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"4": "omc_items:wands/wand_baton_et_claim",
@@ -123,10 +124,11 @@
 		},
 		"gui": {
 			"rotation": [0, 0, -38.5],
-			"translation": [0.75, 0, 0]
+			"translation": [-1.5, -2.75, 0],
+			"scale": [0.7, 0.7, 0.7]
 		},
 		"fixed": {
-			"rotation": [0, 180, 0],
+			"rotation": [0, -180, 0],
 			"translation": [0, 0, -6.75]
 		}
 	},
@@ -136,22 +138,26 @@
 		{
 			"name": "RTP (autre)",
 			"origin": [8, 19, 0],
+			"scope": 0,
 			"color": 0,
 			"children": [
 				{
 					"name": "group",
 					"origin": [8, 22, 2],
+					"scope": 0,
 					"color": 0,
 					"children": [2, 3]
 				},
 				{
 					"name": "group",
 					"origin": [8, 8, 8],
+					"scope": 0,
 					"color": 0,
 					"children": [
 						{
 							"name": "group",
 							"origin": [7, 15, 1],
+							"scope": 0,
 							"color": 0,
 							"children": [4, 5]
 						},

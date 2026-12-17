@@ -172,8 +172,8 @@
 		},
 		"gui": {
 			"rotation": [22, 55, 0],
-			"translation": [0, 15.5, 0],
-			"scale": [2.5, 2.5, 2.5]
+			"translation": [0, 8.25, 0],
+			"scale": [1.5, 1.5, 1.5]
 		},
 		"head": {
 			"translation": [0, 29, 0],
@@ -188,23 +188,23 @@
 		{
 			"name": "main orb",
 			"origin": [11, 1, 8],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [
 				0,
 				1,
 				{
 					"name": "group",
 					"origin": [11, 1, 8],
+					"scope": 0,
 					"color": 0,
-					"boneType": "",
 					"children": [2, 3, 4, 5]
 				},
 				{
 					"name": "group",
 					"origin": [7, 0, 7],
+					"scope": 0,
 					"color": 0,
-					"boneType": "",
 					"children": [6, 7]
 				}
 			]
@@ -212,8 +212,8 @@
 		{
 			"name": "souls",
 			"origin": [7, 4, 8],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [8, 9, 10]
 		}
 	]

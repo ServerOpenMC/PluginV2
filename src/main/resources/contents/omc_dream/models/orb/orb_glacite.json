@@ -159,8 +159,8 @@
 		},
 		"gui": {
 			"rotation": [35, -37, 0],
-			"translation": [0, 12.25, 0],
-			"scale": [2.5, 2.5, 2.5]
+			"translation": [0, 7.5, 0],
+			"scale": [1.5, 1.5, 1.5]
 		},
 		"head": {
 			"translation": [0, 24, 0],
@@ -175,28 +175,28 @@
 		{
 			"name": "orb",
 			"origin": [6, 0, 6],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [0, 1]
 		},
 		{
 			"name": "winds",
 			"origin": [5, 1, 5],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [
 				{
 					"name": "wind",
 					"origin": [5, 1, 5],
+					"scope": 0,
 					"color": 0,
-					"boneType": "",
 					"children": [2, 3, 4, 5]
 				},
 				{
 					"name": "wind",
 					"origin": [5, 1, 5],
+					"scope": 0,
 					"color": 0,
-					"boneType": "",
 					"children": [6, 7, 8, 9]
 				}
 			]

@@ -199,8 +199,8 @@
 		},
 		"gui": {
 			"rotation": [22, 55, 0],
-			"translation": [0, 15.5, 0],
-			"scale": [2.5, 2.5, 2.5]
+			"translation": [0, 9.75, 0],
+			"scale": [1.5, 1.5, 1.5]
 		},
 		"head": {
 			"translation": [0, 29.75, 0],
@@ -215,30 +215,30 @@
 		{
 			"name": "main_light",
 			"origin": [7, 0, 7],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [0]
 		},
 		1,
 		{
 			"name": "ew",
 			"origin": [8, 0, 7],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [2, 3, 4, 5, 6]
 		},
 		{
 			"name": "tiny_flower",
 			"origin": [8, 3, 8],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [7, 8, 9, 10]
 		},
 		{
 			"name": "ew_outline",
 			"origin": [8, 8, 8],
+			"scope": 0,
 			"color": 0,
-			"boneType": "",
 			"children": [11]
 		},
 		12

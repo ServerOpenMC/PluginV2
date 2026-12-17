@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"6": "omc_items:wands/villeoutlinerandometsurementutile2",
@@ -206,10 +207,11 @@
 		},
 		"gui": {
 			"rotation": [0, 0, -38.5],
-			"translation": [0.75, 0, 0]
+			"translation": [-1.25, -2.25, 0],
+			"scale": [0.7, 0.7, 0.7]
 		},
 		"fixed": {
-			"rotation": [0, 180, 0],
+			"rotation": [0, -180, 0],
 			"translation": [0, 0, -6.75]
 		}
 	},
@@ -219,29 +221,34 @@
 		{
 			"name": "Warp de ville",
 			"origin": [8, 8, 8],
+			"scope": 0,
 			"color": 0,
 			"children": [
 				2,
 				{
 					"name": "group",
 					"origin": [7, 14, 1],
+					"scope": 0,
 					"color": 0,
 					"children": [3, 4]
 				},
 				{
 					"name": "group",
 					"origin": [8, 8, 8],
+					"scope": 0,
 					"color": 0,
 					"children": [
 						{
 							"name": "group",
 							"origin": [8, 22, 2],
+							"scope": 0,
 							"color": 0,
 							"children": [5, 6, 7, 8]
 						},
 						{
 							"name": "group",
 							"origin": [8, 22, 2],
+							"scope": 0,
 							"color": 0,
 							"children": [9, 10, 11, 12]
 						}

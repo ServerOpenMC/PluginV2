@@ -228,7 +228,11 @@ public class DateUtils {
 
     public static long getDelayBetweenNow(LocalDateTime time) {
         LocalDateTime now = getLocalDateTime();
-
         return ChronoUnit.SECONDS.between(now, time);
+    }
+
+    public static long getDelayBetweenNowMillis(LocalDateTime time) {
+        LocalDateTime now = getLocalDateTime();
+        return ChronoUnit.MILLIS.between(now, time);
     }
 }

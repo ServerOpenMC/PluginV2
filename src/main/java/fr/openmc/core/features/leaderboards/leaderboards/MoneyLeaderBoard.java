@@ -54,7 +54,7 @@ public class MoneyLeaderBoard extends LeaderBoard {
                             "feature.leaderboards.line.money",
                             rank,
                             player.getNameWithHead().color(NamedTextColor.LIGHT_PURPLE),
-                            Component.text(EconomyManager.getFormattedSimplifiedNumber(balance.getValue()) + " " + EconomyManager.getEconomyIcon())
+                            Component.text(EconomyManager.getFormattedNumber(balance.getValue()) + " " + EconomyManager.getEconomyIcon())
                                     .color(NamedTextColor.WHITE)
                     )));
         }

@@ -82,7 +82,7 @@
 		"gui": {
 			"rotation": [45, 45, 0],
 			"translation": [0, 0.75, 0],
-			"scale": [2.3, 2.3, 2.3]
+			"scale": [2, 2, 2]
 		},
 		"head": {
 			"translation": [0, 18, 0],

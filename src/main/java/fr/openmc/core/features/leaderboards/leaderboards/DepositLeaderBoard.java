@@ -46,7 +46,7 @@ public class DepositLeaderBoard extends LeaderBoard {
             DepositDataModel data = top.get(i);
             OMCOfflinePlayer player = OMCOfflinePlayer.of(data.getPlayerUUID());
             Component rank = Component.text("#" + (i + 1)).color(ColorUtils.getRankColor(i + 1));
-            String count = EconomyManager.getFormattedSimplifiedNumber(data.getCount());
+            String count = EconomyManager.getFormattedNumber(data.getCount());
 
             text = text.append(Component.text("\n").append(TranslationManager.translation(
                     event.key("leaderboard.line"),

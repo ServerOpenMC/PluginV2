@@ -4,7 +4,7 @@ import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.utils.YmlUtils;
 import fr.openmc.riftengine.api.registry.scanner.AbstractScanner;
-import org.bukkit.Material;
+import fr.openmc.riftengine.api.scanner.equipements.EquipementEntry;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,6 +20,12 @@ public class ItemScanner extends AbstractScanner<List<ItemEntry>, Path> {
         if (!Files.isDirectory(itemsAdderContentsPath)) return new ArrayList<>();
 
         List<Path> ymlFiles = OMCRegistry.SCANNERS.YAML.scan(itemsAdderContentsPath);
+        List<EquipementEntry> equipements = OMCRegistry.SCANNERS.ARMORS.scan(itemsAdderContentsPath);
+        Map<String, Map<String, Object>> templates = OMCRegistry.SCANNERS.ITEM_TEMPLATES.getCache(itemsAdderContentsPath);
+
+        // actualise les caches
+        OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null);
+        OMCRegistry.SCANNERS.BLOCKSTATES_CACHE.getCache(null);
 
         List<ItemEntry> result = new ArrayList<>();
 
@@ -32,13 +38,17 @@ public class ItemScanner extends AbstractScanner<List<ItemEntry>, Path> {
             if (!(itemsObj instanceof Map<?, ?> itemsMap)) continue;
 
             String namespace = OMCRegistry.SCANNERS.YAML_ITEMSADDER_NAMESPACE.scan(root);
-            Map<Material, Map<String, Integer>> mappedCache = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.scan(null);
 
             for (Map.Entry<?, ?> entry : itemsMap.entrySet()) {
                 String key = String.valueOf(entry.getKey());
                 if (!(entry.getValue() instanceof Map<?, ?> data)) continue;
 
-                result.add(ItemEntry.from(mappedCache, ymlFile, namespace, key, data));
+                if (YmlUtils.getBool(data, "template", false)) continue;
+
+                String templateId = YmlUtils.getString(data, "variant_of", null);
+                Map<String, Object> template = templateId == null ? null : templates.get(namespace + ":" + templateId);
+
+                result.add(ItemEntry.from(ymlFile, namespace, key, data, template, equipements));
             }
         }
 

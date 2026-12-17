@@ -95,7 +95,7 @@ public final class OMCRegistry {
                 r.bootstrap(context);
             } catch (IOException e) {
                 OMCLogger.errorFormatted("Erreur lors du chargement du registre lors du bootstrap");
-                OMCLogger.error(e.getMessage());
+                OMCLogger.error(e.getMessage(), e);
             }
             OMCLogger.successFormatted("Registre {} chargé pendant le bootstrap", r.getClass().getSimpleName());
         }
@@ -116,7 +116,7 @@ public final class OMCRegistry {
                 r.init();
             } catch (Exception e) {
                 OMCLogger.errorFormatted("Erreur lors du chargement du registre lors du runtime");
-                OMCLogger.error(e.getMessage());
+                OMCLogger.error(e.getMessage(), e);
             }
             OMCLogger.successFormatted("Registre {} chargé pendant le runtime", r.getClass().getSimpleName());
         }
@@ -138,7 +138,7 @@ public final class OMCRegistry {
                 r.postInit();
             } catch (Exception e) {
                 OMCLogger.errorFormatted("Erreur lors du chargement du registre apres ItemsAdder");
-                OMCLogger.error(e.getMessage());
+                OMCLogger.error(e.getMessage(), e);
             }
 
             OMCLogger.successFormatted("Registre {} chargé après ItemsAdder", r.getClass().getSimpleName());

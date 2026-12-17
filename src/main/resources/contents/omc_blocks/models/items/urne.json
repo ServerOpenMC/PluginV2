@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"2": "omc_blocks:urne/texture2",
@@ -525,10 +526,10 @@
 		},
 		"gui": {
 			"rotation": [20, 42, 0],
-			"scale": [0.3, 0.3, 0.3]
+			"scale": [0.6, 0.6, 0.6]
 		},
 		"fixed": {
-			"scale": [0.3, 0.3, 0.3]
+			"scale": [0.6, 0.6, 0.6]
 		}
 	}
 }

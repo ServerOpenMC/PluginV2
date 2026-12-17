@@ -148,7 +148,7 @@ public class WitchShopManager {
             HalloweenFestivalManager.broadcast(TranslationManager.translation(
                     "feature.events.halloween.festival.deposit.broadcast_add_point",
                     player.displayName(),
-                    Component.text(EconomyManager.getFormattedSimplifiedNumber(totalScore)),
+                    Component.text(EconomyManager.getFormattedNumber(totalScore)),
                     Component.text(getHalloweenPointIcon()),
                     Component.text(amount),
                     item.getItem().getSprite()
@@ -156,7 +156,7 @@ public class WitchShopManager {
         } else {
             sendInfo(player, TranslationManager.translation(
                     "feature.events.halloween.festival.deposit.add_point",
-                    Component.text(EconomyManager.getFormattedSimplifiedNumber(totalScore)),
+                    Component.text(EconomyManager.getFormattedNumber(totalScore)),
                     Component.text(getHalloweenPointIcon()),
                     Component.text(amount),
                     item.getItem().getSprite()
