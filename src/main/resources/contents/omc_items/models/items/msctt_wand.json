@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"3": "omc_items:wands/mascotte",
@@ -216,10 +217,11 @@
 		},
 		"gui": {
 			"rotation": [0, 0, -38.5],
-			"translation": [0.75, 0, 0]
+			"translation": [-0.5, -0.75, 0],
+			"scale": [0.8, 0.8, 0.8]
 		},
 		"fixed": {
-			"rotation": [0, 180, 0],
+			"rotation": [0, -180, 0],
 			"translation": [0, 0, -6.75]
 		}
 	},
@@ -229,11 +231,13 @@
 		{
 			"name": "Mascotte",
 			"origin": [8, 8, 8],
+			"scope": 0,
 			"color": 0,
 			"children": [
 				{
 					"name": "maskot",
 					"origin": [8, 5, 7],
+					"scope": 0,
 					"color": 0,
 					"children": [2, 3, 4, 5, 6, 7]
 				},
