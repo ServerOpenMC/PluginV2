@@ -21,6 +21,7 @@ public class ItemScanner extends AbstractScanner<List<ItemEntry>, Path> {
 
         List<Path> ymlFiles = OMCRegistry.SCANNERS.YAML.scan(itemsAdderContentsPath);
         List<EquipementEntry> equipements = OMCRegistry.SCANNERS.ARMORS.scan(itemsAdderContentsPath);
+        Map<String, Map<String, Object>> templates = OMCRegistry.SCANNERS.ITEM_TEMPLATES.getCache(itemsAdderContentsPath);
 
         // actualise les caches
         OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null);
@@ -42,7 +43,12 @@ public class ItemScanner extends AbstractScanner<List<ItemEntry>, Path> {
                 String key = String.valueOf(entry.getKey());
                 if (!(entry.getValue() instanceof Map<?, ?> data)) continue;
 
-                result.add(ItemEntry.from(ymlFile, namespace, key, data, equipements));
+                if (YmlUtils.getBool(data, "template", false)) continue;
+
+                String templateId = YmlUtils.getString(data, "variant_of", null);
+                Map<String, Object> template = templateId == null ? null : templates.get(namespace + ":" + templateId);
+
+                result.add(ItemEntry.from(ymlFile, namespace, key, data, template, equipements));
             }
         }
 

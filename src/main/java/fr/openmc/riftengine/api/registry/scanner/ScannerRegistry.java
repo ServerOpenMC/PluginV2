@@ -11,6 +11,7 @@ import fr.openmc.riftengine.api.scanner.icons.IconScanner;
 import fr.openmc.riftengine.api.scanner.icons.OffsetCaracterScanner;
 import fr.openmc.riftengine.api.scanner.items.CustomModelDataScanner;
 import fr.openmc.riftengine.api.scanner.items.ItemScanner;
+import fr.openmc.riftengine.api.scanner.items.ItemTemplateScanner;
 import fr.openmc.riftengine.api.scanner.sounds.SoundScanner;
 
 public class ScannerRegistry extends Registry<String, AbstractScanner<?, ?>>
@@ -23,6 +24,7 @@ public class ScannerRegistry extends Registry<String, AbstractScanner<?, ?>>
     public final IconScanner ICONS = register(new IconScanner());
 
     public final ItemScanner ITEMS = register(new ItemScanner());
+    public final ItemTemplateScanner ITEM_TEMPLATES = register(new ItemTemplateScanner());
     public final EquipementsScanner ARMORS = register(new EquipementsScanner());
 
     public final CustomModelDataScanner CUSTOM_MODEL_DATA_CACHE = register(new CustomModelDataScanner());

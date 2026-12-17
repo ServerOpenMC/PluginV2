@@ -74,9 +74,19 @@ public class ItemEntry {
                                  String key,
                                  Map<?, ?> data,
                                  List<EquipementEntry> equipements) throws Exception {
+        return from(sourceYml, namespace, key, data, null, equipements);
+    }
+
+    public static ItemEntry from(Path sourceYml,
+                                 String namespace,
+                                 String key,
+                                 Map<?, ?> data,
+                                 Map<?, ?> template,
+                                 List<EquipementEntry> equipements) throws Exception {
+        data = applyTemplate(template, data);
         ItemResource itemResource = ItemResource.from(data);
         ItemGraphics itemGraphics = ItemGraphics.from(data);
-        System.out.println("item " + namespace + ":" + key);
+
         Material material = getMaterial(itemResource, itemGraphics);
         ItemInfo itemInfo = ItemInfo.from(namespace, key, material);
         ItemModel itemModel = new ItemModel(itemInfo, itemResource, itemGraphics);
@@ -86,10 +96,12 @@ public class ItemEntry {
         IABehaviour behaviour = IABehaviour.from(itemInfo, data, equipements);
         Integer customModelData = null;
 
+
         if (behaviour.isBlock()
                 && behaviour instanceof BlocksBehaviour blockBehaviour
-                && itemGraphics.icon() == null)
+                && itemGraphics.icon() == null) {
             material = blockBehaviour.blockState().materialBlock();
+        }
 
         Map<String, Integer> map = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null).get(material);
         if (map != null && map.get(namespace + ":" + key) != null)
@@ -108,6 +120,24 @@ public class ItemEntry {
                 behaviour,
                 sourceYml
         );
+    }
+
+    private static Map<String, Object> applyTemplate(Map<?, ?> template, Map<?, ?> data) {
+        Map<String, Object> result = template == null
+                ? new HashMap<>()
+                : YmlUtils.deepCopy(template);
+
+        for (Map.Entry<?, ?> entry : data.entrySet()) {
+            String key = String.valueOf(entry.getKey());
+            Object value = entry.getValue();
+            if (value instanceof Map<?, ?> child && result.get(key) instanceof Map<?, ?> inherited) {
+                result.put(key, applyTemplate(inherited, child));
+            } else {
+                result.put(key, YmlUtils.deepCopyObject(value));
+            }
+        }
+
+        return result;
     }
 
     public Map<String, String> getBestResourcesId() {
