@@ -76,6 +76,7 @@ public class ItemEntry {
                                  List<EquipementEntry> equipements) throws Exception {
         ItemResource itemResource = ItemResource.from(data);
         ItemGraphics itemGraphics = ItemGraphics.from(data);
+        System.out.println("item " + namespace + ":" + key);
         Material material = getMaterial(itemResource, itemGraphics);
         ItemInfo itemInfo = ItemInfo.from(namespace, key, material);
         ItemModel itemModel = new ItemModel(itemInfo, itemResource, itemGraphics);
@@ -85,7 +86,9 @@ public class ItemEntry {
         IABehaviour behaviour = IABehaviour.from(itemInfo, data, equipements);
         Integer customModelData = null;
 
-        if (behaviour.isBlock() && behaviour instanceof BlocksBehaviour blockBehaviour)
+        if (behaviour.isBlock()
+                && behaviour instanceof BlocksBehaviour blockBehaviour
+                && itemGraphics.icon() == null)
             material = blockBehaviour.blockState().materialBlock();
 
         Map<String, Integer> map = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null).get(material);
@@ -134,16 +137,13 @@ public class ItemEntry {
     }
 
     private static Material getMaterial(ItemResource resource, ItemGraphics graphics) {
-        Material byDefault = Material.valueOf(ItemResource.DEFAULT_MATERIAL);
-        Material resourceMaterial = resource.material();
-        Material graphicsMaterial = graphics.material();
+        if (resource != null && resource.material() != null)
+            return resource.material();
 
-        if (resourceMaterial != byDefault)
-            return resourceMaterial;
-        if (graphicsMaterial != byDefault)
-            return graphicsMaterial;
+        if (graphics != null && graphics.material() != null)
+            return graphics.material();
 
-        return byDefault;
+        return Material.valueOf(ItemResource.DEFAULT_MATERIAL);
     }
 
     private static Function<Path, Map<String, Path>> resolvePathFunction(String namespace, ItemGraphics graphics, ItemResource resource) {
@@ -153,7 +153,7 @@ public class ItemEntry {
                 return javaRoot -> resource.textures().stream()
                         .map(id -> IdentifierUtils.resolveTextureId(javaRoot,
                                 IdentifierUtils.normalizeId(id, namespace)))
-                        .collect(Collectors.toMap(v -> DEFAULT_STATE, k -> k));
+                        .collect(Collectors.toMap(_ -> DEFAULT_STATE, k -> k));
             else if (resource.hasModel())
                 return javaRoot -> getMapResource(IdentifierUtils.resolveModelId(javaRoot,
                         IdentifierUtils.normalizeId(resource.model(), namespace)));
