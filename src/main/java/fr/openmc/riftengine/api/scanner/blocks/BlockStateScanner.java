@@ -2,8 +2,8 @@ package fr.openmc.riftengine.api.scanner.blocks;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
-import fr.openmc.core.utils.FilesUtils;
 import fr.openmc.core.utils.YmlUtils;
+import fr.openmc.core.utils.file.FilesUtils;
 import fr.openmc.riftengine.api.registry.scanner.AbstractScanner;
 import fr.openmc.riftengine.api.utils.IdentifierUtils;
 import org.bukkit.Material;

@@ -3,8 +3,8 @@ package fr.openmc.riftengine.api.scanner.sounds;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import fr.openmc.core.utils.FilesUtils;
 import fr.openmc.core.utils.JsonUtils;
+import fr.openmc.core.utils.file.FilesUtils;
 import fr.openmc.riftengine.api.registry.scanner.AbstractScanner;
 
 import java.nio.file.Files;

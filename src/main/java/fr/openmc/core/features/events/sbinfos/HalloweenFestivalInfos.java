@@ -46,12 +46,12 @@ public class HalloweenFestivalInfos implements InfoSwapper {
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
                 .append(reward.equals(PointRewards.NULL)
                                 ? TranslationManager.translation("feature.events.halloween.festival.sb.info.0", true,
-                                text(EconomyManager.getFormattedSimplifiedNumber(globalAdvancement))
+                                text(EconomyManager.getFormattedNumber(globalAdvancement))
                         )
 
                                 : TranslationManager.translation("feature.events.halloween.festival.sb.info.1", true,
-                                text(EconomyManager.getFormattedSimplifiedNumber(globalAdvancement)),
-                                text(EconomyManager.getFormattedSimplifiedNumber(reward.getGlobalPointsRequire()))
+                                text(EconomyManager.getFormattedNumber(globalAdvancement)),
+                                text(EconomyManager.getFormattedNumber(reward.getGlobalPointsRequire()))
                         )
                 )
                 .append(text(WitchShopManager.getHalloweenPointIcon()))
@@ -63,8 +63,8 @@ public class HalloweenFestivalInfos implements InfoSwapper {
         } else {
             lore = TranslationManager.translation("feature.events.halloween.festival.sb.info.3", true,
                     text(floorToReach.getSimplifyFloor()),
-                    text(EconomyManager.getFormattedSimplifiedNumber(floorAdvancement)),
-                    text(EconomyManager.getFormattedSimplifiedNumber(floorToReach.getRequire()))
+                    text(EconomyManager.getFormattedNumber(floorAdvancement)),
+                    text(EconomyManager.getFormattedNumber(floorToReach.getRequire()))
             ).append(text(WitchShopManager.getHalloweenPointIcon()).font(Key.key("minecraft:default")));
         }
         lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)

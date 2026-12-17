@@ -143,7 +143,7 @@ public class MainScoreboard extends BaseScoreboard {
         for (DepositEvent event : OMCRegistry.DEPOSIT_EVENTS.values()) {
             if (!DepositEventManager.isActive(event)) continue;
 
-            String count = EconomyManager.getFormattedSimplifiedNumber(
+            String count = EconomyManager.getFormattedNumber(
                     DepositEventManager.getCount(event, player.getUniqueId()));
 
             lines.add(text("  " + CharRemplacementUtils.getPointChar(player) + " ", NamedTextColor.DARK_GRAY)
