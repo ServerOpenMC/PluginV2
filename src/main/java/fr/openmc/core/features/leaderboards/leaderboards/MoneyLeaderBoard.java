@@ -17,14 +17,13 @@ import java.util.UUID;
 
 public class MoneyLeaderBoard extends LeaderBoard {
 
-    @Override
-    public double getUpdateDelay() {
-        return 15;
+    public MoneyLeaderBoard() {
+        super("money");
     }
 
     @Override
-    public String getId() {
-        return "money";
+    public double getUpdateDelay() {
+        return 15;
     }
 
     @Override

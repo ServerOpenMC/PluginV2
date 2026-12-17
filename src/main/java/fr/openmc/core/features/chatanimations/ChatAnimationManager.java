@@ -9,13 +9,16 @@ import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.chatanimations.contents.challenge.ChallengeListener;
 import fr.openmc.core.features.chatanimations.contents.challenge.types.*;
+import fr.openmc.core.features.chatanimations.contents.maths.CalculGenerator;
 import fr.openmc.core.features.chatanimations.contents.quizz.Quizz;
 import fr.openmc.core.features.chatanimations.contents.quizz.QuizzListener;
 import fr.openmc.core.registry.items.keys.KeyBlock;
 import fr.openmc.core.registry.loottable.LootReward;
+
 import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
+
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -30,16 +33,17 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-@Credit(developers = {"iambibi_"})
+@Credit(developers = {"iambibi_", "Tribun089"})
 public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder, HasListeners {
 
-    private static final long MIN_DELAY_TICKS = 20 * 60 * 20L; // 20 min
-    private static final long MAX_DELAY_TICKS = 20 * 60 * 30L; // 30 min
+    private static final long MIN_DELAY_TICKS = 20 * 60 * 20L; // 15 min
+    private static final long MAX_DELAY_TICKS = 20 * 60 * 25L; // 25 min
 
     private Set<ChatAnimation> ANIMATIONS;
 
     @Getter
     private static ChatAnimation currentAnimation;
+
     @Getter
     private static ChatAnimation lastAnimation;
     private BukkitTask scheduleTask;
@@ -50,8 +54,17 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
         return Set.of(QuizzListener::new, ChallengeListener::new);
     }
 
+    private Quizz generateMathQuizz() {
+        CalculGenerator calcul = new CalculGenerator();
+        return new Quizz(
+                calcul.getQuestion(),
+                String.valueOf(calcul.getResult())
+        );
+    }
+
     @Override
     public void init() {
+
         ANIMATIONS = new HashSet<>(Set.of(
                 new MineBlocksChallenge(KeyBlock.vanilla(BlockType.DIAMOND_ORE), 2, 60L),
                 new MineBlocksChallenge(KeyBlock.vanilla(BlockType.SCULK), 15, 60L),
@@ -84,6 +97,8 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
                 new WalkDistanceChallenge(500, 120L),
                 new WalkDistanceChallenge(1000, 180L),
 
+                // Quiz en rapport avec la tech
+
                 new Quizz(TranslationManager.translation("quizz.tech.01"), "python"),
                 new Quizz(TranslationManager.translation("quizz.tech.02"), "hypertext markup language", "hyper text markup language"),
                 new Quizz(TranslationManager.translation("quizz.tech.03"), "microsoft"),
@@ -96,10 +111,50 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
                 new Quizz(TranslationManager.translation("quizz.tech.10"), "png"),
                 new Quizz(TranslationManager.translation("quizz.tech.11"), "chrome", "google chrome"),
                 new Quizz(TranslationManager.translation("quizz.tech.12"), "random access memory"),
+                new Quizz(TranslationManager.translation("quizz.tech.13"), "james gosling"),
+                new Quizz(TranslationManager.translation("quizz.tech.14"), "central processing unit"),
+                new Quizz(TranslationManager.translation("quizz.tech.15"), "sony", "sony interactive entertainment"),
+                new Quizz(TranslationManager.translation("quizz.tech.16"), "ios"),
+                new Quizz(TranslationManager.translation("quizz.tech.17"), "solid state drive"),
+                new Quizz(TranslationManager.translation("quizz.tech.18"), "css"),
+                new Quizz(TranslationManager.translation("quizz.tech.19"), "edge", "microsoft edge"),
+                new Quizz(TranslationManager.translation("quizz.tech.20"), "google"),
+                new Quizz(TranslationManager.translation("quizz.tech.21"), "graphics processing unit"),
+                new Quizz(TranslationManager.translation("quizz.tech.22"), "python"),
+                new Quizz(TranslationManager.translation("quizz.tech.23"), "steam"),
+                new Quizz(TranslationManager.translation("quizz.tech.24"), "uniform resource locator"),
+                new Quizz(TranslationManager.translation("quizz.tech.25"), "google"),
+                new Quizz(TranslationManager.translation("quizz.tech.26"), "java"),
+                new Quizz(TranslationManager.translation("quizz.tech.27"), "universal serial bus"),
+                new Quizz(TranslationManager.translation("quizz.tech.28"), "microsoft"),
+                new Quizz(TranslationManager.translation("quizz.tech.29"), "siri"),
+                new Quizz(TranslationManager.translation("quizz.tech.30"), "virtual private network"),
+                new Quizz(TranslationManager.translation("quizz.tech.31"), "C", "c"),
+                new Quizz(TranslationManager.translation("quizz.tech.32"), "iphone"),
+                new Quizz(TranslationManager.translation("quizz.tech.33"), "mozilla"),
+                new Quizz(TranslationManager.translation("quizz.tech.34"), "hypertext transfer protocol"),
+                new Quizz(TranslationManager.translation("quizz.tech.35"), "kotlin", "java"),
+                new Quizz(TranslationManager.translation("quizz.tech.36"), "bluetooth"),
+                new Quizz(TranslationManager.translation("quizz.tech.37"), "nintendo"),
+                new Quizz(TranslationManager.translation("quizz.tech.38"), "application programming interface"),
+                new Quizz(TranslationManager.translation("quizz.tech.39"), ".py", "py"),
+                new Quizz(TranslationManager.translation("quizz.tech.40"), "git"),
+                new Quizz(TranslationManager.translation("quizz.tech.41"), "html"),
+                new Quizz(TranslationManager.translation("quizz.tech.42"), "flash memory"),
+                new Quizz(TranslationManager.translation("quizz.tech.43"), "apple"),
+                new Quizz(TranslationManager.translation("quizz.tech.44"), "mario"),
+                new Quizz(TranslationManager.translation("quizz.tech.45"), "basic input output system"),
+                new Quizz(TranslationManager.translation("quizz.tech.46"), "swift", "objective-c"),
+                new Quizz(TranslationManager.translation("quizz.tech.47"), "google"),
+                new Quizz(TranslationManager.translation("quizz.tech.48"), "brendan eich"),
+                new Quizz(TranslationManager.translation("quizz.tech.49"), "John Ternus"),
+                new Quizz(TranslationManager.translation("quizz.tech.50"), "Ray Tracing Texel eXtreme", "Ray Tracing eXtreme", "ray tracing extreme"),
+
+                // Quiz général
 
                 new Quizz(TranslationManager.translation("quizz.general.01"), "paris"),
                 new Quizz(TranslationManager.translation("quizz.general.02"), "7"),
-                new Quizz(TranslationManager.translation("quizz.general.03"), "léonard de vinci", "leonard de vinci", "de vinci"),
+                new Quizz(TranslationManager.translation("quizz.general.03"), "léonard de vinci", "leonard de vinci", "de vinci", "leonardo da vinci"),
                 new Quizz(TranslationManager.translation("quizz.general.04"), "pacifique", "océan pacifique", "ocean pacifique"),
                 new Quizz(TranslationManager.translation("quizz.general.05"), "1789"),
                 new Quizz(TranslationManager.translation("quizz.general.06"), "everest", "mont everest"),
@@ -112,12 +167,43 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
                 new Quizz(TranslationManager.translation("quizz.general.13"), "italie"),
                 new Quizz(TranslationManager.translation("quizz.general.14"), "beethoven", "ludwig van beethoven"),
                 new Quizz(TranslationManager.translation("quizz.general.15"), "nil", "le nil"),
-                new Quizz(TranslationManager.translation("quizz.general.16"), "au"),
-                new Quizz(TranslationManager.translation("quizz.general.17"), "groenland"),
+                new Quizz(TranslationManager.translation("quizz.general.16"), "au", "Au"),
+                new Quizz(TranslationManager.translation("quizz.general.17"), "vatican", "Vatican"),
                 new Quizz(TranslationManager.translation("quizz.general.18"), "neil armstrong", "armstrong"),
                 new Quizz(TranslationManager.translation("quizz.general.19"), "sumo", "le sumo"),
                 new Quizz(TranslationManager.translation("quizz.general.20"), "8", "8 minutes", "8 min"),
                 new Quizz(TranslationManager.translation("quizz.general.21"), "3"),
+                new Quizz(TranslationManager.translation("quizz.general.22"), "russie"),
+                new Quizz(TranslationManager.translation("quizz.general.23"), "206"),
+                new Quizz(TranslationManager.translation("quizz.general.24"), "1977"),
+                new Quizz(TranslationManager.translation("quizz.general.25"), "mercure"),
+                new Quizz(TranslationManager.translation("quizz.general.26"), "william shakespeare", "shakespeare"),
+                new Quizz(TranslationManager.translation("quizz.general.27"), "baleine bleue", "baleine"),
+                new Quizz(TranslationManager.translation("quizz.general.28"), "chinois", "mandarin"),
+                new Quizz(TranslationManager.translation("quizz.general.29"), "canberra"),
+                new Quizz(TranslationManager.translation("quizz.general.30"), "6", "six"),
+                new Quizz(TranslationManager.translation("quizz.general.31"), "oxygene"),
+                new Quizz(TranslationManager.translation("quizz.general.32"), "voie lactée", "la voie lactée"),
+                new Quizz(TranslationManager.translation("quizz.general.33"), "chine"),
+                new Quizz(TranslationManager.translation("quizz.general.34"), "antarctique", "désert antarctique"),
+                new Quizz(TranslationManager.translation("quizz.general.35"), "alexander fleming", "fleming"),
+                new Quizz(TranslationManager.translation("quizz.general.36"), "32", "trente-deux"),
+                new Quizz(TranslationManager.translation("quizz.general.37"), "ottawa"),
+                new Quizz(TranslationManager.translation("quizz.general.38"), "lion"),
+                new Quizz(TranslationManager.translation("quizz.general.39"), "diamant"),
+                new Quizz(TranslationManager.translation("quizz.general.40"), "espagne"),
+                new Quizz(TranslationManager.translation("quizz.general.41"), "7", "sept"),
+                new Quizz(TranslationManager.translation("quizz.general.42"), "azote"),
+                new Quizz(TranslationManager.translation("quizz.general.43"), "george washington", "washington"),
+                new Quizz(TranslationManager.translation("quizz.general.44"), "océan indien", "indien"),
+                new Quizz(TranslationManager.translation("quizz.general.45"), "peau"),
+                new Quizz(TranslationManager.translation("quizz.general.46"), "brésil"),
+                new Quizz(TranslationManager.translation("quizz.general.47"), "séoul", "seoul"),
+                new Quizz(TranslationManager.translation("quizz.general.48"), "90", "90 degrés"),
+                new Quizz(TranslationManager.translation("quizz.general.49"), "albert einstein", "einstein"),
+                new Quizz(TranslationManager.translation("quizz.general.50"), "livre sterling", "livre", "gbp"),
+
+                // Quiz Serveur
 
                 new Quizz(TranslationManager.translation("quizz.server.01"), "aywen1"),
                 new Quizz(TranslationManager.translation("quizz.server.02"), "notch", "markus persson", "persson"),
@@ -125,7 +211,6 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
                 new Quizz(TranslationManager.translation("quizz.server.04"), "jorbani"),
                 new Quizz(TranslationManager.translation("quizz.server.05"), "2024")
         ));
-
         scheduleNext();
     }
 
@@ -155,14 +240,33 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
     public void startNext() {
         if (isAnimationRunning()) return;
 
-        List<ChatAnimation> pool = ANIMATIONS.stream()
-                .filter(a -> !a.equals(lastAnimation))
-                .toList();
-        if (pool.isEmpty()) return;
+        List<ChatAnimation> quizz = ANIMATIONS.stream()
+                .filter(a -> a instanceof Quizz).toList();
 
-        ChatAnimation animation = pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+        List<ChatAnimation> challenges = ANIMATIONS.stream()
+                .filter(a -> !(a instanceof Quizz)).toList();
 
-        launch(animation);
+        double calculChance = new CalculGenerator().getChance();
+        double quizzChance = quizz.isEmpty() ? 0 : quizz.get(0).getChance();
+        double challengeChance = challenges.isEmpty() ? 0 : challenges.get(0).getChance();
+
+        double total = calculChance + quizzChance + challengeChance;
+        if (total <= 0) return;
+
+        double roll = ThreadLocalRandom.current().nextDouble(total);
+
+        if (roll < calculChance) {
+            launch(generateMathQuizz());
+            return;
+        }
+
+        roll -= calculChance;
+
+        if (roll < quizzChance) {
+            launch(quizz.get(ThreadLocalRandom.current().nextInt(quizz.size())));
+            return;
+        }
+        launch(challenges.get(ThreadLocalRandom.current().nextInt(challenges.size())));
     }
 
     private void launch(ChatAnimation animation) {
@@ -210,7 +314,6 @@ public class ChatAnimationManager extends Feature implements LoadAfterItemsAdder
             currentAnimation.complete(null);
         }
     }
-
     public static ChatAnimation getActive() {
         return currentAnimation;
     }

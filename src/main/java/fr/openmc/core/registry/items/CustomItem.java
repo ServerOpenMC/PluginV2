@@ -6,14 +6,10 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.hooks.itemsadder.sprite.SpriteUtils;
-import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.riftengine.api.scanner.items.ItemEntry;
 import lombok.Getter;
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ObjectComponent;
 import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.event.HoverEventSource;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -89,14 +85,12 @@ public abstract class CustomItem {
             item = getItemsAdder();
         }
 
-        ItemUtils.setTag(item, CustomItemRegistry.CUSTOM_ITEM_KEY, this.getId());
-
         return item;
     }
 
     public void updateSprite() {
         // Seulement init si on est dans le runtime
-        if (OMCPlugin.getInstance() != null) {
+        if (OMCPlugin.getInstance() != null && ItemsAdderHook.isEnable()) {
             this.itemEntry = OMCRegistry.SCANNERS.ITEMS.getFromNamespacedId(
                     ItemsAdderHook.getItemsAdderPath(OMCPlugin.getInstance().getDataPath()), id);
             ObjectComponent sprite = SpriteUtils.getSprite(this);

@@ -3,20 +3,18 @@ package fr.openmc.core.features.mainmenu.menus;
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.packetmenulib.PacketMenuLib;
-import fr.openmc.api.packetmenulib.events.InventoryClickEvent;
-import fr.openmc.api.packetmenulib.events.InventoryCloseEvent;
+import fr.openmc.api.packetmenulib.events.VirtualInventoryClickEvent;
+import fr.openmc.api.packetmenulib.events.VirtualInventoryCloseEvent;
 import fr.openmc.api.packetmenulib.menu.ClickType;
 import fr.openmc.api.packetmenulib.menu.InventoryType;
 import fr.openmc.api.packetmenulib.menu.Menu;
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.mainmenu.menus.buttons.*;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
@@ -25,9 +23,9 @@ import java.util.Map;
 
 public class Page1 implements Menu {
     private final List<ButtonMenu> buttons = List.of(
-            new CityButton(), new QuestsButton(), new MilestonesButton(), new ContestButton(),
-            new ShopButton(), new HomeButton(), new ProfileButton(), new SettingsButton(),
-            new MailboxButton(), new AdvancementsButton(), new NextPageButton()
+            new CityButton(), new QuestsButton(), new MilestonesButton(),
+            new ProfileButton(), new EventsButton(),
+            new SettingsButton(), new BitsButton(), new MailboxButton(), new AdvancementsButton(), new NextPageButton()
     );
 
     private final Map<Integer, ItemStack> content = new HashMap<>();
@@ -42,11 +40,8 @@ public class Page1 implements Menu {
 
     @Override
     public Component getTitle(OMCPlayer player) {
-        boolean hasCity = CityManager.getPlayerCity(player.getUniqueId()) != null;
         return Component.text(FontImageWrapper.replaceFontImages(
-                hasCity
-                        ? ":offset_-26::omc_main_menu_page_1:"
-                        : ":offset_-26::omc_main_menu_page_1_sans_ville:"
+                ":offset_-19::omc_main_menu_page_1:"
         ));
     }
 
@@ -61,7 +56,7 @@ public class Page1 implements Menu {
     }
 
     @Override
-    public void onInventoryClick(InventoryClickEvent event) {
+    public void onInventoryClick(VirtualInventoryClickEvent event) {
         OMCPlayer player = OMCPlayer.of(event.player());
         if (event.clickType() == ClickType.CLICK_OUTSIDE) {
             PacketMenuLib.closeMenu(player);
@@ -94,7 +89,7 @@ public class Page1 implements Menu {
     }
 
     @Override
-    public void onInventoryClose(InventoryCloseEvent event) {
+    public void onInventoryClose(VirtualInventoryCloseEvent event) {
     }
 
     @Override

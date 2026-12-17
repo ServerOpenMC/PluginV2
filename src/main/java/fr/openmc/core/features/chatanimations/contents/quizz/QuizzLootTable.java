@@ -10,12 +10,13 @@ import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.loottable.loots.MoneyLoot;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
 
 public class QuizzLootTable extends CustomLootTable {
     @Override
-    public Component getName() {
+    public @NonNull Component getName() {
         return TranslationManager.translation("feature.chatanimations.quizz.table.name");
     }
 
@@ -29,9 +30,9 @@ public class QuizzLootTable extends CustomLootTable {
         return Set.of(
                 new MoneyLoot(100, 300, 1),
                 new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CONTEST_SHELL,
-                        (player) -> WeeklyEventsManager.isEventActive()
-                                && WeeklyEventsManager.getCurrentEvent() instanceof Contest contest
-                                && ContestPhase.TRADE_PHASE.getPhase().equals(contest.getActivePhase()),
+                        WeeklyEventsManager.isEventActive()
+                                && WeeklyEventsManager.getCurrentEvent() instanceof Contest
+                                && ContestPhase.TRADE_PHASE.getPhase() == WeeklyEventsManager.getCurrentPhase(),
                         1,
                         50
                 )

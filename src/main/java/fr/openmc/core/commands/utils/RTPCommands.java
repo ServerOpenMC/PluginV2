@@ -2,6 +2,7 @@ package fr.openmc.core.commands.utils;
 
 import fr.openmc.api.cooldown.DynamicCooldown;
 import fr.openmc.api.cooldown.DynamicCooldownManager;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.utils.bukkit.PlayerUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -13,6 +14,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.WorldBorder;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -59,19 +61,23 @@ public class RTPCommands {
             group = "player:rtp",
             messageKey = "command.utils.rtp.must_wait")
     @Cooldown(15)
-    public void rtp(Player player) {
+    public void rtp(OMCPlayer player) {
+        if (!player.getWorld().getName().equals("world")) {
+            player.message().sendError(TranslationManager.translation("command.utils.rtp.other_than_overworld"));
+            return;
+        }
+
         if (DynamicCooldownManager.isReady(player.getUniqueId(), "player:rtp")) {
             rtpPlayer(player, 0);
         }
     }
 
     private void rtpPlayer(Player player, int tries) {
+        World world = player.getWorld();
         Bukkit.getScheduler().runTaskAsynchronously(OMCPlugin.getInstance(), () -> {
-            int[] coords = generateRandomCoords();
+            int[] coords = generateRandomCoords(world);
             int chunkX = coords[0] >> 4;
             int chunkZ = coords[1] >> 4;
-
-            World world = player.getWorld();
 
             world.getChunkAtAsync(chunkX, chunkZ).thenAccept(_ -> {
                 Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
@@ -101,12 +107,20 @@ public class RTPCommands {
         });
     }
 
-    private int[] generateRandomCoords() {
+    private int[] generateRandomCoords(World world) {
+        WorldBorder border = world.getWorldBorder();
+        Location center = border.getCenter();
+
+        int borderRadius = (int) (border.getSize() / 2) - 1;
+        int effectiveMax = Math.min(maxRadius, borderRadius);
+        int effectiveMin = Math.min(minRadius, effectiveMax);
+
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        int radius = random.nextInt(minRadius, maxRadius + 1);
+        int radius = random.nextInt(effectiveMin, effectiveMax + 1);
         double angle = random.nextDouble() * 2 * Math.PI;
-        int x = (int) (Math.cos(angle) * radius);
-        int z = (int) (Math.sin(angle) * radius);
+
+        int x = center.getBlockX() + (int) (Math.cos(angle) * radius);
+        int z = center.getBlockZ() + (int) (Math.sin(angle) * radius);
         return new int[]{x, z};
     }
 

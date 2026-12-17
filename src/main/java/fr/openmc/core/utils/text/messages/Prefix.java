@@ -24,7 +24,7 @@ public enum Prefix {
     CORPSE("<gradient:#F82C5D:#F64545>corpse</gradient>"),
     HOME("<gradient:#80EF80:#9aec9a>home</gradient>"),
     FRIEND("<gradient:#68E98B:#0EFF6D>friend</gradient>"),
-    MAYOR("<gradient:#FCD05C:#FBEF22>mayor</gradient><#FBEF22>OR</#FBEF22>"),
+    MAYOR("<gradient:#FCD05C:#FBEF22>mayor</gradient>"),
     QUEST("<gradient:#4E76E3:#1A51E7>quest</gradient>"),
     BANK("<gradient:#084CFB:#ADB6FD>bank</gradient>"),
     SHOP("<gradient:#084CFB:#5AAFC4>shop</gradient>"),
@@ -37,7 +37,9 @@ public enum Prefix {
     HALLOWEEN("<gradient:#FF7518:#FFD580>halloween</gradient>"),
     DIMOPENER("<gradient:#A5FFA8:#DAFFE4>dimopener</gradient>"),
     GOLDEN_HARVEST("<gradient:#EFDA3A:#93AE0E>golden harvest</gradient>"),
-    MIRACULOUS_FISHING("<gradient:#4498DB:#0FB590>miraculous fishing</gradient>");
+    MIRACULOUS_FISHING("<gradient:#4498DB:#0FB590>miraculous fishing</gradient>"),
+    LUCKYBLOCK("<gradient:#fc4582:#ffffff>luckyblock</gradient>"),
+    CHRISTMAS("<gradient:#FF1B53:#FF9797:#FFD4D4:#FF9797:#FF1B53>christmas</gradient>");
 
     @Getter
     private final Component prefix;

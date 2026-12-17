@@ -3,8 +3,8 @@ package fr.openmc.core.features.mainmenu.menus;
 import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.api.packetmenulib.PacketMenuLib;
-import fr.openmc.api.packetmenulib.events.InventoryClickEvent;
-import fr.openmc.api.packetmenulib.events.InventoryCloseEvent;
+import fr.openmc.api.packetmenulib.events.VirtualInventoryClickEvent;
+import fr.openmc.api.packetmenulib.events.VirtualInventoryCloseEvent;
 import fr.openmc.api.packetmenulib.menu.ClickType;
 import fr.openmc.api.packetmenulib.menu.InventoryType;
 import fr.openmc.api.packetmenulib.menu.Menu;
@@ -24,9 +24,10 @@ import java.util.Map;
 public class Page2 implements Menu {
 
     private final List<ButtonMenu> buttons = List.of(
-            new ShopsDisabledButton(), new CompanyDisabledButton(), new LeaderboardButton(),
-            new BankButton(), new ComingSoonButton(), new PreviousPageButton(),
-            new SettingsButton(), new MailboxButton(), new AdvancementsButton()
+            new HomeButton(), new BankButton(),
+            new DimensionButton(), new AdminShopButton(),
+            new ProfileButton(), new LeaderboardButton(),
+            new PreviousPageButton(), new SettingsButton(), new BitsButton(), new MailboxButton(), new AdvancementsButton()
     );
 
     private final Map<Integer, ItemStack> content = new HashMap<>();
@@ -41,7 +42,7 @@ public class Page2 implements Menu {
 
     @Override
     public Component getTitle(OMCPlayer player) {
-        return Component.text(FontImageWrapper.replaceFontImages(":offset_-26::omc_main_menu_page_2:"));
+        return Component.text(FontImageWrapper.replaceFontImages(":offset_-19::omc_main_menu_page_2:"));
     }
 
     @Override
@@ -55,7 +56,7 @@ public class Page2 implements Menu {
     }
 
     @Override
-    public void onInventoryClick(InventoryClickEvent event) {
+    public void onInventoryClick(VirtualInventoryClickEvent event) {
         OMCPlayer player = OMCPlayer.of(event.player());
 
         if (event.clickType() == ClickType.CLICK_OUTSIDE) {
@@ -88,7 +89,7 @@ public class Page2 implements Menu {
     }
 
     @Override
-    public void onInventoryClose(InventoryCloseEvent event) {
+    public void onInventoryClose(VirtualInventoryCloseEvent event) {
     }
 
     @Override

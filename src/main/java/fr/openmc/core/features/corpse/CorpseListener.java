@@ -26,7 +26,11 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import static fr.openmc.core.features.corpse.npc.CorpseNPCManager.COOLDOWN_GROUP;
 
 public class CorpseListener implements Listener {
 
@@ -84,7 +88,7 @@ public class CorpseListener implements Listener {
         String group = event.getGroup();
 
         if (ownerUUID == null) return;
-        if (group == null || !group.equals(CorpseNPCManager.COOLDOWN_GROUP)) return;
+        if (group == null || !group.equals(COOLDOWN_GROUP)) return;
 
         CorpseManager.deleteCorpse(ownerUUID, FoundTypes.NOT_FOUND);
     }
@@ -108,7 +112,7 @@ public class CorpseListener implements Listener {
                 return;
             }
 
-            if (DynamicCooldownManager.isReady(ownerUUID, "corpse")) return;
+            if (DynamicCooldownManager.isReady(ownerUUID, COOLDOWN_GROUP)) return;
 
             if (corpse.isKillByPlayer() && !player.getUniqueId().equals(corpse.getPlayerUUID())) {
                 OfflinePlayer offlinePlayer = CacheOfflinePlayer.getOfflinePlayer(player.getUniqueId());

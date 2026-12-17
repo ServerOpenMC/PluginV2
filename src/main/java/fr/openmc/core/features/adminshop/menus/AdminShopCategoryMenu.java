@@ -60,6 +60,7 @@ public class AdminShopCategoryMenu extends Menu {
         Map<String, ShopItem> categoryItems = AdminShopManager.getCategoryItems(categoryId);
 
         if (categoryItems != null) {
+            Runnable back = () -> new AdminShopCategoryMenu(getOwner(), categoryId).open();
             for (ShopItem item : categoryItems.values()) {
                 Material material = item.getMaterial();
 
@@ -72,16 +73,8 @@ public class AdminShopCategoryMenu extends Menu {
                     meta.lore(category ? List.of(TranslationManager.translation("feature.adminshop.right_click_choice"))
                             : AdminShopUtils.extractLoreForItem(item));
                 }).setOnClick(event -> {
-                    if (material.name().endsWith("_LEAVES"))
-                        AdminShopManager.openLeavesVariantsMenu(getOwner(), categoryId, item);
-                    else if (material.name().endsWith("_LOG"))
-                        AdminShopManager.openLogVariantsMenu(getOwner(), categoryId, item);
-                    else if (item.isHasColorVariant())
-                        AdminShopManager.openColorVariantsMenu(getOwner(), categoryId, item);
-                    else if (event.isLeftClick() && item.getInitialBuyPrice() > 0)
-                        AdminShopManager.openBuyConfirmMenu(getOwner(), categoryId, item.getId());
-                    else if (event.isRightClick() && item.getInitialSellPrice() > 0)
-                        AdminShopManager.openSellConfirmMenu(getOwner(), categoryId, item.getId());
+                    if (category) AdminShopManager.openVariantMenu(getOwner(), categoryId, item);
+                    else AdminShopManager.handleShopClick(getOwner(), categoryId, item, event, back);
                 }).setItemId(item.getId()));
             }
         }

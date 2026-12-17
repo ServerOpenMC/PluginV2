@@ -14,6 +14,7 @@ import fr.openmc.core.bootstrap.features.types.NotLoadInUnitTest;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.animations.commands.DebugAnimationCommand;
+import fr.openmc.core.features.animations.listeners.BlockSelfInteractionListener;
 import fr.openmc.core.features.animations.listeners.EmoteListener;
 import fr.openmc.core.features.animations.listeners.PlayerFinishJoiningListener;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
@@ -34,6 +35,7 @@ public class AnimationsManager extends Feature implements NotLoadInUnitTest, Loa
     @Override
     public void init() {
         OMCPlugin plugin = OMCPlugin.getInstance();
+        BlockSelfInteractionListener.register();
 
         saveAllAnimation(plugin);
 

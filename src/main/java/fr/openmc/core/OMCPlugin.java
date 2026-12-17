@@ -11,6 +11,7 @@ import fr.openmc.core.bootstrap.hooks.Hooks;
 import fr.openmc.core.bootstrap.integration.DatabaseManager;
 import fr.openmc.core.bootstrap.integration.ErrorReporter;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.integration.restart.RestartManager;
 import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.commands.admin.freeze.FreezeManager;
 import fr.openmc.core.commands.utils.SpawnManager;
@@ -19,6 +20,7 @@ import fr.openmc.core.features.analytics.AnalyticsManager;
 import fr.openmc.core.features.animations.AnimationsManager;
 import fr.openmc.core.features.bits.BitsManager;
 import fr.openmc.core.features.chatanimations.ChatAnimationManager;
+import fr.openmc.core.features.chatanimations.contents.quizz.QuizzManager;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.corpse.CorpseManager;
@@ -34,8 +36,11 @@ import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.economy.TransactionsManager;
 import fr.openmc.core.features.events.EventsManager;
+import fr.openmc.core.features.events.contents.christmas.ChristmasManager;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
-import fr.openmc.core.features.events.contents.halloween.managers.HalloweenManager;
+import fr.openmc.core.features.events.contents.deposit.DepositEventManager;
+import fr.openmc.core.features.events.contents.halloween.HalloweenFestivalManager;
+import fr.openmc.core.features.events.contents.opening.OpenManager;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsManager;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.ContestParticlesUtils;
 import fr.openmc.core.features.events.contents.weeklyevents.contents.contest.managers.ContestManager;
@@ -62,6 +67,7 @@ import fr.openmc.core.hooks.*;
 import fr.openmc.core.hooks.github.GitHubHook;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.listeners.ItemsAddersListener;
+import fr.openmc.core.registry.structures.model.CustomStructureManager;
 import fr.openmc.core.utils.text.MotdUtils;
 import io.papermc.paper.datapack.Datapack;
 import lombok.Getter;
@@ -101,6 +107,7 @@ public class OMCPlugin extends JavaPlugin {
             BitsManager::new,
             ScoreboardManager::new,
             HomesManager::new,
+            OpenManager::new,
             TPAManager::new,
             FreezeManager::new,
             TransactionsManager::new,
@@ -110,7 +117,6 @@ public class OMCPlugin extends JavaPlugin {
             AdminShopManager::new,
             HelpConfigManager::new,
             () -> new AnimationsManager(),
-            () -> new HalloweenManager(),
             QuestProgressSaveManager::new,
             MotdUtils::new,
             MascotsManager::new,
@@ -118,6 +124,8 @@ public class OMCPlugin extends JavaPlugin {
             MailboxManager::new,
             DiscordLinkManager::new,
             ProfileManager::new,
+            CustomStructureManager::new,
+            () -> new HalloweenFestivalManager(),
             () -> new ElevatorManager(),
             () -> new CorpseManager(),
             QuestsManager::new,
@@ -125,6 +133,7 @@ public class OMCPlugin extends JavaPlugin {
             DynamicCooldownManager::new,
             ContestManager::new,
             WeeklyEventsManager::new,
+            ChristmasManager::new,
             DailyEventsManager::new,
             ChatAnimationManager::new,
             EventsManager::new,
@@ -137,7 +146,9 @@ public class OMCPlugin extends JavaPlugin {
             BossbarManager::new,
             ShopManager::new,
             HomeIconCacheManager::new,
-            DimensionOpenerManager::new
+            DimensionOpenerManager::new,
+            QuizzManager::new,
+            DepositEventManager::new
     ));
 
     public static final List<Feature> loadedFeature = new ArrayList<>();
@@ -150,7 +161,8 @@ public class OMCPlugin extends JavaPlugin {
             new WorldGuardHook(),
             new ItemsAdderHook(),
             new FancyNpcsHook(),
-            new GitHubHook()
+            new GitHubHook(),
+            new WorldEditHook()
     ));
 
     @Override
@@ -244,6 +256,8 @@ public class OMCPlugin extends JavaPlugin {
         if (WorldGuardHook.isEnable()) {
             ContestParticlesUtils.spawnParticlesInRegion("spawn", Bukkit.getWorld("world"), Particle.CHERRY_LEAVES, 50, 70, 130);
         }
+
+        Bukkit.getScheduler().runTaskLater(this, RestartManager::restartIfRequired, 20L * 3);
     }
 
     /**
@@ -310,5 +324,9 @@ public class OMCPlugin extends JavaPlugin {
      */
     public static boolean isUnitTestVersion() {
         return OMCPlugin.instance.getServer().getVersion().contains("MockBukkit");
+    }
+
+    public static boolean isDevVersion() {
+        return Boolean.getBoolean("openmc.dev");
     }
 }

@@ -34,8 +34,8 @@ public class BitsManager extends Feature implements HasDatabase, HasCommands {
 
     private static BukkitTask bitsUpdateTask;
 
-    public static final double LINE_REQ = 500d;
-    public static final double BITS_PER_LINE_REQ = 250d;
+    public static final double LINE_REQ = 2d;
+    public static final double BITS_PER_LINE_REQ = 1d;
 
     @Override
     public void init() {
@@ -167,7 +167,6 @@ public class BitsManager extends Feature implements HasDatabase, HasCommands {
                 () -> {
                     OMCLogger.info("Applying all bits update for contributors");
                     applyAllContributorBitsUpdate();
-                    CityBankManager.applyAllCityInterests();
                     OMCLogger.info("All bits update for contributors applied successfully.");
 
                     bitsUpdateTask = null;
