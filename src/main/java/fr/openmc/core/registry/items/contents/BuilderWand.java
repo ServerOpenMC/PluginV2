@@ -11,11 +11,14 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 public class BuilderWand extends CustomItem implements UsableItem {
 
     private static final int RADIUS = 2;
+    private static final int MAX_DURABILITY = 1024;
 
     public BuilderWand(String namespaceId) {
         super(namespaceId);
@@ -23,11 +26,17 @@ public class BuilderWand extends CustomItem implements UsableItem {
 
     @Override
     public @NotNull ItemStack getVanilla() {
-        return ItemStack.of(Material.PAPER);
+        ItemStack item = ItemStack.of(Material.PAPER);
+        ItemMeta meta = item.getItemMeta();
+        if (meta instanceof Damageable damageable) {
+            damageable.setMaxDamage(MAX_DURABILITY);
+        }
+        item.setItemMeta(meta);
+        return item;
     }
 
     @Override
-    public void onLeftClick(Player player, PlayerInteractEvent event) {
+    public void onRightClick(Player player, PlayerInteractEvent event) {
         event.setCancelled(true);
         Block origin = event.getClickedBlock();
         if (origin == null) return;
@@ -38,8 +47,10 @@ public class BuilderWand extends CustomItem implements UsableItem {
 
         ItemStack wand = player.getInventory().getItemInMainHand();
         CustomStack cs = CustomStack.byItemStack(wand);
+
         if (cs == null) return;
 
+        boolean placed = false;
         for (int a = -RADIUS; a <= RADIUS; a++) {
             for (int b = -RADIUS; b <= RADIUS; b++) {
 
@@ -62,17 +73,32 @@ public class BuilderWand extends CustomItem implements UsableItem {
                     continue;
 
                 toPlace.setType(type, false);
+                placed = true;
 
                 if (player.getGameMode() != GameMode.CREATIVE) {
                     for (ItemStack item : player.getInventory().getContents()) {
-                        if (item == null)
-                            continue;
-                        if (item.getType() != type)
-                            continue;
+                        if (item == null) continue;
+                        if (item.getType() != type) continue;
 
                         item.setAmount(item.getAmount() - 1);
                         break;
                     }
+                }
+            }
+        }
+
+        if (placed && player.getGameMode() != GameMode.CREATIVE) {
+            ItemMeta meta = wand.getItemMeta();
+            if (meta instanceof Damageable damageable) {
+                if (damageable.getDamage() == 0)
+                    damageable.setMaxDamage(MAX_DURABILITY);
+
+                int damage = damageable.getDamage() + 1;
+                if (damage >= MAX_DURABILITY) {
+                    player.getInventory().setItemInMainHand(null);
+                } else {
+                    damageable.setDamage(damage);
+                    wand.setItemMeta(meta);
                 }
             }
         }

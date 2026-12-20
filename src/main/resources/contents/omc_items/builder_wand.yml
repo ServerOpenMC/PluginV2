@@ -12,8 +12,6 @@ items:
       model_path: items/builder_wand
     blocked_enchants:
       - ALL
-    durability:
-      usages: 1024
     attribute_modifiers:
       mainhand:
         attackDamage: 1

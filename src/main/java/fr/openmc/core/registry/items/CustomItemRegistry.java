@@ -26,6 +26,7 @@ import fr.openmc.core.features.itemsadder.elevator.ElevatorBlock;
 import fr.openmc.core.features.itemsadder.elevator.ElevatorColor;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.registry.items.contents.AywenCap;
+import fr.openmc.core.registry.items.contents.BuilderWand;
 import fr.openmc.core.registry.items.contents.Hammer;
 import fr.openmc.core.registry.items.listeners.BlockBreakListener;
 import fr.openmc.core.registry.items.listeners.BlockPlaceListener;
@@ -68,7 +69,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public final CustomItem MAILBOX_HOURGLASS = register("omc_menus:mailbox_hourglass", Material.PAPER);
 
     /* Items */
-    public final CustomItem BUILDER_WAND = register("omc_items:builder_wand", Material.NAUTILUS_SHELL);
+    public final CustomItem BUILDER_WAND = register(new BuilderWand("omc_items:builder_wand"));
     public final CustomItem CONTEST_SHELL = register("omc_contest:contest_shell", Material.NAUTILUS_SHELL);
     public final CustomItem AYWENITE = register("omc_items:aywenite", Material.AMETHYST_SHARD);
     public final CustomItem KEBAB = register("omc_foods:kebab", Material.COOKED_BEEF);
