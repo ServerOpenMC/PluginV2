@@ -42,6 +42,7 @@ public class MilestoneDialog {
 	 * @param messageStep l'incrément pour les étapes du dialogues
 	 */
 	public static void send(Player player, Enum<? extends MilestoneStep> step, List<Component> dialogs, int messageStep) {
+		addToMilestoneDialog(player);
 		List<DialogBody> body = new ArrayList<>();
 
 		for (int i = 0; i < messageStep; i++) {

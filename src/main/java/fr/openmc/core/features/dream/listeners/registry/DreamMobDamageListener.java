@@ -11,12 +11,21 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 
 public class DreamMobDamageListener implements Listener {
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerDamageDuringDialog(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        if (!MilestoneDialog.isInMilestoneDialog(player)) return;
+
+        event.setCancelled(true);
+    }
 
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {
@@ -39,6 +48,11 @@ public class DreamMobDamageListener implements Listener {
         Entity damager = event.getDamager();
 
         if (!(damaged instanceof Player p)) return;
+        if (MilestoneDialog.isInMilestoneDialog(p)) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (!(damager instanceof LivingEntity livingEntity)) return;
         if (!CustomMobRegistry.isCustomMob(livingEntity)) return;
 
@@ -47,7 +61,6 @@ public class DreamMobDamageListener implements Listener {
         if (!(customMob instanceof DreamMob<?> dreamMob)) return;
 
         event.setCancelled(true);
-	    if (MilestoneDialog.isInMilestoneDialog(p)) return;
 
         Vector kb = p.getLocation().toVector()
                 .subtract(livingEntity.getLocation().toVector())
