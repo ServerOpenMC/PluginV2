@@ -559,43 +559,44 @@ public class Quest {
      * @param authorizeDream Set if you authorize to increment progress in Dream world
      */
     public void incrementProgress(UUID playerUUID, int amount, boolean authorizeDream) {
-        if (!this.isFullyCompleted(playerUUID) && !this.progressLock.getOrDefault(playerUUID, false)) {
-            this.progressLock.put(playerUUID, true);
-			
-            try {
-                Player onlinePlayer = Bukkit.getPlayer(playerUUID);
-				if (onlinePlayer == null) return;
-				if (!onlinePlayer.isOnline()) return;
-                if ((!onlinePlayer.getGameMode().equals(GameMode.SURVIVAL)
-                        || (DreamUtils.isInDreamWorld(onlinePlayer)) && !authorizeDream)) return;
+        boolean fullyCompleted = this.isFullyCompleted(playerUUID);
+        boolean alreadyLocked = this.progressLock.getOrDefault(playerUUID, false);
+        if (fullyCompleted || alreadyLocked) return;
 
-                int currentProgress = this.progress.getOrDefault(playerUUID, 0);
-                int newProgress = currentProgress + amount;
-                int currentTarget = this.getCurrentTarget(playerUUID);
+        this.progressLock.put(playerUUID, true);
+        try {
+            Player onlinePlayer = Bukkit.getPlayer(playerUUID);
+            if (onlinePlayer == null || !onlinePlayer.isOnline()) return;
 
-                if (newProgress >= currentTarget) newProgress = currentTarget;
-	            
-	            if (currentProgress < currentTarget) {
-					this.progress.put(playerUUID, newProgress);
-                    this.checkTierCompletion(playerUUID);
-                    if (onlinePlayer.isOnline()) {
-                        if (this.isLargeActionBar && newProgress % 50 != 0) return;
-                        Component actionBar = Component.text()
-                                .append(Prefix.QUEST.getPrefixComponent(onlinePlayer))
-                                .append(Component.text(" » ", NamedTextColor.DARK_GRAY))
-                                .append(TranslationManager.translation("feature.quests.actionbar.progress_label")
-                                        .color(NamedTextColor.GRAY))
-                                .append(Component.space())
-                                .append(this.name.color(NamedTextColor.WHITE))
-                                .append(Component.text(" : ", NamedTextColor.GRAY))
-                                .append(Component.text(newProgress + "/" + currentTarget, NamedTextColor.GOLD))
-                                .build();
-                        onlinePlayer.sendActionBar(actionBar);
-                    }
+            boolean inDreamWorld = DreamUtils.isInDreamWorld(onlinePlayer);
+            if (onlinePlayer.getGameMode() != GameMode.SURVIVAL || (inDreamWorld && !authorizeDream)) return;
+
+            int currentProgress = this.progress.getOrDefault(playerUUID, 0);
+            int currentTarget = this.getCurrentTarget(playerUUID);
+            int newProgress = Math.min(currentProgress + amount, currentTarget);
+
+            if (currentProgress < currentTarget) {
+                this.progress.put(playerUUID, newProgress);
+
+                if (onlinePlayer.isOnline()) {
+                    if (this.isLargeActionBar && newProgress % 50 != 0) return;
+                    Component actionBar = Component.text()
+                            .append(Prefix.QUEST.getPrefixComponent(onlinePlayer))
+                            .append(Component.text(" » ", NamedTextColor.DARK_GRAY))
+                            .append(TranslationManager.translation("feature.quests.actionbar.progress_label")
+                                    .color(NamedTextColor.GRAY))
+                            .append(Component.space())
+                            .append(this.name.color(NamedTextColor.WHITE))
+                            .append(Component.text(" : ", NamedTextColor.GRAY))
+                            .append(Component.text(newProgress + "/" + currentTarget, NamedTextColor.GOLD))
+                            .build();
+                    onlinePlayer.sendActionBar(actionBar);
                 }
-            } finally {
-                this.progressLock.put(playerUUID, false);
             }
+
+            this.checkTierCompletion(playerUUID);
+        } finally {
+            this.progressLock.put(playerUUID, false);
         }
     }
 
