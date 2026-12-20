@@ -19,6 +19,8 @@ import fr.openmc.core.features.events.contents.christmas.mecanism.advent.AdventC
 import fr.openmc.core.features.events.contents.christmas.mecanism.advent.commands.AdventCalendarCommands;
 import fr.openmc.core.features.events.contents.christmas.mecanism.advent.models.AdventProgression;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.ChristmasDimensionManager;
+import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.DisableRespawnListener;
+import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.DisableRespawnPointListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.PlayerCommandListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.dimension.listeners.ReplaceBlockListener;
 import fr.openmc.core.features.events.contents.christmas.mecanism.gift.GiftManager;
@@ -70,6 +72,8 @@ public class ChristmasManager extends Feature implements HasListeners, LoadAfter
     public Set<ListenerFactory> getListeners() {
         return Set.of(
                 PlayerCommandListener::new,
+                DisableRespawnPointListener::new,
+                DisableRespawnListener::new,
                 ReplaceBlockListener::new,
                 GiftBreakListener::new,
                 GingerbreadListener::new,
