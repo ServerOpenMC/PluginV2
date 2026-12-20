@@ -460,6 +460,26 @@ public class ItemUtils {
 
     /**
      * Compare deux {@link ItemStack} pour vérifier s'ils sont similaires.
+     * Deux items sont considérés similaires s'ils ont les memes méta
+     *
+     * @param item1 le premier item à comparer
+     * @param item2 le second item à comparer
+     * @return true si les items sont similaires, false sinon
+     */
+    public static boolean isMetaSimilar(ItemStack item1, ItemStack item2) {
+        if (item1 == null || item2 == null) return false;
+
+        CustomStack custom1 = CustomStack.byItemStack(item1);
+        CustomStack custom2 = CustomStack.byItemStack(item2);
+        if (custom1 != null || custom2 != null) {
+            return custom1 != null && custom2 != null && custom1.getId().equals(custom2.getId());
+        }
+
+        return item1.isSimilar(item2);
+    }
+
+    /**
+     * Compare deux {@link ItemStack} pour vérifier s'ils sont similaires.
      * Deux items sont considérés similaires s'ils ont le même type
      *
      * @param item1 le premier item à comparer
