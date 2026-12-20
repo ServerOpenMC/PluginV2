@@ -36,6 +36,8 @@ public class BreakLogQuest extends Quest implements Listener {
         logWeights.put(Material.JUNGLE_LOG, 3);
         logWeights.put(Material.MANGROVE_LOG, 4);
         logWeights.put(Material.CHERRY_LOG, 4);
+        logWeights.put(Material.POPLAR_LOG, 4);
+        logWeights.put(Material.PALE_OAK_LOG, 4);
         logWeights.put(Material.CRIMSON_STEM, 5);
         logWeights.put(Material.WARPED_STEM, 5);
     }
