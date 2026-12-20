@@ -26,6 +26,11 @@ public class WorldGuardHook extends Hooks {
         return Collections.singleton("WorldGuard");
     }
 
+    /**
+     * Dit si la position est dans une région protégée
+     * @param location la position
+     * @return un boolean vérifiant si la position est dans une région protégée
+     */
     public static boolean isRegionConflict(Location location) {
         if (!isEnable()) return false;
 
