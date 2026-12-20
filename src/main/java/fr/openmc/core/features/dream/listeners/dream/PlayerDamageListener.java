@@ -6,11 +6,20 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 
 public class PlayerDamageListener implements Listener {
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerDamageDuringMilestoneDialog(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        if (!MilestoneDialog.isInMilestoneDialog(player)) return;
+
+        event.setCancelled(true);
+    }
+
     @EventHandler
     public void onFall(EntityDamageEvent event) {
         if (event.getCause() != EntityDamageEvent.DamageCause.FALL) return;
