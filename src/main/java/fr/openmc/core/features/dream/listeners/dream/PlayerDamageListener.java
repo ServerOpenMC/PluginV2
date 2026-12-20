@@ -19,7 +19,7 @@ public class PlayerDamageListener implements Listener {
             double fallDistance = player.getFallDistance();
             if (fallDistance < 5) return;
 
-            long secondsLost = (long) (fallDistance * 1.5);
+            long secondsLost = (long) (fallDistance * 1.2);
 
             DreamUtils.removeDreamTime(player, secondsLost, true);
             player.playSound(player.getEyeLocation(), Sound.ENTITY_PLAYER_BIG_FALL, 1f, 1f);
