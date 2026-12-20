@@ -1,6 +1,5 @@
 package fr.openmc.core.features.dream.milestone.quests;
 
-import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.contents.items.orb.SoulOrb;
 import fr.openmc.core.features.dream.events.AltarCraftingEvent;
@@ -31,8 +30,6 @@ public class SoulOrbQuest extends MilestoneQuest implements Listener {
 	@EventHandler
 	public void onSoulOrbCrafting(AltarCraftingEvent e) {
 		Player player = e.getPlayer();
-		if (!DreamUtils.isInDreamWorld(player)) return;
-		
 		DreamItem item = e.getCraftedItem();
 		if (item == null) return;
 		if (item instanceof SoulOrb) {

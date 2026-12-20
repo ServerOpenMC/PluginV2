@@ -3,6 +3,7 @@ package fr.openmc.core.features.dream.contents.mobs;
 import fr.openmc.core.features.dream.DreamDimensionManager;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
+import fr.openmc.core.utils.RandomUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -18,8 +19,8 @@ public class DreamStray extends DreamMob<Stray> {
         super(id,
                 TranslationManager.translation("feature.dream.mob.dream_stray"),
                 Stray.class,
-                9.0,
-                3L,
+                RandomUtils.randomBetween(21, 25),
+                RandomUtils.randomBetween(3L, 5L),
                 0.2,
                 1.2
         );

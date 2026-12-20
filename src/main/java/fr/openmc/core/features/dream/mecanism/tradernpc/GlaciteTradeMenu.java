@@ -75,7 +75,8 @@ public class GlaciteTradeMenu extends Menu {
 
         List<Component> loreTime = TranslationManager.translationLore(
                 "feature.dream.trader.menu.time.lore",
-                Component.text(1).color(NamedTextColor.DARK_PURPLE)
+                Component.text(1).color(NamedTextColor.DARK_PURPLE),
+                DreamItemRegistry.EWENITE.getSprite()
         );
 
         inventory.put(timeSlot,

@@ -10,12 +10,16 @@ import fr.openmc.riftengine.api.scanner.items.ItemEntry;
 import lombok.Getter;
 import net.kyori.adventure.text.ObjectComponent;
 import net.kyori.adventure.text.event.HoverEvent;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
 public abstract class CustomItem {
+    public static final NamespacedKey CUSTOM_KEY = new NamespacedKey("omc", "custom_item");
+
     @Getter
     private final String id;
     @Getter
@@ -41,7 +45,16 @@ public abstract class CustomItem {
 
     public ItemStack getItemsAdder() {
         CustomStack stack = CustomStack.getInstance(getId());
-        return stack != null ? stack.getItemStack() : null;
+
+        if (stack == null) return null;
+
+        ItemStack itemStack = stack.getItemStack();
+        if (itemStack != null) {
+            itemStack.editPersistentDataContainer(pdc ->
+                    pdc.set(CUSTOM_KEY, PersistentDataType.STRING, getId()));
+        }
+
+        return itemStack;
     }
 
     public CustomStack getCustomStack() {
@@ -83,6 +96,11 @@ public abstract class CustomItem {
             item = getVanilla();
         } else {
             item = getItemsAdder();
+        }
+
+        if (item != null) {
+            item.editPersistentDataContainer(pdc ->
+                    pdc.set(CUSTOM_KEY, PersistentDataType.STRING, getId()));
         }
 
         return item;

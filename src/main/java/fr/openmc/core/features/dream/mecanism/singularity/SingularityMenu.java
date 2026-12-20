@@ -140,7 +140,7 @@ public class SingularityMenu extends PaginatedMenu {
                 return;
             }
 
-            if (clickInMenu && !hasEnchantments(cursor)) {
+            if (clickInMenu && hasEnchantments(cursor)) {
                 event.setCancelled(true);
                 return;
             }
@@ -211,8 +211,8 @@ public class SingularityMenu extends PaginatedMenu {
     }
 
     private boolean hasEnchantments(ItemStack item) {
-        if (!item.getEnchantments().isEmpty()) return true;
         if (item.getType().equals(Material.ENCHANTED_BOOK)) return false;
+        if (!item.getEnchantments().isEmpty()) return true;
         if (item.getItemMeta() instanceof EnchantmentStorageMeta meta) {
             return !meta.getStoredEnchants().isEmpty();
         }

@@ -160,6 +160,8 @@ public class ItemLoot implements CustomLoot, RepresentedItem {
         if (!predicateToLoot) return null;
 
         return runBase(receiver, (items) -> {
+            if (receiver == null) return;
+
             if (receiver.getPlayer() == null) {
                 MailboxManager.sendItemsToOfflinePlayer(receiver, items.toArray(new ItemStack[0]));
             } else {

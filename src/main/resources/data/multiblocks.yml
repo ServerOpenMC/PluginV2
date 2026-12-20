@@ -9,7 +9,7 @@ multiblocks:
     vulnerable: false
     bossbar: true
   - type: CUBE
-    world: world_dream
+    world: world_omc_dream_dream
     origin:
       x: -171
       z: -117

@@ -26,14 +26,16 @@ public class PlayerDreamStructureListener implements Listener {
 
         Location from = e.getFrom();
         Location to = e.getTo();
-        if ((from.getBlockX() >> 4) == (to.getBlockX() >> 4)
-                && (from.getBlockY() >> 4) == (to.getBlockY() >> 4)
-                && (from.getBlockZ() >> 4) == (to.getBlockZ() >> 4)) {
+
+        if (from.getBlockX() == to.getBlockX()
+                && from.getBlockY() == to.getBlockY()
+                && from.getBlockZ() == to.getBlockZ()) {
             return;
         }
 
         DreamStructure oldStructure = DreamStructure.getDreamStructureAt(from);
         DreamStructure newStructure = DreamStructure.getDreamStructureAt(to);
+
         if (oldStructure == newStructure) return;
 
         // ** Détéction Sortie/Entrée

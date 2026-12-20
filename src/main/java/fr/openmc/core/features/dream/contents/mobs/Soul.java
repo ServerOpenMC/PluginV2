@@ -3,6 +3,7 @@ package fr.openmc.core.features.dream.contents.mobs;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.models.registry.DreamMob;
+import fr.openmc.core.features.milestones.dialogs.MilestoneDialog;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.registry.mobs.CustomMobRegistry;
 import fr.openmc.core.utils.RandomUtils;
@@ -17,6 +18,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
@@ -101,9 +103,21 @@ public class Soul extends DreamMob<Vex> {
 
     private void registerSoulLink(Vex vex, ArmorStand stand) {
         Bukkit.getPluginManager().registerEvent(EntityDamageEvent.class, new Listener() {
-        }, EventPriority.NORMAL, (listener, event) -> {
+        }, EventPriority.HIGHEST, (listener, event) -> {
             if (!(event instanceof EntityDamageEvent dmgEvent)) return;
             Entity entity = dmgEvent.getEntity();
+
+            if (dmgEvent instanceof EntityDamageByEntityEvent damageByEntityEvent
+                    && entity instanceof Player player
+                    && MilestoneDialog.isInMilestoneDialog(player)) {
+                Entity damager = damageByEntityEvent.getDamager();
+                if (damager.equals(vex) || damager.equals(stand)) {
+                    dmgEvent.setCancelled(true);
+                }
+                return;
+            }
+
+            if (dmgEvent.isCancelled()) return;
 
             if (entity.equals(vex) && stand.isValid() && stand instanceof LivingEntity armor) {
                 double newHealth = Math.max(0, armor.getHealth() - dmgEvent.getFinalDamage());

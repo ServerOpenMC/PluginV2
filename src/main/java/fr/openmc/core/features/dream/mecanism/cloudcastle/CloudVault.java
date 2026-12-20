@@ -41,10 +41,8 @@ public class CloudVault implements Listener {
         if (!DreamUtils.isInDreamWorld(player)) return;
 
         if (!(event.getBlock().getState() instanceof Vault)) return;
-        if (CLOUD_VAULT_LOOT_TABLE == null) return;
 
-
-        List<ItemLoot> itemLoots = CLOUD_VAULT_LOOT_TABLE.rollLootsWithAmount(player, 3).loots()
+        List<ItemLoot> itemLoots = CLOUD_VAULT_LOOT_TABLE.rollLootsWithAmount(null, 3).loots()
                 .stream()
                 .filter(loot -> loot instanceof ItemLoot)
                 .map(item -> (ItemLoot) item).toList();
