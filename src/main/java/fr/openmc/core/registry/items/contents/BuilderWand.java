@@ -1,39 +1,44 @@
-package iascript;
+package fr.openmc.core.registry.items.contents;
 
-import org.bukkit.plugin.Plugin;
-import org.bukkit.event.Event;
+import dev.lone.itemsadder.api.CustomStack;
+import fr.openmc.core.features.city.ProtectionsManager;
+import fr.openmc.core.registry.items.CustomItem;
+import fr.openmc.core.registry.items.options.UsableItem;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
-import dev.lone.itemsadder.api.*;
-import dev.lone.itemsadder.api.scriptinginternal.*;
-import fr.openmc.core.features.city.ProtectionsManager;
-
-public class builderwand extends ItemScript {
+public class BuilderWand extends CustomItem implements UsableItem {
 
     private static final int RADIUS = 2;
 
-    public void handleEvent(Plugin plugin, Event event, Player player, CustomStack $customStack, ItemStack $itemStack) {
-        if (!(event instanceof PlayerInteractEvent playerInteractEvent))
-            return;
-        playerInteractEvent.setCancelled(true);
-        Block origin = playerInteractEvent.getClickedBlock();
-        if (origin == null)
-            return;
+    public BuilderWand(String namespaceId) {
+        super(namespaceId);
+    }
 
-        BlockFace face = playerInteractEvent.getBlockFace();
+    @Override
+    public @NotNull ItemStack getVanilla() {
+        return ItemStack.of(Material.PAPER);
+    }
+
+    @Override
+    public void onLeftClick(Player player, PlayerInteractEvent event) {
+        event.setCancelled(true);
+        Block origin = event.getClickedBlock();
+        if (origin == null) return;
+
+        BlockFace face = event.getBlockFace();
         Material type = origin.getType();
-        if (type.isAir())
-            return;
+        if (type.isAir()) return;
 
         ItemStack wand = player.getInventory().getItemInMainHand();
         CustomStack cs = CustomStack.byItemStack(wand);
-        if (cs == null)
-            return;
+        if (cs == null) return;
 
         for (int a = -RADIUS; a <= RADIUS; a++) {
             for (int b = -RADIUS; b <= RADIUS; b++) {
@@ -46,23 +51,19 @@ public class builderwand extends ItemScript {
                     default -> base = null;
                 }
 
-                if (base == null)
-                    continue;
+                if (base == null) continue;
 
                 Block toPlace = base.getRelative(face);
 
-                if (base.getType() != type)
-                    continue;
-                if (!toPlace.getType().isAir())
-                    continue;
-                if (!ProtectionsManager.canInteract(player, toPlace.getLocation()))
-                    continue;
-                if (player.getGameMode() != org.bukkit.GameMode.CREATIVE && !player.getInventory().contains(type))
+                if (base.getType() != type) continue;
+                if (!toPlace.getType().isAir()) continue;
+                if (!ProtectionsManager.canInteract(player, toPlace.getLocation())) continue;
+                if (player.getGameMode() != GameMode.CREATIVE && !player.getInventory().contains(type))
                     continue;
 
                 toPlace.setType(type, false);
 
-                if (player.getGameMode() != org.bukkit.GameMode.CREATIVE) {
+                if (player.getGameMode() != GameMode.CREATIVE) {
                     for (ItemStack item : player.getInventory().getContents()) {
                         if (item == null)
                             continue;

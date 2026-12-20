@@ -68,6 +68,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public final CustomItem MAILBOX_HOURGLASS = register("omc_menus:mailbox_hourglass", Material.PAPER);
 
     /* Items */
+    public final CustomItem BUILDER_WAND = register("omc_items:builder_wand", Material.NAUTILUS_SHELL);
     public final CustomItem CONTEST_SHELL = register("omc_contest:contest_shell", Material.NAUTILUS_SHELL);
     public final CustomItem AYWENITE = register("omc_items:aywenite", Material.AMETHYST_SHARD);
     public final CustomItem KEBAB = register("omc_foods:kebab", Material.COOKED_BEEF);

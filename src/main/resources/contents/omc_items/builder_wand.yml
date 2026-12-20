@@ -1,9 +1,5 @@
 info:
   namespace: omc_items
-scripts:
-  builderwand:
-    enabled: true
-    path: iascript/builderwand
 items:
   builder_wand:
     permission: omc_items.builder_wand
@@ -18,14 +14,6 @@ items:
       - ALL
     durability:
       usages: 1024
-    events:
-      interact_mainhand:
-        right:
-          cancel: true
-          decrement_usages:
-            amount: 1
-          script:
-            name: builderwand
     attribute_modifiers:
       mainhand:
         attackDamage: 1
