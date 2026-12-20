@@ -5,8 +5,6 @@ import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
-import net.kyori.adventure.key.Key;
-import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -32,14 +30,17 @@ public class DreamRngLootManager {
                 ? Component.empty()
                 : TranslationManager.translation(
                         "feature.dream.rng.message.chance",
-                        Component.text(Math.round(event.getChance() * 1000.0) / 10.0).color(NamedTextColor.AQUA)
+                        Component.text((Math.round(event.getChance() * 1000.0) / 10.0) + "%").color(NamedTextColor.AQUA)
                 );
+
         MessagesManager.sendMessage(event.getPlayer(),
                 TranslationManager.translation(
                         "feature.dream.rng.message.loot",
                         prefix,
-                        Component.text(event.getAmount()).color(NamedTextColor.YELLOW),
-                        event.getItem().displayName(),
+                        Component.text(event.getPlayer().getName()),
+                        Component.text(event.getAmount()).color(NamedTextColor.YELLOW)
+                                .appendSpace()
+                                .append(event.getItem().displayName()),
                         chanceComponent
                 ), Prefix.DREAM, MessageType.INFO,false);
     }

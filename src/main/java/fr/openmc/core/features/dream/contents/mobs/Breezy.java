@@ -26,7 +26,7 @@ public class Breezy extends DreamMob<Breeze> implements Listener {
         super(id,
                 TranslationManager.translation("feature.dream.mob.breezy"),
                 Breeze.class,
-                100.0,
+                200.0,
                 5L,
                 0.7,
                 4.0
