@@ -12,6 +12,7 @@ import fr.openmc.core.features.dream.models.registry.items.DreamRarity;
 import fr.openmc.core.registry.items.options.UsableItem;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
+import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -72,10 +73,10 @@ public class MetalDetector extends DreamItem implements UsableItem {
                 List<CustomLoot> rewards = lootTable.rollLoots(player).loots();
 
                 for (CustomLoot loot : rewards) {
-                    if (!(loot instanceof ItemStack item)) continue;
+                    if (!(loot instanceof ItemLoot item)) continue;
 
                     Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
-                            Bukkit.getServer().getPluginManager().callEvent(new DreamRngLootEvent(player, item, item.getAmount(), lootTable.getChanceOf(item)))
+                            Bukkit.getServer().getPluginManager().callEvent(new DreamRngLootEvent(player, item.getItem(), item.getItem().getAmount(), lootTable.getChanceOf(item.getItem())))
                     );
                 }
 
