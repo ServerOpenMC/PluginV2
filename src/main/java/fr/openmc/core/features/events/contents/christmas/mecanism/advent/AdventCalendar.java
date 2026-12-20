@@ -34,17 +34,17 @@ public enum AdventCalendar {
     J10(10, List.of(19, 20, 28, 29), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 1)),
     J11(11, List.of(41, 42), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 32)),
     J12(12, List.of(12, 13), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 96)),
-    J13(13, List.of(27, 36), new ItemLoot(DreamItemRegistry.SOMNIFERE, 3)),
+    J13(13, List.of(0), new ItemLoot(DreamItemRegistry.SOMNIFERE, 3)),
     J14(14, List.of(37, 46), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.MODERN_BOX, 1)),
-    J15(15, List.of(0), new MoneyLoot(7000)),
-    J16(16, List.of(1, 2, 10, 11), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 128)),
+    J15(15, List.of(1, 2, 10, 11), new MoneyLoot(7000)),
+    J16(16, List.of(27, 36), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.AYWENITE, 128)),
     J17(17, List.of(26), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.LEGENDARY_GIFT, 1)),
     J18(18, List.of(14), new FreeClaimLoot(2)),
     J19(19, List.of(47), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.GINGERBREAD, 64)),
     J20(20, List.of(6, 7, 8, 15, 16, 17), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.ONIRISIME_GIFT, 1)),
     J21(21, List.of(24, 33), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.CHRISTMAS_LOOTBOX, 2)),
-    J22(22, List.of(48), new BitsLoot(200)),
-    J23(23, List.of(3), new MoneyLoot(10000)),
+    J22(22, List.of(3), new BitsLoot(200)),
+    J23(23, List.of(48), new MoneyLoot(10000)),
     J24(24, List.of(22, 23, 31, 32), new ItemLoot(OMCRegistry.CUSTOM_ITEMS.PLUSH_PERE_AYWEN, 1));
 
     private final Integer day;
