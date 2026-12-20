@@ -101,4 +101,21 @@ public record ItemModel(ItemInfo info, ItemResource resource, ItemGraphics graph
         if (getModel() == null) return null;
         return IdentifierUtils.normalizeId(this.getModel(), info.namespace());
     }
+
+    public boolean isVanillaModel() {
+        return this.hasModel() && this.modelId() != null && this.modelId().startsWith("minecraft:");
+    }
+
+    public String getVanillaBedrockIdentifier() {
+        if (!this.hasModel()) return null;
+
+        String modelId = this.modelId();
+        if (modelId == null) return null;
+        String blockPrefix = "minecraft:block/";
+        String itemPrefix = "minecraft:item/";
+        if (modelId.startsWith(blockPrefix)) return "minecraft:" + modelId.substring(blockPrefix.length());
+        if (modelId.startsWith(itemPrefix)) return "minecraft:" + modelId.substring(itemPrefix.length());
+
+        return null;
+    }
 }

@@ -27,7 +27,10 @@ public class ItemEntry {
     private final String namespace;
     private final String key;
     private final Integer customModelData;
+
     private final Material material;
+    private final Material blockMaterial;
+
     private final String tooltipResourceId;
 
     private final ItemResource resource;
@@ -44,6 +47,7 @@ public class ItemEntry {
             String key,
             Integer customModelData,
             Material material,
+            Material blockMaterial,
             String tooltipResourceId,
 
             // * Méthodes de création d'items (moderne ou legacy)
@@ -60,6 +64,7 @@ public class ItemEntry {
         this.key = key;
         this.customModelData = customModelData;
         this.material = material;
+        this.blockMaterial = blockMaterial;
         this.tooltipResourceId = tooltipResourceId;
         this.resource = resource;
         this.graphics = graphics;
@@ -94,24 +99,30 @@ public class ItemEntry {
         String tooltipResourceId = YmlUtils.getString(data, "tooltip_style", null);
 
         IABehaviour behaviour = IABehaviour.from(itemInfo, data, equipements);
-        Integer customModelData = null;
 
-
+        Material blockMaterial = null;
         if (behaviour.isBlock()
                 && behaviour instanceof BlocksBehaviour blockBehaviour
                 && itemGraphics.icon() == null) {
-            material = blockBehaviour.blockState().materialBlock();
+            blockMaterial = blockBehaviour.blockState().materialBlock();
         }
 
-        Map<String, Integer> map = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null).get(material);
-        if (map != null && map.get(namespace + ":" + key) != null)
-            customModelData = map.get(namespace + ":" + key);
+        Map<Material, Map<String, Integer>> cmdCache = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null);
+        String namespacedId = namespace + ":" + key;
+
+        Integer customModelData = findCustomModelData(cmdCache, material, namespacedId);
+        if (customModelData == null && blockMaterial != null) {
+            Integer blockCmd = findCustomModelData(cmdCache, blockMaterial, namespacedId);
+            if (blockCmd != null) customModelData = blockCmd;
+            material = blockMaterial;
+        }
 
         return new ItemEntry(
                 namespace,
                 key,
                 customModelData,
                 material,
+                blockMaterial,
                 tooltipResourceId,
                 itemResource,
                 itemGraphics,
@@ -120,6 +131,13 @@ public class ItemEntry {
                 behaviour,
                 sourceYml
         );
+    }
+
+    private static Integer findCustomModelData(Map<Material, Map<String, Integer>> cache,
+                                               Material material, String namespacedId) {
+        if (cache == null || material == null) return null;
+        Map<String, Integer> byId = cache.get(material);
+        return byId == null ? null : byId.get(namespacedId);
     }
 
     private static Map<String, Object> applyTemplate(Map<?, ?> template, Map<?, ?> data) {

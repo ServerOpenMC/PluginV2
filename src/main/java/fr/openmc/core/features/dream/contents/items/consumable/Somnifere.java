@@ -13,7 +13,7 @@ public class Somnifere extends DreamItem {
                 "omc_dream:somnifere",
                 TranslationManager.translation("feature.dream.item.somnifere.name"),
                 DreamRarity.RARE,
-                Material.POTION,
+                Material.PAPER,
                 true
         ));
     }

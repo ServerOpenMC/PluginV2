@@ -67,7 +67,7 @@ items:
       - <lang:itemsadder.omc_foods.the_mixture.lore.1>
     components_nbt_file: "nbt/the_mixture_nbt.json"
     resource:
-      material: POTION
+      material: PAPER
       generate: false
       model_path: the_mixture
 
