@@ -37,6 +37,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -431,14 +432,16 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     }
 
     public Optional<CustomItem> get(ItemStack stack) {
-        if (stack == null) return Optional.empty();
+        if (stack == null || stack.getType().isAir()) return Optional.empty();
 
-        if (!ItemsAdderHook.isEnable())
-            throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
+        String pdcId = stack.getPersistentDataContainer().get(CustomItem.CUSTOM_KEY, PersistentDataType.STRING);
+        if (pdcId != null) {
+            Optional<CustomItem> found = this.get(pdcId);
+            if (found.isPresent()) return found;
+        }
 
-
+        if (!ItemsAdderHook.isEnable()) return Optional.empty();
         CustomStack itemIa = CustomStack.byItemStack(stack);
-
         if (itemIa == null) return Optional.empty();
 
         return this.get(itemIa.getNamespacedID());
@@ -460,9 +463,7 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
     public CustomItem getOrThrow(ItemStack stack) {
         if (stack == null) throw new IllegalArgumentException("ItemStack cannot be null");
 
-        if (!ItemsAdderHook.isEnable())
-            throw new IllegalStateException("Impossible d'avoir un CustomItem via un Block, néccésite que ItemsAdder soit activé");
-
+        if (!ItemsAdderHook.isEnable()) return null;
 
         CustomStack itemIa = CustomStack.byItemStack(stack);
 
@@ -473,13 +474,18 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
         return register(name, new CustomItem(name) {
             @Override
             public @NotNull ItemStack getVanilla() {
+                item.editPersistentDataContainer(pdc ->
+                        pdc.set(CustomItem.CUSTOM_KEY, PersistentDataType.STRING, name));
                 return item;
             }
         });
     }
 
     public CustomItem register(String name, Material item) {
-        return register(name, new ItemStack(item));
+        ItemStack stack = new ItemStack(item);
+        stack.editPersistentDataContainer(pdc ->
+                pdc.set(CustomItem.CUSTOM_KEY, PersistentDataType.STRING, name));
+        return register(name, stack);
     }
 
     public CustomItem register(String name, Material material, String displayName) {
@@ -487,6 +493,8 @@ public class CustomItemRegistry extends Registry<String, CustomItem>
             @Override
             public @NotNull ItemStack getVanilla() {
                 ItemStack item = new ItemStack(material);
+                item.editPersistentDataContainer(pdc ->
+                        pdc.set(CustomItem.CUSTOM_KEY, PersistentDataType.STRING, name));
                 ItemMeta meta = item.getItemMeta();
                 meta.displayName(Component.text(displayName).decoration(TextDecoration.ITALIC, false));
                 item.setItemMeta(meta);

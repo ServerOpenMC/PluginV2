@@ -39,7 +39,6 @@ public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> 
     public void bootstrap(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(RegistryEvents.ENCHANTMENT.compose()
                 .newHandler(this::loadEnchantmentInBootstrap));
-
     }
 
     private void loadEnchantmentInBootstrap(RegistryComposeEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
@@ -61,7 +60,6 @@ public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> 
     @Override
     public void postInit() {
         for (CustomEnchantment e : values()) {
-
             for (int level = 1; level <= e.getMaxLevel(); level++) {
                 OMCRegistry.CUSTOM_ITEMS.register(
                         e.getKey().asMinimalString() + level,

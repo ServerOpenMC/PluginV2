@@ -15,6 +15,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("UnstableApiUsage")
@@ -56,6 +57,9 @@ public abstract class CustomEnchantment {
 
                 meta.addStoredEnchant(enchantment, level, false);
                 bookEnchanted.setItemMeta(meta);
+
+                bookEnchanted.editPersistentDataContainer(pdc ->
+                        pdc.set(CustomItem.CUSTOM_KEY, PersistentDataType.STRING, getKey().asString()));
                 return bookEnchanted;
             }
         };
