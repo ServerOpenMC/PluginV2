@@ -20,7 +20,7 @@ public record ItemGraphics(
             return new ItemGraphics(null, null, null, null, null, Material.PAPER);
 
         Material material = Material.matchMaterial(
-                YmlUtils.getString(graphics, "material", ItemResource.DEFAULT_MATERIAL).toUpperCase()
+                YmlUtils.getString(data, "material", ItemResource.DEFAULT_MATERIAL).toUpperCase()
         );
 
         if (material == null)

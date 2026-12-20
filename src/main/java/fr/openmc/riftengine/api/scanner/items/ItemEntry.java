@@ -93,6 +93,8 @@ public class ItemEntry {
         ItemGraphics itemGraphics = ItemGraphics.from(data);
 
         Material material = getMaterial(itemResource, itemGraphics);
+        if (key.contains("fishing_rod"))
+            System.out.println("material " + material);
         ItemInfo itemInfo = ItemInfo.from(namespace, key, material);
         ItemModel itemModel = new ItemModel(itemInfo, itemResource, itemGraphics);
 
@@ -185,10 +187,10 @@ public class ItemEntry {
     }
 
     private static Material getMaterial(ItemResource resource, ItemGraphics graphics) {
-        if (resource != null && resource.material() != null)
+        if (resource != null && resource.material() != null && !resource.material().equals(Material.PAPER))
             return resource.material();
 
-        if (graphics != null && graphics.material() != null)
+        if (graphics != null && graphics.material() != null && !graphics.material().equals(Material.PAPER))
             return graphics.material();
 
         return Material.valueOf(ItemResource.DEFAULT_MATERIAL);
