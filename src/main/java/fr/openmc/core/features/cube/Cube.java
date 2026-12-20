@@ -2,6 +2,7 @@ package fr.openmc.core.features.cube;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.cube.events.CubeEnableBubbleEvent;
+import fr.openmc.core.features.cube.events.EnterCubeZoneEvent;
 import fr.openmc.core.features.cube.listeners.RepulseEffectListener;
 import fr.openmc.core.features.cube.multiblocks.MultiBlock;
 import fr.openmc.core.features.cube.tasks.CorruptedBubbleTask;
@@ -284,6 +285,7 @@ public class Cube extends MultiBlock {
     }
 
     private void startBossBarUpdater() {
+        Cube cube = this;
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -292,6 +294,7 @@ public class Cube extends MultiBlock {
                         double distance = player.getLocation().distanceSquared(getCenter());
 
                         if (distance <= 50 * 50) {
+                            Bukkit.getPluginManager().callEvent(new EnterCubeZoneEvent(player, cube));
                             player.showBossBar(cubeBossBar);
                         } else {
                             player.hideBossBar(cubeBossBar);
