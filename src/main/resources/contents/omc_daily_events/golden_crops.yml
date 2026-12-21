@@ -19,7 +19,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         hardness: 4
 
   # --- Golden Melon ---
@@ -39,7 +39,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         hardness: 4
 
   golden_beetroot:

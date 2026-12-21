@@ -19,7 +19,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_potato_stem
         hardness: 4
         break_tools_blacklist:
@@ -46,7 +46,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_potato_stem
         hardness: 4
         break_tools_blacklist:
@@ -70,7 +70,7 @@ items:
       block:
         placed_model:
           type: REAL_WIRE
-          break_particles: ITEM
+          break_particles: BLOCK
         drop_when_mined: false
 
   # --- Baked potato ---
@@ -88,7 +88,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
           hardness: 3
 
 
@@ -107,7 +107,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_carrot_stem
         hardness: 4
         break_tools_blacklist:
@@ -133,7 +133,7 @@ items:
       block:
         placed_model:
           type: REAL_WIRE
-          break_particles: ITEM
+          break_particles: BLOCK
         drop_when_mined: false
 
   # --- Beetroot ---
@@ -151,7 +151,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_beetroot_stem
         hardness: 4
         break_tools_blacklist:
@@ -175,7 +175,7 @@ items:
       block:
         placed_model:
           type: REAL_WIRE
-          break_particles: ITEM
+          break_particles: BLOCK
         drop_when_mined: false
 
   # --- Nether Wart ---
@@ -193,7 +193,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_nether_wart_stem
         hardness: 3
         break_tools_blacklist:
@@ -217,7 +217,7 @@ items:
       block:
         placed_model:
           type: REAL_WIRE
-          break_particles: ITEM
+          break_particles: BLOCK
         drop_when_mined: false
 
   # --- Onion ---
@@ -235,7 +235,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         hardness: 4
         break_tools_blacklist:
           - WOODEN_HOE
@@ -262,7 +262,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         up_block: omc_daily_events:obese_golden_apple_stem
         hardness: 4
         break_tools_blacklist:
@@ -286,7 +286,7 @@ items:
       block:
         placed_model:
           type: REAL_WIRE
-          break_particles: ITEM
+          break_particles: BLOCK
         drop_when_mined: false
 
   # PEELED VERSIONS
@@ -305,7 +305,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
 
   # --- Peeled Beetroot---
   peeled_obese_beetroot:
@@ -322,7 +322,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
 
   # --- Peeled Carrot---
   peeled_obese_carrot:
@@ -339,7 +339,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
 
   # --- Peeled Onion---
   peeled_obese_onion:
@@ -356,7 +356,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
 
 recipes:
   crafting_table:

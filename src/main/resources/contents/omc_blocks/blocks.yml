@@ -16,7 +16,7 @@ items:
         drop_on_silk_touch: true
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         break_tools_whitelist:
           - IRON_PICKAXE
           - DIAMOND_PICKAXE
@@ -51,7 +51,7 @@ items:
         drop_on_silk_touch: true
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         break_tools_whitelist:
           - IRON_PICKAXE
           - DIAMOND_PICKAXE
@@ -83,7 +83,7 @@ items:
         no_explosion: false
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         break_tools_whitelist:
           - IRON_PICKAXE
           - DIAMOND_PICKAXE

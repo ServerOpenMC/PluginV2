@@ -14,7 +14,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -38,7 +38,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -62,7 +62,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -86,7 +86,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -110,7 +110,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -134,7 +134,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -158,7 +158,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -182,7 +182,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -206,7 +206,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
@@ -230,7 +230,7 @@ items:
       block:
         placed_model:
           type: REAL_NOTE
-          break_particles: ITEM
+          break_particles: BLOCK
         sound:
           break:
             name: BLOCK_STONE_BREAK
