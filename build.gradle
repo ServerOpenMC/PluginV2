@@ -216,6 +216,7 @@ tasks.register('runServerRestart', RunServer, devServer)
 tasks.runServer {
     doFirst {
         file('run/restart.flag').delete()
+        standardInput = System.in
     }
     finalizedBy tasks.named('runServerRestart')
 }
