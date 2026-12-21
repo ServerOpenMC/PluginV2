@@ -28,14 +28,6 @@ public class YmlUtils {
         return String.valueOf(obj);
     }
 
-    public static Integer getInt(Map<?, ?> map, String key, Integer def) {
-        if (map == null) return def;
-        Object obj = map.get(key);
-        if (obj == null) return def;
-        if (obj instanceof Number n) return n.intValue();
-        return Integer.parseInt(obj.toString());
-    }
-
     public static Boolean getBool(Map<?, ?> map, String key, Boolean def) {
         if (map == null) return def;
         Object obj = map.get(key);
@@ -44,12 +36,28 @@ public class YmlUtils {
         return Boolean.parseBoolean(obj.toString());
     }
 
+    public static Integer getInt(Map<?, ?> map, String key, Integer def) {
+        if (map == null) return def;
+        Double d = toDouble(map.get(key));
+        return d == null ? def : d.intValue();
+    }
+
     public static Double getDouble(Map<?, ?> map, String key, Double def) {
         if (map == null) return def;
-        Object obj = map.get(key);
-        if (obj == null) return def;
-        if (obj instanceof Number n) return n.doubleValue();
-        return Double.parseDouble(obj.toString());
+        Double d = toDouble(map.get(key));
+        return d == null ? def : d;
+    }
+
+    public static Long getLong(Map<?, ?> map, String key, Long def) {
+        if (map == null) return def;
+        Double d = toDouble(map.get(key));
+        return d == null ? def : d.longValue();
+    }
+
+    public static Float getFloat(Map<?, ?> map, String key, Float def) {
+        if (map == null) return def;
+        Double d = toDouble(map.get(key));
+        return d == null ? def : d.floatValue();
     }
 
     public static Map<String, String> getStringMap(Map<?, ?> map, String key) {
@@ -97,5 +105,16 @@ public class YmlUtils {
 
     public static Map<String, Object> deepCopy(Map<?, ?> original) {
         return (Map<String, Object>) deepCopyObject(original);
+    }
+
+    private static Double toDouble(Object obj) {
+        if (obj instanceof Number n) return n.doubleValue();
+        if (obj instanceof String s) {
+            try {
+                return Double.parseDouble(s.trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return null;
     }
 }

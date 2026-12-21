@@ -93,8 +93,6 @@ public class ItemEntry {
         ItemGraphics itemGraphics = ItemGraphics.from(data);
 
         Material material = getMaterial(itemResource, itemGraphics);
-        if (key.contains("fishing_rod"))
-            System.out.println("material " + material);
         ItemInfo itemInfo = ItemInfo.from(namespace, key, material);
         ItemModel itemModel = new ItemModel(itemInfo, itemResource, itemGraphics);
 

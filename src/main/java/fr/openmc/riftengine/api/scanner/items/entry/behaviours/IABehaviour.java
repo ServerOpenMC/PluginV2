@@ -4,6 +4,7 @@ import fr.openmc.riftengine.api.scanner.equipements.EquipementEntry;
 import fr.openmc.riftengine.api.scanner.items.entry.ItemInfo;
 import fr.openmc.riftengine.api.scanner.items.entry.behaviours.armors.ArmorsBehaviour;
 import fr.openmc.riftengine.api.scanner.items.entry.behaviours.block.BlocksBehaviour;
+import fr.openmc.riftengine.api.scanner.items.entry.behaviours.furniture.FurnitureBehaviour;
 
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,9 @@ public interface IABehaviour {
         IABehaviour behaviour = BlocksBehaviour.detectBlockBehaviour(info, data, resourceObj);
 
         if (behaviour instanceof EmptyBehaviour) {
+            behaviour = FurnitureBehaviour.detect(info, data);
+        }
+        if (behaviour instanceof EmptyBehaviour) {
             return ArmorsBehaviour.detectArmorBehaviour(info, data, equipements);
         }
 
@@ -23,7 +27,7 @@ public interface IABehaviour {
     }
 
     default boolean isItem() {
-        return !this.isBlock();
+        return !this.isBlock() && !this.isFurniture();
     }
 
     default boolean isArmor() {
@@ -32,5 +36,9 @@ public interface IABehaviour {
 
     default boolean isBlock() {
         return this instanceof BlocksBehaviour;
+    }
+
+    default boolean isFurniture() {
+        return this instanceof FurnitureBehaviour;
     }
 }
