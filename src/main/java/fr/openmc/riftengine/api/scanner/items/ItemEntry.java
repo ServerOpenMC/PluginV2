@@ -1,6 +1,6 @@
 package fr.openmc.riftengine.api.scanner.items;
 
-import fr.openmc.core.OMCRegistry;
+import dev.lone.itemsadder.api.CustomStack;
 import fr.openmc.core.utils.YmlUtils;
 import fr.openmc.riftengine.api.scanner.equipements.EquipementEntry;
 import fr.openmc.riftengine.api.scanner.items.entry.ItemGraphics;
@@ -10,8 +10,11 @@ import fr.openmc.riftengine.api.scanner.items.entry.ItemResource;
 import fr.openmc.riftengine.api.scanner.items.entry.behaviours.IABehaviour;
 import fr.openmc.riftengine.api.scanner.items.entry.behaviours.block.BlocksBehaviour;
 import fr.openmc.riftengine.api.utils.IdentifierUtils;
+import fr.openmc.riftengine.core.RiftPlugin;
 import lombok.Getter;
 import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -92,12 +95,27 @@ public class ItemEntry {
         ItemResource itemResource = ItemResource.from(data);
         ItemGraphics itemGraphics = ItemGraphics.from(data);
 
+        String namespacedId = namespace + ":" + key;
         Material material = getMaterial(itemResource, itemGraphics);
+        Integer customModelData = null;
+
+        CustomStack stack = CustomStack.getInstance(namespacedId);
+        if (stack != null) {
+            ItemStack itemStack = stack.getItemStack();
+            material = itemStack.getType();
+
+            ItemMeta meta = itemStack.getItemMeta();
+            if (meta != null && meta.hasCustomModelData()) {
+                customModelData = meta.getCustomModelData();
+            }
+        } else {
+            RiftPlugin.getInstance().getLogger().warning("Item inconnu d'ItemsAdder : " + namespacedId);
+        }
+
         ItemInfo itemInfo = ItemInfo.from(namespace, key, material);
         ItemModel itemModel = new ItemModel(itemInfo, itemResource, itemGraphics);
 
         String tooltipResourceId = YmlUtils.getString(data, "tooltip_style", null);
-
         IABehaviour behaviour = IABehaviour.from(itemInfo, data, equipements);
 
         Material blockMaterial = null;
@@ -105,16 +123,6 @@ public class ItemEntry {
                 && behaviour instanceof BlocksBehaviour blockBehaviour
                 && itemGraphics.icon() == null) {
             blockMaterial = blockBehaviour.blockState().materialBlock();
-        }
-
-        Map<Material, Map<String, Integer>> cmdCache = OMCRegistry.SCANNERS.CUSTOM_MODEL_DATA_CACHE.getCache(null);
-        String namespacedId = namespace + ":" + key;
-
-        Integer customModelData = findCustomModelData(cmdCache, material, namespacedId);
-        if (customModelData == null && blockMaterial != null) {
-            Integer blockCmd = findCustomModelData(cmdCache, blockMaterial, namespacedId);
-            if (blockCmd != null) customModelData = blockCmd;
-            material = blockMaterial;
         }
 
         return new ItemEntry(
@@ -131,13 +139,6 @@ public class ItemEntry {
                 behaviour,
                 sourceYml
         );
-    }
-
-    private static Integer findCustomModelData(Map<Material, Map<String, Integer>> cache,
-                                               Material material, String namespacedId) {
-        if (cache == null || material == null) return null;
-        Map<String, Integer> byId = cache.get(material);
-        return byId == null ? null : byId.get(namespacedId);
     }
 
     private static Map<String, Object> applyTemplate(Map<?, ?> template, Map<?, ?> data) {
