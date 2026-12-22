@@ -1,15 +1,19 @@
 package fr.openmc.riftengine.api.scanner.furniture;
 
 import com.google.gson.JsonObject;
+import fr.openmc.riftengine.api.scanner.items.ItemEntry;
 import fr.openmc.riftengine.api.scanner.items.entry.behaviours.furniture.FurnitureBehaviour;
 
 import java.nio.file.Path;
 import java.util.Locale;
 
-public record FurnitureEntry(String namespace,
-                             String key,
-                             FurnitureBehaviour behaviour,
-                             JsonObject model) {
+public record FurnitureEntry(
+        String namespace,
+        String key,
+        ItemEntry item,
+        FurnitureBehaviour behaviour,
+        JsonObject model
+) {
     public String namespacedId() {
         return namespace + ":" + key;
     }

@@ -30,7 +30,10 @@ public class FurnitureScanner extends AbstractScanner<Map<String, FurnitureEntry
             System.out.println("item " + item.namespacedId());
             if (!(item.getBehaviour() instanceof FurnitureBehaviour furniture)) continue;
             System.out.println("furniture " + furniture.toString());
-            if (!furniture.enabled() || furniture.entity() != FurnitureEntityType.ITEM_DISPLAY) continue;
+            if (!furniture.enabled()
+                    || (furniture.entity() != FurnitureEntityType.ITEM_DISPLAY
+                    && furniture.entity() != FurnitureEntityType.ARMOR_STAND
+                    && furniture.entity() != FurnitureEntityType.ITEM_FRAME)) continue;
             System.out.println("load " + furniture.toString());
 
             FurnitureEntry entry = load(input.javaRoot(), item, furniture);
@@ -64,6 +67,6 @@ public class FurnitureScanner extends AbstractScanner<Map<String, FurnitureEntry
 
         // todo: a faire si besojn .adjustLegacyModel()
 
-        return new FurnitureEntry(item.getNamespace(), item.getKey(), furniture, model);
+        return new FurnitureEntry(item.getNamespace(), item.getKey(), item, furniture, model);
     }
 }
