@@ -41,6 +41,8 @@ public class ItemEntry {
     private final ItemModel model;
     private final Function<Path, Map<String, Path>> resourcePath;
 
+    private final String componentsNbtFile;
+
     private final IABehaviour behaviour;
 
     private final Path sourceYml;
@@ -59,6 +61,7 @@ public class ItemEntry {
             ItemModel model,
             Function<Path, Map<String, Path>> resourcePath,
 
+            String componentsNbtFile,
             IABehaviour behaviour,
 
             Path sourceYml
@@ -73,6 +76,7 @@ public class ItemEntry {
         this.graphics = graphics;
         this.model = model;
         this.resourcePath = resourcePath;
+        this.componentsNbtFile = componentsNbtFile;
         this.behaviour = behaviour;
         this.sourceYml = sourceYml;
     }
@@ -125,6 +129,12 @@ public class ItemEntry {
             blockMaterial = blockBehaviour.blockState().materialBlock();
         }
 
+        String componentsNbtFile = YmlUtils.getString(
+                data,
+                "components_nbt_file",
+                null
+        );
+
         return new ItemEntry(
                 namespace,
                 key,
@@ -136,6 +146,7 @@ public class ItemEntry {
                 itemGraphics,
                 itemModel,
                 resolvePathFunction(namespace, itemGraphics, itemResource),
+                componentsNbtFile,
                 behaviour,
                 sourceYml
         );
@@ -157,6 +168,16 @@ public class ItemEntry {
         }
 
         return result;
+    }
+
+    public Path getComponentsNbtFile() {
+        if (componentsNbtFile == null || componentsNbtFile.isBlank()) {
+            return null;
+        }
+
+        return sourceYml.getParent()
+                .resolve(componentsNbtFile)
+                .normalize();
     }
 
     public Map<String, String> getBestResourcesId() {
