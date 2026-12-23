@@ -1,16 +1,14 @@
 package fr.openmc.core.registry.structures;
 
-import fr.openmc.core.bootstrap.features.types.LoadIfEnable;
 import fr.openmc.core.bootstrap.registries.KeyedRegistry;
 import fr.openmc.core.bootstrap.registries.Registry;
-import fr.openmc.core.hooks.WorldEditHook;
 
 import java.io.File;
 
 import static fr.openmc.core.registry.structures.model.CustomStructureManager.STRUCTURE_FOLDER;
 
 public class CustomStructureRegistry extends Registry<String, CustomStructure>
-        implements KeyedRegistry<String, CustomStructure>, LoadIfEnable<WorldEditHook> {
+        implements KeyedRegistry<String, CustomStructure> {
 
     public static final String STRUCTURE_KEY = "omc_structure";
 

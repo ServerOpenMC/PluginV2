@@ -33,6 +33,9 @@ public final class OMCScheduler {
             return;
         }
 
+        // MockBukkit avance les ticks sans avancer l'heure réelle : la tâche se replanifierait à l'infini
+        if (OMCPlugin.isUnitTestVersion()) return;
+
         long ticks = Math.clamp((long) Math.ceil(remainingMs / 50.0), 1, MAX_REFRESH_TICKS);
 
         task.setCurrent(Bukkit.getScheduler().runTaskLater(
