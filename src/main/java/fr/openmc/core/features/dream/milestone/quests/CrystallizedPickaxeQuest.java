@@ -20,7 +20,6 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -30,7 +29,6 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 	
 	private static final int cubeX = -171;
 	private static final int cubeZ = -117;
-	private static Location cubeLoc;
 
 	public CrystallizedPickaxeQuest() {
 		super(
@@ -45,6 +43,13 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 						Component.text(cubeZ).color(NamedTextColor.BLUE)
 				),
 				(player) -> new BukkitRunnable() {
+					private final Location cubeLoc = new Location(
+							DreamDimensionManager.DREAM_WORLD,
+							cubeX,
+							DreamDimensionManager.DREAM_WORLD.getHighestBlockYAt(cubeX, cubeZ),
+							cubeZ
+					);
+
 					@Override
 					public void run() {
 						if (!player.isOnline() || !DreamUtils.isInDream(player)) {
@@ -56,8 +61,8 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 							this.cancel();
 							return;
 						}
-						int distance = (int) player.getLocation().distance(getCubeLocation());
-						String direction = DirectionUtils.getDirectionArrow(player, getCubeLocation());
+						int distance = (int) player.getLocation().distance(cubeLoc);
+						String direction = DirectionUtils.getDirectionArrow(player, cubeLoc);
 						player.sendActionBar(TranslationManager.translation(
 								"feature.dream.actionbar.cube_distance",
 								Component.text(distance).color(NamedTextColor.GOLD),
@@ -91,16 +96,5 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 		if (MilestonesManager.getPlayerStep(MilestoneType.DREAM, player) == DreamSteps.FIND_CUBE.ordinal()) {
 			this.actionsAfterDialog.accept(player);
 		}
-	}
-
-	/**
-	 * Calcule la position du cube au premier appel, une fois le monde des rêves chargé.
-	 */
-	private static Location getCubeLocation() {
-		if (cubeLoc == null) {
-			World dreamWorld = DreamDimensionManager.DREAM_WORLD;
-			cubeLoc = new Location(dreamWorld, cubeX, dreamWorld.getHighestBlockYAt(cubeX, cubeZ), cubeZ);
-		}
-		return cubeLoc;
 	}
 }
