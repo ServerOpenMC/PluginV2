@@ -11,14 +11,15 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class SkullUtils {
@@ -101,5 +102,25 @@ public class SkullUtils {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         head.setData(DataComponentTypes.PROFILE, ResolvableProfile.resolvableProfile(profile));
         return head;
+    }
+
+    public static void save() {
+        File file = OMCPlugin.getInstance().getDataPath()
+                .resolve("heads.yml").toFile();
+
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(file);
+
+        Set<String> heads = ConcurrentHashMap.newKeySet();
+
+        heads.addAll(config.getStringList("heads"));
+        heads.addAll(CUSTOM_CACHE.keySet());
+
+        config.set("heads", new ArrayList<>(heads));
+
+        try {
+            config.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

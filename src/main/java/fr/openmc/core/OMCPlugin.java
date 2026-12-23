@@ -68,6 +68,7 @@ import fr.openmc.core.hooks.github.GitHubHook;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.listeners.ItemsAddersListener;
 import fr.openmc.core.registry.structures.model.CustomStructureManager;
+import fr.openmc.core.utils.bukkit.SkullUtils;
 import fr.openmc.core.utils.text.MotdUtils;
 import io.papermc.paper.datapack.Datapack;
 import lombok.Getter;
@@ -272,6 +273,8 @@ public class OMCPlugin extends JavaPlugin {
         for (Feature feature : loadedFeature) {
             feature.startSave();
         }
+
+        SkullUtils.save();
 
         /* REGISTRIES */
         OMCRegistry.stopAll();
