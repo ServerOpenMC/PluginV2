@@ -29,7 +29,6 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 	
 	private static final int cubeX = -171;
 	private static final int cubeZ = -117;
-	private static final Location cubeLoc = new Location(DreamDimensionManager.DREAM_WORLD, cubeX, DreamDimensionManager.DREAM_WORLD.getHighestBlockYAt(cubeX, cubeZ), cubeZ);
 
 	public CrystallizedPickaxeQuest() {
 		super(
@@ -44,6 +43,13 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 						Component.text(cubeZ).color(NamedTextColor.BLUE)
 				),
 				(player) -> new BukkitRunnable() {
+					private final Location cubeLoc = new Location(
+							DreamDimensionManager.DREAM_WORLD,
+							cubeX,
+							DreamDimensionManager.DREAM_WORLD.getHighestBlockYAt(cubeX, cubeZ),
+							cubeZ
+					);
+
 					@Override
 					public void run() {
 						if (!player.isOnline() || !DreamUtils.isInDream(player)) {
@@ -55,8 +61,8 @@ public class CrystallizedPickaxeQuest extends MilestoneQuest implements Listener
 							this.cancel();
 							return;
 						}
-						int distance = (int) player.getLocation().distance(CrystallizedPickaxeQuest.cubeLoc);
-						String direction = DirectionUtils.getDirectionArrow(player, CrystallizedPickaxeQuest.cubeLoc);
+						int distance = (int) player.getLocation().distance(cubeLoc);
+						String direction = DirectionUtils.getDirectionArrow(player, cubeLoc);
 						player.sendActionBar(TranslationManager.translation(
 								"feature.dream.actionbar.cube_distance",
 								Component.text(distance).color(NamedTextColor.GOLD),
