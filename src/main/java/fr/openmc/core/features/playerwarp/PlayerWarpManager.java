@@ -30,6 +30,7 @@ import java.util.UUID;
  */
 public class PlayerWarpManager extends Feature implements HasDatabase, HasCommands {
 
+    private static final String WAR_BYPASS_PERMISSION = "omc.admins.commands.playerwarp.bypass";
     private static final Map<UUID, PlayerWarp> warps = new HashMap<>();
 
     @Override
@@ -179,7 +180,7 @@ public class PlayerWarpManager extends Feature implements HasDatabase, HasComman
             return false;
         }
 
-        if (isCityAtWar(location)) {
+        if (isCityAtWar(location) && !player.hasPermission(WAR_BYPASS_PERMISSION)) {
             player.message().sendError(
                     TranslationManager.translation("feature.playerwarp.command.tp.city_in_war"),
                     Prefix.PWARP,
