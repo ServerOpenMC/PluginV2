@@ -6,6 +6,9 @@ import fr.openmc.core.bootstrap.features.Feature;
 import fr.openmc.core.bootstrap.features.types.HasCommands;
 import fr.openmc.core.bootstrap.features.types.HasDatabase;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.city.City;
+import fr.openmc.core.features.city.CityManager;
+import fr.openmc.core.features.city.CityType;
 import fr.openmc.core.features.playerwarp.commands.PlayerWarpCommand;
 import fr.openmc.core.utils.bukkit.PlayerUtils;
 import fr.openmc.core.utils.cache.CachePlayerName;
@@ -162,6 +165,7 @@ public class PlayerWarpManager extends Feature implements HasDatabase, HasComman
      * @param player joueur à téléporter
      * @param warp   warp de destination
      * @return true si la téléportation a été lancée, false si le monde du warp est indisponible
+     * ou si la ville de destination est en guerre
      */
     public static boolean teleport(OMCPlayer player, PlayerWarp warp) {
         Location location = warp.getLocation();
@@ -169,6 +173,15 @@ public class PlayerWarpManager extends Feature implements HasDatabase, HasComman
         if (location.getWorld() == null) {
             player.message().sendError(
                     TranslationManager.translation("feature.playerwarp.command.tp.world_unavailable"),
+                    Prefix.PWARP,
+                    true
+            );
+            return false;
+        }
+
+        if (isCityAtWar(location)) {
+            player.message().sendError(
+                    TranslationManager.translation("feature.playerwarp.command.tp.city_in_war"),
                     Prefix.PWARP,
                     true
             );
@@ -185,5 +198,19 @@ public class PlayerWarpManager extends Feature implements HasDatabase, HasComman
                 true
         );
         return true;
+    }
+
+    /**
+     * Indique si la location se trouve dans une ville en guerre.
+     * Les claims de villes n'existent que dans le monde "world".
+     *
+     * @param location location à vérifier
+     * @return true si la location est dans une ville en guerre, false sinon
+     */
+    private static boolean isCityAtWar(Location location) {
+        if (!location.getWorld().getName().equals("world")) return false;
+
+        City city = CityManager.getCityFromChunk(location.getBlockX() >> 4, location.getBlockZ() >> 4);
+        return city != null && (city.getType() == CityType.WAR || city.isInWar());
     }
 }
