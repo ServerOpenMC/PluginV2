@@ -3,7 +3,9 @@ package fr.openmc.core.features.displays.bossbar;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.bootstrap.features.Feature;
 import fr.openmc.core.bootstrap.features.types.HasCommands;
+ import fr.openmc.core.bootstrap.features.types.HasListeners;
 import fr.openmc.core.bootstrap.features.types.LoadAfterItemsAdder;
+import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.displays.bossbar.commands.BossBarCommand;
 import fr.openmc.core.features.displays.bossbar.contents.MainBossbar;
 import fr.openmc.core.features.dream.displays.DreamBossBar;
@@ -19,12 +21,13 @@ import java.util.*;
 /**
  * Gère l'enregistrement, l'affichage et la mise à jour des boss bars.
  */
-public class BossbarManager extends Feature implements HasCommands, LoadAfterItemsAdder {
+public class BossbarManager extends Feature implements HasCommands, LoadAfterItemsAdder, HasListeners {
     private static final List<BaseBossbar> registeredBossbar = new ArrayList<>();
 
     private static final Map<UUID, Map<String, BossBar>> activeBossbars = new HashMap<>();
     private static final Map<UUID, Map<String, Long>> lastUpdate = new HashMap<>();
     private static final Map<UUID, Set<String>> offBossbars = new HashMap<>();
+    private static final Map<UUID, List<String>> displayedOrder = new HashMap<>();
 
     @Override
     public void init() {
@@ -44,13 +47,24 @@ public class BossbarManager extends Feature implements HasCommands, LoadAfterIte
         );
     }
 
+    @Override
+    public Set<ListenerFactory> getListeners() {
+        return Set.of(BossbarListener::new);
+    }
+
     /**
      * Enregistre une liste de boss bars et les trie par poids décroissant.
      *
-     * @param bossbar Les boss bars à enregistrer
+     * @param bossbars Les boss bars à enregistrer
      */
-    public static void registerBossbars(BaseBossbar... bossbar) {
-        registeredBossbar.addAll(Arrays.asList(bossbar));
+    public static void registerBossbars(BaseBossbar... bossbars) {
+        for (BaseBossbar bossbar : bossbars) {
+            if (bossbar == null) continue;
+
+            registeredBossbar.removeIf(existing -> existing.id().equals(bossbar.id()));
+            registeredBossbar.add(bossbar);
+        }
+
         registeredBossbar.sort(Comparator.comparingInt(BaseBossbar::weight).reversed());
     }
 
@@ -79,7 +93,8 @@ public class BossbarManager extends Feature implements HasCommands, LoadAfterIte
 
         long now = System.currentTimeMillis();
 
-        List<String> orderedIds = new ArrayList<>();
+        Set<String> orderedIds = new LinkedHashSet<>();
+        boolean barCreated = false;
 
         // * Determination des bossbar a afficher
         for (BaseBossbar base : registeredBossbar) {
@@ -104,8 +119,8 @@ public class BossbarManager extends Feature implements HasCommands, LoadAfterIte
                             base.style(player)
                     );
 
-                    player.showBossBar(existing);
                     playerBars.put(id, existing);
+                    barCreated = true;
 
                     base.update(player, existing);
                     existing.progress(Math.clamp(base.progress(player), 0f, 1f));
@@ -137,12 +152,18 @@ public class BossbarManager extends Feature implements HasCommands, LoadAfterIte
         }
 
         // * Tri des boss bar pour l'affichage
-        for (String id : orderedIds) {
-            BossBar bar = playerBars.get(id);
-            if (bar != null) {
-                player.hideBossBar(bar);
-                player.showBossBar(bar);
+        List<String> currentOrder = new ArrayList<>(orderedIds);
+        List<String> previousOrder = displayedOrder.getOrDefault(uuid, List.of());
+
+        if (barCreated || !currentOrder.equals(previousOrder)) {
+            for (String id : currentOrder) {
+                BossBar bar = playerBars.get(id);
+                if (bar != null) {
+                    player.hideBossBar(bar);
+                    player.showBossBar(bar);
+                }
             }
+            displayedOrder.put(uuid, currentOrder);
         }
     }
 
@@ -223,14 +244,17 @@ public class BossbarManager extends Feature implements HasCommands, LoadAfterIte
      * @param player Le joueur
      */
     public static void removePlayer(Player player) {
-        Map<String, BossBar> bars = activeBossbars.remove(player.getUniqueId());
+        UUID uuid = player.getUniqueId();
+        Map<String, BossBar> bars = activeBossbars.remove(uuid);
         if (bars != null) {
             for (BossBar bar : bars.values()) {
                 player.hideBossBar(bar);
             }
         }
 
-        offBossbars.remove(player.getUniqueId());
+        offBossbars.remove(uuid);
+        lastUpdate.remove(uuid);
+        displayedOrder.remove(uuid);
     }
 
     private static BaseBossbar getRegistered(String id) {

@@ -81,7 +81,6 @@ public class MilestonesManager extends Feature implements HasDatabase, LoadAfter
             for (MilestoneModel data : milestoneData) {
 	            MilestoneType type = MilestoneType.valueOf(data.getType());
                 Milestone<?> milestone = type.getMilestone();
-                BossbarManager.registerBossbars(new MilestoneBossBar(milestone));
 	            milestone.getPlayerData().put(data.getUUID(), data);
             }
 			OMCLogger.infoFormatted("Milestones loaded successfully from the database!");
@@ -203,9 +202,21 @@ public class MilestonesManager extends Feature implements HasDatabase, LoadAfter
      */
     public static void registerMilestone(Milestone<?> milestone) {
 		if (milestone == null) return;
-		milestones.add(milestone);
-		
+		if (!milestones.add(milestone)) return;
+
 		registerQuestMilestone(milestone);
+        registerMilestoneBossBar(milestone);
+    }
+
+    /**
+     * Enregistre la boss bar associée à un milestone.
+     *
+     * @param milestone le milestone dont la boss bar doit être enregistrée
+     */
+    public static void registerMilestoneBossBar(Milestone<?> milestone) {
+        if (milestone.getBossBarOptions() == null) return;
+
+        BossbarManager.registerBossbars(new MilestoneBossBar(milestone));
     }
 
     /**
