@@ -30,13 +30,8 @@ public class PlayerSleepListener implements Listener {
 
     private final int DREAM_TELEPORT_DELAY = 20 * 3;
 
-    // Dernière nuit pendant laquelle chaque joueur s'est relevé de son lit
     private final Map<UUID, Long> lastNightLeftBed = new HashMap<>();
 
-    /**
-     * Un joueur qui se relève pendant la nuit perd sa chance de rêver cette nuit-là, même s'il se recouche.
-     * Quand la nuit est passée, l'heure est déjà au matin lors du réveil : ce réveil n'est donc pas compté.
-     */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerLeaveBed(PlayerBedLeaveEvent event) {
         World world = event.getPlayer().getWorld();
@@ -48,7 +43,6 @@ public class PlayerSleepListener implements Listener {
     @EventHandler
     public void onNightSkip(TimeSkipEvent event) {
         if (event.getSkipReason() == TimeSkipEvent.SkipReason.NIGHT_SKIP) {
-            // L'événement est appelé avant le réveil des joueurs, ceux qui dorment sont donc encore dans leur lit.
             for (Player player : event.getWorld().getPlayers()) {
                 if (!player.isSleeping()) continue;
                 if (hasLeftBedThisNight(player)) continue;
@@ -80,7 +74,7 @@ public class PlayerSleepListener implements Listener {
         }
     }
 
-    boolean hasLeftBedThisNight(Player player) {
+    private boolean hasLeftBedThisNight(Player player) {
         Long night = lastNightLeftBed.get(player.getUniqueId());
         return night != null && night == getNight(player.getWorld());
     }
