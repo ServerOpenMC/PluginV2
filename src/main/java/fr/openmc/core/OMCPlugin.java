@@ -52,6 +52,7 @@ import fr.openmc.core.features.leaderboards.LeaderBoardManager;
 import fr.openmc.core.features.mailboxes.MailboxManager;
 import fr.openmc.core.features.mainmenu.MainMenu;
 import fr.openmc.core.features.milestones.MilestonesManager;
+import fr.openmc.core.features.playerwarp.PlayerWarpManager;
 import fr.openmc.core.features.privatemessage.PrivateMessageManager;
 import fr.openmc.core.features.privatemessage.SocialSpyManager;
 import fr.openmc.core.features.profile.ProfileManager;
@@ -107,6 +108,7 @@ public class OMCPlugin extends JavaPlugin {
             BitsManager::new,
             ScoreboardManager::new,
             HomesManager::new,
+            PlayerWarpManager::new,
             OpenManager::new,
             TPAManager::new,
             FreezeManager::new,
