@@ -8,6 +8,7 @@ import fr.openmc.core.bootstrap.registries.RegistryLoadingType;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsRegistry;
 import fr.openmc.core.features.events.contents.deposit.DepositEventsRegistry;
 import fr.openmc.core.features.events.contents.weeklyevents.WeeklyEventsRegistry;
+import fr.openmc.core.hooks.WorldEditHook;
 import fr.openmc.core.registry.ambient.CustomAmbientRegistry;
 import fr.openmc.core.registry.enchantments.CustomEnchantmentRegistry;
 import fr.openmc.core.registry.items.CustomItemRegistry;
@@ -67,6 +68,7 @@ public final class OMCRegistry {
             new RegistryContext(() -> CUSTOM_MOBS = new CustomMobRegistry(),
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> CUSTOM_STRUCTURES = new CustomStructureRegistry(),
+                    WorldEditHook::isEnable,
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> WORLD_TEMPLATES = new WorldTemplateRegistry(),
                     RegistryLoadingType.BOOTSTRAP, RegistryLoadingType.RUNTIME),
@@ -77,6 +79,7 @@ public final class OMCRegistry {
             new RegistryContext(() -> DEPOSIT_EVENTS = new DepositEventsRegistry(),
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(() -> CUSTOM_REGIONS = new CustomRegionRegistry(),
+                    WorldEditHook::isEnable,
                     RegistryLoadingType.AFTER_IA),
             new RegistryContext(
                     () -> SCANNERS = new ScannerRegistry(),
@@ -88,6 +91,7 @@ public final class OMCRegistry {
     public static void bootstrapAll(BootstrapContext context) {
         for (RegistryContext ctx : OMCRegistry.ALL) {
             if (isNotTyped(ctx, RegistryLoadingType.BOOTSTRAP)) continue;
+            if (!ctx.condition().getAsBoolean()) continue;
 
             LifecycleRegistry r = null;
             try {
@@ -105,6 +109,7 @@ public final class OMCRegistry {
         for (RegistryContext ctx : OMCRegistry.ALL) {
             if (isTyped(ctx, RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) continue;
             if (isNotTyped(ctx, RegistryLoadingType.RUNTIME)) continue;
+            if (!ctx.condition().getAsBoolean()) continue;
 
             LifecycleRegistry r = null;
             try {
@@ -126,6 +131,7 @@ public final class OMCRegistry {
         for (RegistryContext ctx : OMCRegistry.ALL) {
             if (isTyped(ctx, RegistryLoadingType.NOT_LOADED_UNIT_TEST) && OMCPlugin.isUnitTestVersion()) continue;
             if (isNotTyped(ctx, RegistryLoadingType.AFTER_IA)) continue;
+            if (!ctx.condition().getAsBoolean()) continue;
 
             LifecycleRegistry r = null;
 
