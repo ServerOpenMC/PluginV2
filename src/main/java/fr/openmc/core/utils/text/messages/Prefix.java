@@ -23,6 +23,7 @@ public enum Prefix {
     CONTEST("<gradient:#FFB800:#F0DF49>contest</gradient>"),
     CORPSE("<gradient:#F82C5D:#F64545>corpse</gradient>"),
     HOME("<gradient:#80EF80:#9aec9a>home</gradient>"),
+    PWARP("<gradient:#8B5CF6:#C4B5FD>warp</gradient>"),
     FRIEND("<gradient:#68E98B:#0EFF6D>friend</gradient>"),
     MAYOR("<gradient:#FCD05C:#FBEF22>mayor</gradient>"),
     QUEST("<gradient:#4E76E3:#1A51E7>quest</gradient>"),
