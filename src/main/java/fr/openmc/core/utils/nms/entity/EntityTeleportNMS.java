@@ -2,7 +2,6 @@ package fr.openmc.core.utils.nms.entity;
 
 import net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.PositionPath;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.Location;

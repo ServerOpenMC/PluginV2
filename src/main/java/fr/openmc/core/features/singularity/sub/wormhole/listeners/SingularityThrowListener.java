@@ -1,13 +1,11 @@
 package fr.openmc.core.features.singularity.sub.wormhole.listeners;
 
-import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.singularity.sub.wormhole.WormHoleManager;
 import fr.openmc.core.features.singularity.sub.wormhole.models.WormHoleStage;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.bukkit.ParticleUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;

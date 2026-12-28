@@ -1,13 +1,13 @@
 package fr.openmc.core.features.singularity.contents.mobs;
 
 import fr.openmc.core.OMCPlugin;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.singularity.sub.wormhole.WormHoleManager;
 import fr.openmc.core.features.singularity.sub.wormhole.models.WormHoleStage;
 import fr.openmc.core.registry.mobs.CustomMob;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import org.bukkit.Location;
-import org.bukkit.entity.*;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Transformation;
