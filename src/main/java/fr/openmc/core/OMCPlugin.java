@@ -148,6 +148,7 @@ public class OMCPlugin extends JavaPlugin {
             HomeIconCacheManager::new,
             DimensionOpenerManager::new,
             QuizzManager::new,
+            DepositEventManager::new,
             DepositEventManager::new
     ));
 
