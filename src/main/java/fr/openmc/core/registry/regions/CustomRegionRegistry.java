@@ -3,6 +3,8 @@ package fr.openmc.core.registry.regions;
 import com.sk89q.worldedit.math.BlockVector3;
 import fr.openmc.core.bootstrap.registries.KeyedRegistry;
 import fr.openmc.core.bootstrap.registries.Registry;
+import fr.openmc.core.features.singularity.contents.regions.SingularityRegion;
+import net.kyori.adventure.key.Key;
 import fr.openmc.core.features.events.contents.halloween.witchhouse.TerrorHouseDimensionManager;
 import fr.openmc.core.registry.regions.content.ExampleRegion;
 import fr.openmc.core.registry.regions.preset.SquareRegion;
@@ -15,7 +17,7 @@ import java.util.Set;
 public class CustomRegionRegistry extends Registry<String, CustomRegion>
         implements KeyedRegistry<String, CustomRegion> {
 
-    public final ExampleRegion EXAMPLE_REGION = register(new ExampleRegion());
+    public final SingularityRegion SINGULARITY_REGION = register(new SingularityRegion());
 
     //Terror House Floor
     private final int MIN_X = -91;

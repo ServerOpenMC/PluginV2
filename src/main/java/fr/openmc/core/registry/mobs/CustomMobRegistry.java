@@ -18,6 +18,7 @@ import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.mobs.vampire.VampireSlave;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.*;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.contents.mobs.kraken.Kraken;
+import fr.openmc.core.features.singularity.contents.mobs.WormHole;
 import fr.openmc.core.features.events.contents.halloween.contents.mobs.easy.HouseSkeletonLV1;
 import fr.openmc.core.features.events.contents.halloween.contents.mobs.easy.HouseSpiderLV1;
 import fr.openmc.core.features.events.contents.halloween.contents.mobs.easy.HouseZombieLV1;
@@ -212,6 +213,11 @@ public class CustomMobRegistry extends Registry<String, CustomMobEntry>
     public final CustomMobEntry GIFT_ONIRISME = register(new CustomMobEntry(
             "omc_christmas:gift_onirisme",
             (id) -> new GiftMob(id, GiftType.ONIRISME)
+    ));
+
+    public final CustomMobEntry WORM_HOLE = register(new CustomMobEntry(
+            "omc_singularity:worm_hole",
+            WormHole::new
     ));
 
     public final static Set<UUID> HAS_BOSSBAR = new HashSet<>();
