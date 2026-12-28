@@ -4,9 +4,9 @@ import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.bootstrap.registries.KeyedRegistry;
 import fr.openmc.core.bootstrap.registries.Registry;
-import fr.openmc.core.features.dream.registries.enchantements.DreamSleeper;
-import fr.openmc.core.features.dream.registries.enchantements.Experientastic;
-import fr.openmc.core.features.dream.registries.enchantements.Soulbound;
+import fr.openmc.core.features.dream.contents.enchantements.DreamSleeper;
+import fr.openmc.core.features.dream.contents.enchantements.Experientastic;
+import fr.openmc.core.features.dream.contents.enchantements.Soulbound;
 import fr.openmc.core.features.events.contents.dailyevents.contents.bloodynight.contents.enchantments.Vampirism;
 import fr.openmc.core.features.events.contents.dailyevents.contents.goldenharvest.contents.enchantments.Plantation;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
@@ -39,7 +39,6 @@ public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> 
     public void bootstrap(BootstrapContext context) {
         context.getLifecycleManager().registerEventHandler(RegistryEvents.ENCHANTMENT.compose()
                 .newHandler(this::loadEnchantmentInBootstrap));
-
     }
 
     private void loadEnchantmentInBootstrap(RegistryComposeEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
@@ -61,7 +60,6 @@ public class CustomEnchantmentRegistry extends Registry<Key, CustomEnchantment> 
     @Override
     public void postInit() {
         for (CustomEnchantment e : values()) {
-
             for (int level = 1; level <= e.getMaxLevel(); level++) {
                 OMCRegistry.CUSTOM_ITEMS.register(
                         e.getKey().asMinimalString() + level,

@@ -2,9 +2,9 @@ package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
+import fr.openmc.core.features.dream.contents.DreamLootTableRegistry;
 import fr.openmc.core.features.dream.mecanism.rng.DreamRngLootEvent;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
-import fr.openmc.core.features.dream.registries.DreamLootTableRegistry;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import org.bukkit.Bukkit;
@@ -41,10 +41,8 @@ public class CloudVault implements Listener {
         if (!DreamUtils.isInDreamWorld(player)) return;
 
         if (!(event.getBlock().getState() instanceof Vault)) return;
-        if (CLOUD_VAULT_LOOT_TABLE == null) return;
 
-
-        List<ItemLoot> itemLoots = CLOUD_VAULT_LOOT_TABLE.rollLootsWithAmount(player, 3).loots()
+        List<ItemLoot> itemLoots = CLOUD_VAULT_LOOT_TABLE.rollLootsWithAmount(null, 3).loots()
                 .stream()
                 .filter(loot -> loot instanceof ItemLoot)
                 .map(item -> (ItemLoot) item).toList();

@@ -2,6 +2,7 @@ package fr.openmc.core.features.cube;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.cube.events.CubeEnableBubbleEvent;
+import fr.openmc.core.features.cube.events.EnterCubeZoneEvent;
 import fr.openmc.core.features.cube.listeners.RepulseEffectListener;
 import fr.openmc.core.features.cube.multiblocks.MultiBlock;
 import fr.openmc.core.features.cube.tasks.CorruptedBubbleTask;
@@ -122,7 +123,6 @@ public class Cube extends MultiBlock {
 
         velocity.setY(1);
 
-
         if (!isOnCube) {
             velocity.multiply(3);
         }
@@ -200,9 +200,6 @@ public class Cube extends MultiBlock {
         for (Player player : world.getPlayers()) {
             if (player.getLocation().distance(this.getCenter()) <= shockRadius) {
                 world.spawnParticle(Particle.FLASH, player.getLocation().add(0, 1, 0), 5, 0.3, 0.5, 0.3, 0.01);
-                world.playSound(player.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1f, 1f);
-            } else {
-                world.playSound(player.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 0.2f, 2f);
             }
         }
     }
@@ -288,6 +285,7 @@ public class Cube extends MultiBlock {
     }
 
     private void startBossBarUpdater() {
+        Cube cube = this;
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -296,6 +294,7 @@ public class Cube extends MultiBlock {
                         double distance = player.getLocation().distanceSquared(getCenter());
 
                         if (distance <= 50 * 50) {
+                            Bukkit.getPluginManager().callEvent(new EnterCubeZoneEvent(player, cube));
                             player.showBossBar(cubeBossBar);
                         } else {
                             player.hideBossBar(cubeBossBar);

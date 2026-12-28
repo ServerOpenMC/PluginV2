@@ -1,16 +1,18 @@
 package fr.openmc.core.features.events.contents.dailyevents.models.dailyevent;
 
-import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
-import fr.openmc.core.features.events.contents.dailyevents.tasks.EndEventTask;
 import fr.openmc.core.features.events.models.Event;
+import fr.openmc.core.utils.scheduler.OMCScheduler;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.stream.Collectors;
+
+import static fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager.outgoingEvent;
 
 public abstract class DailyEvent extends Event {
     /**
@@ -54,9 +56,6 @@ public abstract class DailyEvent extends Event {
                 .filter(p -> p.getWorld().getName().equals(this.getWorldEvent()))
                 .collect(Collectors.toSet());
 
-        // * Lancement de l'evenement
-        this.onStart().run();
-
         // * Application de l'ambience
         if (this instanceof HasAmbient ambient) {
             ambient.apply(receivers);
@@ -72,10 +71,13 @@ public abstract class DailyEvent extends Event {
             toast.getStartToastData().send(receivers);
         }
 
+        // * Lancement de l'evenement
+        this.onStart().run();
+
         // * Programmation de la fin de l'evenement
-        DailyEventsManager.endEventTask = new EndEventTask()
-                .runTaskLater(OMCPlugin.getInstance(),
-                        DailyEventsManager.outgoingEvent.getDailyEvent().getDuration() * 60L * 20L);
+        DailyEventsManager.endEventTask = OMCScheduler.runAt(
+                outgoingEvent.getScheduledEndDate(),
+                () -> outgoingEvent.getDailyEvent().end());
     }
 
     /**
@@ -87,7 +89,7 @@ public abstract class DailyEvent extends Event {
                 .filter(p -> p.getWorld().getName().equals(this.getWorldEvent()))
                 .collect(Collectors.toSet());
 
-        DailyEventsManager.outgoingEvent = null;
+        outgoingEvent = null;
         DailyEventsManager.endEventTask = null;
 
         // * Arret de l'evenement
@@ -111,5 +113,13 @@ public abstract class DailyEvent extends Event {
 
     public World getWorld() {
         return Bukkit.getWorld(this.getWorldEvent());
+    }
+
+    public boolean isAvailableAt(LocalDateTime date) {
+        if (this instanceof HasExclusiveMonth exclusive) {
+            return exclusive.getMonth() == date.getMonth();
+        }
+
+        return true;
     }
 }

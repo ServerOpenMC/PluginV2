@@ -5,9 +5,9 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamManager;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.events.GlaciteTradeEvent;
 import fr.openmc.core.features.dream.models.db.DreamPlayer;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
@@ -75,7 +75,8 @@ public class GlaciteTradeMenu extends Menu {
 
         List<Component> loreTime = TranslationManager.translationLore(
                 "feature.dream.trader.menu.time.lore",
-                Component.text(1).color(NamedTextColor.DARK_PURPLE)
+                Component.text(1).color(NamedTextColor.DARK_PURPLE),
+                DreamItemRegistry.EWENITE.getSprite()
         );
 
         inventory.put(timeSlot,
@@ -179,7 +180,8 @@ public class GlaciteTradeMenu extends Menu {
         if (trade.getEweniteCost() > 0)
             lore.addAll(TranslationManager.translationLore(
                     "feature.dream.trader.menu.trade.lore.ewenite",
-                    Component.text(trade.getEweniteCost()).color(NamedTextColor.DARK_PURPLE)
+                    Component.text(trade.getEweniteCost()).color(NamedTextColor.DARK_PURPLE),
+                    DreamItemRegistry.EWENITE.getSprite()
             ));
 
         lore.add(Component.text(""));

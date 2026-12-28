@@ -13,3 +13,15 @@ sounds:
     path: ambient/cube_idle2
     settings:
       subtitle: sounds.ambient.cube.idle2
+  steve_the_fish:
+    path: music/steve_the_fish
+    settings:
+      subtitle: sounds.music.steve_the_fish
+  it_time:
+    path: music/all_i_want_is_you
+    settings:
+      subtitle: sounds.music.it_time
+  christmas:
+    path: music/christmas
+    settings:
+      subtitle: sounds.music.christmas

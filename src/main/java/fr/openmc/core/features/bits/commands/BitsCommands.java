@@ -1,5 +1,6 @@
 package fr.openmc.core.features.bits.commands;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.commands.autocomplete.OnlinePlayerAutoComplete;
 import fr.openmc.core.features.bits.BitsManager;
 import fr.openmc.core.features.bits.menu.BitsMenu;
@@ -12,7 +13,6 @@ import fr.openmc.core.utils.text.messages.Prefix;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.*;
@@ -24,7 +24,7 @@ import revxrsal.commands.bukkit.annotation.CommandPermission;
 public class BitsCommands {
 
     @CommandPlaceholder()
-    public void getBits(
+    public static void mainCommand(
             Player sender
     ) {
         new BitsMenu(sender).open();
@@ -33,12 +33,14 @@ public class BitsCommands {
     @Subcommand("set")
     @Description("Permet de définir les bits d'un joueur")
     @CommandPermission("omc.admin.commands.bits.set")
-    public void setBits(CommandSender sender, @SuggestWith(OnlinePlayerAutoComplete.class) OfflinePlayer target, @Range(min = 1E-10) double amount) {
+    public void setBits(CommandSender sender,
+                        @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
+                        @Range(min = 1E-10) double amount) {
         BitsManager.setBits(target.getUniqueId(), amount);
         MessagesManager.sendMessage(sender,
                 TranslationManager.translation(
                         "feature.economy.bits.set.success",
-                        Component.text(target.getName()).color(NamedTextColor.YELLOW),
+                        target.getNameWithHead().color(NamedTextColor.YELLOW),
                         Component.text(BitsManager.getFormattedBits(target.getUniqueId())).color(NamedTextColor.YELLOW)
                 ),
                 Prefix.OPENMC, MessageType.SUCCESS, true);
@@ -55,13 +57,15 @@ public class BitsCommands {
     @Subcommand("add")
     @Description("Permet d'ajouter des bits à un joueur")
     @CommandPermission("omc.admin.commands.bits.add")
-    public void addBits(CommandSender player, @SuggestWith(OnlinePlayerAutoComplete.class) OfflinePlayer target, @Range(min = 1E-10) double amount) {
+    public void addBits(CommandSender player,
+                        @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
+                        @Range(min = 1E-10) double amount) {
         BitsManager.addBits(target.getUniqueId(), amount);
         MessagesManager.sendMessage(player,
                 TranslationManager.translation(
                         "feature.economy.bits.add.success",
                         Component.text(BitsManager.getFormattedBits(target.getUniqueId())).color(NamedTextColor.YELLOW),
-                        Component.text(target.getName()).color(NamedTextColor.YELLOW)
+                        target.getNameWithHead().color(NamedTextColor.YELLOW)
                 ),
                 Prefix.OPENMC, MessageType.SUCCESS, true);
         if (target.isOnline()) {
@@ -77,13 +81,15 @@ public class BitsCommands {
     @Subcommand("remove")
     @Description("Permet de retirer des bits à un joueur")
     @CommandPermission("omc.admin.commands.bits.remove")
-    public void removeBits(CommandSender player, @SuggestWith(OnlinePlayerAutoComplete.class) OfflinePlayer target, @Range(min = 1E-10) double amount) {
+    public void removeBits(CommandSender player,
+                           @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target,
+                           @Range(min = 1E-10) double amount) {
         if (BitsManager.withdrawBits(target.getUniqueId(), amount)) {
             MessagesManager.sendMessage(player,
                     TranslationManager.translation(
                             "feature.economy.bits.remove.success",
                             Component.text(BitsManager.getFormattedBits(target.getUniqueId())).color(NamedTextColor.YELLOW),
-                            Component.text(target.getName()).color(NamedTextColor.YELLOW)
+                            target.getNameWithHead().color(NamedTextColor.YELLOW)
                     ),
                     Prefix.OPENMC, MessageType.SUCCESS, true);
             if (target.isOnline()) {
@@ -102,12 +108,13 @@ public class BitsCommands {
     @Subcommand("reset")
     @Description("Permet de réinitialiser les bits d'un joueur")
     @CommandPermission("omc.admin.commands.bits.reset")
-    public void resetBits(CommandSender player, @SuggestWith(OnlinePlayerAutoComplete.class) OfflinePlayer target) {
+    public void resetBits(CommandSender player,
+                          @SuggestWith(OnlinePlayerAutoComplete.class) OMCOfflinePlayer target) {
         BitsManager.setBits(target.getUniqueId(), 0);
         MessagesManager.sendMessage(player,
                 TranslationManager.translation(
                         "feature.economy.bits.reset.success",
-                        Component.text(target.getName()).color(NamedTextColor.YELLOW),
+                        target.getNameWithHead().color(NamedTextColor.YELLOW),
                         Component.text(EconomyManager.getFormattedNumber(0)).color(NamedTextColor.YELLOW)
                 ),
                 Prefix.OPENMC, MessageType.SUCCESS, true);

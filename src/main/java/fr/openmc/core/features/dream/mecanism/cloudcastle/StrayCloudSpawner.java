@@ -1,7 +1,7 @@
 package fr.openmc.core.features.dream.mecanism.cloudcastle;
 
 import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.features.dream.registries.DreamMobsRegistry;
+import fr.openmc.core.features.dream.contents.DreamMobsRegistry;
 import fr.openmc.core.registry.mobs.CustomMob;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -32,7 +32,7 @@ public class StrayCloudSpawner {
 
             normal.setSpawnedEntity(snapshot);
 
-            NamespacedKey lootKey = new NamespacedKey("openmc", "cloud_castle/mob_spawner");
+            NamespacedKey lootKey = new NamespacedKey("omc_dream", "cloud_castle/mob_spawner");
             LootTable lootTable = Bukkit.getLootTable(lootKey);
 
             if (lootTable != null) {

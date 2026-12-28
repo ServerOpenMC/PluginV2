@@ -1,5 +1,6 @@
 package fr.openmc.core.features.quests.objects;
 
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.quests.events.QuestCompleteEvent;
@@ -14,6 +15,8 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -287,7 +290,7 @@ public class Quest {
         if (!playerCompletedTiers.contains(tierIndex) && tierIndex < this.tiers.size() && !this.isFullyCompleted(uuid)) {
             playerCompletedTiers.add(tierIndex);
             this.currentTier.put(uuid, Math.min(tierIndex + 1, this.tiers.size()));
-            Player player = Bukkit.getPlayer(uuid);
+            OMCPlayer player = OMCPlayer.of(uuid);
             QuestTier tier = this.tiers.get(tierIndex);
             boolean isLastTier = tierIndex == this.tiers.size() - 1;
 
@@ -409,7 +412,7 @@ public class Quest {
      * @param tierIndex The index of the tier for which to claim rewards
      * @return true if all rewards were claimed, false otherwise
      */
-    public boolean claimPendingRewards(Player player, int tierIndex) {
+    public boolean claimPendingRewards(OMCPlayer player, int tierIndex) {
         UUID playerUUID = player.getUniqueId();
         List<QuestReward> rewards = getPendingRewardsForTier(playerUUID, tierIndex);
         if (rewards == null || rewards.isEmpty()) {
@@ -556,43 +559,44 @@ public class Quest {
      * @param authorizeDream Set if you authorize to increment progress in Dream world
      */
     public void incrementProgress(UUID playerUUID, int amount, boolean authorizeDream) {
-        if (!this.isFullyCompleted(playerUUID) && !this.progressLock.getOrDefault(playerUUID, false)) {
-            this.progressLock.put(playerUUID, true);
-			
-            try {
-                Player onlinePlayer = Bukkit.getPlayer(playerUUID);
-				if (onlinePlayer == null) return;
-				if (!onlinePlayer.isOnline()) return;
-                if ((!onlinePlayer.getGameMode().equals(GameMode.SURVIVAL)
-                        || (DreamUtils.isInDreamWorld(onlinePlayer)) && !authorizeDream)) return;
+        boolean fullyCompleted = this.isFullyCompleted(playerUUID);
+        boolean alreadyLocked = this.progressLock.getOrDefault(playerUUID, false);
+        if (fullyCompleted || alreadyLocked) return;
 
-                int currentProgress = this.progress.getOrDefault(playerUUID, 0);
-                int newProgress = currentProgress + amount;
-                int currentTarget = this.getCurrentTarget(playerUUID);
+        this.progressLock.put(playerUUID, true);
+        try {
+            Player onlinePlayer = Bukkit.getPlayer(playerUUID);
+            if (onlinePlayer == null || !onlinePlayer.isOnline()) return;
 
-                if (newProgress >= currentTarget) newProgress = currentTarget;
-	            
-	            if (currentProgress < currentTarget) {
-					this.progress.put(playerUUID, newProgress);
-                    this.checkTierCompletion(playerUUID);
-                    if (onlinePlayer.isOnline()) {
-                        if (this.isLargeActionBar && newProgress % 50 != 0) return;
-                        Component actionBar = Component.text()
-                                .append(Prefix.QUEST.getPrefixComponent(onlinePlayer))
-                                .append(Component.text(" » ", NamedTextColor.DARK_GRAY))
-                                .append(TranslationManager.translation("feature.quests.actionbar.progress_label")
-                                        .color(NamedTextColor.GRAY))
-                                .append(Component.space())
-                                .append(this.name.color(NamedTextColor.WHITE))
-                                .append(Component.text(" : ", NamedTextColor.GRAY))
-                                .append(Component.text(newProgress + "/" + currentTarget, NamedTextColor.GOLD))
-                                .build();
-                        onlinePlayer.sendActionBar(actionBar);
-                    }
+            boolean inDreamWorld = DreamUtils.isInDreamWorld(onlinePlayer);
+            if (onlinePlayer.getGameMode() != GameMode.SURVIVAL || (inDreamWorld && !authorizeDream)) return;
+
+            int currentProgress = this.progress.getOrDefault(playerUUID, 0);
+            int currentTarget = this.getCurrentTarget(playerUUID);
+            int newProgress = Math.min(currentProgress + amount, currentTarget);
+
+            if (currentProgress < currentTarget) {
+                this.progress.put(playerUUID, newProgress);
+
+                if (onlinePlayer.isOnline()) {
+                    if (this.isLargeActionBar && newProgress % 50 != 0) return;
+                    Component actionBar = Component.text()
+                            .append(Prefix.QUEST.getPrefixComponent(onlinePlayer))
+                            .append(Component.text(" » ", NamedTextColor.DARK_GRAY))
+                            .append(TranslationManager.translation("feature.quests.actionbar.progress_label")
+                                    .color(NamedTextColor.GRAY))
+                            .append(Component.space())
+                            .append(this.name.color(NamedTextColor.WHITE))
+                            .append(Component.text(" : ", NamedTextColor.GRAY))
+                            .append(Component.text(newProgress + "/" + currentTarget, NamedTextColor.GOLD))
+                            .build();
+                    onlinePlayer.sendActionBar(actionBar);
                 }
-            } finally {
-                this.progressLock.put(playerUUID, false);
             }
+
+            this.checkTierCompletion(playerUUID);
+        } finally {
+            this.progressLock.put(playerUUID, false);
         }
     }
 
@@ -652,7 +656,19 @@ public class Quest {
     }
 
     private Component formattedQuestComponent(Component initial, String target, String s) {
-        return initial.replaceText(b -> {
+        Component result = initial;
+        if (result instanceof TranslatableComponent translatable) {
+            List<TranslationArgument> argument = translatable.arguments();
+
+            List<Component> components = new ArrayList<>();
+            for (TranslationArgument arg : argument) {
+                components.add(arg.asComponent());
+            }
+            components.addAll(List.of(Component.text(target), Component.text(s)));
+
+            result = translatable.arguments(components);
+        }
+        return result.replaceText(b -> {
             b.matchLiteral("[target]");
             b.replacement(String.valueOf(target));
         }).replaceText(b -> {

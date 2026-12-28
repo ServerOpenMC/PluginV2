@@ -2,122 +2,67 @@ package fr.openmc.core.features.friend;
 
 import com.j256.ormlite.dao.Dao;
 import com.j256.ormlite.dao.DaoManager;
-import com.j256.ormlite.stmt.QueryBuilder;
-import com.j256.ormlite.stmt.Where;
 import com.j256.ormlite.support.ConnectionSource;
 import com.j256.ormlite.table.TableUtils;
-import fr.openmc.core.bootstrap.integration.OMCLogger;
-import fr.openmc.core.utils.text.DateUtils;
 
 import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
+/**
+ * Gère la persistance des amitiés en base de données via ORMLite.
+ */
 public class FriendSQLManager {
 
-    private static Dao<Friend, UUID> friendsDao;
+    private static Dao<Friend, Long> friendsDao;
 
-
+    /**
+     * Initialise la table des amitiés si elle n'existe pas et crée le DAO associé.
+     *
+     * @param connectionSource connexion à la base de données
+     * @throws SQLException en cas d'erreur lors de l'initialisation
+     */
     public static void initDB(ConnectionSource connectionSource) throws SQLException {
         TableUtils.createTableIfNotExists(connectionSource, Friend.class);
         friendsDao = DaoManager.createDao(connectionSource, Friend.class);
     }
 
-    private static Friend getFriendObject(UUID first, UUID second) {
-        try {
-            QueryBuilder<Friend, UUID> query = friendsDao.queryBuilder();
-            Where<Friend, UUID> where = query.where();
-
-            where.or(where.eq("first", first).and().eq("second", second), where.eq("first", second).and().eq("second"
-                    , first)); // Bordel !!!!
-
-            List<Friend> objs = friendsDao.query(query.prepare());
-
-            if (objs.isEmpty()) {
-                return null;
-            } else {
-                return objs.getFirst();
-            }
-
-        } catch (SQLException e) {
-            OMCLogger.error("Failed to get Friends Object 1={} 2={}", first, second, e);
-            return null;
-        }
+    /**
+     * Charge toutes les amitiés depuis la base de données.
+     *
+     * @return la liste de toutes les amitiés
+     * @throws SQLException en cas d'erreur lors de la lecture
+     */
+    public static List<Friend> loadAll() throws SQLException {
+        return friendsDao.queryForAll();
     }
 
-    public static boolean addInDatabase(UUID first, UUID second) {
-        try {
-            return friendsDao.create(new Friend(first, second, Timestamp.valueOf(DateUtils.getLocalDateTime()))) != 0;
-        } catch (SQLException e) {
-            OMCLogger.error("Failed to add Friends in database", e);
-            return false;
-        }
+    /**
+     * Enregistre une nouvelle amitié en base de données.
+     *
+     * @param friend l'amitié à enregistrer
+     * @throws SQLException en cas d'erreur lors de l'écriture
+     */
+    public static void create(Friend friend) throws SQLException {
+        friendsDao.create(friend);
     }
 
-    public static boolean removeInDatabase(UUID first, UUID second) {
-        try {
-            return friendsDao.delete(getFriendObject(first, second)) != 0;
-        } catch (SQLException e) {
-            OMCLogger.error("Failed to remove Friends in database", e);
-            return false;
-        }
+    /**
+     * Supprime une amitié de la base de données.
+     *
+     * @param friend l'amitié à supprimer
+     * @throws SQLException en cas d'erreur lors de la suppression
+     */
+    public static void delete(Friend friend) throws SQLException {
+        friendsDao.delete(friend);
     }
 
-    public static boolean areFriends(UUID first, UUID second) {
-        return getFriendObject(first, second) != null;
-    }
-
-    public static boolean isBestFriend(UUID first, UUID second) {
-        return getFriendObject(first, second).isBestFriend();
-    }
-
-    public static boolean setBestFriend(UUID first, UUID second, boolean bestFriend) {
-        Friend friend = getFriendObject(first, second);
-        friend.setBestFriend(bestFriend);
-        try {
-            return friendsDao.update(friend) != 0;
-        } catch (SQLException e) {
-            OMCLogger.error("Failed to set Best Friends in database", e);
-            return false;
-        }
-    }
-
-    public static Timestamp getTimestamp(UUID first, UUID second) {
-        return getFriendObject(first, second).getDate();
-    }
-
-    public static CompletableFuture<List<UUID>> getAllFriendsAsync(UUID playerUUID) {
-        return CompletableFuture.supplyAsync(() -> {
-            List<UUID> friends = new ArrayList<>();
-
-            try {
-                QueryBuilder<Friend, UUID> query = friendsDao.queryBuilder();
-                query.where().eq("first", playerUUID).or().eq("second", playerUUID);
-                friendsDao.query(query.prepare()).forEach(friend -> friends.add(friend.getOther(playerUUID)));
-            } catch (SQLException e) {
-                OMCLogger.error("Failed to get a friends async", e);
-            }
-            return friends;
-        });
-    }
-
-    public static CompletableFuture<List<UUID>> getBestFriendsAsync(UUID playerUUID) {
-        return CompletableFuture.supplyAsync(() -> {
-            List<UUID> friends = new ArrayList<>();
-
-            try {
-                QueryBuilder<Friend, UUID> query = friendsDao.queryBuilder();
-                query.where().and(query.where().eq("first", playerUUID)
-                                .or().eq("second", playerUUID),
-                        query.where().eq("best_friend", true));
-                friendsDao.query(query.prepare()).forEach(friend -> friends.add(friend.getOther(playerUUID)));
-            } catch (SQLException e) {
-                OMCLogger.error("Failed to get Best Friends async", e);
-            }
-            return friends;
-        });
+    /**
+     * Met à jour une amitié existante en base de données.
+     *
+     * @param friend l'amitié à mettre à jour
+     * @throws SQLException en cas d'erreur lors de la mise à jour
+     */
+    public static void update(Friend friend) throws SQLException {
+        friendsDao.update(friend);
     }
 }

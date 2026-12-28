@@ -5,9 +5,9 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.core.commands.utils.Restart;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamItemRegistry;
 import fr.openmc.core.features.dream.events.TakeFromSingularityEvent;
 import fr.openmc.core.features.dream.models.registry.items.DreamItem;
-import fr.openmc.core.features.dream.registries.DreamItemRegistry;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -140,7 +140,7 @@ public class SingularityItemMenu extends PaginatedMenu {
                 return;
             }
 
-            if (clickInMenu && !hasEnchantments(cursor)) {
+            if (clickInMenu && hasEnchantments(cursor)) {
                 event.setCancelled(true);
                 return;
             }
@@ -211,8 +211,8 @@ public class SingularityItemMenu extends PaginatedMenu {
     }
 
     private boolean hasEnchantments(ItemStack item) {
-        if (!item.getEnchantments().isEmpty()) return true;
         if (item.getType().equals(Material.ENCHANTED_BOOK)) return false;
+        if (!item.getEnchantments().isEmpty()) return true;
         if (item.getItemMeta() instanceof EnchantmentStorageMeta meta) {
             return !meta.getStoredEnchants().isEmpty();
         }

@@ -4,6 +4,7 @@ import dev.lone.itemsadder.api.FontImages.FontImageWrapper;
 import fr.openmc.api.menulib.Menu;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.quests.QuestsManager;
@@ -21,7 +22,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
@@ -34,29 +34,29 @@ public class QuestsMenu extends Menu {
     private int currentPage;
     private static String TITLE;
     private final int totalPages;
-    private Player target;
+    private OMCPlayer target;
     private final Map<Integer, Integer> slotToQuestIndex = new HashMap<>();
 
-    public QuestsMenu(Player player, int currentPage) {
+    public QuestsMenu(OMCPlayer player, int currentPage) {
         super(player);
         this.currentPage = currentPage;
         this.totalPages = (int) Math.ceil(QuestsManager.getAllQuests().size() / 9.0F);
         this.target = player;
     }
 
-    public QuestsMenu(Player player, Player target, int currentPage) {
+    public QuestsMenu(OMCPlayer player, OMCPlayer target, int currentPage) {
         super(player);
         this.currentPage = currentPage;
         this.totalPages = (int) Math.ceil(QuestsManager.getAllQuests().size() / 9.0F);
         this.target = target;
     }
 
-    public QuestsMenu(Player player) {
+    public QuestsMenu(OMCPlayer player) {
         this(player, 0);
         this.target = player;
     }
 
-    public QuestsMenu(Player player, Player target) {
+    public QuestsMenu(OMCPlayer player, OMCPlayer target) {
         this(player, 0);
         this.target = target;
     }
@@ -264,9 +264,16 @@ public class QuestsMenu extends Menu {
             for (QuestReward reward : currentTier.getRewards()) {
                 if (reward instanceof QuestItemReward itemReward) {
                     ItemStack rewardItem = itemReward.getItemStack();
-                    String itemName = PlainTextComponentSerializer.plainText().serialize(rewardItem.displayName());
+
+                    Component name = rewardItem.getItemMeta() != null && rewardItem.getItemMeta().hasDisplayName()
+                            ? rewardItem.getItemMeta().displayName()
+                            : Component.translatable(rewardItem.translationKey());
+
+                    if (name == null)
+                        name = Component.text("Unknown Item", NamedTextColor.GRAY);
+
                     lore.add(Component.text("  - ", NamedTextColor.DARK_GRAY)
-                            .append(Component.text(itemName, NamedTextColor.WHITE))
+                            .append(name.color(NamedTextColor.WHITE).decoration(TextDecoration.ITALIC, false))
                             .append(Component.space())
                             .append(Component.text("x" + itemReward.getAmount(), NamedTextColor.GRAY))
                             .decoration(TextDecoration.ITALIC, false));

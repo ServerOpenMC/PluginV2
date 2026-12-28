@@ -21,7 +21,7 @@ public class ContainerUtils {
 		int total = 0;
 		for (ItemStack itemStack : container.getSnapshotInventory().getStorageContents()) {
 			if (itemStack == null) continue;
-			if (!ItemUtils.isSimilar(item, itemStack)) continue;
+			if (!ItemUtils.isMetaSimilar(item, itemStack)) continue;
 			total += itemStack.getAmount();
 		}
 		return total;
@@ -36,6 +36,6 @@ public class ContainerUtils {
 	 */
 	public static int removeItemsFromContainerInventory(Container container, ItemStack item, int amountToRemove) {
 		if (container == null) return 0;
-		return InventoryUtils.removeItemsFromInventory(container.getInventory(), item, amountToRemove);
+		return InventoryUtils.removeItemsFromInventory(container.getInventory(), item, amountToRemove, ItemUtils::isMetaSimilar);
 	}
 }

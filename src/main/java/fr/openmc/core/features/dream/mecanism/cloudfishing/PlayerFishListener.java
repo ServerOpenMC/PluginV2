@@ -5,6 +5,7 @@ import fr.openmc.core.features.dream.DreamUtils;
 import fr.openmc.core.features.dream.mecanism.rng.DreamRngLootEvent;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
+import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -69,10 +70,10 @@ public class PlayerFishListener implements Listener {
                     List<CustomLoot> rewards = lootTable.rollLoots(player).loots();
 
                     for (CustomLoot loot : rewards) {
-                        if (!(loot instanceof ItemStack item)) continue;
+                        if (!(loot instanceof ItemLoot item)) continue;
 
                         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () ->
-                                Bukkit.getServer().getPluginManager().callEvent(new DreamRngLootEvent(player, item, item.getAmount(), lootTable.getChanceOf(item)))
+                                Bukkit.getServer().getPluginManager().callEvent(new DreamRngLootEvent(player, item.getItem(), item.getItem().getAmount(), lootTable.getChanceOf(item.getItem())))
                         );
                     }
 

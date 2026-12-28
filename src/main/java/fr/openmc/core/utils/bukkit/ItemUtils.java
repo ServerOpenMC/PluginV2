@@ -1,10 +1,11 @@
 package fr.openmc.core.utils.bukkit;
 
 import dev.lone.itemsadder.api.CustomStack;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.mailboxes.MailboxManager;
-import fr.openmc.core.utils.cache.CacheOfflinePlayer;
+import fr.openmc.core.registry.items.CustomItem;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -12,27 +13,19 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
-
-import static fr.openmc.core.features.mailboxes.utils.MailboxUtils.nonItalic;
 
 public class ItemUtils {
     /**
@@ -179,27 +172,6 @@ public class ItemUtils {
         return freePlace;
     }
 
-    // IMPORT FROM MAILBOX
-    public static ItemStack getPlayerHead(UUID playerUUID) {
-        Player player = Bukkit.getPlayer(playerUUID);
-        ItemStack item = new ItemStack(Material.PLAYER_HEAD, 1);
-        SkullMeta meta = (SkullMeta) item.getItemMeta();
-        String playerName;
-        if (player != null) {
-            playerName = player.getName();
-            meta.setOwningPlayer(player);
-        } else {
-            OfflinePlayer offlinePlayer = CacheOfflinePlayer.getOfflinePlayer(playerUUID);
-            playerName = offlinePlayer.getName();
-            meta.setOwningPlayer(offlinePlayer);
-        }
-
-        Component displayName = Component.text(playerName, NamedTextColor.GOLD, TextDecoration.BOLD);
-        meta.displayName(nonItalic(displayName));
-        item.setItemMeta(meta);
-        return item;
-    }
-
     /**
      * Check if the player has enough of a given item in their inventory.
      * Supports both vanilla items and custom ItemAdder items.
@@ -288,8 +260,8 @@ public class ItemUtils {
             MessagesManager.sendMessage(
                     player,
                     TranslationManager.translation("core.utils.aywenite.not_enough",
-                            Component.text("Aywenite").color(NamedTextColor.LIGHT_PURPLE),
-                            Component.text(amount)),
+                            Component.text(amount),
+                            OMCRegistry.CUSTOM_ITEMS.AYWENITE.getSprite()),
                     Prefix.OPENMC,
                     MessageType.ERROR,
                     true
@@ -301,7 +273,7 @@ public class ItemUtils {
         return true;
     }
 
-    public static boolean giveItem(Player player, ItemStack item, int amount) {
+    public static boolean giveItem(OMCPlayer player, ItemStack item, int amount) {
         if (item == null) return false;
 
         item.setAmount(amount);
@@ -311,7 +283,7 @@ public class ItemUtils {
                     player,
                     TranslationManager.translation("core.utils.aywenite.not_enough_space",
                             Component.text(amount),
-                            item.getItemMeta().displayName().color(NamedTextColor.LIGHT_PURPLE)),
+                            OMCRegistry.CUSTOM_ITEMS.AYWENITE.getSprite()),
                     Prefix.OPENMC,
                     MessageType.ERROR,
                     true
@@ -484,6 +456,38 @@ public class ItemUtils {
 
         if (item1 == null || item2 == null) return false;
         return item1.getType() == item2.getType();
+    }
+
+    /**
+     * Compare deux {@link ItemStack} pour vérifier s'ils sont similaires.
+     * Deux items sont considérés similaires s'ils ont les memes méta
+     *
+     * @param item1 le premier item à comparer
+     * @param item2 le second item à comparer
+     * @return true si les items sont similaires, false sinon
+     */
+    public static boolean isMetaSimilar(ItemStack item1, ItemStack item2) {
+        if (item1 == null || item2 == null) return false;
+
+        CustomStack custom1 = CustomStack.byItemStack(item1);
+        CustomStack custom2 = CustomStack.byItemStack(item2);
+        if (custom1 != null || custom2 != null) {
+            return custom1 != null && custom2 != null && custom1.getId().equals(custom2.getId());
+        }
+
+        return item1.isSimilar(item2);
+    }
+
+    /**
+     * Compare deux {@link ItemStack} pour vérifier s'ils sont similaires.
+     * Deux items sont considérés similaires s'ils ont le même type
+     *
+     * @param item1 le premier item à comparer
+     * @param item2 le second item à comparer
+     * @return true si les items sont similaires, false sinon
+     */
+    public static boolean isSimilar(ItemStack item1, CustomItem item2) {
+        return isSimilar(item1, item2.getBest());
     }
 
     /**

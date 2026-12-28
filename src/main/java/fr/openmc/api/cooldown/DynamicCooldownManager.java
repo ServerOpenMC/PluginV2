@@ -132,6 +132,7 @@ public class DynamicCooldownManager extends Feature implements LoadAfterItemsAdd
 
                 cooldowns.computeIfAbsent(cooldown.uniqueId, k -> new HashMap<>())
                         .put(cooldown.group, new Cooldown(cooldown.uniqueId, cooldown.group, cooldown.duration, cooldown.lastUse));
+                cooldownDao.delete(cooldown);
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors du chargement des cooldowns depuis la base de données", e);
@@ -146,12 +147,6 @@ public class DynamicCooldownManager extends Feature implements LoadAfterItemsAdd
                 if (!cooldown.isReady()) {
                     try {
                         cooldownDao.createOrUpdate(cooldown);
-                    } catch (SQLException e) {
-                        throw new RuntimeException(e);
-                    }
-                } else {
-                    try {
-                        cooldownDao.delete(cooldown);
                     } catch (SQLException e) {
                         throw new RuntimeException(e);
                     }
@@ -270,9 +265,9 @@ public class DynamicCooldownManager extends Feature implements LoadAfterItemsAdd
     public static void clear(String group) {
         cooldowns.forEach((uuid, userCooldowns) -> {
             Cooldown removed = userCooldowns.remove(group);
-            if (removed != null) removed.cancelTask();
+            clear(removed);
         });
-        cooldowns.entrySet().removeIf(entry -> entry.getValue().isEmpty()); // A test
+        cooldowns.entrySet().removeIf(entry -> entry.getValue().isEmpty());
     }
 
     /**
@@ -288,8 +283,19 @@ public class DynamicCooldownManager extends Feature implements LoadAfterItemsAdd
             if (callEvent) Bukkit.getPluginManager().callEvent(new CooldownEndEvent(uuid, group));
 
             Cooldown removed = userCooldowns.remove(group);
-            if (removed != null) removed.cancelTask();
+            clear(removed);
             if (userCooldowns.isEmpty()) cooldowns.remove(uuid);
+        }
+    }
+
+    private static void clear(Cooldown cooldown) {
+        if (cooldown == null) return;
+
+        cooldown.cancelTask();
+        try {
+            cooldownDao.delete(cooldown);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 }

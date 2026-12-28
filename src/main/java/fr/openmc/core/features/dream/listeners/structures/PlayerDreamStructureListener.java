@@ -2,9 +2,9 @@ package fr.openmc.core.features.dream.listeners.structures;
 
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.dream.DreamUtils;
+import fr.openmc.core.features.dream.contents.DreamStructure;
 import fr.openmc.core.features.dream.events.PlayerEnterStructureEvent;
 import fr.openmc.core.features.dream.events.PlayerExitStructureEvent;
-import fr.openmc.core.features.dream.registries.DreamStructure;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -26,14 +26,16 @@ public class PlayerDreamStructureListener implements Listener {
 
         Location from = e.getFrom();
         Location to = e.getTo();
-        if ((from.getBlockX() >> 4) == (to.getBlockX() >> 4)
-                && (from.getBlockY() >> 4) == (to.getBlockY() >> 4)
-                && (from.getBlockZ() >> 4) == (to.getBlockZ() >> 4)) {
+
+        if (from.getBlockX() == to.getBlockX()
+                && from.getBlockY() == to.getBlockY()
+                && from.getBlockZ() == to.getBlockZ()) {
             return;
         }
 
         DreamStructure oldStructure = DreamStructure.getDreamStructureAt(from);
         DreamStructure newStructure = DreamStructure.getDreamStructureAt(to);
+
         if (oldStructure == newStructure) return;
 
         // ** Détéction Sortie/Entrée

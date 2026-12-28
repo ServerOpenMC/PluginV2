@@ -5,6 +5,7 @@ import fr.openmc.core.features.events.contents.dailyevents.DailyEventsManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.FishingAttributeManager;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingEvent;
 import fr.openmc.core.features.events.contents.dailyevents.contents.miraculousfishing.MiraculousFishingManager;
+import fr.openmc.core.hooks.WorldGuardHook;
 import fr.openmc.core.registry.loottable.CustomLootTable;
 import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.MethodLoot;
@@ -42,6 +43,8 @@ public class PlayerFishListener implements Listener {
 
         Player player = event.getPlayer();
         FishHook hook = event.getHook();
+
+        if (WorldGuardHook.isRegionConflict(hook.getLocation())) return;
 
         FishingAttributeManager.applyFishingSpeedModifier(player, hook);
 

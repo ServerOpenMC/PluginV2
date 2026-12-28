@@ -1,7 +1,7 @@
 package fr.openmc.core.features.homes.command;
 
-import fr.openmc.api.entity.player.OMCOfflinePlayer;
-import fr.openmc.api.entity.player.OMCPlayer;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCPlugin;
 import fr.openmc.core.features.homes.command.autocomplete.HomeAutoComplete;
 import fr.openmc.core.features.homes.events.HomeCreateEvent;
@@ -67,6 +67,9 @@ public class SetHomeCommand {
             }
 
             Home home = new Home(UUID.randomUUID(), target.getUniqueId(), homeName, player.getLocation(), HomeIconRegistry.getDefaultIcon());
+            Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
+                Bukkit.getPluginManager().callEvent(new HomeCreateEvent(home, target.getUniqueId()));
+            });
             target.home().setHome(home);
 
             player.message().sendSuccess(
@@ -116,7 +119,7 @@ public class SetHomeCommand {
 
         Home home = new Home(UUID.randomUUID(), player.getUniqueId(), name, player.getLocation(), HomeIconRegistry.getDefaultIcon());
         Bukkit.getScheduler().runTask(OMCPlugin.getInstance(), () -> {
-            Bukkit.getPluginManager().callEvent(new HomeCreateEvent(home, player));
+            Bukkit.getPluginManager().callEvent(new HomeCreateEvent(home, player.getUniqueId()));
         });
         player.home().setHome(home);
 

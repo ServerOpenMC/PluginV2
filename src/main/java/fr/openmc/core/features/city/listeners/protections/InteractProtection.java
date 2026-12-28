@@ -1,14 +1,12 @@
 package fr.openmc.core.features.city.listeners.protections;
 
-import fr.openmc.core.features.city.City;
-import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.ProtectionsManager;
 import fr.openmc.core.features.city.sub.mascots.utils.MascotUtils;
 import fr.openmc.core.features.shops.managers.ShopManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Barrel;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -53,27 +51,15 @@ public class InteractProtection implements Listener {
                 if (!type.isInteractable()) return;
             }
             
-            if (ShopManager.getShopAt(location) != null) {
-                if (clickedBlock.getState() instanceof Barrel) return;
-                event.setCancelled(true);
-                return;
-            }
+            if (ShopManager.getShopAt(location) != null) return;
             
-            City city = CityManager.getCityFromChunk(location.getChunk().getX(), location.getChunk().getZ());
-            if (city == null) return;
-            
-            if (city.isMember(player)) {
-                if (clickedBlock.getType().name().endsWith("SHULKER_BOX")) return;
-                if (clickedBlock.getType().name().endsWith("CHEST") || clickedBlock.getType().name().endsWith("BARREL")) {
-                    ProtectionsManager.checkPermissions(player, event, city, CityPermission.OPEN_CHEST);
-                } else {
-                    ProtectionsManager.checkPermissions(player, event, city, CityPermission.INTERACT);
-                }
-
+            if (Tag.SHULKER_BOXES.isTagged(clickedBlock.getType())
+                    || clickedBlock.getType().name().endsWith("CHEST")
+                    || clickedBlock.getType().name().endsWith("BARREL")) {
+                ProtectionsManager.checkPermissions(player, event.getClickedBlock().getLocation(), event, CityPermission.OPEN_CHEST, true);
             } else {
-                ProtectionsManager.checkCity(player, event, city, true);
+                ProtectionsManager.checkPermissions(player, event.getClickedBlock().getLocation(), event, CityPermission.INTERACT, true);
             }
-
         }
 
         if (!isMinecart) return;
@@ -104,12 +90,12 @@ public class InteractProtection implements Listener {
 
     @EventHandler
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        ProtectionsManager.verify(event.getPlayer(), event, event.getBlockClicked().getLocation());
+        ProtectionsManager.checkPermissions(event.getPlayer(), event.getBlock().getLocation(), event, CityPermission.PLACE, false);
     }
 
     @EventHandler
     public void onBucketFill(PlayerBucketFillEvent event) {
-        ProtectionsManager.verify(event.getPlayer(), event, event.getBlockClicked().getLocation());
+        ProtectionsManager.checkPermissions(event.getPlayer(), event.getBlock().getLocation(), event, CityPermission.BREAK, false);
     }
 
     private boolean isMinecart(Material type) {

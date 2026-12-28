@@ -6,6 +6,7 @@ import fr.openmc.core.registry.loottable.loots.CustomLoot;
 import fr.openmc.core.registry.loottable.loots.ItemLoot;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.Set;
 
 public class CropBreakLootTable extends CustomLootTable {
     @Override
-    public Component getName() {
+    public @NonNull Component getName() {
         return TranslationManager.translation("feature.dailyevents.golden_harvest.loot_table.crop_break");
     }
 
@@ -27,12 +28,12 @@ public class CropBreakLootTable extends CustomLootTable {
         return new LinkedHashSet<>(List.of(
                 new ItemLoot(
                         OMCRegistry.CUSTOM_ENCHANTS.PLANTATION.getEnchantedBookItem(1),
-                        0.005,
+                        0.0008,
                         1
                 ),
                 new ItemLoot(
                         OMCRegistry.CUSTOM_ENCHANTS.PLANTATION.getEnchantedBookItem(2),
-                        0.001,
+                        0.0002,
                         1
                 )
         ));

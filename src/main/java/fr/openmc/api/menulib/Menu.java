@@ -1,9 +1,9 @@
 package fr.openmc.api.menulib;
 
-import fr.openmc.api.entity.player.OMCPlayer;
 import fr.openmc.api.menulib.events.OpenMenuEvent;
 import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.hooks.itemsadder.ItemsAdderHook;
 import fr.openmc.core.utils.bukkit.ItemUtils;
 import fr.openmc.core.utils.text.messages.MessageType;
@@ -13,6 +13,7 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import lombok.Getter;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -158,12 +159,18 @@ public abstract class Menu implements InventoryHolder {
             getContent().forEach((slot, item) ->
                     setItem(owner, inventory, slot, item));
 
-            Bukkit.getServer().getPluginManager().callEvent(new OpenMenuEvent(owner, this));
+            OpenMenuEvent event = new OpenMenuEvent(owner, this);
+
+            Bukkit.getServer().getPluginManager().callEvent(event);
+
+            if (event.isCancelled()) return;
 
             InventoryView openedMenu = owner.openInventory(inventory);
 
             if (this instanceof OpenMenu om)
                 om.onOpen(new InventoryOpenEvent(openedMenu));
+
+            owner.postEffects().add(Key.key("minecraft", "blur"));
         } catch (Exception e) {
             MessagesManager.sendMessage(owner, TranslationManager.translation("api.menulib.an_error_occurred"), Prefix.OPENMC, MessageType.ERROR, false);
             owner.closeInventory();

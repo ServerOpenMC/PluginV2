@@ -1,9 +1,9 @@
 package fr.openmc.core.features.leaderboards.leaderboards;
 
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.features.economy.BankManager;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.features.leaderboards.LeaderBoard;
-import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.ColorUtils;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
@@ -17,14 +17,13 @@ import java.util.UUID;
 
 public class MoneyLeaderBoard extends LeaderBoard {
 
-    @Override
-    public double getUpdateDelay() {
-        return 15;
+    public MoneyLeaderBoard() {
+        super("money");
     }
 
     @Override
-    public String getId() {
-        return "money";
+    public double getUpdateDelay() {
+        return 15;
     }
 
     @Override
@@ -48,12 +47,13 @@ public class MoneyLeaderBoard extends LeaderBoard {
         for (int i = 0;i < balances.size(); i++){
             Map.Entry<UUID, Double> balance = balances.get(i);
             Component rank = Component.text("#" + (i+1)).color(ColorUtils.getRankColor(i+1));
+            OMCOfflinePlayer player = OMCOfflinePlayer.of(balance.getKey());
 
             text = text.append(Component.text("\n")
                     .append(TranslationManager.translation(
                             "feature.leaderboards.line.money",
                             rank,
-                            CachePlayerName.name(balance.getKey()).color(NamedTextColor.LIGHT_PURPLE),
+                            player.getNameWithHead().color(NamedTextColor.LIGHT_PURPLE),
                             Component.text(EconomyManager.getFormattedSimplifiedNumber(balance.getValue()) + " " + EconomyManager.getEconomyIcon())
                                     .color(NamedTextColor.WHITE)
                     )));

@@ -5,12 +5,14 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
 import fr.openmc.api.menulib.utils.StaticSlots;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.CityPermission;
 import fr.openmc.core.features.city.commands.CityPermsCommands;
-import fr.openmc.core.utils.cache.CacheOfflinePlayer;
+import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.messages.MessageType;
 import fr.openmc.core.utils.text.messages.MessagesManager;
 import fr.openmc.core.utils.text.messages.Prefix;
@@ -33,10 +35,10 @@ public class CityPermsMenu extends PaginatedMenu {
     private final UUID memberUUID;
     private final boolean edit;
 
-    public CityPermsMenu(Player owner, UUID memberUUID, boolean edit) {
+    public CityPermsMenu(Player owner, UUID playerUUID, boolean edit) {
         super(owner);
         this.city = CityManager.getPlayerCity(owner.getUniqueId());
-        this.memberUUID = memberUUID;
+        this.memberUUID = playerUUID;
         this.edit = edit;
     }
 
@@ -53,10 +55,11 @@ public class CityPermsMenu extends PaginatedMenu {
     @Override
     public List<ItemStack> getItems() {
         List<ItemStack> items = new ArrayList<>();
-        Player player = getOwner();
+        OMCPlayer player = getOwner();
 
         Set<CityPermission> memberPerms = city.getPermissions(memberUUID);
         for (CityPermission permission : CityPermission.values()) {
+            if (!city.getMembers().contains(memberUUID) && !permission.isExternalPermission()) continue;
             if (permission == CityPermission.OWNER) continue;
 
             boolean hasPerm = memberPerms != null && memberPerms.contains(permission);
@@ -85,11 +88,11 @@ public class CityPermsMenu extends PaginatedMenu {
                 } else {
                     itemMeta.lore(List.of());
                 }
-            }).setOnClick(inventoryClickEvent -> {
+            }).setOnClick(_ -> {
                 if (!edit)
                     MessagesManager.sendMessage(getOwner(), TranslationManager.translation("messages.city.player_no_permission_access"), Prefix.CITY, MessageType.ERROR, true);
                 else {
-                    CityPermsCommands.swap(player, CacheOfflinePlayer.getOfflinePlayer(memberUUID), permission);
+                    CityPermsCommands.swap(player, OMCOfflinePlayer.of(memberUUID), permission);
                     new CityPermsMenu(player, memberUUID, true).open();
                 }
             }).hide(ItemUtils.getDataComponentType());
@@ -121,8 +124,8 @@ public class CityPermsMenu extends PaginatedMenu {
                 itemMeta.displayName(TranslationManager.translation("feature.city.menus.perms.bulk.title"));
                 itemMeta.lore(TranslationManager.translationLore("feature.city.menus.perms.bulk.lore"));
             }).setOnClick(inventoryClickEvent -> {
-                if (inventoryClickEvent.isLeftClick()) CityPermsCommands.removeAll(getOwner(), CacheOfflinePlayer.getOfflinePlayer(memberUUID));
-                else if (inventoryClickEvent.isRightClick()) CityPermsCommands.addAll(getOwner(), CacheOfflinePlayer.getOfflinePlayer(memberUUID));
+                if (inventoryClickEvent.isLeftClick()) CityPermsCommands.removeAll(getOwner(), OMCOfflinePlayer.of(memberUUID));
+                else if (inventoryClickEvent.isRightClick()) CityPermsCommands.addAll(getOwner(), OMCOfflinePlayer.of(memberUUID));
                 
 	            new CityPermsMenu(getOwner(), memberUUID, true).open();
             }));
@@ -133,7 +136,7 @@ public class CityPermsMenu extends PaginatedMenu {
 
     @Override
     public @NotNull Component getName() {
-        return TranslationManager.translation("feature.city.menus.perms.name", Component.text(CacheOfflinePlayer.getOfflinePlayer(memberUUID).getName()));
+        return TranslationManager.translation("feature.city.menus.perms.name", CachePlayerName.name(memberUUID));
     }
 
     @Override

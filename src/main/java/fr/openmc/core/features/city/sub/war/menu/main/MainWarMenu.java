@@ -6,6 +6,7 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
 import fr.openmc.api.menulib.utils.StaticSlots;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.CityPermission;
@@ -20,12 +21,10 @@ import fr.openmc.core.features.city.sub.war.actions.WarActions;
 import fr.openmc.core.features.city.sub.war.menu.MoreInfoMenu;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.utils.bukkit.SkullUtils;
-import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -69,7 +68,7 @@ public class MainWarMenu extends PaginatedMenu {
     @Override
     public List<ItemStack> getItems() {
         List<ItemStack> items = new ArrayList<>();
-        Player player = getOwner();
+        OMCPlayer player = getOwner();
 
         List<City> warCities = CityManager.getCities().stream()
                 .sorted((c1, c2) -> Integer.compare(c2.getOnlineMembers().size(), c1.getOnlineMembers().size()))
@@ -95,8 +94,7 @@ public class MainWarMenu extends PaginatedMenu {
                     Component.empty(),
                     TranslationManager.translation(
                             "feature.city.war.menu.main.owner",
-                            Component.text(PlainTextComponentSerializer.plainText().serialize(CachePlayerName.name(player.getUniqueId())))
-                                    .color(NamedTextColor.LIGHT_PURPLE)
+                            player.getNameWithHead().color(NamedTextColor.LIGHT_PURPLE)
                     ).color(NamedTextColor.GRAY),
                     TranslationManager.translation(
                             "feature.city.war.menu.main.population_online",
@@ -143,7 +141,7 @@ public class MainWarMenu extends PaginatedMenu {
                     .color(NamedTextColor.YELLOW).decorate(TextDecoration.BOLD));
 
 
-            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID), itemMeta -> {
+            items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID, this), itemMeta -> {
                 itemMeta.displayName(Component.text(city.getName()).color(NamedTextColor.RED));
                 itemMeta.lore(loreCity);
             }).setOnClick(inventoryClickEvent -> {

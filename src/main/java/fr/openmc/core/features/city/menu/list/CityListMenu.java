@@ -5,6 +5,7 @@ import fr.openmc.api.menulib.utils.InventorySize;
 import fr.openmc.api.menulib.utils.ItemMenuBuilder;
 import fr.openmc.api.menulib.utils.ItemUtils;
 import fr.openmc.api.menulib.utils.StaticSlots;
+import fr.openmc.api.omcplayer.OMCOfflinePlayer;
 import fr.openmc.core.OMCRegistry;
 import fr.openmc.core.features.city.City;
 import fr.openmc.core.features.city.CityManager;
@@ -15,7 +16,6 @@ import fr.openmc.core.features.city.sub.milestone.rewards.FeaturesRewards;
 import fr.openmc.core.features.city.sub.milestone.rewards.MemberLimitRewards;
 import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.utils.bukkit.SkullUtils;
-import fr.openmc.core.utils.cache.CachePlayerName;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -76,23 +76,24 @@ public class CityListMenu extends PaginatedMenu {
 		List<ItemStack> items = new ArrayList<>();
 		for (City city : cities) {
 			UUID ownerUUID = city.getPlayerWithPermission(CityPermission.OWNER);
+			OMCOfflinePlayer owner = OMCOfflinePlayer.of(ownerUUID);
 
 			if (ownerUUID == null) continue;
 
 			List<Component> cityLore = new ArrayList<>();
 
-			Component ownerComponent = CachePlayerName.name(ownerUUID).color(NamedTextColor.GRAY);
+			Component ownerComponent = owner.getNameWithHead().color(NamedTextColor.GRAY);
 			Component levelComponent = Component.text(city.getLevel()).color(NamedTextColor.DARK_AQUA);
 			Component membersCurrent = Component.text(city.getMembers().size()).color(NamedTextColor.GREEN);
 			Component membersLimit = Component.text(MemberLimitRewards.getMemberLimit(city.getLevel())).color(NamedTextColor.GREEN);
-			Component membersSuffix = Component.text(city.getMembers().size() > 1 ? "s" : "");
+			Component membersSuffix = Component.text(city.getMembers().size() > 1 ? "s" : "").color(NamedTextColor.GRAY);
 			Component typeComponent = city.getType().getDisplayName();
 			Component wealthComponent = Component.text(EconomyManager.getFormattedSimplifiedNumber(city.getBalance())).color(NamedTextColor.GOLD);
 			Component wealthIcon = Component.text(EconomyManager.getEconomyIcon()).color(NamedTextColor.GOLD);
 			if (MayorManager.phaseMayor == 2 && FeaturesRewards.hasUnlockFeature(city, FeaturesRewards.Feature.MAYOR)) {
 				Component mayorCity = city.getMayor() == null
 						? TranslationManager.translation("messages.menus.none")
-						: city.getMayor().getName();
+						: city.getMayor().getOMCOfflinePlayer().getNameWithHead();
 				NamedTextColor mayorColor = (city.getMayor() == null || city.getMayor().getMayorColor() == null) ? NamedTextColor.WHITE : city.getMayor().getMayorColor();
 				Component mayorComponent = mayorCity.color(mayorColor).decoration(TextDecoration.ITALIC, false);
 				cityLore.addAll(TranslationManager.translationLore(
@@ -122,13 +123,13 @@ public class CityListMenu extends PaginatedMenu {
 			}
 
 
-			items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID), itemMeta -> {
+			items.add(new ItemMenuBuilder(this, SkullUtils.getPlayerSkull(ownerUUID, this), itemMeta -> {
 				itemMeta.displayName(TranslationManager.translation(
 						"feature.city.menus.list.item.title",
 						Component.text(city.getName()).color(NamedTextColor.GREEN)
 				));
 				itemMeta.lore(cityLore);
-			}).setOnClick(inventoryClickEvent ->
+			}).setOnClick(_ ->
 					new CityListDetailsMenu(getOwner(), city).open()
 			).hide(ItemUtils.getDataComponentType()));
 		}
@@ -147,7 +148,7 @@ public class CityListMenu extends PaginatedMenu {
 
 	@Override
 	public int getSizeOfItems() {
-		return getItems().size();
+		return this.cities.size();
 	}
 
 	@Override
@@ -156,7 +157,7 @@ public class CityListMenu extends PaginatedMenu {
 		map.put(49, new ItemMenuBuilder(this, Material.HOPPER, itemMeta -> {
 			itemMeta.displayName(TranslationManager.translation("feature.city.menus.list.sort.title"));
 			itemMeta.lore(generateSortLoreText());
-		}).setOnClick(inventoryClickEvent -> {
+		}).setOnClick(_ -> {
 			changeSortType();
 			new CityListMenu(getOwner(), sortType).open();
 		}));
@@ -211,7 +212,8 @@ public class CityListMenu extends PaginatedMenu {
 	 */
 	private Component formatSortOption(SortType type, Component label) {
 		Component prefix = sortType == type ? SELECTED_PREFIX : UNSELECTED_PREFIX;
-		return prefix.append(label);
+	NamedTextColor textColor = sortType == type ? NamedTextColor.GOLD : NamedTextColor.DARK_GRAY;
+		return prefix.append(label.color(textColor));
 	}
 	
 	/**

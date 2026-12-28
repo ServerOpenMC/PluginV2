@@ -2,7 +2,6 @@ package fr.openmc.core.features.milestones.tutorial.quests;
 
 import dev.lone.itemsadder.api.CustomBlock;
 import fr.openmc.core.OMCRegistry;
-import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.milestones.MilestonesManager;
 import fr.openmc.core.features.milestones.models.MilestoneType;
 import fr.openmc.core.features.milestones.quests.MilestoneQuest;
@@ -28,7 +27,10 @@ public class BreakAyweniteQuest extends MilestoneQuest implements Listener {
     public BreakAyweniteQuest() {
         super(
                 TranslationManager.translation("feature.milestones.tutorial.quest.break_aywenite.name"),
-                TranslationManager.translationLore("feature.milestones.tutorial.quest.break_aywenite.description"),
+                TranslationManager.translationLore("feature.milestones.tutorial.quest.break_aywenite.description",
+                        OMCRegistry.CUSTOM_ITEMS.AYWENITE.getSprite(),
+                        OMCRegistry.CUSTOM_ITEMS.AYWENITE_ORE.getSprite(),
+                        OMCRegistry.CUSTOM_ITEMS.DEEPSLATE_AYWENITE_ORE.getSprite()),
                 OMCRegistry.CUSTOM_ITEMS.AYWENITE,
                 MilestoneType.TUTORIAL,
                 TutorialSteps.BREAK_AYWENITE,
@@ -38,14 +40,15 @@ public class BreakAyweniteQuest extends MilestoneQuest implements Listener {
                         new QuestTextReward(
                                 TranslationManager.translation(
                                         "feature.milestones.tutorial.quest.break_aywenite.reward",
-                                        Component.text(TutorialSteps.BREAK_AYWENITE.ordinal() + 1).color(NamedTextColor.GOLD)
+                                        Component.text(TutorialSteps.BREAK_AYWENITE.ordinal() + 1).color(NamedTextColor.GOLD),
+                                        OMCRegistry.CUSTOM_ITEMS.AYWENITE.getSprite()
                                 ),
                                 Prefix.MILLESTONE,
                                 MessageType.SUCCESS
                         ),
                         new QuestMethodsReward(
                                 player -> {
-                                    if (CityManager.getPlayerCity(player.getUniqueId()) != null) {
+                                    if (player.city().hasCity()) {
                                         TutorialSteps.CITY_CREATE.getQuest().incrementProgress(player.getUniqueId());
                                     }
                                 }
