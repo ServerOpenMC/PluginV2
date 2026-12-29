@@ -10,6 +10,7 @@ import fr.openmc.core.bootstrap.features.types.HasDatabase;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
 import fr.openmc.core.features.dailybonus.commands.DailyBonusCommands;
 import fr.openmc.core.features.dailybonus.models.DailyBonus;
+import fr.openmc.core.features.dailybonus.rewards.DailyRewards;
 import fr.openmc.core.utils.text.DateUtils;
 import net.kyori.adventure.text.Component;
 
@@ -59,6 +60,7 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
             } else {
                 player.message().sendInfo(Component.text("Vous avez réclamé votre bonus quotidien !"));
             }
+            DailyRewards.forStreak(dailyBonus.getStreak()).give(player);
         } catch (SQLException e) {
             OMCLogger.error("Erreur lors de la réclamation du bonus quotidien pour le joueur " + player.getUniqueId(), e);
         }
