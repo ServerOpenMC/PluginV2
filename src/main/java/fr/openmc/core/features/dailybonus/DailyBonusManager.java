@@ -1,14 +1,66 @@
 package fr.openmc.core.features.dailybonus;
 
+import com.j256.ormlite.dao.Dao;
+import com.j256.ormlite.support.ConnectionSource;
+import com.j256.ormlite.table.TableUtils;
+import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.bootstrap.features.Feature;
 import fr.openmc.core.bootstrap.features.types.HasCommands;
+import fr.openmc.core.bootstrap.features.types.HasDatabase;
+import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.features.dailybonus.commands.DailyBonusCommands;
+import fr.openmc.core.features.dailybonus.models.DailyBonus;
+import fr.openmc.core.utils.text.DateUtils;
+import net.kyori.adventure.text.Component;
 
+import java.sql.SQLException;
 import java.util.Set;
+import java.util.UUID;
 
-public class DailyBonusManager extends Feature implements HasCommands {
+import static com.j256.ormlite.dao.DaoManager.createDao;
+
+public class DailyBonusManager extends Feature implements HasCommands, HasDatabase {
+
+    private static Dao<DailyBonus, UUID> dao;
 
     @Override
     public Set<Object> getCommands() {
-        return Set.of(new DailyBonusManager());
+        return Set.of(new DailyBonusCommands());
+    }
+
+    @Override
+    public void initDB(ConnectionSource connectionSource) throws SQLException {
+        TableUtils.createTableIfNotExists(connectionSource, DailyBonus.class);
+        dao = createDao(connectionSource, DailyBonus.class);
+    }
+
+    public static void claim(OMCPlayer player) {
+        String today = DateUtils.getLocalDateTime().toLocalDate().toString();
+        String yesterday = DateUtils.getLocalDateTime().minusDays(1).toLocalDate().toString();
+
+        try {
+            DailyBonus dailyBonus = dao.queryForId(player.getUniqueId());
+            if (dailyBonus == null) {
+                dailyBonus = new DailyBonus(player.getUniqueId(), today, 1);
+                dao.create(dailyBonus);
+            } else if (!dailyBonus.getLastClaim().equals(today)) {
+                if (dailyBonus.getLastClaim().equals(yesterday)) {
+                    dailyBonus.setStreak(dailyBonus.getStreak() + 1);
+                } else {
+                    dailyBonus.setStreak(1);
+                }
+                dailyBonus.setLastClaim(today);
+                dao.update(dailyBonus);
+            } else {
+                player.message().sendInfo(Component.text("Vous avez déjà réclamé votre bonus quotidien aujourd'hui !"));
+                return;
+            } if (dailyBonus.getStreak() > 1) {
+                player.message().sendInfo(Component.text("Vous avez réclamé votre bonus quotidien ! Votre streak actuel est de " + dailyBonus.getStreak() + " jours."));
+            } else {
+                player.message().sendInfo(Component.text("Vous avez réclamé votre bonus quotidien !"));
+            }
+        } catch (SQLException e) {
+            OMCLogger.error("Erreur lors de la réclamation du bonus quotidien pour le joueur " + player.getUniqueId(), e);
+        }
     }
 }

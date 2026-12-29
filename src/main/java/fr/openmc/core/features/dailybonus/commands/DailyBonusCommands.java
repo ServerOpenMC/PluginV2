@@ -7,8 +7,9 @@ import net.kyori.adventure.text.Component;
 public class DailyBonusCommands {
 
     @Command({"daily", "dailybonus"})
-    public  void daily(OMCPlayer player) {
-       player.message().sendInfo(Component.text("Daily bonus command executed!"));
+    public void daily(OMCPlayer player) {
+        player.sendMessage(Component.text("Vous avez réclamé votre bonus quotidien !"));
+
     }
 
 }
