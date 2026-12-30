@@ -19,6 +19,7 @@ import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -27,6 +28,18 @@ import static com.j256.ormlite.dao.DaoManager.createDao;
 public class DailyBonusManager extends Feature implements HasCommands, HasDatabase, HasListeners {
 
     private static Dao<DailyBonus, UUID> dao;
+
+    public static List<DailyBonus> getTopStreaks() {
+        String today = DateUtils.getLocalDateTime().toLocalDate().toString();
+        String yesterday = DateUtils.getLocalDateTime().minusDays(1).toLocalDate().toString();
+
+        try {
+            return dao.queryBuilder().orderBy("streak", false).limit(10L).where().in("lastClaim", today, yesterday).query();
+        } catch (SQLException e) {
+            OMCLogger.error("Erreur lors de la récupération des meilleurs streaks du bonus quotidien", e);
+            return List.of();
+        }
+    }
 
     public static int getStreak(OMCPlayer player) {
         try {
