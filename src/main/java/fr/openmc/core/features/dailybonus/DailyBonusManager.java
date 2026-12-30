@@ -67,6 +67,7 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
             DailyRewards.forStreak(dailyBonus.getStreak()).give(player);
         } catch (SQLException e) {
             OMCLogger.error("Erreur lors de la réclamation du bonus quotidien pour le joueur " + player.getUniqueId(), e);
+            player.message().sendError(TranslationManager.translation("feature.dailybonus.error"));
         }
     }
 

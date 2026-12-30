@@ -5,7 +5,6 @@ import fr.openmc.core.features.economy.EconomyManager;
 import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 
-
 public record MoneyDailyReward(double amount) implements DailyReward {
 
     @Override
