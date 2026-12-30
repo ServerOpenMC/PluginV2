@@ -7,8 +7,11 @@ import fr.openmc.api.omcplayer.OMCPlayer;
 import fr.openmc.core.bootstrap.features.Feature;
 import fr.openmc.core.bootstrap.features.types.HasCommands;
 import fr.openmc.core.bootstrap.features.types.HasDatabase;
+import fr.openmc.core.bootstrap.features.types.HasListeners;
 import fr.openmc.core.bootstrap.integration.OMCLogger;
+import fr.openmc.core.bootstrap.listeners.ListenerFactory;
 import fr.openmc.core.features.dailybonus.commands.DailyBonusCommands;
+import fr.openmc.core.features.dailybonus.listeners.DailyBonusJoinListener;
 import fr.openmc.core.features.dailybonus.models.DailyBonus;
 import fr.openmc.core.features.dailybonus.rewards.DailyRewards;
 import fr.openmc.core.utils.text.DateUtils;
@@ -21,7 +24,7 @@ import java.util.UUID;
 
 import static com.j256.ormlite.dao.DaoManager.createDao;
 
-public class DailyBonusManager extends Feature implements HasCommands, HasDatabase {
+public class DailyBonusManager extends Feature implements HasCommands, HasDatabase, HasListeners {
 
     private static Dao<DailyBonus, UUID> dao;
 
@@ -65,5 +68,10 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
         } catch (SQLException e) {
             OMCLogger.error("Erreur lors de la réclamation du bonus quotidien pour le joueur " + player.getUniqueId(), e);
         }
+    }
+
+    @Override
+    public Set<ListenerFactory> getListeners() {
+        return Set.of(DailyBonusJoinListener::new);
     }
 }
