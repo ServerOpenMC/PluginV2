@@ -25,6 +25,7 @@ import fr.openmc.core.features.city.CityManager;
 import fr.openmc.core.features.city.sub.mascots.MascotsManager;
 import fr.openmc.core.features.corpse.CorpseManager;
 import fr.openmc.core.features.cube.multiblocks.MultiBlockManager;
+import fr.openmc.core.features.dailybonus.DailyBonusManager;
 import fr.openmc.core.features.dimopener.DimensionOpenerManager;
 import fr.openmc.core.features.displays.TabList;
 import fr.openmc.core.features.displays.bossbar.BossbarManager;
@@ -148,7 +149,8 @@ public class OMCPlugin extends JavaPlugin {
             HomeIconCacheManager::new,
             DimensionOpenerManager::new,
             QuizzManager::new,
-            DepositEventManager::new
+            DepositEventManager::new,
+            DailyBonusManager::new
     ));
 
     public static final List<Feature> loadedFeature = new ArrayList<>();
