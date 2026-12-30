@@ -12,6 +12,7 @@ import fr.openmc.core.features.dailybonus.commands.DailyBonusCommands;
 import fr.openmc.core.features.dailybonus.models.DailyBonus;
 import fr.openmc.core.features.dailybonus.rewards.DailyRewards;
 import fr.openmc.core.utils.text.DateUtils;
+import fr.openmc.core.utils.text.messages.TranslationManager;
 import net.kyori.adventure.text.Component;
 
 import java.sql.SQLException;
@@ -53,12 +54,12 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
                 dailyBonus.setLastClaim(today);
                 dao.update(dailyBonus);
             } else {
-                player.message().sendInfo(Component.text("Vous avez déjà réclamé votre bonus quotidien aujourd'hui !"));
+                player.message().sendError(TranslationManager.translation("feature.dailybonus.alreadyclaimed"));
                 return;
             } if (dailyBonus.getStreak() > 1) {
-                player.message().sendInfo(Component.text("Vous avez réclamé votre bonus quotidien ! Votre streak actuel est de " + dailyBonus.getStreak() + " jours."));
+                player.message().sendSuccess(TranslationManager.translation("feature.dailybonus.reward.streak", Component.text(String.valueOf(dailyBonus.getStreak()))));
             } else {
-                player.message().sendInfo(Component.text("Vous avez réclamé votre bonus quotidien !"));
+                player.message().sendSuccess(TranslationManager.translation("feature.dailybonus.claimed"));
             }
             DailyRewards.forStreak(dailyBonus.getStreak()).give(player);
         } catch (SQLException e) {
