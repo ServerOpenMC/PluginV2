@@ -74,4 +74,18 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
     public Set<ListenerFactory> getListeners() {
         return Set.of(DailyBonusJoinListener::new);
     }
+
+    public static boolean hasClaimedToday(OMCPlayer player) {
+        try {
+            DailyBonus dailyBonus = dao.queryForId(player.getUniqueId());
+            if (dailyBonus == null) {
+                return false;
+            }
+            String today = DateUtils.getLocalDateTime().toLocalDate().toString();
+            return dailyBonus.getLastClaim().equals(today);
+        } catch (SQLException e) {
+            OMCLogger.error("Erreur lors de la vérification du bonus quotidien pour le joueur " + player.getUniqueId(), e);
+            return true;
+        }
+    }
 }
