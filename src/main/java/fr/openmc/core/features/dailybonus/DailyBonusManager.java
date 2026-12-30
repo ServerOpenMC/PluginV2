@@ -28,6 +28,25 @@ public class DailyBonusManager extends Feature implements HasCommands, HasDataba
 
     private static Dao<DailyBonus, UUID> dao;
 
+    public static int getStreak(OMCPlayer player) {
+        try {
+            DailyBonus dailyBonus = dao.queryForId(player.getUniqueId());
+            if (dailyBonus == null) {
+                return 0;
+            }
+            String today = DateUtils.getLocalDateTime().toLocalDate().toString();
+            String yesterday = DateUtils.getLocalDateTime().minusDays(1).toLocalDate().toString();
+
+            if (dailyBonus.getLastClaim().equals(today) || dailyBonus.getLastClaim().equals(yesterday)) {
+                return dailyBonus.getStreak();
+            }
+            return 0;
+        } catch (SQLException e) {
+            OMCLogger.error("Erreur lors de la récupération du streak du bonus quotidien pour le joueur " + player.getUniqueId(), e);
+            return 0;
+        }
+    }
+
     @Override
     public Set<Object> getCommands() {
         return Set.of(new DailyBonusCommands());
